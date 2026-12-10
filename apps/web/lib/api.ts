@@ -356,6 +356,8 @@ export const api = {
 
   reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
 
+  prognosisModels: () => request<Record<string, unknown>>("/prognosis/models"),
+
   validationReport: () => request<Record<string, unknown>>("/validation/report"),
 
   validationClaims: () => request<{ claims: unknown[] }>("/validation/claims"),
