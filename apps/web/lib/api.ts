@@ -328,6 +328,11 @@ export const api = {
   // --- knowledge graph -----------------------------------------------------
   graphStats: () => request<GraphStats>("/graph/stats"),
 
+  graphComparisons: () =>
+    request<{ summary: Record<string, unknown>; comparisons: unknown[] }>(
+      "/graph/guidelines/compare",
+    ),
+
   graphSchema: () => request<GraphSchema>("/graph/schema"),
 
   graphNodes: (params: { kind?: string; q?: string; limit?: number } = {}) => {

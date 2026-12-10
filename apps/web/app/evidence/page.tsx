@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import { PageHeader, Spinner, ErrorBox, Disclaimer } from "@/components/ui";
@@ -80,6 +81,21 @@ export default function EvidencePage() {
           { label: fa ? GRAPH_TEXT.evidenceTitle.fa : GRAPH_TEXT.evidenceTitle.en },
         ]}
       />
+
+      <div className="mb-4 flex flex-wrap gap-2">
+        <Link
+          href="/evidence/compare"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-brand-cyan/30 bg-brand-cyan/[0.07] px-3 py-1.5 text-[11.5px] text-brand-cyan transition hover:bg-brand-cyan/15"
+        >
+          {fa ? "مقایسه ESC و ACC/AHA" : "Compare ESC vs ACC/AHA"} →
+        </Link>
+        <Link
+          href="/graph"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 px-3 py-1.5 text-[11.5px] text-slate-300 transition hover:border-brand-cyan/40 hover:text-white"
+        >
+          {fa ? "گراف دانش" : "Knowledge graph"} →
+        </Link>
+      </div>
 
       <div className="mb-5">
         <AuthorityNotice />

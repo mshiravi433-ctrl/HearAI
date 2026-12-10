@@ -12,6 +12,7 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
 
+from app.core.guidelines import get_comparator
 from app.core.knowledge_graph import get_graph
 
 router = APIRouter(prefix="/graph", tags=["graph"])
@@ -246,3 +247,32 @@ def gaps() -> dict[str, Any]:
     """
     graph = get_graph()
     return {"count": len(graph.gaps), "gaps": graph.gaps}
+
+
+# ------------------------------------------------------- guideline comparison
+
+
+@router.get("/guidelines/compare")
+def list_comparisons() -> dict[str, Any]:
+    """ESC vs ACC/AHA comparisons, with coverage stated up front.
+
+    `fully_compared` is the honest headline number. A caller that renders the
+    list without reading the summary will still see an explicit status on every
+    row, which is the point.
+    """
+    comparator = get_comparator()
+    evidence = get_graph().evidence
+    return {
+        "summary": comparator.summarise(),
+        "comparisons": [c.to_dict(evidence) for c in comparator.list()],
+        "class_systems": comparator.class_systems,
+    }
+
+
+@router.get("/guidelines/compare/{comparison_id}")
+def get_comparison(comparison_id: str) -> dict[str, Any]:
+    comparator = get_comparator()
+    comparison = comparator.get(comparison_id)
+    if comparison is None:
+        raise HTTPException(status_code=404, detail=f"unknown comparison '{comparison_id}'")
+    return comparison.to_dict(get_graph().evidence)
