@@ -196,3 +196,28 @@ class ReasoningRequest(BaseModel):
     red_flags: list[str] = Field(default_factory=list)
     duration_days: int | None = Field(default=None, ge=0, le=3650)
     vitals: dict[str, float] | None = None
+
+
+class ObservationIn(BaseModel):
+    """One timestamped measurement.
+
+    `reference_low`/`reference_high` are expected from the caller because the
+    correct range belongs to the assay. When they are omitted for a known
+    analyte the service falls back to an illustrative default and flags that it
+    has done so.
+    """
+
+    kind: Literal["vital", "lab", "ecg", "echo", "imaging", "medication", "symptom", "procedure", "note"] = "lab"
+    label: str = Field(min_length=1, max_length=120)
+    value: float | str | None = None
+    unit: str = ""
+    recorded_at: str | None = None
+    source: str = "unspecified"
+    reference_low: float | None = None
+    reference_high: float | None = None
+    note: str = ""
+
+
+class PrecisionRequest(BaseModel):
+    observations: list[ObservationIn] = Field(default_factory=list, max_length=500)
+    expected_labels: list[str] = Field(default_factory=list, max_length=50)

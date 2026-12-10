@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import type { Patient } from "@/lib/types";
@@ -153,12 +154,23 @@ export default function PatientsPage() {
             <article key={p.id} className="glass p-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-[14px] font-semibold text-white">{p.name}</h3>
+                  <h3 className="text-[14px] font-semibold text-white">
+                    <Link href={`/patients/${p.id}`} className="transition hover:text-brand-cyan">
+                      {p.name}
+                    </Link>
+                  </h3>
                   <p className="text-[11.5px] text-slate-500">
                     {p.age} {fa ? "سال" : "y"} · {p.sex === "male" ? (fa ? "مرد" : "male") : fa ? "زن" : "female"} · {new Date(p.created_at).toLocaleDateString(fa ? "fa-IR" : "en-GB")}
                   </p>
                 </div>
                 <div className="flex gap-1.5">
+                  <Link
+                    href={`/patients/${p.id}`}
+                    className="btn-ghost !p-2"
+                    title={fa ? "پرونده طولی" : "Longitudinal record"}
+                  >
+                    <IconPulse className="h-3.5 w-3.5" />
+                  </Link>
                   <button onClick={() => downloadReport(p)} className="btn-ghost !p-2" title={fa ? "گزارش PDF" : "PDF report"}>
                     <IconDownload className="h-4 w-4" />
                   </button>

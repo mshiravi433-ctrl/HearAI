@@ -8,6 +8,8 @@
  */
 
 import type {
+  Observation,
+  PrecisionView,
   AiStatus,
   BrainAnswer,
   EcgUpload,
@@ -323,7 +325,25 @@ export const api = {
   createPatient: (payload: Omit<Patient, "id" | "created_at" | "updated_at">) =>
     request<Patient>("/patients", { method: "POST", body: JSON.stringify(payload) }),
 
+  patient: (id: string) => request<Patient>(`/patients/${id}`),
+
   deletePatient: (id: string) => request<void>(`/patients/${id}`, { method: "DELETE" }),
+
+  observations: (id: string) =>
+    request<{ patient_id: string; count: number; observations: Observation[] }>(
+      `/patients/${id}/observations`,
+    ),
+
+  addObservations: (id: string, observations: Record<string, unknown>[]) =>
+    request<{ patient_id: string; added: number }>(`/patients/${id}/observations`, {
+      method: "POST",
+      body: JSON.stringify({ observations }),
+    }),
+
+  precisionView: (id: string, expected: string[] = []) =>
+    request<PrecisionView>(
+      `/patients/${id}/precision${expected.length ? `?expected=${encodeURIComponent(expected.join(","))}` : ""}`,
+    ),
 
   // --- knowledge graph -----------------------------------------------------
   graphStats: () => request<GraphStats>("/graph/stats"),

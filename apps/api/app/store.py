@@ -77,3 +77,46 @@ class PatientStore:
 
 
 patient_store = PatientStore()
+
+
+class ObservationStore:
+    """Per-patient observation log, keyed by patient id.
+
+    Deliberately separate from the patient record. A patient record is identity
+    and context; an observation log is a time series. Merging them would make
+    "no labs" and "normal labs" the same thing, which is the failure this whole
+    module exists to avoid.
+    """
+
+    def __init__(self, path: Path) -> None:
+        self._path = path
+        self._data: dict[str, list[dict[str, Any]]] = {}
+        if path.exists():
+            try:
+                self._data = json.loads(path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                self._data = {}
+
+    def _save(self) -> None:
+        self._path.parent.mkdir(parents=True, exist_ok=True)
+        self._path.write_text(
+            json.dumps(self._data, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
+    def list(self, patient_id: str) -> list[dict[str, Any]]:
+        return list(self._data.get(patient_id, []))
+
+    def add_many(self, patient_id: str, observations: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        bucket = self._data.setdefault(patient_id, [])
+        bucket.extend(observations)
+        self._save()
+        return observations
+
+    def clear(self, patient_id: str) -> int:
+        removed = len(self._data.get(patient_id, []))
+        self._data[patient_id] = []
+        self._save()
+        return removed
+
+
+observation_store = ObservationStore(_VAR / "observations.json")

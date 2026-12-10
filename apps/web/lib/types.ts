@@ -540,3 +540,69 @@ export type GraphEvidenceList = {
   registry_note_en: string;
   registry_note_fa: string;
 };
+
+/* ------------------------------------------------- precision cardiology */
+
+export type ObservationInterpretation = {
+  position:
+    | "not_recorded"
+    | "no_reference"
+    | "within"
+    | "above"
+    | "below"
+    | "critical_high"
+    | "critical_low";
+  en: string;
+  fa: string;
+  reference_flagged?: boolean;
+};
+
+export type Observation = {
+  id: string;
+  kind: string;
+  label: string;
+  value: number | string | null;
+  unit: string;
+  recorded_at: string;
+  source: string;
+  reference_low: number | null;
+  reference_high: number | null;
+  reference_source: string;
+  note: string;
+  interpretation: ObservationInterpretation;
+};
+
+export type Trend = {
+  direction: "rising" | "falling" | "stable" | "insufficient";
+  label: { en: string; fa: string };
+  n: number;
+  first?: Observation;
+  last?: Observation;
+  absolute_change?: number;
+  percent_change?: number;
+  reason_en?: string;
+  reason_fa?: string;
+  threshold_note_en?: string;
+  threshold_note_fa?: string;
+  not_recorded?: boolean;
+  unit: string;
+};
+
+export type PrecisionView = {
+  patient_id: string;
+  observation_count: number;
+  kinds_present: string[];
+  timeline: { date: string; count: number; kinds: string[]; observations: Observation[] }[];
+  trends: Record<string, Trend>;
+  critical_values: Observation[];
+  coverage: {
+    expected: number;
+    recorded: number;
+    recorded_labels: string[];
+    absent_labels: string[];
+    statement_en: string;
+    statement_fa: string;
+  } | null;
+  rule: { en: string; fa: string };
+  limits: { en: string; fa: string };
+};
