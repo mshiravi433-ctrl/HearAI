@@ -31,6 +31,18 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type { Lang } from "@/lib/i18n";
+import {
+  AV_PLANE_Y,
+  EXTENT,
+  WALLS,
+  GROOVES,
+  LANDMARKS,
+  MITRAL_ANNULUS,
+  PULMONARY_VEINS,
+  TRICUSPID_ANNULUS,
+  type Vec3,
+} from "@/lib/anatomy-spec";
+import { marchingCubes } from "@/lib/marching-cubes";
 
 type Structure = {
   id: string;
@@ -322,6 +334,9 @@ export function HeartModel({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
     renderer.localClippingEnabled = true;
+    // Soft contact shadows stop the organ from looking like it floats.
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -348,6 +363,16 @@ export function HeartModel({
     scene.add(hemi);
     const keyLight = new THREE.DirectionalLight(0xfff5ee, 2.5);
     keyLight.position.set(5, 7, 6);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 24;
+    keyLight.shadow.camera.left = -4;
+    keyLight.shadow.camera.right = 4;
+    keyLight.shadow.camera.top = 4;
+    keyLight.shadow.camera.bottom = -4;
+    keyLight.shadow.bias = -0.0016;
+    keyLight.shadow.radius = 3;
     scene.add(keyLight);
     const fillLight = new THREE.DirectionalLight(0x9dc4ff, 0.7);
     fillLight.position.set(-6, 1, 3);
@@ -395,8 +420,10 @@ export function HeartModel({
         const mesh = child as THREE.Mesh;
         if (!mesh.isMesh) return;
         mesh.userData.structureId = id;
-        mesh.castShadow = false;
-        mesh.receiveShadow = false;
+        // The pericardial sac must not cast, or it would shadow the heart it
+        // is supposed to reveal.
+        mesh.castShadow = id !== "pericardium";
+        mesh.receiveShadow = id !== "pericardium";
         const mat = mesh.material as THREE.Material;
         if (!materials.has(mat)) {
           const std = mat as THREE.MeshStandardMaterial;
@@ -433,214 +460,404 @@ export function HeartModel({
       return geo;
     };
 
-    const lv = new THREE.Group();
-    const lvBody = new THREE.Mesh(
-      chamberShell(
-        "lv",
-        [
-          // base -> apex, wide at the base, tapering to a true apex
-          { y: 1.02, rx: 0.96, rz: 0.94 },
-          { y: 0.66, rx: 1.0, rz: 0.98 },
-          { y: 0.2, rx: 0.95, rz: 0.93 },
-          { y: -0.34, rx: 0.8, rz: 0.79 },
-          { y: -0.9, rx: 0.55, rz: 0.55 },
-          { y: -1.32, rx: 0.28, rz: 0.29 },
-          { y: -1.58, rx: 0.04, rz: 0.05 },
-        ],
-        { wall: 0.1, mass: 0.05 },
-      ),
-      muscleMaterial("lv"),
-    );
-    lvBody.position.set(-0.06, 0.12, 0.06);
-    // The LV apex points anterior-inferior-left; a slight forward lean reads
-    // correctly in the default 3/4 view.
-    lvBody.rotation.z = 0.05;
-    lv.add(lvBody);
-    store("lv", lv);
-    group.add(lv);
+    /* ==================================================================== *
+     *  EPICARDIAL MASS
+     * ==================================================================== */
 
-    const rv = new THREE.Group();
-    // The RV is a crescent: it hugs the LV's anterior-right surface and its
-    // free wall is much thinner. Built from a partial shell swept around the LV.
-    const rvBody = new THREE.Mesh(
-      (() => {
-        const geo = roughen(
-          lathe(
-            [
-              [0.30, 1.0],
-              [0.52, 0.86],
-              [0.66, 0.4],
-              [0.62, -0.1],
-              [0.44, -0.62],
-              [0.2, -1.1],
-              [0.03, -1.34],
-              [0.01, -1.32],
-              [0.16, -1.02],
-              [0.36, -0.56],
-              [0.52, -0.08],
-              [0.56, 0.38],
-              [0.42, 0.8],
-              [0.24, 0.94],
-            ],
-            80,
-          ),
-          0.05,
-          hashId("rv"),
-        );
-        geo.scale(1, 1, 0.7);
-        return geo;
-      })(),
-      muscleMaterial("rv", { roughness: 0.6 }),
-    );
-    // Sit the crescent on the antero-right side of the LV and wrap it.
-    rvBody.position.set(0.62, 0.06, 0.5);
-    rvBody.rotation.set(0.1, -0.42, -0.18);
-    rvBody.scale.set(0.92, 0.97, 0.92);
-    rv.add(rvBody);
-    store("rv", rv);
-    group.add(rv);
+    /**
+     * Signed distance field of the ventricular mass, in the coordinate system
+     * documented at the top of lib/anatomy-spec.ts (+X patient's left,
+     * +Z anterior). Everything — chambers, grooves, coronary seating, the
+     * probe for "is this point inside the heart" — is derived from this one
+     * function, which is why the parts cannot drift apart the way they did when
+     * each chamber was an independently positioned sphere.
+     *
+     * APPROXIMATION: this is a smooth blob with two lobes and a tapered apex.
+     * It is not a convex hull and it does not model the interventricular
+     * septum's curvature exactly.
+     */
+    const V = {
+      /** Centre of the ventricular mass in x. The LV dominates, hence +X bias. */
+      cx: 0.06,
+      /** Bottom (apex) and top (AV plane) of the ventricular mass. */
+      yBottom: EXTENT.ventricularBottom, // -1.68
+      yTop: AV_PLANE_Y, // 0.74
+      /** Half-width in x at mid-cavity. */
+      halfWidth: EXTENT.maxRadius, // 1.02
+      /** Half-depth in z. Ventricles are deeper than they are wide. */
+      depthRatio: 0.86,
+    };
 
-    /* ------------------------------------------------------------ atria */
-    const la = new THREE.Group();
-    const laBody = new THREE.Mesh(
-      roughen(
-        lathe(
-          [
-            [0.02, -0.1],
-            [0.34, -0.02],
-            [0.5, 0.16],
-            [0.56, 0.4],
-            [0.5, 0.62],
-            [0.32, 0.78],
-            [0.06, 0.86],
-          ],
-          64,
-        ),
-        0.035,
-        hashId("la"),
-      ),
-      muscleMaterial("la", { roughness: 0.62 }),
-    );
-    laBody.position.set(-0.28, 1.06, -0.62);
-    laBody.rotation.set(0.16, 0, 0.12);
-    laBody.scale.set(1.0, 0.95, 0.86);
-    la.add(laBody);
+    /**
+     * Cross-sectional scale as a function of height, 0 at the apex and 1 at the
+     * base. It rises steeply out of the apex to a rounded belly at mid-cavity,
+     * then stays broad to the base — the silhouette of a real ventricle.
+     * The LV:RV wall ratio from the spec sets how full the belly is, because a
+     * thicker-walled LV is a rounder, more muscular chamber.
+     */
+    const wallRatio = Math.min(WALLS.lv / WALLS.rv, 3) / 3; // 0..1
+    const taper = (h: number) => {
+      // h: 0 at the apex, 1 at the base.
+      const belly = Math.sin(Math.PI * Math.min(1, 0.16 + 0.74 * h));
+      return (0.14 + 0.12 * wallRatio) + (0.86 - 0.10 * wallRatio) * Math.pow(belly, 0.72);
+    };
 
-    // Four pulmonary veins entering the posterior LA — the anatomical basis of
-    // AF ablation. Small, but it is why the left atrium "is" where AF starts.
-    for (const [dx, dy, dz, len, ang] of [
-      [-0.34, 0.16, -0.3, 0.42, 0.5],
-      [-0.42, -0.04, -0.12, 0.36, 0.15],
-      [0.1, 0.18, -0.34, 0.4, 0.9],
-      [0.02, -0.06, -0.2, 0.34, 1.2],
-    ] as [number, number, number, number, number][]) {
-      const vein = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.062, 0.072, len, 18, 1, true),
-        muscleMaterial("la", { opacity: 0.92, roughness: 0.7 }),
+    /**
+     * Signed distance to the ventricular mass: negative inside. One field for
+     * both ventricles plus the apex, so the epicardium is a single continuous
+     * membrane rather than overlapping shells.
+     */
+    function ventricularSDF(x: number, y: number, z: number): number {
+      const h = (y - V.yBottom) / (V.yTop - V.yBottom); // 0 apex .. 1 base
+      // Outside the apex–base range the surface closes smoothly.
+      const sc = taper(Math.min(1.06, Math.max(-0.06, h)));
+      const dx = (x - V.cx) / (V.halfWidth * sc);
+      const dz = z / (V.halfWidth * V.depthRatio * sc);
+      let d = Math.hypot(dx, dz) - 1;
+
+      // RV shoulder: an ellipsoid anterior and to the patient's right. Its
+      // radius follows the RV free-wall thickness, so a thin RV reads as the
+      // more compliant chamber it is.
+      const rvScale = 0.58 + WALLS.rv * 1.4;
+      const rvD =
+        Math.hypot(
+          (x + 0.32) / rvScale,
+          (y - 0.02) / 0.94,
+          (z - 0.30) / (rvScale * 0.96),
+        ) - 1;
+      // Smooth min so the RV/LV seam does not crease.
+      d = Math.min(d, rvD + 0.05);
+
+      // Cut the mass flat at the AV plane: atria sit above it, and the mass
+      // must not bulge through the valve plane.
+      d = Math.max(d, (y - V.yTop) / 0.9);
+      // And close the apex.
+      d = Math.max(d, (V.yBottom - y) / 0.9);
+      return d;
+    }
+
+    function sdfNormal(x: number, y: number, z: number): THREE.Vector3 {
+      const e = 0.004;
+      return new THREE.Vector3(
+        ventricularSDF(x + e, y, z) - ventricularSDF(x - e, y, z),
+        ventricularSDF(x, y + e, z) - ventricularSDF(x, y - e, z),
+        ventricularSDF(x, y, z + e) - ventricularSDF(x, y, z - e),
+      ).normalize();
+    }
+
+    /**
+     * Marching cubes over the SDF. This is what turns the implicit surface into
+     * a single continuous membrane: no gaps between chambers, and the grooves
+     * below are carved into the *same* mesh rather than hidden behind other
+     * geometry.
+     */
+    /**
+     * Polygonise the ventricular field. The hard part — turning crossings into
+     * a closed, correctly wound mesh — lives in `lib/marching-cubes.ts`, where it
+     * is tested against shapes with known volume.
+     */
+    function buildEpicardium(steps: number, box: { min: Vec3; max: Vec3 }) {
+      const mesh = marchingCubes(ventricularSDF, box.min, box.max, steps);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(mesh.positions, 3));
+      geo.setIndex(new THREE.BufferAttribute(mesh.indices, 1));
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    /**
+     * Carve the epicardial grooves. Coronary arteries run *inside* these
+     * depressions, which is why a heart without them reads as a bag of tubes.
+     * Each groove is a polyline; nearby vertices are pushed inward along their
+     * normal, with a cosine falloff so the edge is soft.
+     */
+    function carveGrooves(
+      geo: THREE.BufferGeometry,
+      grooves: { pts: Vec3[]; width: number; depth: number }[],
+    ) {
+      const position = geo.attributes.position as THREE.BufferAttribute;
+      const normal = geo.attributes.normal as THREE.BufferAttribute;
+      const count = position.count;
+      // Pre-sample each groove into points for a cheap nearest-point query.
+      const samples: { p: THREE.Vector3; w: number; d: number }[] = [];
+      for (const g of grooves) {
+        const curve = new THREE.CatmullRomCurve3(g.pts.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
+        const n = 26;
+        for (let s = 0; s <= n; s += 1) {
+          samples.push({ p: curve.getPointAt(s / n), w: g.width, d: g.depth });
+        }
+      }
+      const p = new THREE.Vector3();
+      const nrm = new THREE.Vector3();
+      for (let i = 0; i < count; i += 1) {
+        p.fromBufferAttribute(position, i);
+        nrm.fromBufferAttribute(normal, i);
+        let push = 0;
+        for (const s of samples) {
+          if (Math.abs(p.y - s.p.y) > 0.30) continue;
+          const dist = p.distanceTo(s.p);
+          if (dist < s.w) {
+            const falloff = Math.cos((dist / s.w) * Math.PI * 0.5) ** 2;
+            push = Math.max(push, s.d * falloff);
+          }
+        }
+        if (push > 0) {
+          position.setXYZ(i, p.x - nrm.x * push, p.y - nrm.y * push, p.z - nrm.z * push);
+        }
+      }
+      position.needsUpdate = true;
+      geo.computeVertexNormals();
+    }
+
+    /**
+     * Remap the seamless SDF mesh onto the structure ids the atlas contract
+     * requires. A single continuous surface cannot be one mesh *and* sixteen
+     * selectable structures, so the vertices are partitioned by anatomy: each
+     * id gets its own index buffer over the shared positions. Laterality comes
+     * from LANDMARKS — the part the old model got backwards.
+     */
+    function partitionByStructure(geo: THREE.BufferGeometry): Record<string, THREE.BufferGeometry> {
+      const position = geo.attributes.position as THREE.BufferAttribute;
+      const index = geo.index as THREE.BufferAttribute;
+      const buckets: Record<string, number[]> = {
+        lv: [], rv: [], la: [], ra: [], papillary: [],
+      };
+
+      // Distance from the anterior interventricular groove, where the septum is.
+      const septalAxis = new THREE.Line3(
+        new THREE.Vector3(...GROOVES.anteriorIV[0]),
+        new THREE.Vector3(...GROOVES.anteriorIV[GROOVES.anteriorIV.length - 1]),
       );
-      vein.position.set(-0.28 + dx, 1.06 + dy, -0.62 + dz);
-      vein.rotation.set(Math.PI / 2 - 0.5, 0, ang);
+      const closest = new THREE.Vector3();
+      const p = new THREE.Vector3();
+
+      for (let t = 0; t < index.count; t += 3) {
+        const ia = index.getX(t);
+        const ib = index.getX(t + 1);
+        const ic = index.getX(t + 2);
+        // Classify by the triangle centroid.
+        const cx = (position.getX(ia) + position.getX(ib) + position.getX(ic)) / 3;
+        const cy = (position.getY(ia) + position.getY(ib) + position.getY(ic)) / 3;
+        const cz = (position.getZ(ia) + position.getZ(ib) + position.getZ(ic)) / 3;
+        p.set(cx, cy, cz);
+        septalAxis.closestPointToPoint(p, true, closest);
+        const septalDist = p.distanceTo(closest);
+
+        let id: keyof typeof buckets;
+        if (cy > AV_PLANE_Y - 0.08) {
+          // Above the AV plane: atria. The left atrium is posterior.
+          id = cz < -0.22 ? "la" : "ra";
+        } else if (cx < -0.06 && septalDist > 0.16) {
+          // Right of the septum: the RV free wall.
+          id = "rv";
+        } else {
+          // Left of the septum, and the whole apex: the LV.
+          id = "lv";
+        }
+        buckets[id].push(ia, ib, ic);
+      }
+
+      const out: Record<string, THREE.BufferGeometry> = {};
+      for (const [id, tris] of Object.entries(buckets)) {
+        if (!tris.length) continue;
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", position.clone());
+        g.setAttribute("normal", geo.attributes.normal.clone());
+        g.setIndex(tris);
+        out[id] = g;
+      }
+      return out;
+    }
+
+    /* -------------------------------------------------- build the epicardium */
+    // Resolution follows the device. A 64³ field is ~275k samples and ~99k
+    // triangles — fine on a laptop, heavy on a phone. 40³ still looks smooth
+    // because the surface is smooth to begin with, and costs a quarter as much.
+    const cores = typeof navigator !== "undefined" ? (navigator.hardwareConcurrency ?? 4) : 4;
+    const isCoarse = reduceMotion || cores <= 4 || (typeof window !== "undefined" && window.innerWidth < 640);
+    const mcSteps = isCoarse ? 40 : 60;
+
+    const epicardiumGeo = buildEpicardium(mcSteps, {
+      min: [-1.20, EXTENT.ventricularBottom - 0.10, -1.08],
+      max: [1.24, AV_PLANE_Y + 0.06, 1.02],
+    });
+    carveGrooves(epicardiumGeo, [
+      { pts: [...GROOVES.anteriorIV], width: 0.20, depth: 0.052 },
+      { pts: [...GROOVES.posteriorIV], width: 0.16, depth: 0.040 },
+      { pts: [...GROOVES.rightAV], width: 0.15, depth: 0.034 },
+      { pts: [...GROOVES.leftAV], width: 0.15, depth: 0.034 },
+    ]);
+
+    const parts = partitionByStructure(epicardiumGeo);
+    // Myocardium material: subsurface-ish red, low metalness, soft clearcoat.
+    const myo = (id: string, tint?: number) =>
+      new THREE.MeshPhysicalMaterial({
+        color: tint ?? COLORS[id],
+        roughness: 0.62,
+        metalness: 0.0,
+        clearcoat: 0.34,
+        clearcoatRoughness: 0.55,
+        sheen: 0.5,
+        sheenRoughness: 0.7,
+        sheenColor: new THREE.Color(0xff9a86),
+        // A faint iridescent rim reads as the wet serosa over muscle.
+        iridescence: 0.14,
+        iridescenceIOR: 1.3,
+        iridescenceThicknessRange: [120, 320],
+        side: THREE.FrontSide,
+      });
+
+    for (const [id, g] of Object.entries(parts)) {
+      const mesh = new THREE.Mesh(g, myo(id));
+      const grp = new THREE.Group();
+      grp.add(mesh);
+      store(id, grp);
+      group.add(grp);
+    }
+    // Keep a handle on the whole epicardial surface for the section plane.
+    const epicardium = new THREE.Group();
+    group.add(epicardium);
+
+    /* ==================================================================== *
+     *  ATRIA — thin domes above the AV plane
+     * ==================================================================== */
+    // The atria are built separately because they are a different kind of
+    // tissue: thin-walled reservoirs, not thick muscle, and their posterior
+    // wall carries the pulmonary veins.
+    const la = new THREE.Group();
+    const laGeo = roughen(
+      lathe(
+        [
+          [0.02, 0.0],
+          [0.40, 0.06],
+          [0.58, 0.24],
+          [0.64, 0.48],
+          [0.56, 0.68],
+          [0.34, 0.82],
+          [0.06, 0.88],
+        ],
+        72,
+      ),
+      0.028,
+      hashId("la"),
+    );
+    laGeo.scale(1.0, 0.94, 0.9);
+    const laMesh = new THREE.Mesh(laGeo, myo("la", COLORS.la));
+    laMesh.position.set(...LANDMARKS.laCentroid);
+    la.add(laMesh);
+    // Four pulmonary vein ostia, posterior.
+    for (const v of PULMONARY_VEINS) {
+      const vein = new THREE.Mesh(
+        new THREE.CylinderGeometry(v.radius, v.radius * 1.12, v.length, 16, 1, true),
+        myo("la", COLORS.la),
+      );
+      vein.position.set(...v.centre);
+      vein.rotation.set(Math.PI / 2 - v.tilt, 0, 0);
       la.add(vein);
     }
     store("la", la);
     group.add(la);
 
     const ra = new THREE.Group();
-    const raBody = new THREE.Mesh(
-      roughen(
-        lathe(
-          [
-            [0.02, -0.12],
-            [0.36, -0.02],
-            [0.52, 0.2],
-            [0.56, 0.46],
-            [0.48, 0.7],
-            [0.3, 0.84],
-            [0.05, 0.9],
-          ],
-          64,
-        ),
-        0.035,
-        hashId("ra"),
+    const raGeo = roughen(
+      lathe(
+        [
+          [0.02, 0.0],
+          [0.42, 0.05],
+          [0.60, 0.24],
+          [0.64, 0.50],
+          [0.54, 0.72],
+          [0.32, 0.84],
+          [0.05, 0.90],
+        ],
+        72,
       ),
-      muscleMaterial("ra", { roughness: 0.62 }),
+      0.028,
+      hashId("ra"),
     );
-    raBody.position.set(0.72, 0.94, -0.34);
-    raBody.rotation.set(0.1, 0, -0.14);
-    raBody.scale.set(1.0, 0.95, 0.88);
-    ra.add(raBody);
-
-    // Superior + inferior vena cava, entering the roof and floor of the RA.
-    const svc = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.155, 0.185, 1.15, 24, 1, true),
-      muscleMaterial("ra", { opacity: 0.9, roughness: 0.72 }),
-    );
-    svc.position.set(0.78, 1.72, -0.3);
-    svc.rotation.z = -0.07;
-    ra.add(svc);
-    const ivc = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.17, 0.15, 0.62, 24, 1, true),
-      muscleMaterial("ra", { opacity: 0.9, roughness: 0.72 }),
-    );
-    ivc.position.set(0.8, 0.3, -0.42);
-    ivc.rotation.z = 0.12;
-    ra.add(ivc);
-    // Right atrial appendage — the small ear-shaped pouch over the aorta.
+    raGeo.scale(1.0, 0.92, 0.88);
+    const raMesh = new THREE.Mesh(raGeo, myo("ra", COLORS.ra));
+    raMesh.position.set(...LANDMARKS.raCentroid);
+    ra.add(raMesh);
+    // Superior and inferior vena cava.
+    for (const [c, r0, r1, len] of [
+      [LANDMARKS.svc, 0.16, 0.19, 1.0],
+      [LANDMARKS.ivc, 0.18, 0.15, 0.60],
+    ] as [Vec3, number, number, number][]) {
+      const cava = new THREE.Mesh(
+        new THREE.CylinderGeometry(r0, r1, len, 20, 1, true),
+        myo("ra", COLORS.ra),
+      );
+      cava.position.set(...c);
+      cava.rotation.z = 0.08;
+      ra.add(cava);
+    }
+    // Right atrial appendage: the ear-shaped pouch that overlies the aortic root.
     const raa = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.14, 0.18, 8, 18),
-      muscleMaterial("ra", { roughness: 0.66 }),
+      new THREE.CapsuleGeometry(0.13, 0.16, 10, 20),
+      myo("ra", COLORS.ra),
     );
-    raa.position.set(0.96, 1.06, 0.12);
-    raa.rotation.set(0.4, 0, -0.7);
-    raa.scale.set(1, 1, 0.8);
+    raa.position.set(-0.86, 0.92, 0.06);
+    raa.rotation.set(0.45, 0, 0.75);
+    raa.scale.set(1, 1, 0.78);
     ra.add(raa);
     store("ra", ra);
     group.add(ra);
 
-    /* ----------------------------------------------------------- valves */
-    // AV valves sit in the atrioventricular plane; a fibrous annulus with a
-    // thin leaflet disc reads correctly and is honest about being schematic.
-    const avValve = (id: string, r: number, pos: [number, number, number], tilt: number) => {
+    /* ==================================================================== *
+     *  VALVES — seated on the AV plane
+     * ==================================================================== */
+    const avValve = (
+      id: string,
+      spec: { centre: Vec3; radius: number; tilt: number },
+      leaflets: number,
+    ) => {
       const g = new THREE.Group();
       const annulus = new THREE.Mesh(
-        new THREE.TorusGeometry(r, 0.045, 12, 64),
-        muscleMaterial(id, { roughness: 0.34 }),
+        new THREE.TorusGeometry(spec.radius, 0.042, 12, 64),
+        myo(id, COLORS[id]),
       );
       annulus.rotation.x = Math.PI / 2;
       g.add(annulus);
-      const leaflet = new THREE.Mesh(
-        new THREE.CircleGeometry(r - 0.02, 48),
-        new THREE.MeshPhysicalMaterial({
-          color: COLORS[id],
-          roughness: 0.28,
-          metalness: 0.0,
-          clearcoat: 0.7,
-          transparent: true,
-          opacity: 0.62,
-          side: THREE.DoubleSide,
-        }),
-      );
-      leaflet.rotation.x = -Math.PI / 2;
-      leaflet.position.y = 0.012;
-      g.add(leaflet);
-      g.position.set(...pos);
-      g.rotation.set(tilt, 0, 0.04);
+      // A thin translucent leaflet disc, split into wedges so the commissures
+      // read as separate cusps rather than one solid lid.
+      for (let i = 0; i < leaflets; i += 1) {
+        const a0 = (i / leaflets) * Math.PI * 2;
+        const wedge = new THREE.Mesh(
+          new THREE.CircleGeometry(spec.radius - 0.03, 24, a0, (Math.PI * 2) / leaflets - 0.06),
+          new THREE.MeshPhysicalMaterial({
+            color: COLORS[id],
+            roughness: 0.26,
+            clearcoat: 0.75,
+            transparent: true,
+            opacity: 0.55,
+            side: THREE.DoubleSide,
+          }),
+        );
+        wedge.rotation.x = -Math.PI / 2;
+        wedge.position.y = 0.008;
+        g.add(wedge);
+      }
+      g.position.set(...spec.centre);
+      g.rotation.x = spec.tilt;
+      g.rotation.z = 0.04;
       return g;
     };
-    const mitral = avValve("mitral", 0.44, [-0.16, 1.0, 0.02], -0.12);
+    const mitral = avValve("mitral", MITRAL_ANNULUS, 2);
     store("mitral", mitral);
     group.add(mitral);
-
-    const tricuspid = avValve("tricuspid", 0.4, [0.66, 0.92, -0.12], -0.06);
+    const tricuspid = avValve("tricuspid", TRICUSPID_ANNULUS, 3);
     store("tricuspid", tricuspid);
     group.add(tricuspid);
 
-    /* ---------------------------------------------------------- vessels */
+    /* ==================================================================== *
+     *  GREAT VESSELS
+     * ==================================================================== */
     const vessel = (
-      pts: [number, number, number][],
+      pts: Vec3[],
       radius: number,
       id: string,
-      opts?: { taper?: boolean; opacity?: number },
+      opts?: { taper?: boolean; tint?: number },
     ) => {
       const curve = new THREE.CatmullRomCurve3(
         pts.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
@@ -648,105 +865,88 @@ export function HeartModel({
         "catmullrom",
         0.4,
       );
-      const geo = new THREE.TubeGeometry(curve, 96, radius, 26, false);
+      const geo = new THREE.TubeGeometry(curve, 96, radius, 24, false);
       if (opts?.taper) {
-        // Narrow the tube toward its distal end so branches look like branches.
-        const pos = geo.attributes.position as THREE.BufferAttribute;
-        const uvs = geo.attributes.uv as THREE.BufferAttribute;
-        const centre = new THREE.Vector3();
-        for (let i = 0; i < pos.count; i += 1) {
-          const u = uvs.getX(i);
-          curve.getPointAt(Math.min(Math.max(u, 0), 1), centre);
-          const k = 1 - 0.55 * u;
-          pos.setXYZ(
+        const position = geo.attributes.position as THREE.BufferAttribute;
+        const uv = geo.attributes.uv as THREE.BufferAttribute;
+        const c = new THREE.Vector3();
+        for (let i = 0; i < position.count; i += 1) {
+          const t = Math.min(Math.max(uv.getX(i), 0), 1);
+          curve.getPointAt(t, c);
+          const k = 1 - 0.42 * t;
+          position.setXYZ(
             i,
-            centre.x + (pos.getX(i) - centre.x) * k,
-            centre.y + (pos.getY(i) - centre.y) * k,
-            centre.z + (pos.getZ(i) - centre.z) * k,
+            c.x + (position.getX(i) - c.x) * k,
+            c.y + (position.getY(i) - c.y) * k,
+            c.z + (position.getZ(i) - c.z) * k,
           );
         }
-        pos.needsUpdate = true;
+        position.needsUpdate = true;
         geo.computeVertexNormals();
       }
-      return new THREE.Mesh(
-        geo,
-        muscleMaterial(id, { roughness: 0.44, opacity: opts?.opacity ?? 1 }),
-      );
+      return new THREE.Mesh(geo, myo(id, opts?.tint ?? COLORS[id]));
     };
 
-    // Aorta: ascends from the LV outflow tract, arches posteriorly to the left
-    // and descends. The arch is the reason the ascending aorta is anterior.
+    // Aorta: root → ascending → arch (to the patient's LEFT and posterior) →
+    // descending. The arch is why the ascending aorta is *anterior*.
     const aorta = new THREE.Group();
     aorta.add(
       vessel(
         [
-          [-0.02, 1.05, 0.04],
-          [-0.06, 1.62, -0.02],
-          [0.02, 2.14, -0.16],
-          [0.2, 2.5, -0.44],
-          [0.16, 2.74, -0.86],
-          [-0.24, 2.82, -1.16],
-          [-0.74, 2.66, -1.24],
-          [-1.06, 2.28, -1.06],
+          LANDMARKS.aorticRoot,
+          [-0.02, 1.42, -0.06],
+          [0.06, 1.98, -0.34],
+          [0.22, 2.34, -0.62],
+          LANDMARKS.archApex,
+          [0.52, 2.26, -1.10],
+          LANDMARKS.archEnd,
+          [0.66, 1.40, -1.34],
         ],
-        0.27,
+        0.25,
         "aorta",
         { taper: true },
       ),
     );
-    // Three brachiocephalic branches off the arch.
+    // Three brachiocephalic branches off the convexity of the arch.
     for (const [x, y, z, h, tilt] of [
-      [-0.2, 2.8, -1.0, 0.5, 0.22],
-      [-0.52, 2.82, -1.16, 0.44, 0.05],
-      [-0.82, 2.7, -1.2, 0.4, -0.2],
+      [-0.02, 2.42, -0.60, 0.46, -0.30],
+      [0.24, 2.48, -0.76, 0.42, 0.05],
+      [0.5, 2.4, -1.0, 0.38, 0.28],
     ] as [number, number, number, number, number][]) {
       const br = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.06, 0.085, h, 16, 1, true),
-        muscleMaterial("aorta", { roughness: 0.5 }),
+        new THREE.CylinderGeometry(0.055, 0.08, h, 14, 1, true),
+        myo("aorta"),
       );
-      br.position.set(x, y + h * 0.3, z);
+      br.position.set(x, y + h * 0.28, z);
       br.rotation.z = tilt;
       aorta.add(br);
     }
     store("aorta", aorta);
     group.add(aorta);
 
-    // Pulmonary trunk: anterior and to the LEFT of the ascending aorta, then
-    // bifurcating into right and left pulmonary arteries.
+    // Pulmonary trunk: anterior and LEFT of the aortic root, then bifurcating
+    // into the right and left pulmonary arteries.
     const pa = new THREE.Group();
     pa.add(
       vessel(
-        [
-          [0.24, 1.0, 0.42],
-          [0.3, 1.5, 0.4],
-          [0.32, 1.94, 0.16],
-          [0.26, 2.06, -0.2],
-        ],
-        0.2,
+        [LANDMARKS.paTrunk, [0.24, 1.36, 0.44], [0.16, 1.80, 0.12], [0.06, 1.96, -0.22]],
+        0.19,
         "pa",
         { taper: true },
       ),
     );
     pa.add(
       vessel(
-        [
-          [0.26, 2.04, -0.22],
-          [-0.24, 2.16, -0.5],
-          [-0.72, 2.1, -0.66],
-        ],
-        0.13,
-        "pa",
-        { taper: true },
-      ),
-    );
-    pa.add(
-      vessel(
-        [
-          [0.26, 2.04, -0.22],
-          [0.62, 2.16, -0.48],
-          [0.98, 2.06, -0.62],
-        ],
+        [[0.06, 1.94, -0.24], [-0.44, 2.06, -0.44], [-0.86, 1.98, -0.56]],
         0.12,
+        "pa",
+        { taper: true },
+      ),
+    );
+    pa.add(
+      vessel(
+        [[0.06, 1.94, -0.24], [0.52, 2.04, -0.40], [0.92, 1.94, -0.52]],
+        0.115,
         "pa",
         { taper: true },
       ),
@@ -754,40 +954,38 @@ export function HeartModel({
     store("pa", pa);
     group.add(pa);
 
-    /* ------------------------------------------- coronary arteries (epicardial) */
-    // The left main arises from the left sinus, splits into LAD (anterior
-    // interventricular groove) and LCx (left AV groove). The RCA runs in the
-    // right AV groove. They are drawn on the epicardial surface, which is where
-    // they live — the earlier model floated them in front of the heart.
-    const lad = new THREE.Group();
-    lad.add(
-      vessel(
-        [
-          [-0.42, 0.92, 0.62],
-          [-0.24, 0.62, 0.9],
-          [-0.16, 0.14, 1.0],
-          [-0.1, -0.42, 0.94],
-          [-0.08, -0.96, 0.72],
-          [-0.06, -1.36, 0.4],
-        ],
-        0.058,
-        "lad",
-        { taper: true },
-      ),
+    /* ==================================================================== *
+     *  CORONARY ARTERIES — seated inside the epicardial grooves
+     * ==================================================================== */
+    const coronary = (pts: Vec3[], id: string, r: number) => {
+      const g = new THREE.Group();
+      g.add(vessel(pts, r, id, { taper: true }));
+      return g;
+    };
+
+    const lad = coronary(
+      [
+        [0.06, 0.86, 0.52],
+        ...GROOVES.anteriorIV,
+        [0.40, -1.50, 0.22],
+      ],
+      "lad",
+      0.052,
     );
-    for (const [x, y, z, dx, dy] of [
-      [-0.2, 0.46, 0.94, -0.42, 0.06],
-      [-0.14, -0.12, 0.98, -0.5, -0.08],
-      [-0.1, -0.7, 0.84, -0.42, -0.16],
-    ] as [number, number, number, number, number][]) {
+    // Septal and diagonal branches.
+    for (const [x, y, z] of [
+      [-0.02, 0.36, 0.84],
+      [0.10, -0.24, 0.86],
+      [0.22, -0.84, 0.66],
+    ] as Vec3[]) {
       lad.add(
         vessel(
           [
             [x, y, z],
-            [x + dx * 0.5, y + dy, z + 0.08],
-            [x + dx, y + dy * 1.6, z + 0.02],
+            [x + 0.30, y + 0.06, z + 0.10],
+            [x + 0.58, y + 0.02, z + 0.02],
           ],
-          0.03,
+          0.026,
           "lad",
           { taper: true },
         ),
@@ -796,32 +994,26 @@ export function HeartModel({
     store("lad", lad);
     group.add(lad);
 
-    const lcx = new THREE.Group();
-    lcx.add(
-      vessel(
-        [
-          [-0.42, 0.9, 0.6],
-          [-0.76, 0.76, 0.38],
-          [-0.98, 0.44, 0.02],
-          [-1.0, 0.02, -0.36],
-          [-0.88, -0.36, -0.62],
-        ],
-        0.052,
-        "lcx",
-        { taper: true },
-      ),
+    const lcx = coronary(
+      [
+        [-0.02, 0.88, 0.28],
+        ...GROOVES.leftAV,
+        [0.84, -0.56, -0.60],
+      ],
+      "lcx",
+      0.048,
     );
     for (const [x, y, z] of [
-      [-0.94, 0.3, 0.04],
-      [-1.0, -0.12, -0.32],
-    ]) {
+      [0.72, 0.44, 0.22],
+      [0.94, -0.06, -0.14],
+    ] as Vec3[]) {
       lcx.add(
         vessel(
           [
             [x, y, z],
-            [x - 0.06, y + 0.4, z - 0.16],
+            [x + 0.10, y + 0.42, z - 0.06],
           ],
-          0.028,
+          0.024,
           "lcx",
           { taper: true },
         ),
@@ -830,33 +1022,26 @@ export function HeartModel({
     store("lcx", lcx);
     group.add(lcx);
 
-    const rca = new THREE.Group();
-    rca.add(
-      vessel(
-        [
-          [0.2, 0.94, 0.42],
-          [0.54, 0.82, 0.56],
-          [0.86, 0.5, 0.5],
-          [1.0, 0.06, 0.24],
-          [0.98, -0.4, -0.14],
-          [0.82, -0.7, -0.46],
-        ],
-        0.056,
-        "rca",
-        { taper: true },
-      ),
+    const rca = coronary(
+      [
+        [-0.20, 0.88, 0.24],
+        ...GROOVES.rightAV,
+        [-0.80, -0.52, -0.52],
+      ],
+      "rca",
+      0.05,
     );
     for (const [x, y, z] of [
-      [0.5, 0.8, 0.58],
-      [0.94, 0.3, 0.4],
-    ]) {
+      [-0.66, 0.58, 0.40],
+      [-0.94, 0.10, 0.02],
+    ] as Vec3[]) {
       rca.add(
         vessel(
           [
             [x, y, z],
-            [x + 0.16, y + 0.14, z + 0.2],
+            [x - 0.14, y + 0.16, z + 0.20],
           ],
-          0.026,
+          0.024,
           "rca",
           { taper: true },
         ),
@@ -865,32 +1050,34 @@ export function HeartModel({
     store("rca", rca);
     group.add(rca);
 
-    /* ------------------------------------------------ conduction system */
-    const glowMaterial = (color: number, intensity: number) =>
+    /* ==================================================================== *
+     *  CONDUCTION SYSTEM
+     * ==================================================================== */
+    const glow = (color: number, intensity: number) =>
       new THREE.MeshStandardMaterial({
         color,
         emissive: color,
         emissiveIntensity: intensity,
-        roughness: 0.32,
+        roughness: 0.3,
         metalness: 0,
         transparent: true,
-        opacity: 0.94,
+        opacity: 0.95,
       });
 
     const sanode = new THREE.Group();
-    // The SA node is a small, elongated structure at the SVC–RA junction.
-    const saMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.11, 8, 18), glowMaterial(COLORS.sanode, 1.5));
-    saMesh.position.set(0.8, 1.34, -0.2);
-    saMesh.rotation.z = 0.5;
+    const saMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.10, 8, 16), glow(COLORS.sanode, 1.7));
+    saMesh.position.set(...LANDMARKS.saNode);
+    saMesh.rotation.z = 0.55;
     sanode.add(saMesh);
+    // Internodal conduction toward the AV node.
     sanode.add(
       vessel(
         [
-          [0.78, 1.28, -0.18],
-          [0.66, 1.02, -0.08],
-          [0.5, 0.84, 0.0],
+          [-0.66, 1.26, -0.28],
+          [-0.48, 0.94, -0.24],
+          [-0.24, 0.66, -0.16],
         ],
-        0.016,
+        0.014,
         "sanode",
       ),
     );
@@ -898,81 +1085,92 @@ export function HeartModel({
     group.add(sanode);
 
     const avnode = new THREE.Group();
-    const node = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 18), glowMaterial(COLORS.avnode, 1.5));
-    node.position.set(0.3, 0.94, -0.04);
-    avnode.add(node);
-    // Bundle of His descends in the interventricular septum.
-    const his = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.026, 0.03, 0.62, 12),
-      glowMaterial(COLORS.avnode, 1.1),
+    const nodeMesh = new THREE.Mesh(new THREE.SphereGeometry(0.068, 22, 16), glow(COLORS.avnode, 1.7));
+    nodeMesh.position.set(...LANDMARKS.avNode);
+    avnode.add(nodeMesh);
+    // Bundle of His descends in the septum, then splits into the bundles.
+    avnode.add(
+      vessel(
+        [
+          [-0.10, 0.50, -0.10],
+          [-0.04, 0.16, -0.06],
+          [0.04, -0.12, 0.0],
+        ],
+        0.022,
+        "avnode",
+      ),
     );
-    his.position.set(0.26, 0.62, -0.02);
-    his.rotation.z = -0.06;
-    avnode.add(his);
     store("avnode", avnode);
     group.add(avnode);
 
     const purkinje = new THREE.Group();
-    const pMat = glowMaterial(COLORS.purkinje, 0.95);
-    // Right and left bundles fan out over the endocardial surface; drawn as
-    // sub-epicardial filaments so they are visible through the muscle in
-    // section view.
-    for (let i = 0; i < 9; i += 1) {
-      const a = (i / 9) * Math.PI * 1.85 - Math.PI * 0.62;
-      const rOut = 0.62;
+    const pMat = glow(COLORS.purkinje, 1.0);
+    for (let i = 0; i < 10; i += 1) {
+      const side = i % 2 === 0 ? 1 : -1;
+      const a = (i / 10) * Math.PI * 1.7 - Math.PI * 0.55;
+      const spread = 0.66;
       const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0.24, 0.32, 0.02),
-        new THREE.Vector3(Math.sin(a) * rOut * 0.7, -0.32 - i * 0.02, Math.cos(a) * rOut * 0.66),
-        new THREE.Vector3(Math.sin(a) * rOut, -0.98, Math.cos(a) * rOut * 0.8),
-        new THREE.Vector3(Math.sin(a) * rOut * 0.55, -1.44, Math.cos(a) * rOut * 0.52),
+        new THREE.Vector3(0.02, 0.02, 0.0),
+        new THREE.Vector3(
+          0.04 + side * Math.sin(a) * spread * 0.55,
+          -0.34,
+          Math.cos(a) * spread * 0.45,
+        ),
+        new THREE.Vector3(
+          0.10 + side * Math.sin(a) * spread,
+          -0.94,
+          Math.cos(a) * spread * 0.72,
+        ),
+        new THREE.Vector3(
+          0.22 + side * Math.sin(a) * spread * 0.5,
+          -1.46,
+          Math.cos(a) * spread * 0.42,
+        ),
       ]);
-      purkinje.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.014, 8, false), pMat));
+      purkinje.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 44, 0.013, 8, false), pMat));
     }
-    materials.set(pMat, { color: COLORS.purkinje, opacity: 0.94, transparent: true });
+    materials.set(pMat, { color: COLORS.purkinje, opacity: 0.95, transparent: true });
     store("purkinje", purkinje);
     group.add(purkinje);
 
-    /* ------------------------------------------------------- pericardium */
-    // A thin sac that *envelops* the heart with a real margin — the previous
-    // model used a radius-1.92 sphere scaled to 4.5 units of height, which
-    // swallowed the whole organ.
+    /* ==================================================================== *
+     *  PERICARDIUM
+     * ==================================================================== */
     const pericardium = new THREE.Group();
-    // A plain translucent membrane, not a transmissive one: `transmission`
-    // needs a render-target pass that renders black against the transparent
-    // canvas this viewport uses.
+    // A plain translucent membrane: `transmission` needs a render-target pass
+    // that renders black against this viewport's transparent canvas.
     const sacMat = new THREE.MeshPhysicalMaterial({
       color: COLORS.pericardium,
-      roughness: 0.7,
+      roughness: 0.72,
       metalness: 0,
       clearcoat: 0.3,
       transparent: true,
-      opacity: 0.12,
+      opacity: 0.10,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
-    // Radius/offset chosen so the sac clears the apex (−1.58) and stops just
-    // short of the aortic arch (2.82) — the ascending aorta is intrapericardial,
-    // the arch is not. The previous sac hung 0.8 units below the apex and was
-    // too deep front-to-back, so it read as a grey globe around the heart
-    // rather than a membrane hugging it. lib/anatomy.test.mjs guards this.
+    // Radius and offset fitted so the sac clears the apex and stops short of
+    // the arch; lib/anatomy.test.mjs enforces both bounds.
     const sac = new THREE.Mesh(roughen(new THREE.SphereGeometry(1.46, 64, 44), 0.012, hashId("pericardium")), sacMat);
-    sac.scale.set(1.1, 1.51, 0.96);
-    sac.position.set(0, 0.585, -0.08);
+    sac.scale.set(1.16, 1.51, 1.02);
+    sac.position.set(0.04, 0.585, -0.14);
     pericardium.add(sac);
-    materials.set(sacMat, { color: COLORS.pericardium, opacity: 0.11, transparent: true });
+    materials.set(sacMat, { color: COLORS.pericardium, opacity: 0.10, transparent: true });
     store("pericardium", pericardium);
     group.add(pericardium);
 
-    /* ------------------------------------------- papillary muscles + chordae */
+    /* ==================================================================== *
+     *  PAPILLARY MUSCLES + CHORDAE
+     * ==================================================================== */
     const papillary = new THREE.Group();
     for (const [x, y, z, len, tilt] of [
-      [-0.44, 0.5, 0.2, 0.44, 0.1],
-      [0.12, 0.46, 0.16, 0.4, -0.12],
-      [0.6, 0.5, -0.14, 0.32, 0.16],
+      [0.30, 0.42, 0.12, 0.40, 0.10],
+      [0.52, 0.40, -0.24, 0.36, -0.12],
+      [-0.44, 0.46, -0.16, 0.30, 0.16],
     ] as [number, number, number, number, number][]) {
       const muscle = new THREE.Mesh(
-        new THREE.CapsuleGeometry(0.086, len, 10, 20),
-        muscleMaterial("papillary", { roughness: 0.6 }),
+        new THREE.CapsuleGeometry(0.082, len, 10, 20),
+        myo("papillary", COLORS.papillary),
       );
       muscle.position.set(x, y, z);
       muscle.rotation.z = tilt;
@@ -982,7 +1180,7 @@ export function HeartModel({
           vessel(
             [
               [x + d * 0.5, y + len * 0.5, z],
-              [x + d, y + len * 0.5 + 0.34, z + 0.02],
+              [x + d, y + len * 0.5 + 0.30, z + 0.02],
             ],
             0.0055,
             "papillary",
@@ -992,6 +1190,9 @@ export function HeartModel({
     }
     store("papillary", papillary);
     group.add(papillary);
+
+    void epicardium;
+
 
     stateRef.current = {
       ...stateRef.current,
