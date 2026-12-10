@@ -357,6 +357,8 @@ export const api = {
 
   reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
 
+  governanceReport: () => request<Record<string, unknown>>("/governance/report"),
+
   cases: () => request<{ summary: Record<string, unknown>; cases: unknown[] }>("/cases"),
 
   casesGet: (id: string) => request<Record<string, unknown>>(`/cases/${id}`),
