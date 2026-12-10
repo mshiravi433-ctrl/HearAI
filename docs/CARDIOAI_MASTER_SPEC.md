@@ -898,6 +898,11 @@ docker compose up --build
 
 ### 16.4 Deploy — Vercel (web) + any Python host (API)
 
+> Full step-by-step, including the serverless constraints and the current
+> account block: [`docs/DEPLOY_VERCEL.md`](DEPLOY_VERCEL.md).
+> Two projects from one repo: `cardioai-api` (root `.`, `api/index.py`) and
+> `cardioai` (root `apps/web`, `CARDIOAI_API_URL` → API origin).
+
 1. **API**: deploy `infra/docker/api.Dockerfile` to Render/Fly/Cloud Run. Set `CARDIOAI_ENVIRONMENT=production`, `CARDIOAI_CORS_ORIGINS` to the web origin, and a real data source.
 2. **Web on Vercel**: root directory `apps/web`, framework Next.js, Node 22.
 3. **Env on Vercel**: `CARDIOAI_API_URL=https://api.your-domain` — the API **origin only**; the rewrites append `/api/v1/...`.

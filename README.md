@@ -80,6 +80,8 @@ docs          CARDIOAI_MASTER_SPEC.md ← the single developer specification
   API, data model, testing gates, compliance, roadmap, anti-patterns, runbook.
 - [`apps/api/README.md`](apps/api/README.md) — backend specifics.
 - [`apps/mobile/README.md`](apps/mobile/README.md) — mobile conventions.
+- [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md) — two-project Vercel deployment
+  (FastAPI + Next.js), env vars, serverless caveats and the verification checklist.
 
 ## Licence & content
 
