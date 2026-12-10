@@ -193,3 +193,20 @@ def test_analyse_api_endpoint(client):
 def test_analyse_rejects_impossible_vitals(client):
     r = client.post("/api/v1/analyse", json={"vitals": {"sbp": 900}})
     assert r.status_code == 422
+
+
+def test_procedure_pearls_localised(client):
+    fa = client.get("/api/v1/procedures/cabg?lang=fa").json()
+    en = client.get("/api/v1/procedures/cabg?lang=en").json()
+    assert fa["pearls"] and en["pearls"]
+    assert fa["pearls"][0] != en["pearls"][0]
+    # Persian output must actually contain Persian characters
+    assert any("\u0600" <= ch <= "\u06ff" for ch in fa["pearls"][0])
+
+
+def test_every_procedure_has_persian_pearls(kb):
+    for p in kb.procedures:
+        assert p["pearls"], p["slug"]
+        for pearl in p["pearls"]:
+            assert pearl.get("fa"), f"{p['slug']} missing Persian pearl"
+            assert any("\u0600" <= ch <= "\u06ff" for ch in pearl["fa"]), p["slug"]

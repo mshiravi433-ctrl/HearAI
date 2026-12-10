@@ -80,9 +80,18 @@
       }
     ],
     "pearls": [
-      "LIMA–LAD patency exceeds 90% at 10 years — always use it when feasible.",
-      "Start aspirin within 6 h post-op unless bleeding.",
-      "Pre-op beta-blocker reduces post-op AF but avoid hypotension."
+      {
+        "en": "LIMA–LAD patency exceeds 90% at 10 years — always use it when feasible.",
+        "fa": "باز بودن گرافت LIMA–LAD در ۱۰ سال از ۹۰٪ بیشتر است — هر جا ممکن است از آن استفاده کنید."
+      },
+      {
+        "en": "Start aspirin within 6 h post-op unless bleeding.",
+        "fa": "آسپرین را ظرف ۶ ساعت پس از عمل شروع کنید مگر خونریزی."
+      },
+      {
+        "en": "Pre-op beta-blocker reduces post-op AF but avoid hypotension.",
+        "fa": "بتا-بلوکر پیش از عمل AF پس از عمل را کم می‌کند اما از افت فشار پرهیز کنید."
+      }
     ]
   },
   {
@@ -160,9 +169,18 @@
       }
     ],
     "pearls": [
-      "Femoral access increases bleeding — radial is preferred.",
-      "Never stop DAPT early without cardiology review (stent thrombosis).",
-      "Hydrate and minimise contrast in CKD."
+      {
+        "en": "Femoral access increases bleeding — radial is preferred.",
+        "fa": "دسترسی فمورال خونریزی را افزایش می‌دهد — رادیال ترجیح دارد."
+      },
+      {
+        "en": "Never stop DAPT early without cardiology review (stent thrombosis).",
+        "fa": "هرگز DAPT را زود قطع نکنید بدون بازبینی قلب (ترومبوز استنت)."
+      },
+      {
+        "en": "Hydrate and minimise contrast in CKD.",
+        "fa": "در CKD هیدراته کنید و کنتراست را کم کنید."
+      }
     ]
   },
   {
@@ -238,9 +256,18 @@
       }
     ],
     "pearls": [
-      "CT sizing of the annulus is essential to avoid paravalvular leak.",
-      "Self-expanding valves cause more conduction disturbances than balloon-expandable.",
-      "Lifetime anticoagulation is NOT required after TAVR (unlike mechanical AVR)."
+      {
+        "en": "CT sizing of the annulus is essential to avoid paravalvular leak.",
+        "fa": "سایزینگ CT آنولوس برای پرهیز از نشت پاراوالولار ضروری است."
+      },
+      {
+        "en": "Self-expanding valves cause more conduction disturbances than balloon-expandable.",
+        "fa": "دریچه‌های خودگشادشونده اختلال هدایت بیشتری از بالونی ایجاد می‌کنند."
+      },
+      {
+        "en": "Lifetime anticoagulation is NOT required after TAVR (unlike mechanical AVR).",
+        "fa": "پس از TAVR برخلاف AVR مکانیکی، ضدانعقاد مادام‌العمر لازم نیست."
+      }
     ]
   },
   {
@@ -314,9 +341,18 @@
       }
     ],
     "pearls": [
-      "Do not use DOACs with mechanical valves — warfarin only.",
-      "Bioprosthetic valves degenerate faster in younger patients.",
-      "Always give endocarditis prophylaxis before dental work."
+      {
+        "en": "Do not use DOACs with mechanical valves — warfarin only.",
+        "fa": "با دریچه مکانیکی DOAC استفاده نکنید — فقط وارفارین."
+      },
+      {
+        "en": "Bioprosthetic valves degenerate faster in younger patients.",
+        "fa": "دریچه‌های بیولوژیک در بیماران جوان‌تر سریع‌تر دژنره می‌شوند."
+      },
+      {
+        "en": "Always give endocarditis prophylaxis before dental work.",
+        "fa": "همیشه قبل از کار دندانی پروفیلاکسی اندوکاردیت بدهید."
+      }
     ]
   },
   {
@@ -388,9 +424,18 @@
       }
     ],
     "pearls": [
-      "Repair is preferred over replacement for primary MR.",
-      "Secondary MR is a ventricular disease — treat the ventricle.",
-      "Consider TEER (MitraClip) in high-risk primary MR."
+      {
+        "en": "Repair is preferred over replacement for primary MR.",
+        "fa": "ترمیم بر تعویض در MR اولیه ترجیح دارد."
+      },
+      {
+        "en": "Secondary MR is a ventricular disease — treat the ventricle.",
+        "fa": "MR ثانویه بیماری بطن است — بطن را درمان کنید."
+      },
+      {
+        "en": "Consider TEER (MitraClip) in high-risk primary MR.",
+        "fa": "در MR اولیه پرخطر TEER (MitraClip) را در نظر بگیرید."
+      }
     ]
   },
   {
@@ -462,9 +507,18 @@
       }
     ],
     "pearls": [
-      "LAAO is NOT better than OAC — it is for those who cannot take OAC.",
-      "Confirm sealing with imaging before stopping anticoagulation.",
-      "Do not use with mechanical valves or severe mitral stenosis."
+      {
+        "en": "LAAO is NOT better than OAC — it is for those who cannot take OAC.",
+        "fa": "LAAO بهتر از OAC نیست — برای کسانی است که نمی‌توانند OAC بگیرند."
+      },
+      {
+        "en": "Confirm sealing with imaging before stopping anticoagulation.",
+        "fa": "قبل از قطع ضدانعقاد، بستن را با تصویربرداری تأیید کنید."
+      },
+      {
+        "en": "Do not use with mechanical valves or severe mitral stenosis.",
+        "fa": "با دریچه مکانیکی یا تنگی شدید میترال استفاده نکنید."
+      }
     ]
   },
   {
@@ -541,9 +595,18 @@
       }
     ],
     "pearls": [
-      "Antibiotic prophylaxis at implantation reduces pocket infection.",
-      "Do not pace asymptomatic type I AV block.",
-      "MRI-conditional devices are the default now."
+      {
+        "en": "Antibiotic prophylaxis at implantation reduces pocket infection.",
+        "fa": "پروفیلاکسی آنتی‌بیوتیکی در زمان کاشت عفونت جیب را کم می‌کند."
+      },
+      {
+        "en": "Do not pace asymptomatic type I AV block.",
+        "fa": "بلوک AV درجه یک بدون علامت را پیس نکنید."
+      },
+      {
+        "en": "MRI-conditional devices are the default now.",
+        "fa": "دستگاه‌های سازگار با MRI اکنون پیش‌فرض‌اند."
+      }
     ]
   },
   {
@@ -620,9 +683,18 @@
       }
     ],
     "pearls": [
-      "ICD does not treat the underlying disease — optimise GDMT first.",
-      "S-ICD avoids endovascular leads but cannot pace.",
-      "Deactivate shock therapy at end of life with patient consent."
+      {
+        "en": "ICD does not treat the underlying disease — optimise GDMT first.",
+        "fa": "ICD بیماری زمینه‌ای را درمان نمی‌کند — ابتدا GDMT را بهینه کنید."
+      },
+      {
+        "en": "S-ICD avoids endovascular leads but cannot pace.",
+        "fa": "S-ICD از سیم اندوواسکولار پرهیز می‌کند اما نمی‌تواند پیس کند."
+      },
+      {
+        "en": "Deactivate shock therapy at end of life with patient consent.",
+        "fa": "در پایان زندگی با رضایت بیمار درمان شوک را غیرفعال کنید."
+      }
     ]
   },
   {
@@ -692,9 +764,18 @@
       }
     ],
     "pearls": [
-      "LBBB + wide QRS predicts the best response.",
-      "Consider His-bundle/left bundle branch pacing in selected patients.",
-      "Optimise medical therapy regardless of device."
+      {
+        "en": "LBBB + wide QRS predicts the best response.",
+        "fa": "LBBB با QRS پهن بهترین پاسخ را پیش‌بینی می‌کند."
+      },
+      {
+        "en": "Consider His-bundle/left bundle branch pacing in selected patients.",
+        "fa": "در بیماران منتخب His-bundle یا LBBP را در نظر بگیرید."
+      },
+      {
+        "en": "Optimise medical therapy regardless of device.",
+        "fa": "مستقل از دستگاه، درمان دارویی را بهینه کنید."
+      }
     ]
   },
   {
@@ -770,9 +851,18 @@
       }
     ],
     "pearls": [
-      "Anticoagulation is decided by stroke risk, not rhythm status.",
-      "Fever/odynophagia post-ablation = urgent endoscopy (fistula).",
-      "Screening for AF recurrence needs prolonged monitoring."
+      {
+        "en": "Anticoagulation is decided by stroke risk, not rhythm status.",
+        "fa": "ضدانعقاد بر اساس خطر سکته است نه وضعیت ریتم."
+      },
+      {
+        "en": "Fever/odynophagia post-ablation = urgent endoscopy (fistula).",
+        "fa": "تب/درد بلع پس از ابلیشن = آندوسکوپی فوری (فیستول)."
+      },
+      {
+        "en": "Screening for AF recurrence needs prolonged monitoring.",
+        "fa": "پایش عود AF نیازمند مانیتورینگ طولانی است."
+      }
     ]
   },
   {
@@ -843,9 +933,18 @@
       }
     ],
     "pearls": [
-      "Always synchronise — unsynchronised shock can induce VF.",
-      "Pre-excited AF needs procainamide/ibutilide, NOT AV nodal blockers.",
-      "Success without antiarrhythmic maintenance is often short-lived."
+      {
+        "en": "Always synchronise — unsynchronised shock can induce VF.",
+        "fa": "همیشه سنکرون کنید — شوک غیرسنکرون می‌تواند VF ایجاد کند."
+      },
+      {
+        "en": "Pre-excited AF needs procainamide/ibutilide, NOT AV nodal blockers.",
+        "fa": "AF با پیش‌تحریک نیازمند پروکائین‌آمید/ایبوتیلاید است، نه بلاکر گره AV."
+      },
+      {
+        "en": "Success without antiarrhythmic maintenance is often short-lived.",
+        "fa": "موفقیت بدون ضدآریتمی نگهدارنده اغلب کوتاه‌مدت است."
+      }
     ]
   },
   {
@@ -918,9 +1017,18 @@
       }
     ],
     "pearls": [
-      "Radial access reduces bleeding and mortality.",
-      "Never treat the angiogram — treat the patient.",
-      "Hydrate high-risk patients before contrast."
+      {
+        "en": "Radial access reduces bleeding and mortality.",
+        "fa": "دسترسی رادیال خونریزی و مرگ‌ومیر را کم می‌کند."
+      },
+      {
+        "en": "Never treat the angiogram — treat the patient.",
+        "fa": "آنژیوگرام را درمان نکنید — بیمار را درمان کنید."
+      },
+      {
+        "en": "Hydrate high-risk patients before contrast.",
+        "fa": "بیماران پرخطر را قبل از کنتراست هیدراته کنید."
+      }
     ]
   },
   {
@@ -1000,9 +1108,18 @@
       }
     ],
     "pearls": [
-      "Distal perfusion limb ischaemia is reduced by a distal perfusion cannula.",
-      "LV distension on VA-ECMO needs venting.",
-      "Decide escalation ceiling before cannulation."
+      {
+        "en": "Distal perfusion limb ischaemia is reduced by a distal perfusion cannula.",
+        "fa": "ایسکمی اندام دیستال با کانول پرفیوژن دیستال کم می‌شود."
+      },
+      {
+        "en": "LV distension on VA-ECMO needs venting.",
+        "fa": "اتساع LV روی VA-ECMO نیازمند venting است."
+      },
+      {
+        "en": "Decide escalation ceiling before cannulation.",
+        "fa": "قبل از کانولاسیون سقف ارتقا را تصمیم بگیرید."
+      }
     ]
   },
   {
@@ -1078,9 +1195,18 @@
       }
     ],
     "pearls": [
-      "Driveline infection is the Achilles heel — teach meticulous care.",
-      "Arteriovenous malformations cause GI bleeding on continuous flow.",
-      "Assess RV function before implant — RV failure is a common killer."
+      {
+        "en": "Driveline infection is the Achilles heel — teach meticulous care.",
+        "fa": "عفونت درایو نقطه ضعف است — مراقبت دقیق را آموزش دهید."
+      },
+      {
+        "en": "Arteriovenous malformations cause GI bleeding on continuous flow.",
+        "fa": "ناهنجاری‌های شریانی-وریدی باعث خونریزی گوارشی در جریان مداوم می‌شوند."
+      },
+      {
+        "en": "Assess RV function before implant — RV failure is a common killer.",
+        "fa": "قبل از کاشت عملکرد RV را بسنجید — نارسایی RV قاتل شایع است."
+      }
     ]
   },
   {
@@ -1153,9 +1279,18 @@
       }
     ],
     "pearls": [
-      "Aortic dissection with effusion: call the surgeon, do not drain.",
-      "Never drain a loculated effusion blindly.",
-      "Send fluid for cytology even if you think it is viral."
+      {
+        "en": "Aortic dissection with effusion: call the surgeon, do not drain.",
+        "fa": "دایسکشن آئورت با افیوژن: جراح را خبر کنید، درناژ نکنید."
+      },
+      {
+        "en": "Never drain a loculated effusion blindly.",
+        "fa": "افیوژن لوکوله را هرگز کورکورانه درناژ نکنید."
+      },
+      {
+        "en": "Send fluid for cytology even if you think it is viral.",
+        "fa": "مایع را حتی اگر فکر می‌کنید ویروسی است برای سیتولوژی بفرستید."
+      }
     ]
   },
   {
@@ -1229,9 +1364,18 @@
       }
     ],
     "pearls": [
-      "A normal wedge pressure rules out left heart disease as the cause of PH.",
-      "Measure oxygen saturations to detect a shunt.",
-      "Do not use a PA catheter as a substitute for clinical judgement."
+      {
+        "en": "A normal wedge pressure rules out left heart disease as the cause of PH.",
+        "fa": "فشار گُوِج طبیعی بیماری قلب چپ را به‌عنوان علت PH رد می‌کند."
+      },
+      {
+        "en": "Measure oxygen saturations to detect a shunt.",
+        "fa": "اشباع اکسیژن را برای تشخیص شنت اندازه بگیرید."
+      },
+      {
+        "en": "Do not use a PA catheter as a substitute for clinical judgement.",
+        "fa": "کاتتر PA را جایگزین قضاوت بالینی نکنید."
+      }
     ]
   }
 ]

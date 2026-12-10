@@ -262,7 +262,10 @@ def get_procedure(
             {"slug": s, "name": disease_names.get(s, s)} for s in proc.get("related_diseases", [])
         ],
         "guidelines": proc.get("guidelines", []),
-        "pearls": proc.get("pearls", []),
+        "pearls": [
+            (x.get(lang) or x.get("en") or x.get("fa") or "") if isinstance(x, dict) else x
+            for x in proc.get("pearls", [])
+        ],
         "disclaimer": "Education only — procedural decisions require a specialist heart team.",
     }
 
