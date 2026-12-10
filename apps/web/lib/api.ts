@@ -356,6 +356,10 @@ export const api = {
 
   reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
 
+  interopCapability: () => request<Record<string, unknown>>("/interop/capability"),
+
+  fhirCondition: (slug: string) => request<Record<string, unknown>>(`/interop/fhir/Condition/${slug}`),
+
   prognosisModels: () => request<Record<string, unknown>>("/prognosis/models"),
 
   validationReport: () => request<Record<string, unknown>>("/validation/report"),

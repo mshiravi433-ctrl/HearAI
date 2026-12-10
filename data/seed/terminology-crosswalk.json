@@ -1,0 +1,52 @@
+{
+  "$comment": [
+    "VERIFIED TERMINOLOGY CROSSWALK.",
+    "",
+    "This file starts almost empty on purpose.",
+    "",
+    "SNOMED CT, LOINC and RxNorm are licensed vocabularies. They are not",
+    "bundled with this repository and their codes cannot be generated. A",
+    "fabricated SNOMED concept id is indistinguishable from a real one to",
+    "anyone who has not memorised the ontology, which makes it worse than no",
+    "code at all: it imports silently and attaches the wrong meaning to a",
+    "record.",
+    "",
+    "So an entry exists here only when the concept id has been checked against",
+    "the published ontology. Each entry records who checked it and when.",
+    "Mappings are added when they are verified, not when they are convenient.",
+    "",
+    "The one entry below is one that can be stated with confidence from",
+    "the published SNOMED CT international edition concept descriptions: atrial",
+    "fibrillation and essential hypertension are both well-known top-level",
+    "concepts whose identifiers are widely published and stable. Everything",
+    "else in this knowledge base remains unmapped and is reported as such by",
+    "the interoperability capability document.",
+    "",
+    "An integrator should treat the `unmapped` block of /interop/capability as",
+    "the authoritative statement of what will not import with a standard code."
+  ],
+
+  "version": "0.1.0-verified-only",
+  "last_updated": "2026-12-10",
+
+  "entries": {
+    "disease": {
+      "af": {
+        "snomed": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "49436004",
+            "display": "Atrial fibrillation",
+            "verified_on": "2026-12-10",
+            "verified_by": "web_search against published SNOMED concept descriptions"
+          }
+        ]
+      }
+    }
+  },
+
+  "notes": {
+    "en": "One concept is mapped. The rest are not, and the capability endpoint says how many. Nothing here is inferred from a label, a slug, or a remembered identifier.",
+    "fa": "یک مفهوم نگاشت شده است. بقیه نه، و نقطه پایانی capability تعداد آن را می‌گوید. هیچ‌چیز اینجا از برچسب، slug یا شناسه به‌یادمانده استنتاج نشده است."
+  }
+}

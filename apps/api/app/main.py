@@ -17,6 +17,7 @@ from app.routers import (
     agents,
     clinical,
     graph,
+    interop,
     intelligence,
     knowledge,
     patients,
@@ -75,6 +76,7 @@ app.include_router(prognosis.router, prefix=settings.api_prefix)
 app.include_router(reports.router, prefix=settings.api_prefix)
 app.include_router(intelligence.router, prefix=settings.api_prefix)
 app.include_router(graph.router, prefix=settings.api_prefix)
+app.include_router(interop.router, prefix=settings.api_prefix)
 app.include_router(reasoning.router, prefix=settings.api_prefix)
 app.include_router(search.router, prefix=settings.api_prefix)
 app.include_router(validation.router, prefix=settings.api_prefix)
