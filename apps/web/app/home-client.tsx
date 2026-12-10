@@ -1,21 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import {
+  ClinicalAlert,
+  EmptyState,
+  GlassCard,
+  MedicalMetricCard,
+  RiskIndicator,
+} from "@/components/design";
+import {
   IconActivity,
   IconArrow,
-  IconBrain,
   IconBook,
+  IconBrain,
   IconCalc,
   IconCube,
+  IconFlask,
   IconHeart,
   IconPill,
   IconPulse,
   IconShield,
   IconSwap,
+  IconTrend,
 } from "@/components/Icons";
 
 export type Stats = {
@@ -28,28 +37,49 @@ export type Stats = {
   herbal_drugs?: number;
 };
 
-const modules = [
-  { href: "/ai-doctor", Icon: IconBrain, en: "AI Doctor", fa: "دکتر هوشمند", dEn: "Multi-agent consult with evidence and confidence", dFa: "مشاوره چندعاملی با شواهد و سطح اطمینان" },
-  { href: "/diseases", Icon: IconHeart, en: "Disease Atlas", fa: "اطلس بیماری‌ها", dEn: "Cardiology knowledge base with references", dFa: "پایگاه دانش قلب با ارجاع علمی" },
-  { href: "/drugs", Icon: IconPill, en: "Drug Library", fa: "بانک دارو", dEn: "Mechanism, dosing, monitoring and toxicity", dFa: "مکانیسم، دوز، پایش و سمیت" },
-  { href: "/interactions", Icon: IconSwap, en: "Drug Interactions", fa: "تداخل دارویی", dEn: "Curated high-risk pairs with management advice", dFa: "جفت‌های پرخطر با راهنمای مدیریت" },
-  { href: "/calculators", Icon: IconCalc, en: "Risk Calculators", fa: "محاسبه‌گرهای ریسک", dEn: "Deterministic, auditable clinical scores", dFa: "امتیازهای بالینی قطعی و قابل ممیزی" },
-  { href: "/analyser", Icon: IconPulse, en: "Unified Analyser", fa: "تحلیل‌گر یکپارچه", dEn: "Symptoms, labs, ECG and meds read together", dFa: "علائم، آزمایش، ECG و دارو در یک تصویر" },
-  { href: "/procedures", Icon: IconCube, en: "Procedures", fa: "عمل‌ها", dEn: "Cardiac surgery and interventions, step by step", dFa: "جراحی و مداخلات قلبی، گام‌به‌گام" },
-  { href: "/monographs", Icon: IconBook, en: "Monographs", fa: "جزوه‌ها", dEn: "Structured study guides with exam questions", dFa: "جزوه‌های ساختارمند با پرسش آزمون" },
-  { href: "/prescription", Icon: IconShield, en: "Prescription", fa: "نسخه دقیق", dEn: "Safety-checked draft for clinician signature", dFa: "پیش‌نویس با بررسی ایمنی برای امضای پزشک" },
-  { href: "/ecg", Icon: IconActivity, en: "ECG Analysis", fa: "تحلیل نوار قلب", dEn: "Interval rules with emergency escalation", dFa: "قواعد فاصله با ارجاع اورژانسی" },
-  { href: "/anatomy", Icon: IconCube, en: "3D Heart Atlas", fa: "اطلس سه‌بعدی قلب", dEn: "Interactive anatomy (Phase 4 preview)", dFa: "آناتومی تعاملی (پیش‌نمایش فاز ۴)" },
-  { href: "/patients", Icon: IconPulse, en: "Patient Records", fa: "پرونده بیماران", dEn: "Structured records with PDF reports", dFa: "پرونده ساختاریافته با گزارش PDF" },
+type AiStatus = {
+  enabled: boolean;
+  corpus: { passages: number; kinds: string[] };
+  capabilities: Record<string, boolean>;
+};
+
+const MODULES = [
+  { href: "/brain", Icon: IconBrain, en: "Medical Brain", fa: "مغز پزشکی", dEn: "Cited answers from the curated corpus", dFa: "پاسخ مستند از پایگاه دانش", accent: "cyan" },
+  { href: "/diseases", Icon: IconHeart, en: "Disease Atlas", fa: "اطلس بیماری‌ها", dEn: "16 conditions, each linked to the 3D heart", dFa: "۱۶ بیماری، هر یک متصل به قلب سه‌بعدی", accent: "coral" },
+  { href: "/drugs", Icon: IconPill, en: "Drug Library", fa: "بانک دارو", dEn: "81 drugs incl. 10 herbal, pregnancy risk", dFa: "۸۱ دارو شامل ۱۰ گیاهی، ریسک بارداری", accent: "teal" },
+  { href: "/interactions", Icon: IconSwap, en: "Interactions", fa: "تداخل دارویی", dEn: "111 curated pairs, 4 severities", dFa: "۱۱۱ جفت مدون، ۴ سطح شدت", accent: "amber" },
+  { href: "/ecg", Icon: IconActivity, en: "ECG Reader", fa: "خوانش نوار قلب", dEn: "Rule engine + image quality gate", dFa: "موتور قواعد + بررسی کیفیت تصویر", accent: "violet" },
+  { href: "/labs", Icon: IconFlask, en: "Lab Reader", fa: "خوانش آزمایش", dEn: "29 analytes, units, patterns", dFa: "۲۹ آنالیت، واحد، الگو", accent: "cyan" },
+  { href: "/analyser", Icon: IconPulse, en: "Unified Analyser", fa: "تحلیل‌گر یکپارچه", dEn: "Symptoms, vitals, labs, ECG together", dFa: "علائم، حیاتی، آزمایش، ECG با هم", accent: "teal" },
+  { href: "/prescription", Icon: IconShield, en: "Prescription", fa: "نسخه دقیق", dEn: "Renal, pregnancy and allergy checked", dFa: "بررسی کلیه، بارداری و حساسیت", accent: "amber" },
+  { href: "/anatomy", Icon: IconCube, en: "3D Heart", fa: "قلب سه‌بعدی", dEn: "16 structures, 8 pathology overlays", dFa: "۱۶ ساختار، ۸ پوشش بیماری", accent: "violet" },
+  { href: "/procedures", Icon: IconCube, en: "Procedures", fa: "عمل‌ها", dEn: "16 interventions with ICD-9/CPT", dFa: "۱۶ اقدام با کد ICD-9/CPT", accent: "cyan" },
+  { href: "/calculators", Icon: IconCalc, en: "Calculators", fa: "محاسبه‌گرها", dEn: "11 validated, deterministic scores", dFa: "۱۱ امتیاز معتبر و قطعی", accent: "teal" },
+  { href: "/monographs", Icon: IconBook, en: "Monographs", fa: "جزوه‌ها", dEn: "11 study guides with exam Q&A", dFa: "۱۱ جزوه با پرسش آزمون", accent: "amber" },
 ];
+
+const ACCENT: Record<string, string> = {
+  cyan: "rgba(34,211,238,.16)",
+  teal: "rgba(45,212,191,.16)",
+  violet: "rgba(167,139,250,.16)",
+  coral: "rgba(242,89,75,.14)",
+  amber: "rgba(245,165,36,.14)",
+};
+
+const ACCENT_FG: Record<string, string> = {
+  cyan: "#22d3ee",
+  teal: "#2dd4bf",
+  violet: "#a78bfa",
+  coral: "#f2594b",
+  amber: "#f5a524",
+};
 
 export function HomeClient({ initialStats }: { initialStats: Stats | null }) {
   const { lang } = useLang();
   const fa = lang === "fa";
   const [stats, setStats] = useState<Stats | null>(initialStats);
-  const [apiState, setApiState] = useState<"loading" | "up" | "down">(
-    initialStats ? "up" : "loading",
-  );
+  const [apiState, setApiState] = useState<"loading" | "up" | "down">(initialStats ? "up" : "loading");
+  const [ai, setAi] = useState<AiStatus | null>(null);
 
   useEffect(() => {
     api
@@ -59,128 +89,287 @@ export function HomeClient({ initialStats }: { initialStats: Stats | null }) {
         setApiState("up");
       })
       .catch(() => setApiState("down"));
+    api.aiStatus().then((s) => setAi(s as AiStatus)).catch(() => setAi(null));
   }, []);
+
+  const kbTotal = useMemo(
+    () =>
+      stats
+        ? stats.diseases + stats.drugs + stats.interactions + (stats.procedures ?? 0) + (stats.monographs ?? 0)
+        : 0,
+    [stats],
+  );
 
   return (
     <div className="animate-fade-up">
-      <section className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-br from-ink-800/80 via-ink-900/60 to-ink-950 p-6 sm:p-10">
-        <div className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full bg-mint-500/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -start-16 h-56 w-56 rounded-full bg-coral-500/10 blur-3xl" />
-        <div className="relative max-w-2xl">
-          <span className="chip border-mint-400/30 bg-mint-400/10 text-mint-300">
-            {fa ? "پیش‌نمایش نسخه اول (MVP)" : "MVP preview"}
-          </span>
-          <h1 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
-            {fa ? (
-              <>
-                یک محیط واحد برای <span className="text-mint-300">هوش قلب</span>
-              </>
-            ) : (
-              <>
-                One platform for <span className="text-mint-300">cardiac intelligence</span>
-              </>
-            )}
-          </h1>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-400">
-            {fa
-              ? "از اطلس سه‌بعدی تا تحلیل نوار قلب، بررسی دارو و تصمیم‌یار بالینی — همه بر پایه یک پایگاه دانش مشترک، با شفافیت در شواهد و ایمنی بیمار."
-              : "From the 3D atlas to ECG analysis, pharmacology and clinical decision support — all on one shared knowledge base, with transparent evidence and patient safety."}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            <Link href="/ai-doctor" className="btn-primary">
-              <IconBrain className="h-[18px] w-[18px]" />
-              {fa ? "مشاوره با دکتر هوشمند" : "Consult AI Doctor"}
-            </Link>
-            <Link href="/diseases" className="btn-ghost">
-              {fa ? "مرور اطلس بیماری‌ها" : "Explore diseases"}
-              <IconArrow className="h-4 w-4 flip-rtl" />
-            </Link>
+      {/* ------------------------------------------------------------ hero */}
+      <section className="relative overflow-hidden rounded-3xl border p-6 sm:p-9"
+        style={{
+          borderColor: "var(--glass-border)",
+          background:
+            "radial-gradient(60rem 30rem at 108% -20%, rgba(34,211,238,.16), transparent 58%), radial-gradient(42rem 24rem at -10% 0%, rgba(167,139,250,.14), transparent 55%), var(--glass-fill)",
+          backdropFilter: "blur(20px) saturate(150%)",
+        }}>
+        <div className="pointer-events-none absolute -end-16 -top-20 h-72 w-72 animate-breathe rounded-full blur-3xl"
+          style={{ background: "radial-gradient(circle, rgba(34,211,238,.22), transparent 70%)" }} />
+
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="chip" style={{ borderColor: "rgba(34,211,238,.32)", color: "#22d3ee" }}>
+                <span className="h-1.5 w-1.5 animate-breathe rounded-full bg-brand-cyan" />
+                {fa ? "پلتفرم هوش قلب و عروق" : "Cardiovascular intelligence"}
+              </span>
+              {ai && (
+                <span className="chip">
+                  {ai.enabled
+                    ? fa ? "موتور: مدل زبانی" : "Engine: LLM"
+                    : fa ? "موتور: بازیابی استنادی" : "Engine: evidence retrieval"}
+                </span>
+              )}
+            </div>
+
+            <h1 className="mt-4 font-display text-[28px] font-semibold leading-[1.2] tracking-tight sm:text-[38px]">
+              {fa ? (
+                <>
+                  تصمیم‌یاری بالینی، <span className="gradient-text">با شواهد قابل بررسی</span>
+                </>
+              ) : (
+                <>
+                  Clinical decision support, <span className="gradient-text">with checkable evidence</span>
+                </>
+              )}
+            </h1>
+
+            <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-slate-400">
+              {fa
+                ? "از اطلس سه‌بعدی تا خوانش نوار قلب، آزمایش و نسخه — همه روی یک پایگاه دانش مشترک که در Git بازبینی می‌شود. هر پاسخ منبع دارد و هر بار که چیزی نمی‌دانیم، می‌گوییم."
+                : "From the 3D atlas to ECG, laboratory and prescription analysis — all on one shared knowledge base reviewed in Git. Every answer cites its source, and when something is not known, we say so."}
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <Link href="/brain" className="btn-primary">
+                <IconBrain className="h-[18px] w-[18px]" />
+                {fa ? "پرسش بالینی" : "Ask a clinical question"}
+              </Link>
+              <Link href="/analyser" className="btn-ghost">
+                <IconPulse className="h-[17px] w-[17px]" />
+                {fa ? "تحلیل‌گر یکپارچه" : "Unified analyser"}
+              </Link>
+              <Link href="/anatomy" className="btn-ghost">
+                <IconCube className="h-[17px] w-[17px]" />
+                {fa ? "قلب سه‌بعدی" : "3D heart"}
+              </Link>
+            </div>
+          </div>
+
+          {/* live corpus readout — real numbers, or an honest dash */}
+          <div className="shrink-0 lg:w-64">
+            <GlassCard className="p-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                {fa ? "پایگاه دانش" : "Knowledge base"}
+              </p>
+              <p className="mt-1 font-display text-3xl font-semibold tabular-nums gradient-text">
+                {apiState === "loading" ? "—" : kbTotal}
+              </p>
+              <p className="text-[11px] text-slate-500">
+                {fa ? "مدخل بازبینی‌شده" : "reviewed entries"}
+              </p>
+              <div className="mt-3 space-y-2">
+                <RiskIndicator
+                  value={stats?.diseases ?? 0}
+                  max={Math.max(stats?.diseases ?? 0, 1)}
+                  label={fa ? "بیماری" : "Diseases"}
+                  bands={[{ upTo: 999, label: "", tone: "good" }]}
+                />
+                <RiskIndicator
+                  value={stats?.drugs ?? 0}
+                  max={Math.max(stats?.drugs ?? 0, 1)}
+                  label={fa ? "دارو" : "Drugs"}
+                  bands={[{ upTo: 999, label: "", tone: "good" }]}
+                />
+                <RiskIndicator
+                  value={stats?.interactions ?? 0}
+                  max={Math.max(stats?.interactions ?? 0, 1)}
+                  label={fa ? "تداخل" : "Interactions"}
+                  bands={[{ upTo: 999, label: "", tone: "good" }]}
+                />
+              </div>
+            </GlassCard>
           </div>
         </div>
       </section>
 
-      <section className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatCard label={fa ? "بیماری" : "Diseases"} value={stats?.diseases} state={apiState} />
-        <StatCard label={fa ? "دارو" : "Drugs"} value={stats?.drugs} state={apiState} />
-        <StatCard label={fa ? "تداخل دارویی" : "Interactions"} value={stats?.interactions} state={apiState} />
-        <StatCard label={fa ? "محاسبه‌گر" : "Calculators"} value={stats?.calculators} state={apiState} />
-        <StatCard label={fa ? "عمل جراحی" : "Procedures"} value={stats?.procedures} state={apiState} />
-        <StatCard label={fa ? "جزوه" : "Monographs"} value={stats?.monographs} state={apiState} />
+      {/* -------------------------------------------------- status / alerts */}
+      {apiState === "down" && (
+        <div className="mt-4">
+          <ClinicalAlert level="warning" title={fa ? "API در دسترس نیست" : "API unreachable"}>
+            {fa
+              ? "داده‌های زنده بارگذاری نشد. اعداد نمایش‌داده‌شده ممکن است قدیمی باشند."
+              : "Live data could not be loaded. Numbers shown may be stale."}
+          </ClinicalAlert>
+        </div>
+      )}
+
+      {/* ------------------------------------------------------ metric row */}
+      <section className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <MedicalMetricCard
+          label={fa ? "بیماری" : "Diseases"}
+          value={apiState === "loading" ? "—" : (stats?.diseases ?? 0)}
+          tone="default"
+          icon={<IconHeart className="h-4 w-4" />}
+          hint={fa ? "همه با اطلس سه‌بعدی" : "all linked to the 3D atlas"}
+        />
+        <MedicalMetricCard
+          label={fa ? "دارو" : "Drugs"}
+          value={apiState === "loading" ? "—" : (stats?.drugs ?? 0)}
+          tone="good"
+          icon={<IconPill className="h-4 w-4" />}
+          hint={
+            stats?.herbal_drugs
+              ? fa ? `${stats.herbal_drugs} گیاهی` : `${stats.herbal_drugs} herbal`
+              : undefined
+          }
+        />
+        <MedicalMetricCard
+          label={fa ? "تداخل دارویی" : "Interactions"}
+          value={apiState === "loading" ? "—" : (stats?.interactions ?? 0)}
+          tone="warn"
+          icon={<IconSwap className="h-4 w-4" />}
+          hint={fa ? "۴ سطح شدت" : "4 severity levels"}
+        />
+        <MedicalMetricCard
+          label={fa ? "پروسیجر" : "Procedures"}
+          value={apiState === "loading" ? "—" : (stats?.procedures ?? 0)}
+          tone="default"
+          icon={<IconCube className="h-4 w-4" />}
+          hint={fa ? "با کد ICD-9/CPT" : "with ICD-9/CPT codes"}
+        />
       </section>
 
-      <section className="mt-8">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="section-title">{fa ? "ماژول‌ها" : "Modules"}</h2>
-          {apiState === "down" && (
-            <span className="chip border-coral-500/30 bg-coral-500/10 text-coral-400">
-              {fa ? "API در دسترس نیست" : "API offline"}
-            </span>
-          )}
+      {/* -------------------------------------------------------- modules */}
+      <section className="mt-7">
+        <div className="mb-3 flex items-end justify-between">
+          <div>
+            <h2 className="section-title">{fa ? "ماژول‌ها" : "Modules"}</h2>
+            <p className="mt-0.5 text-[12px] text-slate-500">
+              {fa ? "هر ماژول یک موتور واقعی است، نه پیش‌نمایش" : "Every module is a real engine, not a preview"}
+            </p>
+          </div>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {modules.map(({ href, Icon, en, fa: faName, dEn, dFa }) => (
-            <Link key={href} href={href} className="card card-hover group p-4">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/[0.04] ring-1 ring-white/[0.06] transition group-hover:bg-mint-500/10 group-hover:ring-mint-400/30">
-                <Icon className="h-5 w-5 text-slate-300 transition group-hover:text-mint-300" />
-              </span>
-              <h3 className="mt-3 text-sm font-semibold text-white">{fa ? faName : en}</h3>
-              <p className="mt-1 text-[12px] leading-relaxed text-slate-500">{fa ? dFa : dEn}</p>
+
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {MODULES.map(({ href, Icon, en, fa: faName, dEn, dFa, accent }) => (
+            <Link key={href} href={href} className="glass card-hover group p-3.5">
+              <div className="flex items-start gap-3">
+                <span
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-xl ring-1 transition group-hover:scale-105"
+                  style={{
+                    background: ACCENT[accent],
+                    borderColor: "var(--glass-border)",
+                    // @ts-expect-error ring colour via style is fine
+                    "--tw-ring-color": ACCENT[accent],
+                  }}
+                >
+                  <Icon className="h-[18px] w-[18px]" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="flex items-center gap-1 text-[13px] font-semibold text-slate-100">
+                    {fa ? faName : en}
+                    <IconArrow className="h-3 w-3 shrink-0 text-slate-600 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100 flip-rtl" />
+                  </h3>
+                  <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-500">
+                    {fa ? dFa : dEn}
+                  </p>
+                </div>
+              </div>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="mt-8 grid gap-3 lg:grid-cols-3">
-        <div className="card p-5 lg:col-span-2">
-          <h2 className="section-title">{fa ? "اصول طراحی ایمنی" : "Safety-by-design"}</h2>
-          <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+      {/* -------------------------------------------------------- safety */}
+      <section className="mt-7 grid gap-3 lg:grid-cols-3">
+        <GlassCard className="p-5 lg:col-span-2">
+          <div className="mb-3 flex items-center gap-2">
+            <IconShield className="h-4 w-4 text-mint-400" />
+            <h2 className="section-title !text-lg">{fa ? "ایمنی به‌صورت طراحی‌شده" : "Safety by design"}</h2>
+          </div>
+          <ul className="grid gap-2 sm:grid-cols-2">
             {[
-              [fa ? "محاسبه‌گرهای قطعی هستند؛ مدل زبانی امتیاز بالینی محاسبه نمی‌کند." : "Calculators are deterministic — no LLM computes a clinical score.", IconCalc],
-              [fa ? "هر پاسخ شامل شواهد، اطمینان و محدودیت‌ها است." : "Every answer carries evidence, confidence and limitations.", IconHeart],
-              [fa ? "تریاژ فقط می‌تواند به اورژانس ارجاع دهد، هرگز اطمینان کاذب نمی‌دهد." : "Triage can only escalate to emergency — it never gives false reassurance.", IconActivity],
-              [fa ? "پاسخ‌ها برای ممیزی ثبت می‌شوند." : "Responses are audited for traceability.", IconBrain],
+              [
+                fa
+                  ? "محاسبه‌گرها قطعی‌اند — هیچ مدل زبانی امتیاز بالینی حساب نمی‌کند."
+                  : "Calculators are deterministic — no language model computes a clinical score.",
+                IconCalc,
+              ],
+              [
+                fa
+                  ? "هر پاسخ شواهد، سطح اطمینان و محدودیت‌ها را همراه دارد."
+                  : "Every answer carries evidence, confidence and limitations.",
+                IconHeart,
+              ],
+              [
+                fa
+                  ? "تریاژ فقط می‌تواند به اورژانس ارجاع دهد، هرگز اطمینان کاذب نمی‌دهد."
+                  : "Triage can only escalate to emergency — it never gives false reassurance.",
+                IconActivity,
+              ],
+              [
+                fa
+                  ? "وقتی منبعی نباشد، سیستم «نمی‌دانم» می‌گوید، نه حدس."
+                  : "When no source exists, the system says so instead of guessing.",
+                IconBrain,
+              ],
             ].map(([text, I], i) => {
               const Icon = I as typeof IconCalc;
               return (
-                <li key={i} className="flex items-start gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                <li key={i} className="flex items-start gap-2.5 rounded-xl border p-3"
+                  style={{ borderColor: "var(--glass-border)", background: "var(--glass-fill)" }}>
                   <Icon className="mt-0.5 h-4 w-4 shrink-0 text-mint-400" />
-                  <span className="text-[12px] leading-relaxed text-slate-400">{text as string}</span>
+                  <span className="text-[11.5px] leading-relaxed text-slate-400">{text as string}</span>
                 </li>
               );
             })}
           </ul>
-        </div>
-        <div className="card flex flex-col justify-between p-5">
-          <div>
-            <h2 className="section-title">{fa ? "سه داشبورد" : "Three dashboards"}</h2>
-            <div className="mt-3 space-y-2">
-              {(fa
-                ? [["پزشک", "تشخیص افتراقی، تحلیل ECG، تداخل دارو"], ["دانشجو", "کیس، flashcards، آزمون"], ["بیمار", "علائم، داروها، روند شاخص‌ها"]]
-                : [["Clinician", "Differential, ECG, interactions"], ["Student", "Cases, flashcards, quizzes"], ["Patient", "Symptoms, meds, trends"]]
-              ).map(([title, desc]) => (
-                <div key={title} className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2">
-                  <p className="text-[12px] font-semibold text-white">{title}</p>
-                  <p className="text-[11px] text-slate-500">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <p className="mt-4 text-[11px] leading-relaxed text-slate-500">
-            {fa ? "در نسخه نمایشی، دسترسی‌ها یکسان است؛ نقش‌ها در فاز ۱ فعال می‌شوند." : "Demo build uses a single role; role-based access lands in Phase 1."}
-          </p>
-        </div>
-      </section>
-    </div>
-  );
-}
+        </GlassCard>
 
-function StatCard({ label, value, state }: { label: string; value?: number; state: string }) {
-  return (
-    <div className="card p-4">
-      <div className="font-display text-2xl font-semibold tabular-nums text-mint-300">
-        {state === "loading" ? "—" : value ?? 0}
-      </div>
-      <div className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">{label}</div>
+        <GlassCard className="flex flex-col justify-between p-5">
+          <div>
+            <div className="mb-3 flex items-center gap-2">
+              <IconTrend className="h-4 w-4 text-brand-cyan" />
+              <h2 className="section-title !text-lg">{fa ? "وضعیت موتور" : "Engine status"}</h2>
+            </div>
+            {ai ? (
+              <dl className="space-y-2">
+                {[
+                  [fa ? "پاسخ‌گویی" : "Question answering", ai.capabilities.clinical_question_answering],
+                  [fa ? "استناد به منبع" : "Source citation", ai.capabilities.source_citations],
+                  [fa ? "تریاژ اورژانس" : "Emergency triage", ai.capabilities.emergency_triage],
+                  [fa ? "تفسیر آزمایش" : "Lab interpretation", ai.capabilities.lab_interpretation],
+                  [fa ? "تشخیص از تصویر ECG" : "ECG image diagnosis", ai.capabilities.ecg_image_diagnosis],
+                ].map(([label, on]) => (
+                  <div key={String(label)} className="flex items-center justify-between gap-2">
+                    <dt className="text-[11.5px] text-slate-400">{String(label)}</dt>
+                    <dd
+                      className="text-[10px] font-semibold uppercase tracking-wide"
+                      style={{ color: on ? "#12b886" : "#7c8ba3" }}
+                    >
+                      {on ? (fa ? "بله" : "Yes") : fa ? "خیر" : "No"}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <EmptyState title={fa ? "در دسترس نیست" : "Unavailable"} description={fa ? "وضعیت موتور خوانده نشد." : "Could not read engine status."} />
+            )}
+          </div>
+          <Link href="/status" className="link mt-4 inline-flex items-center gap-1 text-[11.5px]">
+            {fa ? "جزئیات کامل" : "Full details"}
+            <IconArrow className="h-3 w-3 flip-rtl" />
+          </Link>
+        </GlassCard>
+      </section>
     </div>
   );
 }
