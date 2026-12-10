@@ -357,6 +357,17 @@ export const api = {
 
   reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
 
+  researchPico: (question: string) =>
+    request<Record<string, any>>("/research/pico", {
+      method: "POST",
+      body: JSON.stringify({ question }),
+    }),
+  researchDesigns: (q: string) =>
+    request<Record<string, any>>(`/research/designs?q=${encodeURIComponent(q)}`),
+  researchChecklist: (design?: string) =>
+    request<Record<string, any>>(`/research/checklist${design ? `?design=${design}` : ""}`),
+  researchCapabilities: () => request<Record<string, any>>("/research/capabilities"),
+
   governanceReport: () => request<Record<string, unknown>>("/governance/report"),
 
   cases: () => request<{ summary: Record<string, unknown>; cases: unknown[] }>("/cases"),

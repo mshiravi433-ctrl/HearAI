@@ -28,6 +28,7 @@ from app.routers import (
     prognosis,
     reasoning,
     reports,
+    research,
     search,
     simulation,
     validation,
@@ -80,6 +81,7 @@ app.include_router(pharmacology.router, prefix=settings.api_prefix)
 app.include_router(precision.router, prefix=settings.api_prefix)
 app.include_router(prognosis.router, prefix=settings.api_prefix)
 app.include_router(reports.router, prefix=settings.api_prefix)
+app.include_router(research.router, prefix=settings.api_prefix)
 app.include_router(intelligence.router, prefix=settings.api_prefix)
 app.include_router(governance.router, prefix=settings.api_prefix)
 app.include_router(graph.router, prefix=settings.api_prefix)
