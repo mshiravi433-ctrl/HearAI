@@ -34,6 +34,7 @@ import type { Lang } from "@/lib/i18n";
 import {
   AV_PLANE_Y,
   CAVITY,
+  CORONARY_SINUS,
   EXTENT,
   SEPTUM,
   VALVES,
@@ -72,6 +73,7 @@ export const STRUCTURES: Structure[] = [
   { id: "rca", name_en: "Right coronary artery (RCA)", name_fa: "شریان کرونر راست", note_en: "Supplies the right ventricle and, in 80–85% of people, the inferior wall and SA/AV nodes. Occlusion causes inferior MI with bradycardia.", note_fa: "بطن راست و در ۸۰ تا ۸۵٪ افراد دیواره تحتانی و گره‌های SA/AV را خون‌رسانی می‌کند. انسداد آن سکته تحتانی با برادی‌کاردی می‌دهد." },
   { id: "sanode", name_en: "SA node", name_fa: "گره سینوسی", note_en: "The natural pacemaker, 60–100/min, at the junction of the SVC and the right atrium. Ischaemia here causes sick sinus syndrome.", note_fa: "پیسمیکر طبیعی، ۶۰ تا ۱۰۰ در دقیقه، در محل تلاقی SVC و دهلیز راست. ایسکمی این ناحیه سندرم گره سینوسی می‌دهد." },
   { id: "purkinje", name_en: "Purkinje network", name_fa: "شبکه پورکنژ", note_en: "Rapid conduction fibres that activate the ventricles from apex to base — the target of ablation for ventricular arrhythmias.", note_fa: "فیبرهای هدایت سریع که بطن‌ها را از نوک به قاعده فعال می‌کنند — هدف ابلیشن آریتمی‌های بطنی." },
+  { id: "coronary-sinus", name_en: "Coronary sinus", name_fa: "سینوس کرونر", note_en: "Drains most of the heart's venous blood into the right atrium. It runs in the posterior left AV groove, and its anatomy is why a CRT lead can be threaded to the LV epicardium.", note_fa: "بیشتر خون وریدی قلب را به دهلیز راست می‌ریزد. در شیار AV چپ خلفی حرکت می‌کند و آناتومی آن دلیل امکان‌پذیری هدایت سیم CRT به اپی‌کارد بطن چپ است." },
   { id: "pericardium", name_en: "Pericardium", name_fa: "پریکارد", note_en: "The fibrous sac around the heart. Fluid accumulation here causes tamponade; inflammation causes pericarditis.", note_fa: "کیسه فیبری اطراف قلب. تجمع مایع تامپوناد و التهاب پریکاردیت ایجاد می‌کند." },
   { id: "papillary", name_en: "Papillary muscles & chordae", name_fa: "عضلات پاپیلری و کوردا", note_en: "Anchor the AV valve leaflets. Rupture after MI causes acute severe mitral regurgitation and pulmonary oedema.", note_fa: "برگچه‌های دریچه‌های دهلیزی-بطنی را نگه می‌دارند. پارگی پس از MI باعث بی‌کفایتی حاد شدید میترال و ادم ریه می‌شود." },
 ];
@@ -99,6 +101,7 @@ export const COLORS: Record<string, number> = {
   sanode: 0x39d3a5,
   purkinje: 0x6ee7bd,
   pericardium: 0x8fa2b8,
+  "coronary-sinus": 0x6c7fb8,
   papillary: 0xd9a08f,
 };
 
@@ -1103,6 +1106,15 @@ export function HeartModel({
     }
     store("rca", rca);
     group.add(rca);
+
+    /* ==================================================================== *
+     *  CORONARY SINUS
+     * ==================================================================== */
+    // The venous return of the heart, running in the posterior left AV groove.
+    const coronarySinus = new THREE.Group();
+    coronarySinus.add(vessel([...CORONARY_SINUS.path], CORONARY_SINUS.radius, "coronary-sinus", { taper: true }));
+    store("coronary-sinus", coronarySinus);
+    group.add(coronarySinus);
 
     /* ==================================================================== *
      *  CONDUCTION SYSTEM

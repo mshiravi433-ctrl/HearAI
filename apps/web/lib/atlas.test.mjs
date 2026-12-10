@@ -43,7 +43,7 @@ test("structure ids match HeartModel exactly", async () => {
   const { ATLAS_STRUCTURE_IDS } = await loadAtlas();
   const hm = read("../components/HeartModel.tsx");
   const structBlock = hm.slice(0, hm.indexOf("export const SCENARIOS"));
-  const sceneIds = [...structBlock.matchAll(/\n  \{ id: "([a-z]+)"/g)].map((m) => m[1]);
+  const sceneIds = [...structBlock.matchAll(/\n  \{ id: "([a-z-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(
     [...ATLAS_STRUCTURE_IDS].sort(),
     [...new Set(sceneIds)].sort(),

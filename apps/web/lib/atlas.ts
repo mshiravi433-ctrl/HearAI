@@ -30,6 +30,7 @@ export type AtlasBinding = {
 export const ATLAS_STRUCTURE_IDS = [
   "lv", "rv", "la", "ra", "aorta", "pa", "mitral", "tricuspid", "aortic", "pulmonary",
   "avnode", "lad", "lcx", "rca", "sanode", "purkinje", "pericardium", "papillary",
+  "coronary-sinus",
 ] as const;
 
 export type AtlasStructureId = (typeof ATLAS_STRUCTURE_IDS)[number];

@@ -225,6 +225,28 @@ export const PULMONARY_VEINS: { centre: Vec3; radius: number; length: number; ti
 ];
 
 /**
+ * The coronary sinus: the great cardiac vein after it is joined by the middle
+ * and small cardiac veins, running in the posterior left AV groove and emptying
+ * into the right atrium at the Thebesian valve.
+ *
+ * It is in the reference model by name and it earns the place: it is the venous
+ * drainage of most of the heart, the landmark for the triangle of Koch, and the
+ * route by which a biventricular pacemaker's left ventricular lead reaches the
+ * epicardial surface of the LV — which is why CRT depends on its anatomy.
+ */
+export const CORONARY_SINUS = {
+  /** From the great cardiac vein at the left AV groove round to the RA ostium. */
+  path: [
+    [0.62, 0.30, -0.52],
+    [0.30, 0.44, -0.76],
+    [-0.10, 0.48, -0.80],
+    [-0.44, 0.50, -0.62],
+  ] as Vec3[],
+  radius: 0.062,
+  ostium: [-0.52, 0.52] as [number, number],
+};
+
+/**
  * A point on the epicardial mass, used to seat coronary arteries in grooves.
  * Declared as data so tests can check that a vessel stays on the surface.
  */
