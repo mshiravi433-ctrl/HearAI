@@ -36,7 +36,7 @@ import {
 
 type NavItem = {
   href: string;
-  key: "dashboard" | "pharmacology" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs" | "graph" | "evidence" | "reasoning";
+  key: "dashboard" | "pharmacology" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs" | "graph" | "evidence" | "reasoning" | "validation";
   Icon: (p: { className?: string }) => ReactElement;
 };
 
@@ -77,6 +77,7 @@ const NAV_GROUPS: { id: string; en: string; fa: string; items: NavItem[] }[] = [
       { href: "/graph", key: "graph", Icon: IconNetwork },
       { href: "/evidence", key: "evidence", Icon: IconEvidence },
       { href: "/reasoning", key: "reasoning", Icon: IconBrain },
+      { href: "/validation", key: "validation", Icon: IconShield },
       { href: "/calculators", key: "calculators", Icon: IconCalc },
       { href: "/pharmacology", key: "pharmacology", Icon: IconTrend },
     ],

@@ -356,6 +356,10 @@ export const api = {
 
   reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
 
+  validationReport: () => request<Record<string, unknown>>("/validation/report"),
+
+  validationClaims: () => request<{ claims: unknown[] }>("/validation/claims"),
+
   unifiedSearch: (q: string, limit = 40) =>
     request<{
       total: number;
