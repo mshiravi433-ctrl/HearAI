@@ -15,6 +15,7 @@ from app.core.knowledge import get_kb
 from app.models.schemas import HealthResponse
 from app.routers import (
     agents,
+    cases,
     clinical,
     graph,
     interop,
@@ -71,6 +72,7 @@ app.state.audit = AuditLog(enabled=settings.audit_log_enabled)
 
 app.include_router(knowledge.router, prefix=settings.api_prefix)
 app.include_router(clinical.router, prefix=settings.api_prefix)
+app.include_router(cases.router, prefix=settings.api_prefix)
 app.include_router(agents.router, prefix=settings.api_prefix)
 app.include_router(patients.router, prefix=settings.api_prefix)
 app.include_router(pharmacology.router, prefix=settings.api_prefix)

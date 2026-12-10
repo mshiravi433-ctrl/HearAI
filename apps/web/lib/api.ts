@@ -357,6 +357,12 @@ export const api = {
 
   reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
 
+  cases: () => request<{ summary: Record<string, unknown>; cases: unknown[] }>("/cases"),
+
+  casesGet: (id: string) => request<Record<string, unknown>>(`/cases/${id}`),
+
+  caseLabels: () => request<Record<string, unknown>>("/cases/meta/labels"),
+
   simulationScenarios: () => request<Record<string, unknown>>("/simulation/scenarios"),
 
   simulationScenario: (slug: string) =>

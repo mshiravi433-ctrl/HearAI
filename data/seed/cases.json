@@ -1,0 +1,277 @@
+{
+  "$comment": [
+    "CASE LIBRARY.",
+    "",
+    "THE RULE THAT GOVERNS THIS FILE:",
+    "",
+    "  Every case declares `provenance` as exactly one of:",
+    "",
+    "    synthetic             — constructed for teaching, no real patient",
+    "    de_identified         — derived from a real encounter, identifiers removed",
+    "    expert_reviewed       — synthetic or real, and reviewed by a named clinician",
+    "",
+    "  and `review_status`. A case may never be `expert_reviewed` without a",
+    "  reviewer, a review date, and credentials. There is no path in this schema",
+    "  for a synthetic case to be presented as a real one, because the labels are",
+    "  required fields and the loader rejects a missing or unknown value.",
+    "",
+    "  EVERY case in this initial set is `synthetic` and `unreviewed`. That is an",
+    "  honest starting state and the interface says so on every card. Fabricating",
+    "  a reviewer to make the library look authoritative is the specific failure",
+    "  this schema exists to prevent.",
+    "",
+    "Cases carry the reasoning path they teach rather than a narrative ending in a",
+    "diagnosis. The learning value is in the reasoning, and a case whose point is",
+    "'and it was X' teaches pattern recognition without teaching the path."
+  ],
+
+  "version": "0.1.0",
+  "last_updated": "2026-12-10",
+  "review_policy": {
+    "en": "Every case is synthetic until a clinician reviews it and is named as reviewer. No case in this library has been reviewed. A case card states its provenance and review status, and the platform never infers one from the other.",
+    "fa": "هر مورد تا زمانی که یک پزشک آن را بازبینی نکرده و به‌عنوان بازبین نامیده نشود، ساختگی است. هیچ موردی در این کتابخانه بازبینی نشده است. کارت هر مورد منشأ و وضعیت بازبینی خود را اعلام می‌کند و پلتفرم هرگز یکی را از دیگری استنتاج نمی‌کند."
+  },
+
+  "cases": [
+    {
+      "id": "case-hfpef-masked-asthma",
+      "slug": "hfpef-masked-asthma",
+      "provenance": "synthetic",
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "difficulty": "intermediate",
+      "topic": "heart-failure",
+      "title_en": "Progressive breathlessness labelled as asthma",
+      "title_fa": "تنگی نفس پیشرونده با برچسب آسم",
+      "presentation_en": "A 76-year-old woman with a twenty-year history of hypertension presents with six months of exertional breathlessness, worse on climbing stairs, and bilateral ankle swelling in the evenings. She was given inhaled corticosteroids eighteen months ago after an episode of wheeze and has used them since without benefit. She has never smoked.",
+      "presentation_fa": "زنی ۷۶ ساله با سابقه بیست‌ساله فشار خون بالا، با شش ماه تنگی نفس در فعالیت، بدتر در بالا رفتن از پله، و تورم دوطرفه قوزک در عصرها مراجعه می‌کند. هجده ماه پیش پس از یک دوره ویز به او کورتیکواستروئید استنشاقی داده شده و از آن زمان بدون فایده استفاده می‌کند. هرگز سیگار نکشیده است.",
+      "key_features_en": [
+        "Exertional dyspnoea with orthopnoea and evening oedema — a congestion pattern, not a bronchospastic one",
+        "Wheeze without a smoking history and without response to inhaled steroids",
+        "Long-standing hypertension as the most likely driver",
+        "Age and sex make HFpEF the leading hypothesis before any test"
+      ],
+      "key_features_fa": [
+        "تنگی نفس در فعالیت همراه با ارتوپنه و ادم عصرگاهی — الگوی احتقان، نه برونکواسپاسم",
+        "ویز بدون سابقه سیگار و بدون پاسخ به استروئید استنشاقی",
+        "فشار خون طولانی‌مدت به‌عنوان محتمل‌ترین عامل",
+        "سن و جنسیت، HFpEF را پیش از هر آزمایشی به فرضیه اصلی تبدیل می‌کند"
+      ],
+      "reasoning_path": [
+        {
+          "step_en": "Recognise the syndrome as congestion rather than obstruction",
+          "step_fa": "تشخیص سندرم به‌عنوان احتقان، نه انسداد",
+          "pitfall_en": "The asthma label was applied to a wheeze and then never revisited. A diagnosis made on one symptom and left unexamined is the commonest reason a heart failure is missed for a year.",
+          "pitfall_fa": "برچسب آسم روی یک ویز گذاشته شد و هرگز بازبینی نشد. تشخیصی که بر یک علامت بنا شود و بررسی‌نشده بماند، شایع‌ترین دلیل نادیده ماندن نارسایی قلب برای یک سال است."
+        },
+        {
+          "step_en": "Move from syndrome to aetiology: hypertension driving hypertrophy and impaired relaxation",
+          "step_fa": "حرکت از سندرم به علت‌شناسی: فشار خون که به هیپرتروفی و اختلال شل شدن می‌انجامد",
+          "pitfall_en": "The temptation is to order a full cardiac workup immediately. The graph says hypertension is upstream; that single link determines which history questions and which measurements matter.",
+          "pitfall_fa": "وسوسه این است که فوراً بررسی کامل قلبی درخواست شود. گراف می‌گوید فشار خون بالادست است؛ همان یک پیوند تعیین می‌کند کدام پرسش‌های شرح حال و کدام اندازه‌گیری مهم‌اند."
+        },
+        {
+          "step_en": "Investigate with the score in mind: H2FPEF before an invasive test",
+          "step_fa": "بررسی با در نظر گرفتن امتیاز: H2FPEF پیش از آزمون تهاجمی",
+          "pitfall_en": "A normal resting echo does not exclude HFpEF. If filling pressures are not assessed, the diagnosis is neither made nor excluded — it is unexamined.",
+          "pitfall_fa": "اکوی استراحت طبیعی، HFpEF را رد نمی‌کند. اگر فشارهای پرشدگی ارزیابی نشود، تشخیص نه مطرح می‌شود نه رد — بررسی‌نشده می‌ماند."
+        }
+      ],
+      "learning_points_en": [
+        "A diagnosis given for one symptom must be revisited when the treatment does not work",
+        "HFpEF is a clinical syndrome with a normal ejection fraction, not an exclusion",
+        "Oedema and orthopnoea point to congestion, and congestion points to the heart"
+      ],
+      "learning_points_fa": [
+        "تشخیصی که برای یک علامت داده شده باید وقتی درمان کار نمی‌کند بازبینی شود",
+        "HFpEF یک سندرم بالینی با کسر جهشی طبیعی است، نه یک تشخیص حذفی",
+        "ادم و ارتوپنه به احتقان اشاره می‌کنند و احتقان به قلب"
+      ],
+      "disease_slugs": ["hfpef"],
+      "calculator_keys": ["h2fpef"],
+      "graph_nodes": ["disease:hfpef", "rf:hypertension", "mech:lv-hypertrophy"],
+      "sources": ["esc-hf-2021", "ahaj-hf-2022"]
+    },
+    {
+      "id": "case-inferior-stemi-nitrate",
+      "slug": "inferior-stemi-nitrate",
+      "provenance": "synthetic",
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "difficulty": "advanced",
+      "topic": "acute-coronary-syndrome",
+      "title_en": "Inferior STEMI and the nitrate that dropped the pressure",
+      "title_fa": "STEMI تحتانی و نیتراتی که فشار را انداخت",
+      "presentation_en": "A 58-year-old man presents with 90 minutes of crushing central chest pain radiating to the jaw, with sweating and nausea. The ECG shows ST elevation in II, III and aVF. Blood pressure is 104/68 and the heart rate is 52. A sublingual nitrate given in the ambulance was followed by a fall in systolic pressure to 78 and worsening pain.",
+      "presentation_fa": "مردی ۵۸ ساله با ۹۰ دقیقه درد فشاری مرکزی قفسه سینه که به فک انتشار دارد، همراه با تعریق و تهوع مراجعه می‌کند. نوار قلب بالا رفتن ST در II، III و aVF نشان می‌دهد. فشار خون ۱۰۴/۶۸ و ضربان ۵۲ است. نیترات زیرزبانی داده‌شده در آمبولانس با افت فشار سیستولیک به ۷۸ و بدتر شدن درد همراه شد.",
+      "key_features_en": [
+        "ST elevation in II, III, aVF localises to the inferior wall",
+        "Bradycardia and hypotension suggest right ventricular involvement",
+        "The hypotensive response to nitrate was a diagnostic signal, not just an adverse event",
+        "Right-sided leads would confirm RV infarction"
+      ],
+      "key_features_fa": [
+        "بالا رفتن ST در II، III و aVF به دیواره تحتانی اشاره دارد",
+        "برادی‌کاردی و افت فشار به درگیری بطن راست اشاره می‌کنند",
+        "پاسخ افت فشار به نیترات یک نشانه تشخیصی بود، نه فقط یک عارضه",
+        "لیدهای راست تأییدکننده انفارکتوس بطن راست خواهند بود"
+      ],
+      "reasoning_path": [
+        {
+          "step_en": "Localise before treating: which wall, which artery, which ventricle",
+          "step_fa": "پیش از درمان، موضع‌یابی کنید: کدام دیواره، کدام شریان، کدام بطن",
+          "pitfall_en": "Treating inferior STEMI as if it were anterior misses the right ventricular territory entirely.",
+          "pitfall_fa": "درمان STEMI تحتانی مثل یک انفارکتوس قدامی، قلمرو بطن راست را کاملاً نادیده می‌گیرد."
+        },
+        {
+          "step_en": "Read the blood pressure drop as evidence, not as an accident",
+          "step_fa": "افت فشار را شاهد بخوانید، نه حادثه",
+          "pitfall_en": "A nitrate that lowers the pressure in an inferior infarct is telling you the right ventricle is preload-dependent. That is information, and it changes management.",
+          "pitfall_fa": "نیتراتی که فشار را در انفارکتوس تحتانی پایین می‌آورد می‌گوید بطن راست وابسته به پیش‌بار است. این اطلاعات است و درمان را تغییر می‌دهد."
+        },
+        {
+          "step_en": "Reperfusion is time-critical and does not wait for further investigation",
+          "step_fa": "بازگشایی عروق وابسته به زمان است و منتظر بررسی بیشتر نمی‌ماند",
+          "pitfall_en": "There is no room in this sequence for a CT to look for dissection unless the presentation actually suggests it. The ECG already made the diagnosis.",
+          "pitfall_fa": "در این توالی جایی برای سینه‌ای CT برای جست‌وجوی دیسکسیون نیست، مگر اینکه تظاهر واقعاً آن را مطرح کند. نوار قلب تشخیص را گذاشته است."
+        }
+      ],
+      "learning_points_en": [
+        "Inferior STEMI plus hypotension should raise right ventricular infarction before anything else",
+        "Right ventricular infarction is preload-dependent: nitrates and diuretics can cause collapse",
+        "A treatment's adverse effect can be a diagnostic finding"
+      ],
+      "learning_points_fa": [
+        "STEMI تحتانی همراه با افت فشار باید پیش از هر چیز انفارکتوس بطن راست را مطرح کند",
+        "انفارکتوس بطن راست وابسته به پیش‌بار است: نیترات و دیورتیک می‌توانند باعث فروپاشی شوند",
+        "عارضه یک درمان می‌تواند یک یافته تشخیصی باشد"
+      ],
+      "disease_slugs": ["stemi"],
+      "calculator_keys": ["heart"],
+      "graph_nodes": ["disease:stemi", "ecg:st-elevation", "dc:opioid"],
+      "sources": ["esc-acs-2023"]
+    },
+    {
+      "id": "case-af-anticoagulation-conflict",
+      "slug": "af-anticoagulation-conflict",
+      "provenance": "synthetic",
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "difficulty": "advanced",
+      "topic": "arrhythmia",
+      "title_en": "Atrial fibrillation where every option has a problem",
+      "title_fa": "فیبریلاسیون دهلیزی که هر گزینه‌اش یک مشکل دارد",
+      "presentation_en": "An 81-year-old woman with permanent atrial fibrillation, a prior transient ischaemic attack, hypertension and diabetes has had two falls in six months. She lives alone. Her HAS-BLED is high and her CHA2DS2-VA is 5. She is not on anticoagulation. Her daughter asks whether the falls mean she should not be started.",
+      "presentation_fa": "زنی ۸۱ ساله با فیبریلاسیون دهلیزی دائمی، سابقه حمله ایسکمیک گذرا، فشار خون بالا و دیابت، در شش ماه دو بار زمین خورده است. تنها زندگی می‌کند. HAS-BLED او بالا و CHA2DS2-VA او ۵ است. ضدانعقاد دریافت نمی‌کند. دخترش می‌پرسد آیا زمین خوردن‌ها یعنی نباید شروع شود.",
+      "key_features_en": [
+        "Very high stroke risk: prior TIA, hypertension, diabetes, age over 75",
+        "High bleeding risk from falls, but falls are not a contraindication in themselves",
+        "Living alone is a practical factor that changes monitoring, not the indication",
+        "This is a shared-decision case, not a formula case"
+      ],
+      "key_features_fa": [
+        "خطر سکته بسیار بالا: TIA قبلی، فشار خون، دیابت، سن بالای ۷۵",
+        "خطر خونریزی بالا به‌دلیل زمین خوردن، اما زمین خوردن به‌تنهایی منع مصرف نیست",
+        "تنها زندگی کردن یک عامل عملی است که پایش را تغییر می‌دهد، نه نشانه را",
+        "این یک مورد تصمیم‌گیری مشترک است، نه یک مورد فرمولی"
+      ],
+      "reasoning_path": [
+        {
+          "step_en": "Separate the bleeding risk from the bleeding contraindication",
+          "step_fa": "خطر خونریزی را از منع مصرف خونریزی جدا کنید",
+          "pitfall_en": "HAS-BLED was designed to identify modifiable risk factors, not to exclude patients. Using a high score as a reason to withhold anticoagulation inverts its purpose.",
+          "pitfall_fa": "HAS-BLED برای شناسایی عوامل خطر قابل اصلاح طراحی شد، نه برای منع بیماران. استفاده از امتیاز بالا به‌عنوان دلیلی برای منع ضدانعقاد، هدف آن را برعکس می‌کند."
+        },
+        {
+          "step_en": "Address what is modifiable: falls assessment, home safety, medication review",
+          "step_fa": "به آنچه قابل اصلاح است بپردازید: ارزیابی زمین خوردن، ایمنی خانه، بازبینی داروها",
+          "pitfall_en": "The answer to 'she falls' is not 'therefore no anticoagulation'. It is a falls assessment and a decision made with her.",
+          "pitfall_fa": "پاسخ به «او زمین می‌خورد» این نیست که «پس ضدانعقاد نه». پاسخ ارزیابی زمین خوردن و تصمیمی است که با خودش گرفته شود."
+        },
+        {
+          "step_en": "Recognise the limits of the score in this patient",
+          "step_fa": "محدودیت‌های امتیاز در این بیمار را بشناسید",
+          "pitfall_en": "CHA2DS2-VA is validated for groups, not for this person's absolute risk. The number supports the conversation; it does not end it.",
+          "pitfall_fa": "CHA2DS2-VA برای گروه‌ها اعتبارسنجی شده، نه برای خطر مطلق این فرد. عدد به گفت‌وگو کمک می‌کند؛ آن را تمام نمی‌کند."
+        }
+      ],
+      "learning_points_en": [
+        "A high bleeding score guides mitigation, it does not by itself forbid anticoagulation",
+        "Falls are a reason to assess and modify, not an automatic exclusion",
+        "The validated score applies to a population, and this is one person"
+      ],
+      "learning_points_fa": [
+        "امتیاز خونریزی بالا راهنمای کاهش خطر است و به‌تنهایی ضدانعقاد را ممنوع نمی‌کند",
+        "زمین خوردن دلیلی برای ارزیابی و اصلاح است، نه یک استثنای خودکار",
+        "امتیاز اعتبارسنجی‌شده به یک جمعیت تعلق دارد و این یک فرد است"
+      ],
+      "disease_slugs": ["af"],
+      "calculator_keys": ["cha2ds2-va", "has-bled"],
+      "graph_nodes": ["disease:af", "comp:stroke", "dc:anticoagulant"],
+      "sources": ["esc-af-2024"]
+    },
+    {
+      "id": "case-long-qt-drug-interaction",
+      "slug": "long-qt-drug-interaction",
+      "provenance": "synthetic",
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "reviewed_on": null,
+      "difficulty": "intermediate",
+      "topic": "arrhythmia",
+      "title_en": "A syncope that was really two prescriptions",
+      "title_fa": "سنکوپی که در واقع دو نسخه بود",
+      "presentation_en": "A 34-year-old woman presents with two episodes of syncope while at rest. She has no structural heart disease. She takes citalopram for depression and was recently started on azithromycin for a chest infection. Her ECG shows a QTc of 520 ms.",
+      "presentation_fa": "زنی ۳۴ ساله با دو دوره سنکوپ در حالت استراحت مراجعه می‌کند. بیماری ساختاری قلبی ندارد. برای افسردگی سیتالوپرام مصرف می‌کند و اخیراً برای عفونت قفسه سینه آزیترومایسین شروع کرده است. نوار قلب QTc برابر ۵۲۰ میلی‌ثانیه نشان می‌دهد.",
+      "key_features_en": [
+        "Rest syncope in a young person with no structural disease points to an arrhythmic cause",
+        "Two QT-prolonging drugs prescribed by two prescribers who did not see each other's list",
+        "QTc 520 ms is substantially prolonged",
+        "The diagnosis is iatrogenic and reversible"
+      ],
+      "key_features_fa": [
+        "سنکوپ در استراحت در فرد جوان بدون بیماری ساختاری به علت آریتمیک اشاره می‌کند",
+        "دو داروی طولانی‌کننده QT که توسط دو تجویزکننده بدون دیدن فهرست یکدیگر تجویز شده‌اند",
+        "QTc برابر ۵۲۰ میلی‌ثانیه به‌طور قابل توجه طولانی است",
+        "تشخیص یاتروژنیک و برگشت‌پذیر است"
+      ],
+      "reasoning_path": [
+        {
+          "step_en": "Take a full medication history including recent additions",
+          "step_fa": "شرح حال کامل دارویی همراه با افزوده‌های اخیر بگیرید",
+          "pitfall_en": "The culprit is rarely in the history the patient considers relevant. 'Recent antibiotics' and 'my antidepressant' are two halves of one interaction.",
+          "pitfall_fa": "عامل معمولاً در شرح حالی که بیمار مرتبط می‌داند نیست. «آنتی‌بیوتیک اخیر» و «داروی ضدافسردگی من» دو نیمه از یک تداخل‌اند."
+        },
+        {
+          "step_en": "Check the interaction rather than remember it",
+          "step_fa": "تداخل را بررسی کنید، نه اینکه به یاد بیاورید",
+          "pitfall_en": "The platform's interaction engine is a lookup, and using a lookup is the correct behaviour. A prescriber relying on recall is the mechanism by which this case happens.",
+          "pitfall_fa": "موتور تداخل پلتفرم یک جست‌وجو است و استفاده از جست‌وجو رفتار درست است. تجویزکننده‌ای که به حافظه تکیه می‌کند همان مکانیسمی است که این مورد را می‌سازد."
+        },
+        {
+          "step_en": "Treat by removing the cause, then reassess the QT",
+          "step_fa": "با حذف علت درمان کنید و سپس QT را دوباره ارزیابی کنید",
+          "pitfall_en": "A QTc that normalises off the drugs confirms the mechanism. A QTc that stays long needs a different explanation and a genetics referral.",
+          "pitfall_fa": "QTc که با قطع داروها طبیعی می‌شود مکانیسم را تأیید می‌کند. QTc که طولانی می‌ماند توضیح دیگری و ارجاع ژنتیک می‌خواهد."
+        }
+      ],
+      "learning_points_en": [
+        "Syncope in the young with a structurally normal heart is an arrhythmia until proven otherwise",
+        "QT prolongation is frequently drug-induced and frequently two drugs",
+        "Check interactions with a tool rather than from memory"
+      ],
+      "learning_points_fa": [
+        "سنکوپ در جوان با قلب ساختاری طبیعی تا خلافش ثابت نشود آریتمی است",
+        "طولانی شدن QT اغلب دارویی است و اغلب دو دارو",
+        "تداخل‌ها را با ابزار بررسی کنید نه از حافظه"
+      ],
+      "disease_slugs": ["long-qt"],
+      "calculator_keys": [],
+      "graph_nodes": ["disease:long-qt", "comp:torsades", "dc:beta-blocker"],
+      "sources": ["esc-va-2022"]
+    }
+  ]
+}
