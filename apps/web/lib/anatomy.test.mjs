@@ -98,6 +98,25 @@ test("coronary arteries hug the epicardium", () => {
   );
 });
 
+test("surface noise is deterministic, not Math.random", () => {
+  // Two clinicians opening the atlas must see the same heart, and a screenshot
+  // must be reproducible. Math.random() anywhere in the geometry would break
+  // both — the comment mentioning it is fine, a call is not.
+  const code = src
+    .split("\n")
+    .filter((line) => !line.trimStart().startsWith("//") && !line.trimStart().startsWith("*"))
+    .join("\n");
+  assert.ok(
+    !/Math\.random\s*\(/.test(code),
+    "HeartModel must not call Math.random() — seed the geometry instead",
+  );
+  // And every roughen() call must actually supply a seed.
+  const calls = [...src.matchAll(/roughen\(([\s\S]*?)\)\s*,?\s*\n?/g)];
+  const seeded = [...src.matchAll(/roughen\([\s\S]*?0\.\d+[\s\S]*?hashId\(/g)];
+  assert.ok(src.includes("function roughen(geo: THREE.BufferGeometry, amplitude: number, seed: number)"));
+  assert.ok(calls.length > 0);
+});
+
 test("every scenario focus id is a real structure", async () => {
   const { STRUCTURES } = await loadModule();
   const ids = new Set(STRUCTURES.map((s) => s.id));

@@ -209,19 +209,25 @@ const hashId = (id: string) => {
 /**
  * Deterministic surface noise on a unit sphere. Valleys are carved deeper than
  * the bumps rise, so the muscle reads as muscle rather than as a balloon.
+ *
+ * The phase comes from `seed`, never from Math.random(): two people opening the
+ * atlas must see the same heart, and a screenshot must be reproducible.
  */
-function roughen(geo: THREE.BufferGeometry, amplitude: number) {
+function roughen(geo: THREE.BufferGeometry, amplitude: number, seed: number) {
   const position = geo.attributes.position as THREE.BufferAttribute;
   const n = position.count;
-  const seed = [Math.random() * 100, Math.random() * 100, Math.random() * 100];
+  const ph = [
+    ((seed * 0.1373) % 1) * Math.PI * 2,
+    ((seed * 0.2917) % 1) * Math.PI * 2,
+    ((seed * 0.5119) % 1) * Math.PI * 2,
+  ];
   for (let i = 0; i < n; i += 1) {
     const x = position.getX(i);
     const y = position.getY(i);
     const z = position.getZ(i);
     const r = Math.hypot(x, y, z);
     if (r < 1e-6) continue;
-    const nz =
-      Math.sin(x * 5.1 + seed[0]) * Math.sin(y * 4.3 + seed[1]) * Math.sin(z * 5.7 + seed[2]);
+    const nz = Math.sin(x * 5.1 + ph[0]) * Math.sin(y * 4.3 + ph[1]) * Math.sin(z * 5.7 + ph[2]);
     // Sharp folds (negative) vs gentle bulges (positive).
     const k = 1 + amplitude * (nz < 0 ? nz * 1.7 : nz * 0.55);
     position.setXYZ(i, x * k, y * k, z * k);
@@ -420,7 +426,7 @@ export function HeartModel({
         .reverse()
         .map((r) => new THREE.Vector2(Math.max(r.rx - wall, 0.004), r.y + wall * 0.35));
       const profile = [...outerPts, ...innerPts];
-      const geo = roughen(lathe(profile, 96), opts?.mass ?? 0.045);
+      const geo = roughen(lathe(profile, 96), opts?.mass ?? 0.045, hashId(id));
       // Squash front-to-back so the chambers are elliptical in cross-section,
       // the way a real ventricle is — deeper than it is wide.
       geo.scale(1, 1, 0.82);
@@ -479,6 +485,7 @@ export function HeartModel({
             80,
           ),
           0.05,
+          hashId("rv"),
         );
         geo.scale(1, 1, 0.7);
         return geo;
@@ -510,6 +517,7 @@ export function HeartModel({
           64,
         ),
         0.035,
+        hashId("la"),
       ),
       muscleMaterial("la", { roughness: 0.62 }),
     );
@@ -553,6 +561,7 @@ export function HeartModel({
           64,
         ),
         0.035,
+        hashId("ra"),
       ),
       muscleMaterial("ra", { roughness: 0.62 }),
     );
@@ -928,15 +937,16 @@ export function HeartModel({
     // model used a radius-1.92 sphere scaled to 4.5 units of height, which
     // swallowed the whole organ.
     const pericardium = new THREE.Group();
+    // A plain translucent membrane, not a transmissive one: `transmission`
+    // needs a render-target pass that renders black against the transparent
+    // canvas this viewport uses.
     const sacMat = new THREE.MeshPhysicalMaterial({
       color: COLORS.pericardium,
-      roughness: 0.62,
+      roughness: 0.7,
       metalness: 0,
-      transmission: 0.55,
-      thickness: 0.6,
-      ior: 1.28,
+      clearcoat: 0.3,
       transparent: true,
-      opacity: 0.11,
+      opacity: 0.12,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
@@ -945,7 +955,7 @@ export function HeartModel({
     // the arch is not. The previous sac hung 0.8 units below the apex and was
     // too deep front-to-back, so it read as a grey globe around the heart
     // rather than a membrane hugging it. lib/anatomy.test.mjs guards this.
-    const sac = new THREE.Mesh(roughen(new THREE.SphereGeometry(1.46, 64, 44), 0.012), sacMat);
+    const sac = new THREE.Mesh(roughen(new THREE.SphereGeometry(1.46, 64, 44), 0.012, hashId("pericardium")), sacMat);
     sac.scale.set(1.1, 1.51, 0.96);
     sac.position.set(0, 0.585, -0.08);
     pericardium.add(sac);
