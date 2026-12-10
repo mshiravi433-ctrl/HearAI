@@ -210,3 +210,17 @@ def test_every_procedure_has_persian_pearls(kb):
         for pearl in p["pearls"]:
             assert pearl.get("fa"), f"{p['slug']} missing Persian pearl"
             assert any("\u0600" <= ch <= "\u06ff" for ch in pearl["fa"]), p["slug"]
+
+
+def test_monograph_bullets_localised(client):
+    fa = client.get("/api/v1/monographs/ecg-stepwise?lang=fa").json()
+    first = fa["sections"][0]["bullets"]
+    assert first
+    assert any("\u0600" <= ch <= "\u06ff" for ch in " ".join(first))
+
+
+def test_every_monograph_section_has_persian_bullets(kb):
+    for m in kb.monographs:
+        for i, s in enumerate(m["sections"]):
+            if s.get("bullets"):
+                assert s.get("bullets_fa"), f"{m['slug']} section {i} bullets are English-only"

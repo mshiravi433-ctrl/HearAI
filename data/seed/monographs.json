@@ -27,6 +27,10 @@
         "bullets": [
           "Rule of 300: 1 large square = 300, 2 = 150, 3 = 100, 4 = 75 bpm",
           "A paper speed of 50 mm/s doubles all measurements — check first"
+        ],
+        "bullets_fa": [
+          "قاعده ۳۰۰: مربع بزرگ ۱ = ۳۰۰، ۲ = ۱۵۰، ۳ = ۱۰۰، ۴ = ۷۵ ضربان",
+          "سرعت کاغذ ۵۰ میلی‌متر بر ثانیه همه اندازه‌ها را دو برابر می‌کند — اول بررسی کنید"
         ]
       },
       {
@@ -37,6 +41,10 @@
         "bullets": [
           "AF: no distinct P waves + irregularly irregular rhythm",
           "Flutter: sawtooth, atrial ~300 with 2:1 or 3:1 conduction"
+        ],
+        "bullets_fa": [
+          "AF: بدون P مشخص + ریتم نامنظم نامنظم",
+          "فلاتر: دندانه‌اره‌ای، دهلیزی ~۳۰۰ با هدایت ۲:۱ یا ۳:۱"
         ]
       },
       {
@@ -47,6 +55,10 @@
         "bullets": [
           "Left axis beyond −30° suggests left anterior fascicular block",
           "A new extreme axis with wide QRS is VT until proven otherwise"
+        ],
+        "bullets_fa": [
+          "محور چپ بیش از ۳۰- درجه، بلوک فاسیکولار قدامی چپ را مطرح می‌کند",
+          "محور اکسترم جدید با QRS پهن، VT است تا خلافش ثابت شود"
         ]
       },
       {
@@ -57,6 +69,10 @@
         "bullets": [
           "QTc > 500 ms is a high-risk marker for torsades",
           "Dropped beats with progressive PR lengthening = Wenckebach (Mobitz I)"
+        ],
+        "bullets_fa": [
+          "QTc بالای ۵۰۰ میلی‌ثانیه نشانگر پرخطر تورساد است",
+          "ضربان افتاده با طولانی شدن تدریجی PR = ونکباخ (موبیتز I)"
         ]
       },
       {
@@ -67,6 +83,10 @@
         "bullets": [
           "LVH does not equal hypertrophy on echo — voltage criteria are sensitive, not specific",
           "A strain pattern (down-sloping ST) adds specificity"
+        ],
+        "bullets_fa": [
+          "LVH معادل هیپرتروفی در اکو نیست — معیار ولتاژ حساس است نه اختصاصی",
+          "الگوی استرین (ST نزولی) اختصاصی‌بودن را اضافه می‌کند"
         ]
       },
       {
@@ -77,6 +97,10 @@
         "bullets": [
           "ST elevation ≥ 1 mm in two contiguous limb leads or ≥ 2 mm in V2–V3 (men) is an emergency",
           "De Winter T waves and Wellens pattern herald a proximal LAD occlusion"
+        ],
+        "bullets_fa": [
+          "بالا رفتن ST ≥ ۱ میلی‌متر در دو لید اندامی مجاور یا ≥ ۲ میلی‌متر در V2–V3 (مرد) اورژانس است",
+          "امواج T دی‌وینتر و الگوی ولنس، انسداد پروگزیمال LAD را اعلام می‌کنند"
         ]
       },
       {
@@ -87,6 +111,10 @@
         "bullets": [
           "A normal ECG does not exclude ACS — repeat in 15–30 min if symptoms persist",
           "Document your interpretation in the same order every time"
+        ],
+        "bullets_fa": [
+          "نوار طبیعی ACS را رد نمی‌کند — در تداوم علائم ۱۵ تا ۳۰ دقیقه بعد تکرار کنید",
+          "تفسیر خود را هر بار با همان ترتیب مستند کنید"
         ]
       }
     ],
@@ -148,6 +176,11 @@
           "ARNI: no ACEi within 36 h",
           "MRA: check K+ and creatinine at 1–2 weeks",
           "SGLT2i: works regardless of diabetes"
+        ],
+        "bullets_fa": [
+          "ARNI: هیچ ACEi ظرف ۳۶ ساعت",
+          "MRA: پتاسیم و کراتینین در ۱ تا ۲ هفته",
+          "SGLT2i: مستقل از دیابت اثر می‌کند"
         ]
       },
       {
@@ -158,6 +191,10 @@
         "bullets": [
           "Target doses: bisoprolol 10 mg, carvedilol 25 mg BD, sacubitril/valsartan 97/103 mg BD",
           "Stop only for symptomatic hypotension, K+ > 5.5 or eGFR < 20"
+        ],
+        "bullets_fa": [
+          "دوز هدف: بیزوپرولول ۱۰، کارودیلول ۲۵ دو بار در روز، ساکوبیتریل/والسارتان ۹۷/۱۰۳ دو بار در روز",
+          "فقط برای افت فشار علامت‌دار، K+ بالای ۵٫۵ یا eGFR کمتر از ۲۰ قطع کنید"
         ]
       },
       {
@@ -168,6 +205,10 @@
         "bullets": [
           "A weight gain of 2 kg in 3 days is significant",
           "Diuretic resistance: double the dose, add metolazone, or use hypertonic saline protocols"
+        ],
+        "bullets_fa": [
+          "افزایش ۲ کیلوگرم در ۳ روز معنا دارد",
+          "مقاومت دیورتیک: دو برابر کردن دوز، افزودن مترولازون یا پروتکل سالین هیپرتونیک"
         ]
       },
       {
@@ -178,6 +219,10 @@
         "bullets": [
           "Reassess LVEF at least 3 months after optimal therapy",
           "Up to 30% of patients improve EF and no longer need an ICD"
+        ],
+        "bullets_fa": [
+          "LVEF را حداقل ۳ ماه پس از درمان بهینه دوباره بسنجید",
+          "تا ۳۰٪ بیماران EF بهتر می‌شوند و دیگر به ICD نیاز ندارند"
         ]
       }
     ],
@@ -238,6 +283,10 @@
         "bullets": [
           "Aspirin is the single intervention that most improves survival",
           "Avoid NSAIDs — they increase cardiovascular events"
+        ],
+        "bullets_fa": [
+          "آسپرین تنها مداخله‌ای است که بقا را بیشتر بهبود می‌دهد",
+          "NSAID را اجتناب کنید — رخداد قلبی‌عروقی را زیاد می‌کنند"
         ]
       },
       {
@@ -248,6 +297,10 @@
         "bullets": [
           "Door-to-balloon < 90 min, or < 120 min from first medical contact",
           "Fibrinolysis: alteplase/tenecteplase within 12 h of symptom onset"
+        ],
+        "bullets_fa": [
+          "در تا بالون کمتر از ۹۰ دقیقه، یا کمتر از ۱۲۰ دقیقه از اولین تماس پزشکی",
+          "فیبرینولیز: آلتپلاز/تنکتپلاز ظرف ۱۲ ساعت از شروع علائم"
         ]
       },
       {
@@ -258,6 +311,10 @@
         "bullets": [
           "A single normal troponin does not exclude MI — use serial hs-cTn",
           "TIMI 0–1 with negative troponins may be discharged with follow-up"
+        ],
+        "bullets_fa": [
+          "تروپونین طبیعی منفرد MI را رد نمی‌کند — hs-cTn سریال",
+          "TIMI ۰ تا ۱ با تروپونین منفی ممکن است با پیگیری ترخیص شود"
         ]
       },
       {
@@ -268,6 +325,10 @@
         "bullets": [
           "Never stop DAPT early without cardiology review — stent thrombosis is catastrophic",
           "Consider colchicine 0.5 mg for residual inflammatory risk"
+        ],
+        "bullets_fa": [
+          "هرگز DAPT را زود قطع نکنید بدون بازبینی قلب — ترومبوز استنت فاجعه‌بار است",
+          "کولشیسین ۰٫۵ میلی‌گرم برای خطر التهابی باقیمانده را در نظر بگیرید"
         ]
       }
     ],
@@ -328,6 +389,10 @@
         "bullets": [
           "AF is a diagnosis of exclusion for secondary causes",
           "Up to 30% of new AF has a reversible precipitant"
+        ],
+        "bullets_fa": [
+          "AF تشخیصی از طریق رد علل ثانویه است",
+          "تا ۳۰٪ AF جدید محرک برگشت‌پذیر دارد"
         ]
       },
       {
@@ -338,6 +403,10 @@
         "bullets": [
           "Never withhold OAC because of HAS-BLED ≥ 3 — modify modifiable risks",
           "Mechanical valve and severe MS = warfarin only"
+        ],
+        "bullets_fa": [
+          "هرگز OAC را به‌خاطر HAS-BLED ≥ ۳ قطع نکنید — عوامل خطر قابل اصلاح را اصلاح کنید",
+          "دریچه مکانیکی و MS شدید = فقط وارفارین"
         ]
       },
       {
@@ -348,6 +417,10 @@
         "bullets": [
           "EF < 40%: avoid diltiazem/verapamil — use beta-blocker or digoxin",
           "EAST-AFNET 4: early rhythm control reduces cardiovascular events"
+        ],
+        "bullets_fa": [
+          "EF کمتر از ۴۰٪: از دیلتیازم/وراپامیل پرهیز کنید — بتا-بلوکر یا دیگوکسین",
+          "EAST-AFNET 4: کنترل ریتم زودهنگام رخدادهای قلبی‌عروقی را کم می‌کند"
         ]
       },
       {
@@ -358,6 +431,10 @@
         "bullets": [
           "Anticoagulation is decided by stroke risk, not rhythm status",
           "Screening with wearables should be confirmed with ECG before treating"
+        ],
+        "bullets_fa": [
+          "ضدانعقاد بر اساس خطر سکته است نه وضعیت ریتم",
+          "پایش با پوشیدنی باید قبل از درمان با ECG تأیید شود"
         ]
       }
     ],
@@ -414,6 +491,10 @@
         "bullets": [
           "Ticagrelor is more potent but causes more dyspnoea and bleeding",
           "Never combine two P2Y12 inhibitors"
+        ],
+        "bullets_fa": [
+          "تیکاگرلور قوی‌تر است اما تنگی نفس و خونریزی بیشتری می‌دهد",
+          "هرگز دو مهارکننده P2Y12 را ترکیب نکنید"
         ]
       },
       {
@@ -424,6 +505,10 @@
         "bullets": [
           "Warfarin: INR 2.0–3.0 (2.5–3.5 for mechanical valves)",
           "Apixaban has the lowest GI bleeding risk among DOACs"
+        ],
+        "bullets_fa": [
+          "وارفارین: INR ۲٫۰ تا ۳٫۰ (۲٫۵ تا ۳٫۵ برای دریچه مکانیکی)",
+          "آپیکسابان کمترین خطر خونریزی گوارشی را در بین DOACها دارد"
         ]
       },
       {
@@ -434,6 +519,10 @@
         "bullets": [
           "Warfarin + ibuprofen = bleeding contraindication",
           "Herbal products (ginkgo, garlic, ginseng) are frequent hidden interactors"
+        ],
+        "bullets_fa": [
+          "وارفارین + ایبوپروفن = منع مصرف خونریزی",
+          "فرآورده‌های گیاهی (ژینکو، سیر، جینسینگ) متداخل‌کننده‌های پنهان شایع‌اند"
         ]
       },
       {
@@ -444,6 +533,10 @@
         "bullets": [
           "Do not give vitamin K alone for life-threatening bleeding — add PCC",
           "Dialysis removes dabigatran but not apixaban"
+        ],
+        "bullets_fa": [
+          "برای خونریزی تهدیدکننده حیات ویتامین K تنها کافی نیست — PCC اضافه کنید",
+          "دیالیز دابیگاتران را حذف می‌کند اما آپیکسابان را نه"
         ]
       }
     ],
@@ -504,6 +597,10 @@
         "bullets": [
           "Asymptomatic severe AS with LVEF < 55% is an indication to operate",
           "Do not delay for a 'watch and wait' once symptoms appear — mortality rises steeply"
+        ],
+        "bullets_fa": [
+          "AS شدید بدون علامت با LVEF کمتر از ۵۵٪ اندیکاسیون عمل است",
+          "پس از ظهور علائم «تماشا و صبر» را به تأخیر نیندازید — مرگ‌ومیر به‌سرعت بالا می‌رود"
         ]
       },
       {
@@ -514,6 +611,10 @@
         "bullets": [
           "Repair outperforms replacement for primary MR",
           "TEER (MitraClip) for high surgical risk"
+        ],
+        "bullets_fa": [
+          "ترمیم بر تعویض در MR اولیه برتری دارد",
+          "TEER (MitraClip) برای ریسک جراحی بالا"
         ]
       },
       {
@@ -524,6 +625,10 @@
         "bullets": [
           "Never use a DOAC with a mechanical valve",
           "Endocarditis prophylaxis after any prosthetic valve"
+        ],
+        "bullets_fa": [
+          "هرگز با دریچه مکانیکی DOAC استفاده نکنید",
+          "پروفیلاکسی اندوکاردیت پس از هر دریچه مصنوعی"
         ]
       },
       {
@@ -535,6 +640,11 @@
           "Mitral mechanical valves need a higher INR target than aortic ones",
           "Fever + prosthetic valve = blood cultures before antibiotics",
           "Bioprosthetic degeneration accelerates in CKD and in younger patients"
+        ],
+        "bullets_fa": [
+          "دریچه مکانیکی میترال هدف INR بالاتری از آئورت نیاز دارد",
+          "تب + دریچه مصنوعی = کشت خون قبل از آنتی‌بیوتیک",
+          "دژنراسیون بیولوژیک در CKD و بیماران جوان‌تر تسریع می‌شود"
         ]
       }
     ],
@@ -595,6 +705,10 @@
         "bullets": [
           "Avoid leaning on the chest — allow full recoil",
           "Do not delay compressions for intubation"
+        ],
+        "bullets_fa": [
+          "از تکیه دادن به قفسه سینه بپرهیزید — بازگشت کامل را ممکن کنید",
+          "برای لوله‌گذاری فشردن را به تأخیر نیندازید"
         ]
       },
       {
@@ -605,6 +719,10 @@
         "bullets": [
           "Defibrillation within 3–5 min of collapse improves survival dramatically",
           "Refractory VF: consider esmolol or dual sequential defibrillation"
+        ],
+        "bullets_fa": [
+          "دفیبریلاسیون ظرف ۳ تا ۵ دقیقه از فروپاشی بقا را چشمگیر بهتر می‌کند",
+          "VF مقاوم: اسموولول یا دفیبریلاسیون دوگانه متوالی را در نظر بگیرید"
         ]
       },
       {
@@ -615,6 +733,10 @@
         "bullets": [
           "PEA with distended neck veins: think tamponade or PE",
           "Do not stop CPR for ultrasound — use pulse checks"
+        ],
+        "bullets_fa": [
+          "PEA با ورید ژوگولار متسع: به تامپوناد یا PE فکر کنید",
+          "برای سونوگرافی CPR را متوقف نکنید — از چک نبض استفاده کنید"
         ]
       },
       {
@@ -625,6 +747,10 @@
         "bullets": [
           "Avoid hyperoxia — it increases reperfusion injury",
           "Prognostication no earlier than 72 h after ROSC"
+        ],
+        "bullets_fa": [
+          "از هیپراکسی پرهیز کنید — آسیب بازخون‌رسانی را زیاد می‌کند",
+          "پیش‌آگهی نه زودتر از ۷۲ ساعت پس از ROSC"
         ]
       },
       {
@@ -635,6 +761,10 @@
         "bullets": [
           "Closed-loop communication: name, order, confirm",
           "A debrief is part of the intervention, not an optional extra"
+        ],
+        "bullets_fa": [
+          "ارتباط حلقه‌بسته: نام ببر، دستور بده، تأیید بگیر",
+          "دی‌بریف بخشی از مداخله است، نه یک افزوده اختیاری"
         ]
       }
     ],
@@ -695,6 +825,10 @@
         "bullets": [
           "Every 1 mmol/L (39 mg/dL) LDL reduction cuts major vascular events ~22%",
           "Diabetes alone is a risk enhancer, not an automatic high-risk label"
+        ],
+        "bullets_fa": [
+          "هر ۱ میلی‌مول بر لیتر (۳۹ میلی‌گرم) کاهش LDL رخدادهای عروقی عمده را ~۲۲٪ کم می‌کند",
+          "دیابت به‌تنهایی یک تشدیدکننده خطر است، نه برچسب خودکار پرخطر"
         ]
       },
       {
@@ -705,6 +839,10 @@
         "bullets": [
           "Atorvastatin 80 mg is the evidence-based dose after ACS",
           "Statin-associated muscle symptoms: rechallenge at low dose or alternate day"
+        ],
+        "bullets_fa": [
+          "آتورواستاتین ۸۰ میلی‌گرم دوز مبتنی بر شواهد پس از ACS است",
+          "علائم عضلانی استاتین: دوز پایین یا یک‌روز‌درمیان را دوباره امتحان کنید"
         ]
       },
       {
@@ -715,6 +853,10 @@
         "bullets": [
           "Inclisiran is given twice yearly after loading — good for adherence",
           "Bempedoic acid raises uric acid — watch for gout"
+        ],
+        "bullets_fa": [
+          "اینکلیسیران پس از بارگذاری سالی دو بار داده می‌شود — خوب برای پایبندی",
+          "بومپدوئیک اسید اسید اوریک را بالا می‌برد — مراقب نقرس باشید"
         ]
       },
       {
@@ -725,6 +867,10 @@
         "bullets": [
           "Fenofibrate + statin is safer than gemfibrozil + statin",
           "Check TSH before blaming statins for muscle pain"
+        ],
+        "bullets_fa": [
+          "فنوفیبرات + استاتین از جمفیبروزیل + استاتین ایمن‌تر است",
+          "قبل از سرزنش استاتین برای درد عضلانی، TSH را بررسی کنید"
         ]
       }
     ],
@@ -785,6 +931,10 @@
         "bullets": [
           "Inferior STEMI + hypotension: think RV infarction — give fluids, avoid nitrates",
           "Right-sided leads confirm RV involvement"
+        ],
+        "bullets_fa": [
+          "STEMI تحتانی + افت فشار: به انفارکتوس RV فکر کنید — مایع بدهید، نیترات را اجتناب کنید",
+          "لیدهای راست درگیری RV را تأیید می‌کنند"
         ]
       },
       {
@@ -795,6 +945,10 @@
         "bullets": [
           "Do not give diuretics — they worsen preload and can kill",
           "In aortic dissection with effusion, call surgery, do not drain"
+        ],
+        "bullets_fa": [
+          "دیورتیک ندهید — پیش‌بار را بدتر و می‌تواند بکشد",
+          "در دایسکشن آئورت با افیوژن، جراح را خبر کنید، درناژ نکنید"
         ]
       },
       {
@@ -805,6 +959,10 @@
         "bullets": [
           "Target HR < 60 and SBP 100–120 before imaging if stable",
           "Never give a vasodilator before a beta-blocker — reflex tachycardia worsens shear"
+        ],
+        "bullets_fa": [
+          "هدف HR کمتر از ۶۰ و SBP ۱۰۰ تا ۱۲۰ قبل از تصویربرداری در بیمار پایدار",
+          "هرگز قبل از بتا-بلوکر گشادکننده عروق ندهید — تاکی‌کاردی رفلکسی برش را بدتر می‌کند"
         ]
       },
       {
@@ -815,6 +973,10 @@
         "bullets": [
           "SBP < 90 + RV strain = high-risk PE — thrombolyse",
           "Submassive PE: monitor for deterioration, consider catheter-directed therapy"
+        ],
+        "bullets_fa": [
+          "SBP کمتر از ۹۰ + کشش RV = PE پرخطر — ترومبولیز",
+          "PE ساب‌مسیو: پایش برای بدتر شدن، درمان کاتتر-محور را در نظر بگیرید"
         ]
       },
       {
@@ -825,6 +987,10 @@
         "bullets": [
           "Do tasks in parallel, never in series",
           "One decisive finding tells you which emergency you are in"
+        ],
+        "bullets_fa": [
+          "کارهای موازی انجام دهید، هرگز سریال",
+          "یک یافته قاطع می‌گوید در کدام اورژانس هستید"
         ]
       }
     ],
@@ -889,6 +1055,10 @@
         "bullets": [
           "A 1 kg weight change can be a litre of fluid",
           "Keep a symptom diary for the next clinic visit"
+        ],
+        "bullets_fa": [
+          "تغییر وزن ۱ کیلوگرم می‌تواند یک لیتر مایع باشد",
+          "دفتر علائم برای ویزیت بعدی نگه دارید"
         ]
       },
       {
@@ -899,6 +1069,10 @@
         "bullets": [
           "Never stop a beta-blocker abruptly",
           "Diuretics are for congestion, not for survival"
+        ],
+        "bullets_fa": [
+          "هرگز بتا-بلوکر را ناگهانی قطع نکنید",
+          "دیورتیک برای احتقان است، نه برای بقا"
         ]
       },
       {
@@ -909,6 +1083,10 @@
         "bullets": [
           "Weigh the same way every day",
           "Report syncope or a heart rate below 50 immediately"
+        ],
+        "bullets_fa": [
+          "هر روز به یک روش وزن کنید",
+          "سنکوپ یا ضربان کمتر از ۵۰ را فوراً گزارش دهید"
         ]
       },
       {
@@ -919,6 +1097,10 @@
         "bullets": [
           "Fainting on GDMT means the dose is too high or the rhythm is wrong — review",
           "Do not self-adjust diuretics without advice"
+        ],
+        "bullets_fa": [
+          "سنکوپ در GDMT یعنی دوز زیاد است یا ریتم اشتباه — بازبینی",
+          "بدون مشورت دیورتیک را خودسرانه تنظیم نکنید"
         ]
       },
       {
@@ -929,6 +1111,10 @@
         "bullets": [
           "Structured handover at every transition",
           "Ask: what did you buy at the pharmacy without a prescription?"
+        ],
+        "bullets_fa": [
+          "تحویل ساختاریافته در هر انتقال",
+          "بپرسید: بدون نسخه چه چیزی از داروخانه خریدید؟"
         ]
       }
     ],
@@ -985,6 +1171,10 @@
         "bullets": [
           "Dyspnoea at rest is not normal — investigate",
           "Risk is highest in the third trimester and postpartum"
+        ],
+        "bullets_fa": [
+          "تنگی نفس در استراحت طبیعی نیست — بررسی کنید",
+          "خطر در سه‌ماهه سوم و پس از زایمان بیشترین است"
         ]
       },
       {
@@ -995,6 +1185,10 @@
         "bullets": [
           "Mechanical valve + pregnancy = high risk of thrombosis and bleeding",
           "Contraception counselling is part of cardiac care"
+        ],
+        "bullets_fa": [
+          "دریچه مکانیکی + بارداری = خطر بالای ترومبوز و خونریزی",
+          "مشاوره پیشگیری از بارداری بخشی از مراقبت قلبی است"
         ]
       },
       {
@@ -1005,6 +1199,10 @@
         "bullets": [
           "LMWH does not cross the placenta — preferred anticoagulant",
           "Warfarin embryopathy occurs in weeks 6–12"
+        ],
+        "bullets_fa": [
+          "LMWH جفت را عبور نمی‌کند — ضدانعقاد ترجیحی",
+          "جنین‌آسیب‌زایی وارفارین در هفته‌های ۶ تا ۱۲ رخ می‌دهد"
         ]
       },
       {
@@ -1015,6 +1213,10 @@
         "bullets": [
           "Do not give ACEi during pregnancy — switch after delivery",
           "Subsequent pregnancy carries recurrence risk"
+        ],
+        "bullets_fa": [
+          "در بارداری ACEi ندهید — پس از زایمان تغییر دهید",
+          "بارداری بعدی خطر عود دارد"
         ]
       },
       {
@@ -1025,6 +1227,10 @@
         "bullets": [
           "Most cardiac deaths occur in the first 48 hours postpartum",
           "Stop LMWH 12–24 h before neuraxial anaesthesia"
+        ],
+        "bullets_fa": [
+          "بیشتر مرگ‌های قلبی در ۴۸ ساعت اول پس از زایمان رخ می‌دهند",
+          "LMWH را ۱۲ تا ۲۴ ساعت قبل از بیهوشی نئوراکسیال قطع کنید"
         ]
       }
     ],

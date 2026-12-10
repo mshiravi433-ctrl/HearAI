@@ -321,7 +321,11 @@ def get_monograph(
             {
                 "heading": pick(s, "heading", lang),
                 "body": pick(s, "body", lang),
-                "bullets": s.get("bullets", []),
+                "bullets": (
+                    s.get("bullets_fa", [])
+                    if lang == "fa" and s.get("bullets_fa")
+                    else s.get("bullets", [])
+                ),
             }
             for s in m.get("sections", [])
         ],
