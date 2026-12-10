@@ -27,6 +27,7 @@ from app.routers import (
     reasoning,
     reports,
     search,
+    simulation,
     validation,
 )
 
@@ -81,6 +82,7 @@ app.include_router(graph.router, prefix=settings.api_prefix)
 app.include_router(interop.router, prefix=settings.api_prefix)
 app.include_router(reasoning.router, prefix=settings.api_prefix)
 app.include_router(search.router, prefix=settings.api_prefix)
+app.include_router(simulation.router, prefix=settings.api_prefix)
 app.include_router(validation.router, prefix=settings.api_prefix)
 
 

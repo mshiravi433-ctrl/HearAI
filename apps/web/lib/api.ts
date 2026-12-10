@@ -357,6 +357,18 @@ export const api = {
 
   reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
 
+  simulationScenarios: () => request<Record<string, unknown>>("/simulation/scenarios"),
+
+  simulationScenario: (slug: string) =>
+    request<Record<string, unknown>>(`/simulation/scenarios/${slug}`),
+
+  simulationExplore: (slug: string, withhold: string[]) =>
+    request<Record<string, unknown>>(
+      `/simulation/scenarios/${slug}/explore?${withhold
+        .map((id) => `withhold=${encodeURIComponent(id)}`)
+        .join("&")}`,
+    ),
+
   compareDrugs: (a: string, b: string) =>
     request<Record<string, unknown>>(
       `/pharmacology/compare?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`,
