@@ -1,0 +1,5164 @@
+{
+  "$comment": [
+    "CARDIOAI KNOWLEDGE GRAPH — node and edge seed.",
+    "",
+    "HONESTY CONTRACT (enforced by lib/evidence_audit + tests):",
+    "  * Every edge must cite at least one source id that exists in evidence.json.",
+    "  * Every source must carry a real DOI or PMID that was verified against the",
+    "    publisher, PubMed or Crossref before being added here.",
+    "  * `evidence_tier` is a claim about how well supported the *relationship* is,",
+    "    not about how important it is. When the literature is thin the tier must",
+    "    say so — 'emerging' and 'hypothesis' exist precisely so that they get used.",
+    "  * `certainty` distinguishes an established mechanism (we know how) from an",
+    "    association (they co-occur). Conflating the two is how medical software",
+    "    becomes dangerous.",
+    "",
+    "Nothing in this file is generated text about a specific patient. It is a map",
+    "of published cardiovascular pathophysiology."
+  ],
+  "version": "1.0.0",
+  "review_status": "seeded — awaiting clinical sign-off",
+  "last_reviewed": null,
+  "node_kinds": {
+    "disease": {
+      "en": "Disease",
+      "fa": "بیماری"
+    },
+    "symptom": {
+      "en": "Symptom",
+      "fa": "علامت"
+    },
+    "sign": {
+      "en": "Clinical sign",
+      "fa": "نشانه بالینی"
+    },
+    "risk_factor": {
+      "en": "Risk factor",
+      "fa": "عامل خطر"
+    },
+    "mechanism": {
+      "en": "Pathophysiological mechanism",
+      "fa": "مکانیسم پاتوفیزیولوژیک"
+    },
+    "pathway": {
+      "en": "Molecular pathway",
+      "fa": "مسیر مولکولی"
+    },
+    "gene": {
+      "en": "Gene",
+      "fa": "ژن"
+    },
+    "biomarker": {
+      "en": "Biomarker",
+      "fa": "بیومارکر"
+    },
+    "ecg_finding": {
+      "en": "ECG finding",
+      "fa": "یافته نوار قلب"
+    },
+    "echo_finding": {
+      "en": "Echocardiographic finding",
+      "fa": "یافته اکوکاردیوگرافی"
+    },
+    "imaging_finding": {
+      "en": "Imaging finding",
+      "fa": "یافته تصویربرداری"
+    },
+    "anatomy": {
+      "en": "Anatomical structure",
+      "fa": "ساختار آناتومیک"
+    },
+    "drug_class": {
+      "en": "Drug class",
+      "fa": "گروه دارویی"
+    },
+    "procedure": {
+      "en": "Procedure",
+      "fa": "اقدام درمانی"
+    },
+    "complication": {
+      "en": "Complication",
+      "fa": "عوارض"
+    },
+    "prognostic_factor": {
+      "en": "Prognostic factor",
+      "fa": "عامل پیش‌آگهی"
+    }
+  },
+  "edge_kinds": {
+    "causes": {
+      "en": "causes",
+      "fa": "ایجاد می‌کند",
+      "inverse": "caused_by"
+    },
+    "caused_by": {
+      "en": "caused by",
+      "fa": "ناشی از",
+      "inverse": "causes"
+    },
+    "leads_to": {
+      "en": "leads to",
+      "fa": "منجر می‌شود به",
+      "inverse": "results_from"
+    },
+    "results_from": {
+      "en": "results from",
+      "fa": "ناشی می‌شود از",
+      "inverse": "leads_to"
+    },
+    "risk_factor_for": {
+      "en": "is a risk factor for",
+      "fa": "عامل خطر برای",
+      "inverse": "has_risk_factor"
+    },
+    "has_risk_factor": {
+      "en": "has risk factor",
+      "fa": "دارای عامل خطر",
+      "inverse": "risk_factor_for"
+    },
+    "presents_with": {
+      "en": "presents with",
+      "fa": "با این علائم تظاهر می‌کند",
+      "inverse": "symptom_of"
+    },
+    "symptom_of": {
+      "en": "is a symptom of",
+      "fa": "علامتِ",
+      "inverse": "presents_with"
+    },
+    "detected_by": {
+      "en": "is detected by",
+      "fa": "با این روش تشخیص داده می‌شود",
+      "inverse": "detects"
+    },
+    "detects": {
+      "en": "detects",
+      "fa": "تشخیص می‌دهد",
+      "inverse": "detected_by"
+    },
+    "treated_by": {
+      "en": "is treated by",
+      "fa": "با این درمان می‌شود",
+      "inverse": "treats"
+    },
+    "treats": {
+      "en": "treats",
+      "fa": "درمان می‌کند",
+      "inverse": "treated_by"
+    },
+    "acts_on": {
+      "en": "acts on",
+      "fa": "اثر می‌کند بر",
+      "inverse": "acted_on_by"
+    },
+    "acted_on_by": {
+      "en": "is acted on by",
+      "fa": "تحت تأثیر",
+      "inverse": "acts_on"
+    },
+    "complicates": {
+      "en": "can complicate",
+      "fa": "می‌تواند عارضه دهد",
+      "inverse": "complicated_by"
+    },
+    "complicated_by": {
+      "en": "can be complicated by",
+      "fa": "می‌تواند عارضه دار شود با",
+      "inverse": "complicates"
+    },
+    "involves": {
+      "en": "involves",
+      "fa": "درگیر می‌کند",
+      "inverse": "involved_in"
+    },
+    "involved_in": {
+      "en": "is involved in",
+      "fa": "درگیر در",
+      "inverse": "involves"
+    },
+    "associated_with": {
+      "en": "is associated with",
+      "fa": "مرتبط است با",
+      "inverse": "associated_with"
+    },
+    "predicted_by": {
+      "en": "outcome is predicted by",
+      "fa": "پیش‌آگهی با",
+      "inverse": "predicts"
+    },
+    "predicts": {
+      "en": "predicts",
+      "fa": "پیش‌بینی می‌کند",
+      "inverse": "predicted_by"
+    },
+    "located_in": {
+      "en": "is located in",
+      "fa": "واقع در",
+      "inverse": "contains"
+    },
+    "contains": {
+      "en": "contains",
+      "fa": "شامل",
+      "inverse": "located_in"
+    }
+  },
+  "evidence_tiers": {
+    "established": {
+      "en": "Established",
+      "fa": "مستند",
+      "definition": "Replicated across independent studies, or stated as a Class I / strong recommendation in a major guideline.",
+      "definition_fa": "در مطالعات مستقل تکرار شده، یا به‌عنوان توصیه کلاس I در یک گایدلاین معتبر ذکر شده است."
+    },
+    "supported": {
+      "en": "Supported",
+      "fa": "پشتیبانی‌شده",
+      "definition": "Consistent evidence from observational or single randomised studies; Class II recommendation, or an accepted mechanism with indirect evidence.",
+      "definition_fa": "شواهد سازگار از مطالعات مشاهده‌ای یا یک کارآزمایی تصادفی؛ توصیه کلاس II."
+    },
+    "emerging": {
+      "en": "Emerging",
+      "fa": "در حال شکل‌گیری",
+      "definition": "Early but reproducible signal — small trials, mechanistic studies, or recent subgroup analyses. Not yet a treatment standard.",
+      "definition_fa": "سیگنال اولیه اما قابل تکرار — کارآزمایی‌های کوچک یا مطالعات مکانیستی. هنوز استاندارد درمان نیست."
+    },
+    "hypothesis": {
+      "en": "Hypothesis",
+      "fa": "فرضیه",
+      "definition": "Plausible and under active investigation but not established. Must never be shown to a clinician as guidance.",
+      "definition_fa": "محتمل و در حال بررسی، اما اثبات‌نشده. هرگز نباید به‌عنوان توصیه بالینی نمایش داده شود."
+    }
+  },
+  "certainty_levels": {
+    "mechanistic": {
+      "en": "Mechanistic",
+      "fa": "مکانیستی",
+      "definition": "A causal pathway is understood at the level of physiology or molecular biology.",
+      "definition_fa": "مسیر علّی در سطح فیزیولوژی یا زیست‌شناسی مولکولی شناخته شده است."
+    },
+    "causal": {
+      "en": "Causal",
+      "fa": "علّی",
+      "definition": "Intervention studies show that modifying the source changes the outcome.",
+      "definition_fa": "مطالعات مداخله‌ای نشان می‌دهند تغییر منبع، پیامد را تغییر می‌دهد."
+    },
+    "associational": {
+      "en": "Associational",
+      "fa": "همبستگی",
+      "definition": "The entities co-occur more than expected, but causation is not established.",
+      "definition_fa": "این دو بیشتر از حد انتظار هم‌زمان دیده می‌شوند، اما علیت اثبات نشده است."
+    }
+  },
+  "nodes": [
+    {
+      "id": "disease:hfref",
+      "kind": "disease",
+      "slug": "hfref",
+      "en": "Heart failure with reduced ejection fraction",
+      "fa": "نارسایی قلبی با کسر جهشی کاهش‌یافته",
+      "seed_ref": "diseases:hfref"
+    },
+    {
+      "id": "disease:hfpef",
+      "kind": "disease",
+      "slug": "hfpef",
+      "en": "Heart failure with preserved ejection fraction",
+      "fa": "نارسایی قلبی با کسر جهشی حفظ‌شده",
+      "seed_ref": "diseases:hfpef"
+    },
+    {
+      "id": "disease:stemi",
+      "kind": "disease",
+      "slug": "stemi",
+      "en": "ST-elevation myocardial infarction",
+      "fa": "سکته قلبی با بالا رفتن قطعه ST",
+      "seed_ref": "diseases:stemi"
+    },
+    {
+      "id": "disease:nstemi",
+      "kind": "disease",
+      "slug": "nstemi",
+      "en": "Non-ST-elevation acute coronary syndrome",
+      "fa": "سندرم کرونری حاد بدون بالا رفتن ST",
+      "seed_ref": "diseases:nstemi"
+    },
+    {
+      "id": "disease:ccs",
+      "kind": "disease",
+      "slug": "ccs",
+      "en": "Chronic coronary syndrome",
+      "fa": "سندرم کرونری مزمن",
+      "seed_ref": "diseases:ccs"
+    },
+    {
+      "id": "disease:af",
+      "kind": "disease",
+      "slug": "af",
+      "en": "Atrial fibrillation",
+      "fa": "فیبریلاسیون دهلیزی",
+      "seed_ref": "diseases:af"
+    },
+    {
+      "id": "disease:vt",
+      "kind": "disease",
+      "slug": "vt",
+      "en": "Ventricular tachycardia",
+      "fa": "تاکی‌کاردی بطنی",
+      "seed_ref": "diseases:vt"
+    },
+    {
+      "id": "disease:complete-av-block",
+      "kind": "disease",
+      "slug": "complete-av-block",
+      "en": "Complete (third-degree) AV block",
+      "fa": "بلوک کامل دهلیزی-بطنی",
+      "seed_ref": "diseases:complete-av-block"
+    },
+    {
+      "id": "disease:hcm",
+      "kind": "disease",
+      "slug": "hcm",
+      "en": "Hypertrophic cardiomyopathy",
+      "fa": "کاردیومیوپاتی هیپرتروفیک",
+      "seed_ref": "diseases:hcm"
+    },
+    {
+      "id": "disease:severe-as",
+      "kind": "disease",
+      "slug": "severe-as",
+      "en": "Severe aortic stenosis",
+      "fa": "تنگی شدید دریچه آئورت",
+      "seed_ref": "diseases:severe-as"
+    },
+    {
+      "id": "disease:infective-endocarditis",
+      "kind": "disease",
+      "slug": "infective-endocarditis",
+      "en": "Infective endocarditis",
+      "fa": "اندوکاردیت عفونی",
+      "seed_ref": "diseases:infective-endocarditis"
+    },
+    {
+      "id": "disease:acute-pericarditis",
+      "kind": "disease",
+      "slug": "acute-pericarditis",
+      "en": "Acute pericarditis",
+      "fa": "پریکاردیت حاد",
+      "seed_ref": "diseases:acute-pericarditis"
+    },
+    {
+      "id": "disease:pulmonary-embolism",
+      "kind": "disease",
+      "slug": "pulmonary-embolism",
+      "en": "Pulmonary embolism",
+      "fa": "آمبولی ریه",
+      "seed_ref": "diseases:pulmonary-embolism"
+    },
+    {
+      "id": "disease:aortic-dissection",
+      "kind": "disease",
+      "slug": "aortic-dissection",
+      "en": "Aortic dissection",
+      "fa": "دایسکشن آئورت",
+      "seed_ref": "diseases:aortic-dissection"
+    },
+    {
+      "id": "disease:long-qt",
+      "kind": "disease",
+      "slug": "long-qt",
+      "en": "Long QT syndrome",
+      "fa": "سندرم QT طولانی",
+      "seed_ref": "diseases:long-qt"
+    },
+    {
+      "id": "disease:takotsubo",
+      "kind": "disease",
+      "slug": "takotsubo",
+      "en": "Takotsubo cardiomyopathy",
+      "fa": "کاردیومیوپاتی تاکوتسوبو",
+      "seed_ref": "diseases:takotsubo"
+    },
+    {
+      "id": "rf:hypertension",
+      "kind": "risk_factor",
+      "en": "Arterial hypertension",
+      "fa": "فشار خون شریانی بالا"
+    },
+    {
+      "id": "rf:diabetes",
+      "kind": "risk_factor",
+      "en": "Type 2 diabetes mellitus",
+      "fa": "دیابت شیرین نوع ۲"
+    },
+    {
+      "id": "rf:smoking",
+      "kind": "risk_factor",
+      "en": "Tobacco smoking",
+      "fa": "مصرف دخانیات"
+    },
+    {
+      "id": "rf:dyslipidaemia",
+      "kind": "risk_factor",
+      "en": "Dyslipidaemia",
+      "fa": "اختلال چربی خون"
+    },
+    {
+      "id": "rf:ckd",
+      "kind": "risk_factor",
+      "en": "Chronic kidney disease",
+      "fa": "بیماری مزمن کلیه"
+    },
+    {
+      "id": "rf:obesity",
+      "kind": "risk_factor",
+      "en": "Obesity",
+      "fa": "چاقی"
+    },
+    {
+      "id": "rf:age",
+      "kind": "risk_factor",
+      "en": "Advancing age",
+      "fa": "افزایش سن"
+    },
+    {
+      "id": "rf:family-history",
+      "kind": "risk_factor",
+      "en": "Family history of premature cardiovascular disease",
+      "fa": "سابقه خانوادگی بیماری قلبی زودرس"
+    },
+    {
+      "id": "rf:sedentary",
+      "kind": "risk_factor",
+      "en": "Physical inactivity",
+      "fa": "بی‌تحرکی"
+    },
+    {
+      "id": "rf:alcohol",
+      "kind": "risk_factor",
+      "en": "Excess alcohol intake",
+      "fa": "مصرف زیاد الکل"
+    },
+    {
+      "id": "mech:lv-hypertrophy",
+      "kind": "mechanism",
+      "en": "Left ventricular hypertrophy",
+      "fa": "هیپرتروفی بطن چپ"
+    },
+    {
+      "id": "mech:diastolic-dysfunction",
+      "kind": "mechanism",
+      "en": "Impaired ventricular relaxation and elevated filling pressures",
+      "fa": "اختلال شل شدن بطن و افزایش فشار پرشدگی"
+    },
+    {
+      "id": "mech:atherosclerosis",
+      "kind": "mechanism",
+      "en": "Coronary atherosclerosis",
+      "fa": "آترواسکلروز عروق کرونر"
+    },
+    {
+      "id": "mech:plaque-rupture",
+      "kind": "mechanism",
+      "en": "Atherosclerotic plaque rupture or erosion",
+      "fa": "پارگی یا فرسایش پلاک آترواسکلروتیک"
+    },
+    {
+      "id": "mech:coronary-thrombosis",
+      "kind": "mechanism",
+      "en": "Coronary arterial thrombosis",
+      "fa": "ترومبوز شریانی کرونر"
+    },
+    {
+      "id": "mech:myocardial-ischaemia",
+      "kind": "mechanism",
+      "en": "Myocardial ischaemia",
+      "fa": "ایسکمی میوکارد"
+    },
+    {
+      "id": "mech:myocyte-necrosis",
+      "kind": "mechanism",
+      "en": "Myocyte necrosis and scar formation",
+      "fa": "نکروز میوسیت و تشکیل اسکار"
+    },
+    {
+      "id": "mech:adverse-remodelling",
+      "kind": "mechanism",
+      "en": "Adverse left ventricular remodelling",
+      "fa": "بازآرایی نامطلوب بطن چپ"
+    },
+    {
+      "id": "mech:neurohormonal-activation",
+      "kind": "mechanism",
+      "en": "Neurohormonal activation (RAAS and sympathetic nervous system)",
+      "fa": "فعال‌شدن سیستم نوروهورمونال (RAAS و سمپاتیک)"
+    },
+    {
+      "id": "mech:raas-activation",
+      "kind": "mechanism",
+      "en": "Renin–angiotensin–aldosterone system activation",
+      "fa": "فعال‌شدن سیستم رنین-آنژیوتانسین-آلدوسترون"
+    },
+    {
+      "id": "mech:sympathetic-activation",
+      "kind": "mechanism",
+      "en": "Sympathetic nervous system activation",
+      "fa": "فعال‌شدن سیستم عصبی سمپاتیک"
+    },
+    {
+      "id": "mech:myocardial-fibrosis",
+      "kind": "mechanism",
+      "en": "Myocardial interstitial fibrosis",
+      "fa": "فیبروز بینابینی میوکارد"
+    },
+    {
+      "id": "mech:la-dilatation",
+      "kind": "mechanism",
+      "en": "Left atrial dilatation",
+      "fa": "گشادی دهلیز چپ"
+    },
+    {
+      "id": "mech:la-appendage-thrombus",
+      "kind": "mechanism",
+      "en": "Left atrial appendage thrombus",
+      "fa": "ترومبوز ضمیمه دهلیز چپ"
+    },
+    {
+      "id": "mech:cardioembolism",
+      "kind": "mechanism",
+      "en": "Cardioembolic stroke",
+      "fa": "سکته مغزی کاردیوامبولیک"
+    },
+    {
+      "id": "mech:lhbt-obstruction",
+      "kind": "mechanism",
+      "en": "Dynamic left ventricular outflow tract obstruction",
+      "fa": "انسداد دینامیک مسیر خروجی بطن چپ"
+    },
+    {
+      "id": "mech:myocardial-oxygen-demand",
+      "kind": "mechanism",
+      "en": "Increased myocardial oxygen demand",
+      "fa": "افزایش نیاز اکسیژن میوکارد"
+    },
+    {
+      "id": "mech:demand-ischaemia",
+      "kind": "mechanism",
+      "en": "Supply–demand ischaemia",
+      "fa": "ایسکمی به دلیل عدم تعادل عرضه و تقاضا"
+    },
+    {
+      "id": "mech:ventricular-arrhythmia",
+      "kind": "mechanism",
+      "en": "Ventricular arrhythmogenesis (re-entry and triggered activity)",
+      "fa": "آریتموژنز بطنی (ری‌انتری و فعالیت تریگرد)"
+    },
+    {
+      "id": "mech:av-conduction-failure",
+      "kind": "mechanism",
+      "en": "Failure of atrioventricular conduction",
+      "fa": "اختلال هدایت دهلیزی-بطنی"
+    },
+    {
+      "id": "mech:valve-calcification",
+      "kind": "mechanism",
+      "en": "Progressive aortic valve calcification and leaflet stiffening",
+      "fa": "کلسیفیکاسیون پیش‌رونده دریچه آئورت و سفتی لت‌ها"
+    },
+    {
+      "id": "mech:lv-pressure-overload",
+      "kind": "mechanism",
+      "en": "Left ventricular pressure overload",
+      "fa": "اضافه‌بار فشاری بطن چپ"
+    },
+    {
+      "id": "mech:rv-pressure-overload",
+      "kind": "mechanism",
+      "en": "Right ventricular pressure overload",
+      "fa": "اضافه‌بار فشاری بطن راست"
+    },
+    {
+      "id": "mech:pulmonary-vasoconstriction",
+      "kind": "mechanism",
+      "en": "Precapillary pulmonary vasoconstriction",
+      "fa": "وازوکانستریکشن پیش‌مویرگی ریوی"
+    },
+    {
+      "id": "mech:cardiac-output-fall",
+      "kind": "mechanism",
+      "en": "Reduced cardiac output and organ hypoperfusion",
+      "fa": "کاهش برون‌ده قلبی و کم‌خون‌رسانی ارگان‌ها"
+    },
+    {
+      "id": "mech:venous-congestion",
+      "kind": "mechanism",
+      "en": "Venous congestion and elevated filling pressures",
+      "fa": "احتقان وریدی و افزایش فشار پرشدگی"
+    },
+    {
+      "id": "mech:myocardial-oedema",
+      "kind": "mechanism",
+      "en": "Pericardial and epicardial inflammation with myocardial oedema",
+      "fa": "التهاب پریکارد و اپی‌کارد با ادم میوکارد"
+    },
+    {
+      "id": "mech:catecholamine-surge",
+      "kind": "mechanism",
+      "en": "Sympathetic catecholamine surge with microvascular dysfunction",
+      "fa": "طغیان کاتکولامین سمپاتیک با اختلال عملکرد میکروواسکولار"
+    },
+    {
+      "id": "mech:aortic-wall-degradation",
+      "kind": "mechanism",
+      "en": "Medial degeneration of the aortic wall",
+      "fa": "دژنراسیون لایه میانی دیواره آئورت"
+    },
+    {
+      "id": "mech:vegetation-formation",
+      "kind": "mechanism",
+      "en": "Infective vegetation on endocardial surfaces",
+      "fa": "تشکیل وژتاسیون عفونی روی سطوح اندوکارد"
+    },
+    {
+      "id": "mech:embolic-vegetation",
+      "kind": "mechanism",
+      "en": "Embolisation of vegetation fragments",
+      "fa": "آمبولی شدن قطعات وژتاسیون"
+    },
+    {
+      "id": "mech:repolarisation-prolongation",
+      "kind": "mechanism",
+      "en": "Prolonged ventricular repolarisation",
+      "fa": "طولانی شدن ریپلاریزاسیون بطنی"
+    },
+    {
+      "id": "mech:early-afterdepolarisation",
+      "kind": "mechanism",
+      "en": "Early afterdepolarisation and torsades de pointes",
+      "fa": "دپلاریزاسیون زودرس و تورساد دو پوینت"
+    },
+    {
+      "id": "mech:stunned-myocardium",
+      "kind": "mechanism",
+      "en": "Transient apical myocardial stunning",
+      "fa": "استانینگ گذرای میوکارد ناحیه آپکس"
+    },
+    {
+      "id": "mech:vasovagal",
+      "kind": "mechanism",
+      "en": "Reflex vasodepressor and cardioinhibitory response",
+      "fa": "پاسخ رفلکسی وازودپرسور و کاردیواینهیبیتوری"
+    },
+    {
+      "id": "pw:raas",
+      "kind": "pathway",
+      "en": "Renin–angiotensin–aldosterone cascade",
+      "fa": "آبشار رنین-آنژیوتانسین-آلدوسترون"
+    },
+    {
+      "id": "pw:natriuretic-peptide",
+      "kind": "pathway",
+      "en": "Natriuretic peptide signalling (BNP / NT-proBNP)",
+      "fa": "سیگنالینگ پپتید ناتریورتیک"
+    },
+    {
+      "id": "pw:no-cgmp",
+      "kind": "pathway",
+      "en": "Nitric oxide–soluble guanylate cyclase–cGMP pathway",
+      "fa": "مسیر نیتریک اکسید – گوانیلات سیکلاز محلول – cGMP"
+    },
+    {
+      "id": "pw:tgfb",
+      "kind": "pathway",
+      "en": "TGF-β and profibrotic signalling",
+      "fa": "سیگنالینگ TGF-β و فیبروژنیک"
+    },
+    {
+      "id": "pw:stretch-mechanotransduction",
+      "kind": "pathway",
+      "en": "Sarcomere stretch and mechanotransduction signalling",
+      "fa": "کشش سارکومر و سیگنالینگ مکانیکوترانسداکشن"
+    },
+    {
+      "id": "gene:MYBPC3",
+      "kind": "gene",
+      "en": "MYBPC3 — cardiac myosin-binding protein C",
+      "fa": "MYBPC3 — پروتئین C متصل‌شونده به میوزین قلبی"
+    },
+    {
+      "id": "gene:MYH7",
+      "kind": "gene",
+      "en": "MYH7 — β-myosin heavy chain",
+      "fa": "MYH7 — زنجیره سنگین بتا میوزین"
+    },
+    {
+      "id": "gene:SCN5A",
+      "kind": "gene",
+      "en": "SCN5A — cardiac voltage-gated sodium channel NaV1.5",
+      "fa": "SCN5A — کانال سدیمی وابسته به ولتاژ قلبی"
+    },
+    {
+      "id": "gene:KCNQ1",
+      "kind": "gene",
+      "en": "KCNQ1 — Kv7.1 potassium channel",
+      "fa": "KCNQ1 — کانال پتاسیمی Kv7.1"
+    },
+    {
+      "id": "gene:KCNH2",
+      "kind": "gene",
+      "en": "KCNH2 (HERG) — Kv11.1 potassium channel",
+      "fa": "KCNH2 (HERG) — کانال پتاسیمی Kv11.1"
+    },
+    {
+      "id": "gene:TTN",
+      "kind": "gene",
+      "en": "TTN — titin, the sarcomeric spring",
+      "fa": "TTN — تیتین، فنر سارکومری"
+    },
+    {
+      "id": "bm:nt-probnp",
+      "kind": "biomarker",
+      "en": "NT-proBNP",
+      "fa": "NT-proBNP"
+    },
+    {
+      "id": "bm:bnp",
+      "kind": "biomarker",
+      "en": "B-type natriuretic peptide (BNP)",
+      "fa": "پپتید ناتریورتیک نوع B"
+    },
+    {
+      "id": "bm:troponin",
+      "kind": "biomarker",
+      "en": "High-sensitivity cardiac troponin",
+      "fa": "تروپونین قلبی با حساسیت بالا"
+    },
+    {
+      "id": "bm:ldl",
+      "kind": "biomarker",
+      "en": "LDL cholesterol",
+      "fa": "کلسترول LDL"
+    },
+    {
+      "id": "bm:egfr",
+      "kind": "biomarker",
+      "en": "Estimated glomerular filtration rate",
+      "fa": "فیلتراسیون گلومرولی برآوردی"
+    },
+    {
+      "id": "bm:creatinine",
+      "kind": "biomarker",
+      "en": "Serum creatinine",
+      "fa": "کراتینین سرم"
+    },
+    {
+      "id": "bm:potassium",
+      "kind": "biomarker",
+      "en": "Serum potassium",
+      "fa": "پتاسیم سرم"
+    },
+    {
+      "id": "bm:inr",
+      "kind": "biomarker",
+      "en": "International normalised ratio (INR)",
+      "fa": "نسبت نرمال‌شده بین‌المللی (INR)"
+    },
+    {
+      "id": "bm:crp",
+      "kind": "biomarker",
+      "en": "C-reactive protein",
+      "fa": "پروتئین واکنشی C"
+    },
+    {
+      "id": "bm:d-dimer",
+      "kind": "biomarker",
+      "en": "D-dimer",
+      "fa": "دی-دایمر"
+    },
+    {
+      "id": "bm:haemoglobin",
+      "kind": "biomarker",
+      "en": "Haemoglobin",
+      "fa": "هموگلوبین"
+    },
+    {
+      "id": "ecg:st-elevation",
+      "kind": "ecg_finding",
+      "en": "ST-segment elevation",
+      "fa": "بالا رفتن قطعه ST"
+    },
+    {
+      "id": "ecg:st-depression",
+      "kind": "ecg_finding",
+      "en": "ST-segment depression",
+      "fa": "پایین افتادن قطعه ST"
+    },
+    {
+      "id": "ecg:t-inversion",
+      "kind": "ecg_finding",
+      "en": "T-wave inversion",
+      "fa": "معکوس شدن موج T"
+    },
+    {
+      "id": "ecg:irregular-rr",
+      "kind": "ecg_finding",
+      "en": "Irregularly irregular RR intervals with absent P waves",
+      "fa": "فاصله‌های RR نامنظم و نبود موج P"
+    },
+    {
+      "id": "ecg:wide-qrs",
+      "kind": "ecg_finding",
+      "en": "Widened QRS complex (≥120 ms)",
+      "fa": "گسترش کمپلکس QRS (≥۱۲۰ میلی‌ثانیه)"
+    },
+    {
+      "id": "ecg:av-dissociation",
+      "kind": "ecg_finding",
+      "en": "AV dissociation with a slow escape rhythm",
+      "fa": "جدایی دهلیزی-بطنی با ریتم جانشین کند"
+    },
+    {
+      "id": "ecg:lvh-voltage",
+      "kind": "ecg_finding",
+      "en": "Left ventricular hypertrophy voltage criteria",
+      "fa": "معیارهای ولتاژی هیپرتروفی بطن چپ"
+    },
+    {
+      "id": "ecg:prolonged-qt",
+      "kind": "ecg_finding",
+      "en": "Prolonged QT interval",
+      "fa": "طولانی شدن فاصله QT"
+    },
+    {
+      "id": "ecg:diffuse-pr-depression",
+      "kind": "ecg_finding",
+      "en": "Diffuse PR depression with widespread saddle-shaped ST elevation",
+      "fa": "افتادگی منتشر PR همراه با بالا رفتن زینی ST"
+    },
+    {
+      "id": "ecg:low-voltage",
+      "kind": "ecg_finding",
+      "en": "Low QRS voltage",
+      "fa": "ولتاژ پایین QRS"
+    },
+    {
+      "id": "ecg:lbbb",
+      "kind": "ecg_finding",
+      "en": "Left bundle branch block",
+      "fa": "بلوک شاخه چپ"
+    },
+    {
+      "id": "ecg:strain",
+      "kind": "ecg_finding",
+      "en": "Left ventricular strain pattern",
+      "fa": "الگوی استرین بطن چپ"
+    },
+    {
+      "id": "echo:reduced-ef",
+      "kind": "echo_finding",
+      "en": "Reduced left ventricular ejection fraction",
+      "fa": "کاهش کسر جهشی بطن چپ"
+    },
+    {
+      "id": "echo:lvh",
+      "kind": "echo_finding",
+      "en": "Increased left ventricular wall thickness",
+      "fa": "افزایش ضخامت دیواره بطن چپ"
+    },
+    {
+      "id": "echo:e-over-e-prime",
+      "kind": "echo_finding",
+      "en": "Elevated E/e′ ratio indicating raised filling pressures",
+      "fa": "افزایش نسبت E/e′ نشان‌دهنده فشار پرشدگی بالا"
+    },
+    {
+      "id": "echo:laenlargement",
+      "kind": "echo_finding",
+      "en": "Left atrial enlargement",
+      "fa": "بزرگی دهلیز چپ"
+    },
+    {
+      "id": "echo:regional-wall-motion",
+      "kind": "echo_finding",
+      "en": "Regional wall motion abnormality",
+      "fa": "اختلال حرکت موضعی دیواره"
+    },
+    {
+      "id": "echo:lvot-gradient",
+      "kind": "echo_finding",
+      "en": "Dynamic LV outflow tract gradient",
+      "fa": "گرادیان دینامیک مسیر خروجی بطن چپ"
+    },
+    {
+      "id": "echo:sam",
+      "kind": "echo_finding",
+      "en": "Systolic anterior motion of the mitral valve",
+      "fa": "حرکت سیستولیک قدامی دریچه میترال"
+    },
+    {
+      "id": "echo:aortic-jet",
+      "kind": "echo_finding",
+      "en": "High-velocity aortic valve jet with reduced valve area",
+      "fa": "جت پرسرعت دریچه آئورت با کاهش سطح دریچه"
+    },
+    {
+      "id": "echo:vegetation",
+      "kind": "echo_finding",
+      "en": "Mobile vegetation on a valve leaflet",
+      "fa": "وژتاسیون متحرک روی لت دریچه"
+    },
+    {
+      "id": "echo:pericardial-effusion",
+      "kind": "echo_finding",
+      "en": "Pericardial effusion",
+      "fa": "افیوژن پریکارد"
+    },
+    {
+      "id": "echo:papillary-dysfunction",
+      "kind": "echo_finding",
+      "en": "Papillary muscle dysfunction with leaflet tethering",
+      "fa": "اختلال عملکرد عضلات پاپیلری با کشیدگی لت‌ها"
+    },
+    {
+      "id": "echo:rv-dilatation",
+      "kind": "echo_finding",
+      "en": "Right ventricular dilatation and dysfunction",
+      "fa": "گشادی و اختلال عملکرد بطن راست"
+    },
+    {
+      "id": "img:intimal-flap",
+      "kind": "imaging_finding",
+      "en": "Intimal flap on CT angiography",
+      "fa": "فلپ اینتیمال در سی‌تی آنژیوگرافی"
+    },
+    {
+      "id": "img:coronary-stenosis",
+      "kind": "imaging_finding",
+      "en": "Coronary artery stenosis on CT or invasive angiography",
+      "fa": "تنگی عروق کرونر در سی‌تی یا آنژیوگرافی تهاجمی"
+    },
+    {
+      "id": "img:late-gadolinium",
+      "kind": "imaging_finding",
+      "en": "Late gadolinium enhancement on cardiac MRI",
+      "fa": "افزایش تأخیری گادولینیوم در ام‌آرآی قلبی"
+    },
+    {
+      "id": "img:ct-pulmonary-embolus",
+      "kind": "imaging_finding",
+      "en": "Filling defect in the pulmonary artery on CT angiography",
+      "fa": "نقص پرشدگی در شریان ریوی در سی‌تی آنژیوگرافی"
+    },
+    {
+      "id": "img:myocardial-oedema-mri",
+      "kind": "imaging_finding",
+      "en": "Subepicardial late gadolinium enhancement with oedema",
+      "fa": "افزایش تأخیری گادولینیوم زیراپی‌کاردی همراه ادم"
+    },
+    {
+      "id": "sym:dyspnoea",
+      "kind": "symptom",
+      "en": "Exertional dyspnoea",
+      "fa": "تنگی نفس با فعالیت"
+    },
+    {
+      "id": "sym:orthopnoea",
+      "kind": "symptom",
+      "en": "Orthopnoea and paroxysmal nocturnal dyspnoea",
+      "fa": "ارتوپنه و تنگی نفس شبانه حمله‌ای"
+    },
+    {
+      "id": "sym:oedema",
+      "kind": "symptom",
+      "en": "Peripheral oedema",
+      "fa": "ادم محیطی"
+    },
+    {
+      "id": "sym:chest-pain",
+      "kind": "symptom",
+      "en": "Chest pain",
+      "fa": "درد قفسه سینه"
+    },
+    {
+      "id": "sym:palpitation",
+      "kind": "symptom",
+      "en": "Palpitations",
+      "fa": "تپش قلب"
+    },
+    {
+      "id": "sym:syncope",
+      "kind": "symptom",
+      "en": "Syncope",
+      "fa": "سنکوپ"
+    },
+    {
+      "id": "sym:presyncope",
+      "kind": "symptom",
+      "en": "Pre-syncope or near-syncope",
+      "fa": "پیش‌سنکوپ"
+    },
+    {
+      "id": "sym:fatigue",
+      "kind": "symptom",
+      "en": "Fatigue and exercise intolerance",
+      "fa": "خستگی و کاهش تحمل فعالیت"
+    },
+    {
+      "id": "sym:fever",
+      "kind": "symptom",
+      "en": "Fever",
+      "fa": "تب"
+    },
+    {
+      "id": "sym:pleuritic-pain",
+      "kind": "symptom",
+      "en": "Pleuritic chest pain",
+      "fa": "درد جناغی-تنفسی قفسه سینه"
+    },
+    {
+      "id": "sym:haemoptysis",
+      "kind": "symptom",
+      "en": "Haemoptysis",
+      "fa": "خلط خونی"
+    },
+    {
+      "id": "sym:tearing-pain",
+      "kind": "symptom",
+      "en": "Sudden severe tearing chest or back pain",
+      "fa": "درد شدید ناگهانی کنده‌شونده قفسه سینه یا پشت"
+    },
+    {
+      "id": "sign:murmur-systolic",
+      "kind": "sign",
+      "en": "Systolic ejection murmur radiating to the carotids",
+      "fa": "سوفل سیستولیک جهشی با انتشار به کاروتیدها"
+    },
+    {
+      "id": "sign:murmur-regurgitant",
+      "kind": "sign",
+      "en": "Regurgitant murmur",
+      "fa": "سوفل نارسایی دریچه"
+    },
+    {
+      "id": "sign:pulse-deficit",
+      "kind": "sign",
+      "en": "Pulse deficit and absent pulse",
+      "fa": "کاهش یا نبود نبض محیطی"
+    },
+    {
+      "id": "sign:jvd",
+      "kind": "sign",
+      "en": "Raised jugular venous pressure",
+      "fa": "افزایش فشار ورید ژوگولار"
+    },
+    {
+      "id": "sign:crackles",
+      "kind": "sign",
+      "en": "Bibasal inspiratory crackles",
+      "fa": "کراکل دم‌ی بازوهای ریه"
+    },
+    {
+      "id": "sign:pulsus-paradoxus",
+      "kind": "sign",
+      "en": "Pulsus paradoxus",
+      "fa": "پالس پارادوکسوس"
+    },
+    {
+      "id": "sign:pericardial-rub",
+      "kind": "sign",
+      "en": "Pericardial friction rub",
+      "fa": "سوفل اصطکاکی پریکارد"
+    },
+    {
+      "id": "sign:splinter",
+      "kind": "sign",
+      "en": "Splinter haemorrhages and Janeway lesions",
+      "fa": "هموراژی خطی ناخن و ضایعات Janeway"
+    },
+    {
+      "id": "sign:murmur-as",
+      "kind": "sign",
+      "en": "Crescendo–decrescendo systolic murmur",
+      "fa": "سوفل سیستولیک کرستندو-دکرستندو"
+    },
+    {
+      "id": "anatomy:la",
+      "kind": "anatomy",
+      "en": "Left atrium",
+      "fa": "دهلیز چپ"
+    },
+    {
+      "id": "anatomy:la-appendage",
+      "kind": "anatomy",
+      "en": "Left atrial appendage",
+      "fa": "ضمیمه دهلیز چپ"
+    },
+    {
+      "id": "anatomy:lv",
+      "kind": "anatomy",
+      "en": "Left ventricle",
+      "fa": "بطن چپ"
+    },
+    {
+      "id": "anatomy:rv",
+      "kind": "anatomy",
+      "en": "Right ventricle",
+      "fa": "بطن راست"
+    },
+    {
+      "id": "anatomy:coronary-arteries",
+      "kind": "anatomy",
+      "en": "Coronary arteries",
+      "fa": "شریان‌های کرونر"
+    },
+    {
+      "id": "anatomy:aortic-valve",
+      "kind": "anatomy",
+      "en": "Aortic valve",
+      "fa": "دریچه آئورت"
+    },
+    {
+      "id": "anatomy:mitral-valve",
+      "kind": "anatomy",
+      "en": "Mitral valve",
+      "fa": "دریچه میترال"
+    },
+    {
+      "id": "anatomy:av-node",
+      "kind": "anatomy",
+      "en": "Atrioventricular node and His–Purkinje system",
+      "fa": "گره دهلیزی-بطنی و سیستم هیس-پورکنژ"
+    },
+    {
+      "id": "anatomy:sinus-node",
+      "kind": "anatomy",
+      "en": "Sinoatrial node",
+      "fa": "گره سینوسی"
+    },
+    {
+      "id": "anatomy:pericardium",
+      "kind": "anatomy",
+      "en": "Pericardium",
+      "fa": "پریکارد"
+    },
+    {
+      "id": "anatomy:aortic-wall",
+      "kind": "anatomy",
+      "en": "Aortic wall (tunica media)",
+      "fa": "دیواره آئورت (لایه میانی)"
+    },
+    {
+      "id": "anatomy:pulmonary-vasculature",
+      "kind": "anatomy",
+      "en": "Pulmonary arterial vasculature",
+      "fa": "عروق شریانی ریوی"
+    },
+    {
+      "id": "dc:beta-blocker",
+      "kind": "drug_class",
+      "en": "Beta-blocker",
+      "fa": "بتا-بلاکر"
+    },
+    {
+      "id": "dc:acei",
+      "kind": "drug_class",
+      "en": "ACE inhibitor",
+      "fa": "مهارکننده ACE"
+    },
+    {
+      "id": "dc:arb",
+      "kind": "drug_class",
+      "en": "Angiotensin receptor blocker",
+      "fa": "بلاکر گیرنده آنژیوتانسین"
+    },
+    {
+      "id": "dc:arni",
+      "kind": "drug_class",
+      "en": "Angiotensin receptor–neprilysin inhibitor",
+      "fa": "مهارکننده گیرنده آنژیوتانسین و نپریلیزین"
+    },
+    {
+      "id": "dc:mra",
+      "kind": "drug_class",
+      "en": "Mineralocorticoid receptor antagonist",
+      "fa": "آنتاگونیست گیرنده مینرالوکورتیکوئید"
+    },
+    {
+      "id": "dc:sglt2i",
+      "kind": "drug_class",
+      "en": "SGLT2 inhibitor",
+      "fa": "مهارکننده SGLT2"
+    },
+    {
+      "id": "dc:loop-diuretic",
+      "kind": "drug_class",
+      "en": "Loop diuretic",
+      "fa": "دیورتیک لوپ"
+    },
+    {
+      "id": "dc:statin",
+      "kind": "drug_class",
+      "en": "Statin (HMG-CoA reductase inhibitor)",
+      "fa": "استاتین"
+    },
+    {
+      "id": "dc:antiplatelet",
+      "kind": "drug_class",
+      "en": "Antiplatelet agent",
+      "fa": "داروی ضد پلاکت"
+    },
+    {
+      "id": "dc:anticoagulant",
+      "kind": "drug_class",
+      "en": "Anticoagulant",
+      "fa": "ضد انعقاد"
+    },
+    {
+      "id": "dc:antiarrhythmic",
+      "kind": "drug_class",
+      "en": "Antiarrhythmic agent",
+      "fa": "داروی ضد آریتمی"
+    },
+    {
+      "id": "dc:ccb",
+      "kind": "drug_class",
+      "en": "Calcium channel blocker",
+      "fa": "بلاکر کانال کلسیم"
+    },
+    {
+      "id": "dc:myosin-inhibitor",
+      "kind": "drug_class",
+      "en": "Cardiac myosin inhibitor",
+      "fa": "مهارکننده میوزین قلبی"
+    },
+    {
+      "id": "dc:vasodilator",
+      "kind": "drug_class",
+      "en": "Vasodilator / nitrate",
+      "fa": "وازودیلاتور / نیترات"
+    },
+    {
+      "id": "dc:inotrope",
+      "kind": "drug_class",
+      "en": "Inotrope",
+      "fa": "اینوتروپ"
+    },
+    {
+      "id": "dc:pa-vasodilator",
+      "kind": "drug_class",
+      "en": "Pulmonary arterial vasodilator (PDE5 inhibitor)",
+      "fa": "وازودیلاتور شریان ریوی (مهارکننده PDE5)"
+    },
+    {
+      "id": "dc:anti-inflammatory",
+      "kind": "drug_class",
+      "en": "Anti-inflammatory agent",
+      "fa": "داروی ضد التهاب"
+    },
+    {
+      "id": "dc:antibiotic",
+      "kind": "drug_class",
+      "en": "Antibiotic",
+      "fa": "آنتی‌بیوتیک"
+    },
+    {
+      "id": "dc:opioid",
+      "kind": "drug_class",
+      "en": "Opioid analgesic",
+      "fa": "مسکن اوپیوئیدی"
+    },
+    {
+      "id": "dc:ivabradine",
+      "kind": "drug_class",
+      "en": "If channel blocker (ivabradine)",
+      "fa": "مهارکننده کانال If"
+    },
+    {
+      "id": "proc:pci",
+      "kind": "procedure",
+      "en": "Percutaneous coronary intervention",
+      "fa": "مداخله کرونری از راه پوست"
+    },
+    {
+      "id": "proc:cabg",
+      "kind": "procedure",
+      "en": "Coronary artery bypass grafting",
+      "fa": "پیوند بای‌پس شریان کرونر"
+    },
+    {
+      "id": "proc:tavr",
+      "kind": "procedure",
+      "en": "Transcatheter aortic valve implantation",
+      "fa": "کاشت دریچه آئورت از راه کاتتر"
+    },
+    {
+      "id": "proc:savr",
+      "kind": "procedure",
+      "en": "Surgical aortic valve replacement",
+      "fa": "تعویض جراحی دریچه آئورت"
+    },
+    {
+      "id": "proc:icd",
+      "kind": "procedure",
+      "en": "Implantable cardioverter-defibrillator",
+      "fa": "دفیبریلاتور قابل کاشت"
+    },
+    {
+      "id": "proc:crt",
+      "kind": "procedure",
+      "en": "Cardiac resynchronisation therapy",
+      "fa": "درمان هم‌زمان‌سازی قلبی"
+    },
+    {
+      "id": "proc:pacemaker",
+      "kind": "procedure",
+      "en": "Permanent pacemaker implantation",
+      "fa": "کاشت پیس‌میکر دائمی"
+    },
+    {
+      "id": "proc:ablation",
+      "kind": "procedure",
+      "en": "Catheter ablation",
+      "fa": "ابلیشن کاتتر"
+    },
+    {
+      "id": "proc:cardioversion",
+      "kind": "procedure",
+      "en": "Electrical or pharmacological cardioversion",
+      "fa": "کاردیوورژن الکتریکی یا دارویی"
+    },
+    {
+      "id": "proc:pericardiocentesis",
+      "kind": "procedure",
+      "en": "Pericardiocentesis",
+      "fa": "پریکاردیوسنتز"
+    },
+    {
+      "id": "proc:thrombolysis",
+      "kind": "procedure",
+      "en": "Systemic thrombolysis",
+      "fa": "ترومبولیز سیستمیک"
+    },
+    {
+      "id": "proc:valve-surgery",
+      "kind": "procedure",
+      "en": "Valve repair or replacement surgery",
+      "fa": "ترمیم یا تعویض جراحی دریچه"
+    },
+    {
+      "id": "proc:ecmo",
+      "kind": "procedure",
+      "en": "Extracorporeal membrane oxygenation",
+      "fa": "اکسیژناسیون غشایی خارج بدنی"
+    },
+    {
+      "id": "proc:septal-myectomy",
+      "kind": "procedure",
+      "en": "Septal myectomy",
+      "fa": "میومکتومی سپتوم"
+    },
+    {
+      "id": "proc:oct",
+      "kind": "procedure",
+      "en": "Optical coherence tomography of coronary arteries",
+      "fa": "توموگرافی انسجام نوری عروق کرونر"
+    },
+    {
+      "id": "comp:cardiogenic-shock",
+      "kind": "complication",
+      "en": "Cardiogenic shock",
+      "fa": "شوک کاردیوژنیک"
+    },
+    {
+      "id": "comp:acute-pulmonary-oedema",
+      "kind": "complication",
+      "en": "Acute pulmonary oedema",
+      "fa": "ادم حاد ریه"
+    },
+    {
+      "id": "comp:ventricular-rupture",
+      "kind": "complication",
+      "en": "Ventricular free-wall rupture or septal rupture",
+      "fa": "پارگی دیواره آزاد یا سپتوم بطن"
+    },
+    {
+      "id": "comp:ischaemic-mr",
+      "kind": "complication",
+      "en": "Ischaemic mitral regurgitation",
+      "fa": "نارسایی میترال ایسکمیک"
+    },
+    {
+      "id": "comp:stroke",
+      "kind": "complication",
+      "en": "Ischaemic stroke",
+      "fa": "سکته مغزی ایسکمیک"
+    },
+    {
+      "id": "comp:systemic-embolism",
+      "kind": "complication",
+      "en": "Systemic arterial embolism",
+      "fa": "آمبولی شریانی سیستمیک"
+    },
+    {
+      "id": "comp:tamponade",
+      "kind": "complication",
+      "en": "Cardiac tamponade",
+      "fa": "تامپوناد قلبی"
+    },
+    {
+      "id": "comp:constrictive-pericarditis",
+      "kind": "complication",
+      "en": "Constrictive pericarditis",
+      "fa": "پریکاردیت کنستریکتیو"
+    },
+    {
+      "id": "comp:heart-failure",
+      "kind": "complication",
+      "en": "Incident heart failure",
+      "fa": "نارسایی قلبی جدید"
+    },
+    {
+      "id": "comp:scd",
+      "kind": "complication",
+      "en": "Sudden cardiac death",
+      "fa": "مرگ ناگهانی قلبی"
+    },
+    {
+      "id": "comp:aortic-regurgitation",
+      "kind": "complication",
+      "en": "Acute aortic regurgitation",
+      "fa": "نارسایی حاد آئورت"
+    },
+    {
+      "id": "comp:pericardial-effusion-comp",
+      "kind": "complication",
+      "en": "Pericardial effusion",
+      "fa": "افیوژن پریکارد"
+    },
+    {
+      "id": "comp:valve-destruction",
+      "kind": "complication",
+      "en": "Valve destruction with acute regurgitation",
+      "fa": "تخریب دریچه با نارسایی حاد"
+    },
+    {
+      "id": "comp:mycotic-aneurysm",
+      "kind": "complication",
+      "en": "Mycotic aneurysm",
+      "fa": "آنوریسم مایکوتیک"
+    },
+    {
+      "id": "comp:ph",
+      "kind": "complication",
+      "en": "Pulmonary hypertension",
+      "fa": "فشار خون ریوی"
+    },
+    {
+      "id": "comp:cteph",
+      "kind": "complication",
+      "en": "Chronic thromboembolic pulmonary hypertension",
+      "fa": "فشار خون ریوی ترومبوآمبولیک مزمن"
+    },
+    {
+      "id": "comp:malignant-arrhythmia",
+      "kind": "complication",
+      "en": "Ventricular fibrillation or haemodynamically unstable VT",
+      "fa": "فیبریلاسیون بطنی یا VT ناپایدار"
+    },
+    {
+      "id": "comp:bradyarrhythmia",
+      "kind": "complication",
+      "en": "Symptomatic bradyarrhythmia",
+      "fa": "برادی‌آریتمی علامت‌دار"
+    },
+    {
+      "id": "comp:recurrence",
+      "kind": "complication",
+      "en": "Recurrent episode",
+      "fa": "عود بیماری"
+    },
+    {
+      "id": "prog:lvef",
+      "kind": "prognostic_factor",
+      "en": "Left ventricular ejection fraction",
+      "fa": "کسر جهشی بطن چپ"
+    },
+    {
+      "id": "prog:nyha",
+      "kind": "prognostic_factor",
+      "en": "NYHA functional class",
+      "fa": "کلاس عملکردی NYHA"
+    },
+    {
+      "id": "prog:nt-probnp-level",
+      "kind": "prognostic_factor",
+      "en": "Natriuretic peptide concentration",
+      "fa": "غلظت پپتید ناتریورتیک"
+    },
+    {
+      "id": "prog:egfr-level",
+      "kind": "prognostic_factor",
+      "en": "Renal function",
+      "fa": "عملکرد کلیه"
+    },
+    {
+      "id": "prog:troponin-peak",
+      "kind": "prognostic_factor",
+      "en": "Peak troponin release and infarct size",
+      "fa": "حداکثر تروپونین و اندازه انفارکت"
+    },
+    {
+      "id": "prog:age-prog",
+      "kind": "prognostic_factor",
+      "en": "Age",
+      "fa": "سن"
+    },
+    {
+      "id": "prog:killip",
+      "kind": "prognostic_factor",
+      "en": "Killip class at presentation",
+      "fa": "کلاس Killip در بدو مراجعه"
+    },
+    {
+      "id": "mech:diabetic-cardiomyopathy",
+      "kind": "mechanism",
+      "en": "Diabetic cardiomyopathy (metabolic and microvascular myocardial injury)",
+      "fa": "کاردیومیوپاتی دیابتی (آسیب متابولیک و میکروواسکولار میوکارد)"
+    },
+    {
+      "id": "mech:valvular-vegetation-embolus",
+      "kind": "mechanism",
+      "en": "Septic embolisation from an endocardial vegetation",
+      "fa": "آمبولی سپتیک از وژتاسیون اندوکارد"
+    }
+  ],
+  "edges": [
+    {
+      "from": "rf:hypertension",
+      "to": "mech:lv-hypertrophy",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "ahaj-hf-2022",
+        "esh-htn-2023"
+      ]
+    },
+    {
+      "from": "mech:lv-hypertrophy",
+      "to": "mech:diastolic-dysfunction",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:diastolic-dysfunction",
+      "to": "disease:hfpef",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "rf:hypertension",
+      "to": "disease:hfpef",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "rf:obesity",
+      "to": "disease:hfpef",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "rf:diabetes",
+      "to": "disease:hfpef",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "rf:age",
+      "to": "disease:hfpef",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "rf:dyslipidaemia",
+      "to": "mech:atherosclerosis",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-dyslipidaemia-2019",
+        "esc-dyslipidaemia-2019"
+      ]
+    },
+    {
+      "from": "bm:ldl",
+      "to": "mech:atherosclerosis",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-dyslipidaemia-2019",
+        "esc-dyslipidaemia-2019"
+      ]
+    },
+    {
+      "from": "rf:smoking",
+      "to": "mech:atherosclerosis",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-dyslipidaemia-2019"
+      ]
+    },
+    {
+      "from": "rf:diabetes",
+      "to": "mech:atherosclerosis",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-dyslipidaemia-2019"
+      ]
+    },
+    {
+      "from": "mech:atherosclerosis",
+      "to": "disease:ccs",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "mech:atherosclerosis",
+      "to": "mech:plaque-rupture",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "mech:plaque-rupture",
+      "to": "mech:coronary-thrombosis",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "mech:coronary-thrombosis",
+      "to": "mech:myocardial-ischaemia",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "mech:myocardial-ischaemia",
+      "to": "mech:myocyte-necrosis",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "mech:myocyte-necrosis",
+      "to": "disease:stemi",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023",
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "mech:myocyte-necrosis",
+      "to": "disease:nstemi",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "mech:myocardial-ischaemia",
+      "to": "mech:demand-ischaemia",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "mech:myocyte-necrosis",
+      "to": "mech:adverse-remodelling",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021",
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "mech:adverse-remodelling",
+      "to": "disease:hfref",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "disease:hfref",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021",
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "comp:cardiogenic-shock",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "comp:ventricular-rupture",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "comp:ischaemic-mr",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "ecg:st-elevation",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023",
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:nstemi",
+      "to": "ecg:st-depression",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:nstemi",
+      "to": "bm:troponin",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023",
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "bm:troponin",
+      "to": "disease:stemi",
+      "kind": "detects",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:ccs",
+      "to": "sym:chest-pain",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "sym:chest-pain",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "comp:acute-pulmonary-oedema",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "proc:pci",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023",
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "proc:thrombolysis",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "dc:antiplatelet",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023",
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "dc:anticoagulant",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "dc:statin",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023",
+        "esc-dyslipidaemia-2019"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "anatomy:coronary-arteries",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:ccs",
+      "to": "proc:pci",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "disease:ccs",
+      "to": "proc:cabg",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "disease:ccs",
+      "to": "img:coronary-stenosis",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "disease:ccs",
+      "to": "mech:demand-ischaemia",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "mech:neurohormonal-activation",
+      "to": "disease:hfref",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "mech:raas-activation",
+      "to": "mech:neurohormonal-activation",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:sympathetic-activation",
+      "to": "mech:neurohormonal-activation",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:neurohormonal-activation",
+      "to": "mech:myocardial-fibrosis",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:myocardial-fibrosis",
+      "to": "mech:adverse-remodelling",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "pw:raas",
+      "to": "mech:raas-activation",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "pw:tgfb",
+      "to": "mech:myocardial-fibrosis",
+      "kind": "causes",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "sym:dyspnoea",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "sym:orthopnoea",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "sym:oedema",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "sym:fatigue",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "sign:jvd",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "sign:crackles",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "mech:venous-congestion",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "mech:cardiac-output-fall",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "echo:reduced-ef",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "bm:nt-probnp",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "pw:natriuretic-peptide",
+      "to": "bm:nt-probnp",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:venous-congestion",
+      "to": "pw:stretch-mechanotransduction",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "pw:stretch-mechanotransduction",
+      "to": "pw:natriuretic-peptide",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "dc:arni",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "dc:beta-blocker",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "dc:mra",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "dc:sglt2i",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "dc:loop-diuretic",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "dc:ivabradine",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "proc:icd",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "proc:crt",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "comp:scd",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "prog:lvef",
+      "kind": "predicted_by",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "prog:nt-probnp-level",
+      "kind": "predicted_by",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "prog:nyha",
+      "kind": "predicted_by",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "anatomy:lv",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfpef",
+      "to": "sym:dyspnoea",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfpef",
+      "to": "echo:e-over-e-prime",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021",
+        "ahaj-hf-2022"
+      ]
+    },
+    {
+      "from": "disease:hfpef",
+      "to": "bm:nt-probnp",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfpef",
+      "to": "dc:sglt2i",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "ahaj-hf-2022",
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfpef",
+      "to": "dc:loop-diuretic",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfpef",
+      "to": "mech:diastolic-dysfunction",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfpef",
+      "to": "mech:la-dilatation",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:hfpef",
+      "to": "anatomy:lv",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:la-dilatation",
+      "to": "disease:af",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "rf:hypertension",
+      "to": "disease:af",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "rf:age",
+      "to": "disease:af",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "rf:obesity",
+      "to": "disease:af",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "mech:la-dilatation",
+      "to": "anatomy:la",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "anatomy:la",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "ecg:irregular-rr",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "sym:palpitation",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "echo:laenlargement",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "mech:la-appendage-thrombus",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "mech:la-appendage-thrombus",
+      "to": "anatomy:la-appendage",
+      "kind": "located_in",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "mech:la-appendage-thrombus",
+      "to": "mech:cardioembolism",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "mech:cardioembolism",
+      "to": "comp:stroke",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "comp:stroke",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "comp:heart-failure",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "dc:anticoagulant",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "dc:beta-blocker",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "proc:ablation",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:af",
+      "to": "proc:cardioversion",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "gene:MYBPC3",
+      "to": "disease:hcm",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "gene:MYH7",
+      "to": "disease:hcm",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "mech:lv-hypertrophy",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "mech:lv-hypertrophy",
+      "to": "echo:lvh",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "mech:lhbt-obstruction",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "mech:lhbt-obstruction",
+      "to": "echo:lvot-gradient",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "mech:lhbt-obstruction",
+      "to": "echo:sam",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "sym:dyspnoea",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "sym:syncope",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "sym:chest-pain",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "comp:scd",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "proc:icd",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "dc:beta-blocker",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "dc:myosin-inhibitor",
+      "kind": "treated_by",
+      "tier": "supported",
+      "certainty": "causal",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "proc:septal-myectomy",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "ecg:lvh-voltage",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "img:late-gadolinium",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "disease:hcm",
+      "to": "comp:heart-failure",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "gene:TTN",
+      "to": "disease:hfref",
+      "kind": "causes",
+      "tier": "supported",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:valve-calcification",
+      "to": "disease:severe-as",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "rf:age",
+      "to": "mech:valve-calcification",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "mech:valve-calcification",
+      "to": "anatomy:aortic-valve",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "anatomy:aortic-valve",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "mech:lv-pressure-overload",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "mech:lv-pressure-overload",
+      "to": "mech:lv-hypertrophy",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "mech:myocardial-oxygen-demand",
+      "to": "mech:demand-ischaemia",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "mech:lv-hypertrophy",
+      "to": "mech:myocardial-oxygen-demand",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "sym:dyspnoea",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "sym:syncope",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "sym:chest-pain",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "sign:murmur-as",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "echo:aortic-jet",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "proc:tavr",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "proc:savr",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "comp:heart-failure",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "comp:scd",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "mech:vegetation-formation",
+      "to": "disease:infective-endocarditis",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "echo:vegetation",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "sym:fever",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "sign:splinter",
+      "kind": "presents_with",
+      "tier": "supported",
+      "certainty": "associational",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "sign:murmur-regurgitant",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "comp:valve-destruction",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "mech:embolic-vegetation",
+      "to": "comp:systemic-embolism",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "mech:embolic-vegetation",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "comp:mycotic-aneurysm",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "dc:antibiotic",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "proc:valve-surgery",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "bm:crp",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "anatomy:mitral-valve",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "anatomy:aortic-valve",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "mech:myocardial-oedema",
+      "to": "disease:acute-pericarditis",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "disease:acute-pericarditis",
+      "to": "sym:pleuritic-pain",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "disease:acute-pericarditis",
+      "to": "sign:pericardial-rub",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "disease:acute-pericarditis",
+      "to": "ecg:diffuse-pr-depression",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "disease:acute-pericarditis",
+      "to": "echo:pericardial-effusion",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "disease:acute-pericarditis",
+      "to": "img:myocardial-oedema-mri",
+      "kind": "detected_by",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "disease:acute-pericarditis",
+      "to": "dc:anti-inflammatory",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "disease:acute-pericarditis",
+      "to": "comp:tamponade",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "disease:acute-pericarditis",
+      "to": "comp:constrictive-pericarditis",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "disease:acute-pericarditis",
+      "to": "anatomy:pericardium",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "comp:tamponade",
+      "to": "sign:pulsus-paradoxus",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "comp:tamponade",
+      "to": "proc:pericardiocentesis",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "mech:pulmonary-vasoconstriction",
+      "to": "comp:ph",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "comp:ph",
+      "to": "mech:rv-pressure-overload",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "mech:rv-pressure-overload",
+      "to": "echo:rv-dilatation",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "disease:pulmonary-embolism",
+      "to": "comp:ph",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "disease:pulmonary-embolism",
+      "to": "comp:cteph",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "disease:pulmonary-embolism",
+      "to": "sym:pleuritic-pain",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "disease:pulmonary-embolism",
+      "to": "sym:haemoptysis",
+      "kind": "presents_with",
+      "tier": "supported",
+      "certainty": "associational",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "disease:pulmonary-embolism",
+      "to": "bm:d-dimer",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "disease:pulmonary-embolism",
+      "to": "img:ct-pulmonary-embolus",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "disease:pulmonary-embolism",
+      "to": "dc:anticoagulant",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "disease:pulmonary-embolism",
+      "to": "proc:thrombolysis",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "disease:pulmonary-embolism",
+      "to": "mech:rv-pressure-overload",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "comp:ph",
+      "to": "dc:pa-vasodilator",
+      "kind": "treated_by",
+      "tier": "supported",
+      "certainty": "causal",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "disease:pulmonary-embolism",
+      "to": "anatomy:pulmonary-vasculature",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "rf:hypertension",
+      "to": "mech:aortic-wall-degradation",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "mech:aortic-wall-degradation",
+      "to": "disease:aortic-dissection",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "disease:aortic-dissection",
+      "to": "anatomy:aortic-wall",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "disease:aortic-dissection",
+      "to": "sym:tearing-pain",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "disease:aortic-dissection",
+      "to": "sign:pulse-deficit",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "disease:aortic-dissection",
+      "to": "img:intimal-flap",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "disease:aortic-dissection",
+      "to": "comp:aortic-regurgitation",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "disease:aortic-dissection",
+      "to": "comp:tamponade",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "disease:aortic-dissection",
+      "to": "comp:malignant-arrhythmia",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "disease:aortic-dissection",
+      "to": "dc:beta-blocker",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "disease:aortic-dissection",
+      "to": "dc:vasodilator",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "gene:SCN5A",
+      "to": "disease:long-qt",
+      "kind": "causes",
+      "tier": "supported",
+      "certainty": "causal",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "gene:KCNQ1",
+      "to": "disease:long-qt",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "gene:KCNH2",
+      "to": "disease:long-qt",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "disease:long-qt",
+      "to": "mech:repolarisation-prolongation",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "mech:repolarisation-prolongation",
+      "to": "ecg:prolonged-qt",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "mech:repolarisation-prolongation",
+      "to": "mech:early-afterdepolarisation",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "mech:early-afterdepolarisation",
+      "to": "comp:malignant-arrhythmia",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "disease:long-qt",
+      "to": "comp:scd",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "disease:long-qt",
+      "to": "sym:syncope",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "disease:long-qt",
+      "to": "dc:beta-blocker",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "disease:long-qt",
+      "to": "anatomy:sinus-node",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "disease:vt",
+      "to": "mech:ventricular-arrhythmia",
+      "kind": "caused_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "mech:myocyte-necrosis",
+      "to": "mech:ventricular-arrhythmia",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "mech:ventricular-arrhythmia",
+      "to": "disease:vt",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "disease:vt",
+      "to": "ecg:wide-qrs",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "disease:vt",
+      "to": "sym:palpitation",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "disease:vt",
+      "to": "sym:syncope",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "disease:vt",
+      "to": "comp:scd",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "disease:vt",
+      "to": "proc:icd",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "disease:vt",
+      "to": "proc:ablation",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "disease:vt",
+      "to": "dc:antiarrhythmic",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "disease:vt",
+      "to": "proc:cardioversion",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "mech:av-conduction-failure",
+      "to": "disease:complete-av-block",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "disease:complete-av-block",
+      "to": "anatomy:av-node",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "disease:complete-av-block",
+      "to": "ecg:av-dissociation",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "disease:complete-av-block",
+      "to": "sym:syncope",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "disease:complete-av-block",
+      "to": "sym:fatigue",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "disease:complete-av-block",
+      "to": "comp:bradyarrhythmia",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "disease:complete-av-block",
+      "to": "proc:pacemaker",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "mech:myocardial-ischaemia",
+      "to": "mech:av-conduction-failure",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "disease:severe-as",
+      "to": "mech:av-conduction-failure",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "mech:catecholamine-surge",
+      "to": "disease:takotsubo",
+      "kind": "causes",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "disease:takotsubo",
+      "to": "mech:stunned-myocardium",
+      "kind": "causes",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "disease:takotsubo",
+      "to": "sym:chest-pain",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "disease:takotsubo",
+      "to": "sym:dyspnoea",
+      "kind": "presents_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "disease:takotsubo",
+      "to": "comp:heart-failure",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "disease:takotsubo",
+      "to": "comp:cardiogenic-shock",
+      "kind": "complicated_by",
+      "tier": "supported",
+      "certainty": "associational",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "disease:takotsubo",
+      "to": "rf:age",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "disease:takotsubo",
+      "to": "anatomy:lv",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "disease:hfref",
+      "to": "disease:af",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021",
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "disease:hfpef",
+      "to": "disease:af",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021",
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "rf:ckd",
+      "to": "disease:hfref",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "rf:ckd",
+      "to": "disease:af",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "rf:smoking",
+      "to": "disease:stemi",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "rf:diabetes",
+      "to": "disease:stemi",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "rf:family-history",
+      "to": "disease:hcm",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "rf:family-history",
+      "to": "disease:long-qt",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "aha-va-scd-2017"
+      ]
+    },
+    {
+      "from": "rf:age",
+      "to": "disease:severe-as",
+      "kind": "risk_factor_for",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "rf:sedentary",
+      "to": "disease:hfpef",
+      "kind": "risk_factor_for",
+      "tier": "supported",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "rf:alcohol",
+      "to": "disease:takotsubo",
+      "kind": "associated_with",
+      "tier": "emerging",
+      "certainty": "associational",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "rf:obesity",
+      "to": "disease:hfref",
+      "kind": "risk_factor_for",
+      "tier": "supported",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "pw:no-cgmp",
+      "to": "mech:pulmonary-vasoconstriction",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ph-2022"
+      ]
+    },
+    {
+      "from": "dc:pa-vasodilator",
+      "to": "pw:no-cgmp",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ph-2022"
+      ]
+    },
+    {
+      "from": "comp:ph",
+      "to": "anatomy:pulmonary-vasculature",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ph-2022"
+      ]
+    },
+    {
+      "from": "comp:cteph",
+      "to": "mech:rv-pressure-overload",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ph-2022"
+      ]
+    },
+    {
+      "from": "rf:hypertension",
+      "to": "comp:ph",
+      "kind": "associated_with",
+      "tier": "supported",
+      "certainty": "associational",
+      "sources": [
+        "esc-ph-2022"
+      ]
+    },
+    {
+      "from": "bm:potassium",
+      "to": "disease:vt",
+      "kind": "associated_with",
+      "tier": "emerging",
+      "certainty": "associational",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "bm:crp",
+      "to": "disease:acute-pericarditis",
+      "kind": "associated_with",
+      "tier": "emerging",
+      "certainty": "associational",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "bm:haemoglobin",
+      "to": "disease:hfref",
+      "kind": "associated_with",
+      "tier": "emerging",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "gene:TTN",
+      "to": "disease:hcm",
+      "kind": "associated_with",
+      "tier": "hypothesis",
+      "certainty": "associational",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "dc:acei",
+      "to": "pw:raas",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "dc:arb",
+      "to": "pw:raas",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "dc:arni",
+      "to": "pw:raas",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "dc:arni",
+      "to": "pw:natriuretic-peptide",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "dc:mra",
+      "to": "pw:raas",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "dc:beta-blocker",
+      "to": "mech:sympathetic-activation",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "dc:ccb",
+      "to": "anatomy:coronary-arteries",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "dc:statin",
+      "to": "bm:ldl",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-dyslipidaemia-2019"
+      ]
+    },
+    {
+      "from": "dc:statin",
+      "to": "mech:atherosclerosis",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-dyslipidaemia-2019"
+      ]
+    },
+    {
+      "from": "dc:antiplatelet",
+      "to": "mech:coronary-thrombosis",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "dc:anticoagulant",
+      "to": "mech:la-appendage-thrombus",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "dc:loop-diuretic",
+      "to": "mech:venous-congestion",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "dc:ivabradine",
+      "to": "anatomy:sinus-node",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "dc:myosin-inhibitor",
+      "to": "mech:lhbt-obstruction",
+      "kind": "acts_on",
+      "tier": "supported",
+      "certainty": "causal",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "dc:vasodilator",
+      "to": "mech:myocardial-oxygen-demand",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "dc:antiarrhythmic",
+      "to": "mech:ventricular-arrhythmia",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "dc:opioid",
+      "to": "sym:chest-pain",
+      "kind": "treats",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "dc:inotrope",
+      "to": "mech:cardiac-output-fall",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "comp:cardiogenic-shock",
+      "to": "dc:inotrope",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "comp:cardiogenic-shock",
+      "to": "proc:ecmo",
+      "kind": "treated_by",
+      "tier": "supported",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:stemi",
+      "to": "dc:opioid",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "bm:bnp",
+      "to": "pw:natriuretic-peptide",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "bm:bnp",
+      "to": "disease:hfref",
+      "kind": "detects",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "bm:egfr",
+      "to": "bm:creatinine",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "bm:egfr",
+      "to": "rf:ckd",
+      "kind": "detects",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esh-htn-2023"
+      ]
+    },
+    {
+      "from": "rf:ckd",
+      "to": "prog:egfr-level",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "bm:potassium",
+      "to": "dc:mra",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "bm:inr",
+      "to": "dc:anticoagulant",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "bm:creatinine",
+      "to": "disease:hfref",
+      "kind": "associated_with",
+      "tier": "supported",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:myocardial-ischaemia",
+      "to": "ecg:t-inversion",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "ecg:t-inversion",
+      "to": "disease:nstemi",
+      "kind": "detects",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "comp:pericardial-effusion-comp",
+      "to": "ecg:low-voltage",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "disease:acute-pericarditis",
+      "to": "ecg:low-voltage",
+      "kind": "associated_with",
+      "tier": "hypothesis",
+      "certainty": "associational",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "ecg:lbbb",
+      "to": "comp:heart-failure",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "ecg:lbbb",
+      "to": "proc:crt",
+      "kind": "treated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:lv-pressure-overload",
+      "to": "ecg:strain",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "ecg:strain",
+      "to": "disease:severe-as",
+      "kind": "detects",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "ecg:lvh-voltage",
+      "to": "mech:lv-hypertrophy",
+      "kind": "detects",
+      "tier": "supported",
+      "certainty": "associational",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "ecg:wide-qrs",
+      "to": "disease:complete-av-block",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "echo:regional-wall-motion",
+      "to": "disease:stemi",
+      "kind": "detects",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "mech:myocyte-necrosis",
+      "to": "echo:regional-wall-motion",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "echo:papillary-dysfunction",
+      "to": "comp:ischaemic-mr",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "mech:myocyte-necrosis",
+      "to": "echo:papillary-dysfunction",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "echo:rv-dilatation",
+      "to": "comp:cardiogenic-shock",
+      "kind": "associated_with",
+      "tier": "supported",
+      "certainty": "associational",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "echo:laenlargement",
+      "to": "disease:hfpef",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "sym:presyncope",
+      "to": "disease:complete-av-block",
+      "kind": "symptom_of",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "sym:presyncope",
+      "to": "disease:vt",
+      "kind": "symptom_of",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "sym:syncope",
+      "to": "disease:severe-as",
+      "kind": "symptom_of",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "sign:murmur-systolic",
+      "to": "disease:hcm",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "mech:lhbt-obstruction",
+      "to": "sign:murmur-systolic",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "sign:crackles",
+      "to": "comp:acute-pulmonary-oedema",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "anatomy:rv",
+      "to": "comp:ph",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ph-2022"
+      ]
+    },
+    {
+      "from": "anatomy:rv",
+      "to": "mech:rv-pressure-overload",
+      "kind": "involved_in",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ph-2022"
+      ]
+    },
+    {
+      "from": "anatomy:mitral-valve",
+      "to": "comp:ischaemic-mr",
+      "kind": "involved_in",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "anatomy:coronary-arteries",
+      "to": "proc:oct",
+      "kind": "contains",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "proc:oct",
+      "to": "img:coronary-stenosis",
+      "kind": "detects",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "anatomy:pericardium",
+      "to": "comp:pericardial-effusion-comp",
+      "kind": "contains",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "proc:ecmo",
+      "to": "comp:cardiogenic-shock",
+      "kind": "treats",
+      "tier": "supported",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "proc:icd",
+      "to": "comp:scd",
+      "kind": "treats",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "proc:crt",
+      "to": "disease:hfref",
+      "kind": "treats",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "proc:pacemaker",
+      "to": "comp:bradyarrhythmia",
+      "kind": "treats",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "proc:ablation",
+      "to": "disease:af",
+      "kind": "treats",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "proc:tavr",
+      "to": "anatomy:aortic-valve",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "proc:cabg",
+      "to": "anatomy:coronary-arteries",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "proc:pci",
+      "to": "anatomy:coronary-arteries",
+      "kind": "acts_on",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "comp:heart-failure",
+      "to": "disease:hfref",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "comp:recurrence",
+      "to": "disease:af",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "comp:recurrence",
+      "to": "disease:acute-pericarditis",
+      "kind": "complicated_by",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "comp:constrictive-pericarditis",
+      "to": "comp:heart-failure",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-pericardial-2015"
+      ]
+    },
+    {
+      "from": "prog:killip",
+      "to": "disease:stemi",
+      "kind": "predicts",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "prog:troponin-peak",
+      "to": "disease:stemi",
+      "kind": "predicts",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "prog:age-prog",
+      "to": "disease:hfref",
+      "kind": "predicts",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "prog:age-prog",
+      "to": "disease:severe-as",
+      "kind": "predicts",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "prog:egfr-level",
+      "to": "disease:hfref",
+      "kind": "predicts",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "prog:lvef",
+      "to": "disease:severe-as",
+      "kind": "predicts",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-vhd-2021"
+      ]
+    },
+    {
+      "from": "prog:nyha",
+      "to": "disease:hfpef",
+      "kind": "predicts",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:vasovagal",
+      "to": "sym:syncope",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "mech:catecholamine-surge",
+      "to": "mech:stunned-myocardium",
+      "kind": "causes",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "mech:stunned-myocardium",
+      "to": "echo:regional-wall-motion",
+      "kind": "detected_by",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "hfa-takotsubo-2016"
+      ]
+    },
+    {
+      "from": "mech:cardiac-output-fall",
+      "to": "comp:cardiogenic-shock",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:venous-congestion",
+      "to": "sign:jvd",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:venous-congestion",
+      "to": "sym:oedema",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:venous-congestion",
+      "to": "comp:acute-pulmonary-oedema",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:rv-pressure-overload",
+      "to": "mech:cardiac-output-fall",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ph-2022"
+      ]
+    },
+    {
+      "from": "mech:pulmonary-vasoconstriction",
+      "to": "disease:pulmonary-embolism",
+      "kind": "results_from",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-pe-2019"
+      ]
+    },
+    {
+      "from": "mech:myocardial-fibrosis",
+      "to": "img:late-gadolinium",
+      "kind": "detected_by",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "mech:av-conduction-failure",
+      "to": "comp:bradyarrhythmia",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "acc-aha-brady-2018"
+      ]
+    },
+    {
+      "from": "mech:atherosclerosis",
+      "to": "img:coronary-stenosis",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "mech:plaque-rupture",
+      "to": "proc:oct",
+      "kind": "detected_by",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "mech:lhbt-obstruction",
+      "to": "mech:myocardial-oxygen-demand",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "mech:myocardial-oxygen-demand",
+      "to": "sym:chest-pain",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ccs-2019"
+      ]
+    },
+    {
+      "from": "mech:early-afterdepolarisation",
+      "to": "disease:vt",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "mech:repolarisation-prolongation",
+      "to": "comp:scd",
+      "kind": "leads_to",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-va-2022"
+      ]
+    },
+    {
+      "from": "mech:aortic-wall-degradation",
+      "to": "comp:aortic-regurgitation",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-aortic-2024"
+      ]
+    },
+    {
+      "from": "mech:vegetation-formation",
+      "to": "echo:vegetation",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "mech:embolic-vegetation",
+      "to": "anatomy:mitral-valve",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "mech:diastolic-dysfunction",
+      "to": "echo:e-over-e-prime",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:la-dilatation",
+      "to": "echo:laenlargement",
+      "kind": "detected_by",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "mech:cardioembolism",
+      "to": "comp:systemic-embolism",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-af-2024"
+      ]
+    },
+    {
+      "from": "mech:neurohormonal-activation",
+      "to": "pw:raas",
+      "kind": "involves",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:sympathetic-activation",
+      "to": "pw:no-cgmp",
+      "kind": "associated_with",
+      "tier": "emerging",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:adverse-remodelling",
+      "to": "prog:lvef",
+      "kind": "predicts",
+      "tier": "established",
+      "certainty": "associational",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:myocyte-necrosis",
+      "to": "prog:troponin-peak",
+      "kind": "associated_with",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-acs-2023"
+      ]
+    },
+    {
+      "from": "pw:tgfb",
+      "to": "mech:lv-hypertrophy",
+      "kind": "causes",
+      "tier": "emerging",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-cardiomyopathy-2023"
+      ]
+    },
+    {
+      "from": "rf:diabetes",
+      "to": "mech:diabetic-cardiomyopathy",
+      "kind": "causes",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:diabetic-cardiomyopathy",
+      "to": "mech:diastolic-dysfunction",
+      "kind": "causes",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:diabetic-cardiomyopathy",
+      "to": "mech:myocardial-fibrosis",
+      "kind": "causes",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "mech:diabetic-cardiomyopathy",
+      "to": "disease:hfpef",
+      "kind": "causes",
+      "tier": "supported",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-hf-2021"
+      ]
+    },
+    {
+      "from": "disease:infective-endocarditis",
+      "to": "mech:valvular-vegetation-embolus",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "mechanistic",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "mech:valvular-vegetation-embolus",
+      "to": "comp:stroke",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    },
+    {
+      "from": "mech:valvular-vegetation-embolus",
+      "to": "comp:systemic-embolism",
+      "kind": "causes",
+      "tier": "established",
+      "certainty": "causal",
+      "sources": [
+        "esc-ie-2023"
+      ]
+    }
+  ]
+}
