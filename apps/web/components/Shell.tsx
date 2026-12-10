@@ -30,11 +30,13 @@ import {
   IconUsers,
   IconX,
   IconTrend,
+  IconNetwork,
+  IconEvidence,
 } from "./Icons";
 
 type NavItem = {
   href: string;
-  key: "dashboard" | "pharmacology" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs";
+  key: "dashboard" | "pharmacology" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs" | "graph" | "evidence";
   Icon: (p: { className?: string }) => ReactElement;
 };
 
@@ -72,6 +74,8 @@ const NAV_GROUPS: { id: string; en: string; fa: string; items: NavItem[] }[] = [
       { href: "/interactions", key: "interactions", Icon: IconSwap },
       { href: "/procedures", key: "procedures", Icon: IconCube },
       { href: "/monographs", key: "monographs", Icon: IconBook },
+      { href: "/graph", key: "graph", Icon: IconNetwork },
+      { href: "/evidence", key: "evidence", Icon: IconEvidence },
       { href: "/calculators", key: "calculators", Icon: IconCalc },
       { href: "/pharmacology", key: "pharmacology", Icon: IconTrend },
     ],

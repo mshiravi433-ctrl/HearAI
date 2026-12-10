@@ -106,3 +106,22 @@ export const IconLayers = (p: P) => (
 export const IconTrend = (p: P) => (
   <svg {...base(p)}><path d="M4 17l5-5 3.5 3.5L20 8" /><path d="M15 8h5v5" /></svg>
 );
+
+/** Network graph: three linked nodes — used for the knowledge graph. */
+export const IconNetwork = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="6" cy="6" r="2.2" />
+    <circle cx="18" cy="8" r="2.2" />
+    <circle cx="11" cy="18" r="2.2" />
+    <path d="M7.9 7.1 16.1 7.6M7.2 8 10.1 16M16.6 10.1 12.4 16.4" />
+  </svg>
+);
+
+/** Evidence: a document with a verification tick. */
+export const IconEvidence = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+    <path d="M14 3v5h5" />
+    <path d="m9 14.5 2 2 4-4" />
+  </svg>
+);

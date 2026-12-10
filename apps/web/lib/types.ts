@@ -425,3 +425,118 @@ export type KnowledgeStats = {
   monograph_topics: Dist[];
   source_note: string;
 };
+
+/* ---------------------------------------------------------------- knowledge graph */
+
+export type GraphNode = {
+  id: string;
+  kind: string;
+  en: string;
+  fa: string;
+  slug: string;
+  seed_ref: string;
+};
+
+export type GraphEvidenceDoc = {
+  id: string;
+  type: string;
+  society: string;
+  title_en: string;
+  title_fa: string;
+  short_en: string;
+  short_fa: string;
+  journal: string;
+  year: number;
+  volume: string;
+  issue: string;
+  pages: string;
+  doi: string | null;
+  pmid: string | null;
+  url: string;
+  first_author: string;
+  access: string;
+  verified_on: string | null;
+  topics: string[];
+  notes_en: string;
+  notes_fa: string;
+  has_corrigendum: boolean;
+  corrigendum_doi: string | null;
+  is_guideline: boolean;
+};
+
+export type GraphEdge = {
+  source: string;
+  target: string;
+  kind: string;
+  tier: string;
+  certainty: string;
+  sources: string[];
+  reversed: boolean;
+  evidence?: GraphEvidenceDoc[];
+};
+
+export type GraphStats = {
+  version: string;
+  review_status: string;
+  last_reviewed: string | null;
+  nodes: number;
+  edges: number;
+  node_kinds: Record<string, number>;
+  edge_tiers: Record<string, number>;
+  edge_certainty: Record<string, number>;
+  documents: number;
+  documents_with_doi: number;
+  documents_with_pmid: number;
+  guidelines: number;
+  gaps: number;
+  avg_out_degree: number;
+};
+
+export type GraphSchema = {
+  node_kinds: Record<string, { en: string; fa: string }>;
+  edge_kinds: Record<string, { en: string; fa: string; inverse?: string }>;
+  evidence_tiers: Record<string, { en: string; fa: string; definition: string; definition_fa: string }>;
+  certainty_levels: Record<string, { en: string; fa: string; definition: string; definition_fa: string }>;
+  version: string;
+  review_status: string;
+};
+
+export type GraphFocus = {
+  focus: GraphNode;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  truncated: boolean;
+};
+
+export type GraphPathStep = {
+  from: GraphNode;
+  to: GraphNode;
+  relationship_en: string;
+  relationship_fa: string;
+  tier: string;
+  certainty: string;
+  reversed: boolean;
+  evidence: GraphEvidenceDoc[];
+};
+
+export type GraphPathResult = {
+  found: boolean;
+  start?: GraphNode;
+  goal?: GraphNode;
+  steps?: GraphPathStep[];
+  hops?: number;
+  weakest_tier?: string;
+  weakest_certainty?: string;
+  caveat_en?: string;
+  caveat_fa?: string;
+  message_en?: string;
+  message_fa?: string;
+};
+
+export type GraphEvidenceList = {
+  count: number;
+  documents: GraphEvidenceDoc[];
+  gaps: { id: string; en: string; fa: string }[];
+  registry_note_en: string;
+  registry_note_fa: string;
+};

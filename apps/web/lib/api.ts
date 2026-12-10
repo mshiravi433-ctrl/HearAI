@@ -26,6 +26,12 @@ import type {
   Lang,
   Patient,
   TriageResult,
+  GraphStats,
+  GraphSchema,
+  GraphFocus,
+  GraphNode,
+  GraphPathResult,
+  GraphEvidenceList,
 } from "./types";
 
 export const API_BASE = "/api/v1";
@@ -318,6 +324,56 @@ export const api = {
     request<Patient>("/patients", { method: "POST", body: JSON.stringify(payload) }),
 
   deletePatient: (id: string) => request<void>(`/patients/${id}`, { method: "DELETE" }),
+
+  // --- knowledge graph -----------------------------------------------------
+  graphStats: () => request<GraphStats>("/graph/stats"),
+
+  graphSchema: () => request<GraphSchema>("/graph/schema"),
+
+  graphNodes: (params: { kind?: string; q?: string; limit?: number } = {}) => {
+    const qs = new URLSearchParams();
+    if (params.kind) qs.set("kind", params.kind);
+    if (params.q) qs.set("q", params.q);
+    if (params.limit) qs.set("limit", String(params.limit));
+    const suffix = qs.toString() ? `?${qs}` : "";
+    return request<{ count: number; nodes: GraphNode[] }>(`/graph/nodes${suffix}`);
+  },
+
+  graphNode: (id: string) =>
+    request<{
+      node: GraphNode;
+      outgoing: import("./types").GraphEdge[];
+      incoming: import("./types").GraphEdge[];
+      edge_count: number;
+    }>(`/graph/nodes/${encodeURIComponent(id)}`),
+
+  graphFocus: (id: string, depth = 1) =>
+    request<GraphFocus>(`/graph/focus/${encodeURIComponent(id)}?depth=${depth}`),
+
+  graphPath: (start: string, goal: string, opts: { maxHops?: number; mode?: "mechanism" | "shortest" } = {}) => {
+    const qs = new URLSearchParams({ start, goal });
+    qs.set("max_hops", String(opts.maxHops ?? 5));
+    qs.set("mode", opts.mode ?? "mechanism");
+    return request<GraphPathResult>(`/graph/path?${qs}`);
+  },
+
+  graphEvidence: (params: { q?: string; topic?: string } = {}) => {
+    const qs = new URLSearchParams();
+    if (params.q) qs.set("q", params.q);
+    if (params.topic) qs.set("topic", params.topic);
+    const suffix = qs.toString() ? `?${qs}` : "";
+    return request<GraphEvidenceList>(`/graph/evidence${suffix}`);
+  },
+
+  graphDownstream: (id: string, depth = 2) =>
+    request<{ node: string; depth: number; results: { node: GraphNode; distance: number }[] }>(
+      `/graph/downstream/${encodeURIComponent(id)}?depth=${depth}`,
+    ),
+
+  graphUpstream: (id: string, depth = 2) =>
+    request<{ node: string; depth: number; results: { node: GraphNode; distance: number }[] }>(
+      `/graph/upstream/${encodeURIComponent(id)}?depth=${depth}`,
+    ),
 
   async reportPdf(payload: {
     patient_id?: string;
