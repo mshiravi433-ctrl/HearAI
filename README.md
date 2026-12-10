@@ -17,15 +17,19 @@ interactive 3D heart atlas.
 | Capability | Where | Status |
 |---|---|---|
 | Disease atlas (16 conditions, bilingual, guideline refs) | `/diseases` | ✅ |
-| Drug library (57 drugs, mechanism/dosing/monitoring/toxicity) | `/drugs` | ✅ |
-| Drug-interaction checker (68 curated pairs, 4 severities) | `/interactions` | ✅ |
-| 9 runtime risk calculators incl. ASCVD (validated PCE) | `/calculators` | ✅ |
+| Drug library (81 drugs incl. 10 herbal, brands, pregnancy category) | `/drugs` | ✅ |
+| Drug-interaction checker (111 curated pairs, 4 severities) | `/interactions` | ✅ |
+| 11 risk calculators incl. ASCVD (validated PCE) | `/calculators` | ✅ |
+| **Unified analyser** (symptoms + vitals + labs + ECG + meds) | `/analyser` | ✅ 21 rules + 7 cross-signals |
+| **Precision prescription draft** (renal/pregnancy/allergy/DDI checks) | `/prescription` | ✅ clinician-signed |
+| **Cardiac procedures** (16 surgeries, ICD-9/CPT, risks, follow-up) | `/procedures` | ✅ |
+| **Study monographs** (11 guides, 52 sections, exam Q&A) | `/monographs` | ✅ |
 | Multi-agent consult (12 agents on deterministic engines) | `/ai-doctor` | ✅ mock (no LLM) |
 | ECG interval rule analysis with emergency escalation | `/ecg` | ✅ rules only |
 | Patient records + bilingual PDF export | `/patients` | ✅ demo store |
-| Interactive 3D heart atlas | `/anatomy` | ✅ procedural schematic |
-| Quiz engine | `/education` | ✅ |
-| REST API + Swagger | `/api/docs` | ✅ |
+| Interactive 3D heart atlas + 8 pathology overlays | `/anatomy` | ✅ procedural schematic |
+| Quiz engine (12 guideline questions) | `/education` | ✅ |
+| REST API + Swagger (26 paths / 29 operations) | `/api/docs` | ✅ |
 | Flutter Android/iOS scaffold | `apps/mobile` | 🧱 scaffold |
 
 ## Quick start
