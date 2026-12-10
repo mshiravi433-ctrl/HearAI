@@ -3,8 +3,8 @@
 **Date:** 10 December 2026
 **Branch:** `arena/82010e90-hearai`
 **Base:** `b7cddff` (main) → HEAD at time of writing
-**Live web:** https://cardioai-omega.vercel.app
-**Live API:** https://cardioai-api.vercel.app
+**Live web:** https://cardioai-omega.vercel.app (deployed at `1429f05`)
+**Live API:** https://cardioai-api.vercel.app (deployed at `1429f05`)
 
 ---
 
@@ -228,7 +228,11 @@ changes, because they fail on a *pattern* rather than on a specific string.
    labelled as such in its own output.
 4. **The case library is 4 cases, all synthetic, none reviewed** — useful as a
    teaching format, not as a teaching resource.
-5. **Vercel deployment needs a redeploy** to include the last five modules.
+5. **Both Vercel projects were ~20 commits behind and have now been redeployed** at
+   `1429f05`. The web project (`dpl_EMwWw5qiQPiA3tUEi5arUwJZsYk3`) and the API
+   project (`dpl_iBrpiXCrtaUPKaAD5tpi1KXMDwwT`) are both READY and promoted. A stale
+   CDN edge served one 404 for a few minutes after promotion and cleared on its own;
+   anyone verifying should append a query string to bypass the cache.
 
 ---
 
