@@ -91,13 +91,79 @@ export const TRICUSPID_ANNULUS = {
 /**
  * Wall thickness. The LV wall is roughly three times the RV free wall, which is
  * why pressure overload thickens the LV and volume overload dilates it.
+ *
+ * REAL RATIO. In life the LV free wall (~10 mm) is not "a bit thicker" than the
+ * RV (~4 mm): it is two and a half times thicker, and the interventricular
+ * septum is thicker again (~11 mm). The earlier numbers here (0.13 vs 0.045)
+ * were in the right direction but far too close together to read on screen, and
+ * because the cavity is carved as `outer − wall`, they also left the ventricle
+ * a nearly solid block that the section view could not open.
+ *
+ * These are fractions of the model's half-width (EXTENT.maxRadius ≈ 1.0), so
+ * lv: 0.19 is about a fifth of the chamber radius — close to life, where the LV
+ * cavity radius is ~2.5 cm against a 1 cm wall.
  */
 export const WALLS = {
-  lv: 0.13,
-  rv: 0.045,
+  lv: 0.19,
+  /** Septum is thicker than either free wall, which is why HOCM targets it. */
+  septum: 0.21,
+  rv: 0.07,
   /** Atrial walls are thinner still — they are volume reservoirs, not pumps. */
-  atrium: 0.03,
+  atrium: 0.035,
 };
+
+/**
+ * The ventricular cavities, as a fraction of the outer surface at the same
+ * height. The cavity is a *field of its own*, subtracted from the epicardial
+ * field, rather than the outer surface with a constant offset — because a real
+ * cavity does not hug the epicardium. The LV cavity is a tapered cylinder whose
+ * long axis runs base-to-apex; the RV cavity is a crescent applied against the
+ * septum and does not reach the apex.
+ */
+export const CAVITY = {
+  /** Radius of the LV cavity at the widest point, in model units. */
+  lvRadius: 0.60,
+  /** Where that widest point sits, as a fraction 0=apex .. 1=base. */
+  lvBulge: 0.42,
+  /** How much the LV cavity tapers toward the apex (1 = lollipop, 0 = cylinder). */
+  lvApexTaper: 0.86,
+  /** Half-width of the RV cavity, which is a sliver against the septum. */
+  rvRadius: 0.34,
+  /** The RV cavity stops this far above the apex — the LV forms the apex alone. */
+  rvApexStop: 0.30,
+};
+
+/**
+ * Where the ventricular walls are actually thick. The septum is not a thin
+ * membrane between the chambers: it is a slab of muscle, and it is why a
+ * septal infarct differs from a free-wall one. Declared here so the field is
+ * built from named anatomical regions rather than tuned numbers.
+ */
+export const SEPTUM = {
+  /** Plane offset of the septal midline from the model centre, in x. */
+  offset: -0.10,
+  /** Half-thickness of the septal slab. */
+  halfWidth: 0.20,
+  /** Septal tilt: the septum runs from anterior-right to posterior-left. */
+  tilt: 0.22,
+};
+
+/**
+ * The four valves, by their real leaflet counts and the vessels they guard.
+ * The 3D scene used to draw the aortic and pulmonary valves as annulus rings
+ * only, so a reader could not tell that the aortic valve is tricuspid and the
+ * mitral is bicuspid — the single most examined fact about them.
+ */
+export const VALVES = {
+  aortic: { centre: [-0.02, 0.86, 0.04] as Vec3, radius: 0.20, tilt: 0.0, leaflets: 3,
+    name_en: "Aortic valve", name_fa: "دریچه آئورت",
+    note_en: "Tricuspid; three cusps. Bicuspid anatomy in 1–2% is the commonest congenital cardiac anomaly.",
+    note_fa: "سه‌لتی؛ سه کاسپ. دریچه دولتی در ۱ تا ۲٪ شایع‌ترین ناهنجاری مادرزادی قلبی است." },
+  pulmonary: { centre: [0.22, 0.90, 0.40] as Vec3, radius: 0.19, tilt: 0.0, leaflets: 3,
+    name_en: "Pulmonary valve", name_fa: "دریچه ریوی",
+    note_en: "Tricuspid; the most anterior valve, which is why it is the easiest to image on echo.",
+    note_fa: "سه‌لتی؛ قدامی‌ترین دریچه، به همین دلیل آسان‌ترین دریچه برای تصویربرداری با اکو است." },
+} as const;
 
 /** Chamber extents (base to apex) used to shape the epicardial mass. */
 export const EXTENT = {

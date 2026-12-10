@@ -33,7 +33,10 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type { Lang } from "@/lib/i18n";
 import {
   AV_PLANE_Y,
+  CAVITY,
   EXTENT,
+  SEPTUM,
+  VALVES,
   WALLS,
   GROOVES,
   LANDMARKS,
@@ -60,6 +63,8 @@ export const STRUCTURES: Structure[] = [
   { id: "aorta", name_en: "Aorta", name_fa: "آئورت", note_en: "Systemic outflow. Dissection usually begins in the ascending aorta just above the valve.", note_fa: "خروجی سیستمیک. دایسکشن معمولاً از آئورت صعودی بلافاصله بالای دریچه شروع می‌شود." },
   { id: "pa", name_en: "Pulmonary artery", name_fa: "شریان ریوی", note_en: "Carries blood to the lungs; site of embolic obstruction.", note_fa: "خون را به ریه می‌برد؛ محل انسداد آمبولیک." },
   { id: "mitral", name_en: "Mitral valve", name_fa: "دریچه میترال", note_en: "Left AV valve — stenosis is usually rheumatic; regurgitation can be degenerative.", note_fa: "دریچه دهلیزی-بطنی چپ — تنگی معمولاً روماتیسمی؛ بی‌کفایتی می‌تواند دژنراتیو باشد." },
+  { id: "aortic", name_en: "Aortic valve", name_fa: "دریچه آئورت", note_en: "Tricuspid, three cusps. A bicuspid valve in 1–2% of people is the commonest congenital cardiac anomaly and the usual substrate for aortic stenosis before 60.", note_fa: "سه‌لتی با سه کاسپ. دریچه دولتی در ۱ تا ۲٪ افراد شایع‌ترین ناهنجاری مادرزادی قلبی و بستر معمول تنگی آئورت پیش از ۶۰ سالگی است." },
+  { id: "pulmonary", name_en: "Pulmonary valve", name_fa: "دریچه ریوی", note_en: "Tricuspid, and the most anterior of the four valves — which is why it is the easiest to image and the hardest to injure.", note_fa: "سه‌لتی و قدامی‌ترین دریچه از چهار دریچه — به همین دلیل آسان‌ترین برای تصویربرداری و سخت‌ترین برای آسیب." },
   { id: "tricuspid", name_en: "Tricuspid valve", name_fa: "دریچه تریکوسپید", note_en: "Right AV valve; commonly involved in infective endocarditis in IV drug use.", note_fa: "دریچه دهلیزی-بطنی راست؛ در اندوکاردیت عفونی مصرف‌کنندگان تزریقی شایع است." },
   { id: "avnode", name_en: "AV node", name_fa: "گره AV", note_en: "The only electrical bridge between atria and ventricles — blockade causes AV block.", note_fa: "تنها پل الکتریکی بین دهلیز و بطن — مسدود شدن آن بلوک AV ایجاد می‌کند." },
   { id: "lad", name_en: "Left anterior descending (LAD)", name_fa: "شریان LAD", note_en: "Supplies the anterior wall and apex; occlusion causes a large anterior MI. The proximal LAD is the highest-risk single lesion in the heart.", note_fa: "دیواره قدامی و نوک قلب را خون‌رسانی می‌کند؛ انسداد آن سکته قلبی قدامی وسیع می‌دهد. تنگی پروگزیمال LAD پرخطرترین ضایعه تک‌رگه است." },
@@ -85,6 +90,8 @@ export const COLORS: Record<string, number> = {
   pa: 0x4a7ba6,
   mitral: 0xe9d9b0,
   tricuspid: 0xdcc9a2,
+  aortic: 0xf2e4c4,
+  pulmonary: 0xd6e2ee,
   avnode: 0xf2b93c,
   lad: 0xd8453a,
   lcx: 0xc94a6e,
@@ -261,6 +268,87 @@ function lathe(profile: (THREE.Vector2 | [number, number])[], segments = 48) {
     return new THREE.Vector2(Math.max(r, 0.0001), y);
   });
   return new THREE.LatheGeometry(pts, segments);
+}
+
+/**
+ * The ventricular tissue field, exported so the tests can polygonise the SAME
+ * function the renderer does.
+ *
+ * It lives here rather than in lib/ because it is built from constants the
+ * component already imports, and moving it would put the geometry a module away
+ * from the scene that uses it. The important property is not its location but
+ * that there is exactly ONE copy: the earlier version had a hand-copied clone in
+ * `lib/anatomy.test.mjs`, the clone fell behind, and the tests happily certified
+ * a model whose cavity was missing an AV-plane cap — a real defect visible in a
+ * rendered frame and invisible to the duplicated field.
+ */
+export function createTissueField() {
+  const V = {
+    cx: 0.06,
+    yBottom: EXTENT.ventricularBottom,
+    yTop: AV_PLANE_Y,
+    halfWidth: EXTENT.maxRadius,
+    depthRatio: 0.86,
+  };
+  const wallRatio = Math.min(WALLS.lv / WALLS.rv, 3) / 3;
+  const taper = (h: number) => {
+    const belly = Math.sin(Math.PI * Math.min(1, 0.16 + 0.74 * h));
+    return 0.14 + 0.12 * wallRatio + (0.86 - 0.1 * wallRatio) * Math.pow(belly, 0.72);
+  };
+
+  /** Outer (epicardial) surface, in model units. Negative inside. */
+  function ventricularSDF(x: number, y: number, z: number): number {
+    const h = (y - V.yBottom) / (V.yTop - V.yBottom);
+    const sc = taper(Math.min(1.06, Math.max(-0.06, h)));
+    let d = Math.hypot(x - V.cx, z / V.depthRatio) - V.halfWidth * sc;
+    const rvR = 0.58 + WALLS.rv * 1.4;
+    const rRv = Math.hypot(x + 0.32, (y - 0.02) * (rvR / 0.94), (z - 0.3) / 0.96);
+    d = Math.min(d, rRv - rvR - 0.05);
+    d = Math.max(d, y - V.yTop);
+    d = Math.max(d, V.yBottom - y);
+    return d;
+  }
+
+  /** The blood pools, in model units. Negative inside the pool. */
+  function cavitySDF(x: number, y: number, z: number): number {
+    const h = (y - V.yBottom) / (V.yTop - V.yBottom);
+    const a = Math.min(1, Math.max(0, h));
+    const swell =
+      0.34 +
+      0.66 *
+        Math.pow(
+          Math.sin(Math.PI * Math.min(1, Math.max(0.02, CAVITY.lvBulge * 0.5 + a * 0.78))),
+          0.8,
+        );
+    const lvR = Math.max(0.04, CAVITY.lvRadius * swell * (1 - CAVITY.lvApexTaper * Math.pow(1 - a, 2.2)));
+    const lvD = Math.hypot(x - V.cx - 0.06, z / 0.8) - lvR;
+    const rvR = CAVITY.rvRadius * Math.sin(Math.PI * Math.min(1, 0.18 + (a - CAVITY.rvApexStop) * 2.1));
+    const rvD =
+      Math.hypot(x + 0.34, (y - 0.06) * (Math.max(rvR, 0.02) / 0.86), (z - 0.34) / 1.25) -
+      Math.max(rvR, 0.02);
+    const floor = V.yBottom + CAVITY.rvApexStop * (V.yTop - V.yBottom);
+    // Cap at the AV plane: the LV radius depends only on x and z, so without
+    // this the pool is an uncapped cylinder running out of the top of the model.
+    return Math.max(Math.min(lvD, Math.max(rvD, floor - y)), y - V.yTop);
+  }
+
+  /** Septal bulk, bounded above and below. */
+  function septalThickness(x: number, y: number, z: number): number {
+    const across = Math.abs(x - SEPTUM.offset - SEPTUM.tilt * z) / SEPTUM.halfWidth;
+    const rise = Math.max(0, (y - V.yBottom - 0.1) / ((V.yTop - V.yBottom) * 0.62));
+    const fall = Math.max(0, (V.yTop - y) / 0.22);
+    return Math.max(0, 1 - across) * Math.min(1, rise, fall) * 1.9;
+  }
+
+  /** The tissue actually rendered: epicardium minus the blood pools. */
+  function myocardiumSDF(x: number, y: number, z: number): number {
+    return Math.max(
+      ventricularSDF(x, y, z),
+      -(cavitySDF(x, y, z) + 0.02 + septalThickness(x, y, z) * 0.3),
+    );
+  }
+
+  return { V, ventricularSDF, cavitySDF, septalThickness, myocardiumSDF };
 }
 
 export function HeartModel({
@@ -476,17 +564,9 @@ export function HeartModel({
      * It is not a convex hull and it does not model the interventricular
      * septum's curvature exactly.
      */
-    const V = {
-      /** Centre of the ventricular mass in x. The LV dominates, hence +X bias. */
-      cx: 0.06,
-      /** Bottom (apex) and top (AV plane) of the ventricular mass. */
-      yBottom: EXTENT.ventricularBottom, // -1.68
-      yTop: AV_PLANE_Y, // 0.74
-      /** Half-width in x at mid-cavity. */
-      halfWidth: EXTENT.maxRadius, // 1.02
-      /** Half-depth in z. Ventricles are deeper than they are wide. */
-      depthRatio: 0.86,
-    };
+    // One copy of the geometry, shared with the tests. See `createTissueField`.
+    const { cavitySDF, myocardiumSDF, V } = createTissueField();
+    void cavitySDF;
 
     /**
      * Cross-sectional scale as a function of height, 0 at the apex and 1 at the
@@ -495,53 +575,14 @@ export function HeartModel({
      * The LV:RV wall ratio from the spec sets how full the belly is, because a
      * thicker-walled LV is a rounder, more muscular chamber.
      */
-    const wallRatio = Math.min(WALLS.lv / WALLS.rv, 3) / 3; // 0..1
-    const taper = (h: number) => {
-      // h: 0 at the apex, 1 at the base.
-      const belly = Math.sin(Math.PI * Math.min(1, 0.16 + 0.74 * h));
-      return (0.14 + 0.12 * wallRatio) + (0.86 - 0.10 * wallRatio) * Math.pow(belly, 0.72);
-    };
 
-    /**
-     * Signed distance to the ventricular mass: negative inside. One field for
-     * both ventricles plus the apex, so the epicardium is a single continuous
-     * membrane rather than overlapping shells.
-     */
-    function ventricularSDF(x: number, y: number, z: number): number {
-      const h = (y - V.yBottom) / (V.yTop - V.yBottom); // 0 apex .. 1 base
-      // Outside the apex–base range the surface closes smoothly.
-      const sc = taper(Math.min(1.06, Math.max(-0.06, h)));
-      const dx = (x - V.cx) / (V.halfWidth * sc);
-      const dz = z / (V.halfWidth * V.depthRatio * sc);
-      let d = Math.hypot(dx, dz) - 1;
-
-      // RV shoulder: an ellipsoid anterior and to the patient's right. Its
-      // radius follows the RV free-wall thickness, so a thin RV reads as the
-      // more compliant chamber it is.
-      const rvScale = 0.58 + WALLS.rv * 1.4;
-      const rvD =
-        Math.hypot(
-          (x + 0.32) / rvScale,
-          (y - 0.02) / 0.94,
-          (z - 0.30) / (rvScale * 0.96),
-        ) - 1;
-      // Smooth min so the RV/LV seam does not crease.
-      d = Math.min(d, rvD + 0.05);
-
-      // Cut the mass flat at the AV plane: atria sit above it, and the mass
-      // must not bulge through the valve plane.
-      d = Math.max(d, (y - V.yTop) / 0.9);
-      // And close the apex.
-      d = Math.max(d, (V.yBottom - y) / 0.9);
-      return d;
-    }
 
     function sdfNormal(x: number, y: number, z: number): THREE.Vector3 {
       const e = 0.004;
       return new THREE.Vector3(
-        ventricularSDF(x + e, y, z) - ventricularSDF(x - e, y, z),
-        ventricularSDF(x, y + e, z) - ventricularSDF(x, y - e, z),
-        ventricularSDF(x, y, z + e) - ventricularSDF(x, y, z - e),
+        myocardiumSDF(x + e, y, z) - myocardiumSDF(x - e, y, z),
+        myocardiumSDF(x, y + e, z) - myocardiumSDF(x, y - e, z),
+        myocardiumSDF(x, y, z + e) - myocardiumSDF(x, y, z - e),
       ).normalize();
     }
 
@@ -557,7 +598,7 @@ export function HeartModel({
      * is tested against shapes with known volume.
      */
     function buildEpicardium(steps: number, box: { min: Vec3; max: Vec3 }) {
-      const mesh = marchingCubes(ventricularSDF, box.min, box.max, steps);
+      const mesh = marchingCubes(myocardiumSDF, box.min, box.max, steps);
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(mesh.positions, 3));
       geo.setIndex(new THREE.BufferAttribute(mesh.indices, 1));
@@ -849,6 +890,19 @@ export function HeartModel({
     const tricuspid = avValve("tricuspid", TRICUSPID_ANNULUS, 3);
     store("tricuspid", tricuspid);
     group.add(tricuspid);
+
+    // The semilunar valves. These were MISSING from the model: only the two AV
+    // valves were drawn, so a reader could not tell that the aortic valve is
+    // tricuspid, nor that the pulmonary valve is the most anterior of the four.
+    // Both facts are load-bearing clinically (bicuspid aortic valve; the
+    // pulmonary valve as the classic site of endocarditis in IV drug use), so
+    // they are drawn with their real leaflet counts from the spec.
+    const aortic = avValve("aortic", VALVES.aortic, VALVES.aortic.leaflets);
+    store("aortic", aortic);
+    group.add(aortic);
+    const pulmonary = avValve("pulmonary", VALVES.pulmonary, VALVES.pulmonary.leaflets);
+    store("pulmonary", pulmonary);
+    group.add(pulmonary);
 
     /* ==================================================================== *
      *  GREAT VESSELS

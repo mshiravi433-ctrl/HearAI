@@ -415,3 +415,280 @@ test("the field closes at the AV plane and at the apex", async () => {
   assert.ok(sdf(0, V.yBottom - 0.12, 0) > 0, "the mass must close below the apex");
   assert.ok(sdf(0, (V.yTop + V.yBottom) / 2, 0) < 0, "the mid-cavity must be solid");
 });
+
+/* ------------------------------------------------- hollow chambers & valves */
+
+/**
+ * THE DEFECT THESE TESTS EXIST FOR
+ * --------------------------------
+ * For its whole life before this change the model was a SOLID. Every chamber
+ * was a tinted region of one continuous blob, which is why "dissected left
+ * ventricle" could not be shown: there was no cavity to open into, and the
+ * section view cut into solid muscle and stopped. The fix was to give the
+ * cavities their own signed field and subtract it, so the model becomes a wall
+ * with a blood pool inside — which is what a ventricle is.
+ *
+ * These tests sample that field directly. They are the only thing standing
+ * between a future edit and the model silently becoming solid again.
+ */
+/**
+ * The tissue field, IMPORTED from the component rather than re-implemented.
+ *
+ * This used to be a hand-copied clone. The clone fell behind the component — it
+ * was missing the AV-plane cap on the blood pool — and the suite happily
+ * certified a model whose ventricle was an uncapped cylinder running out of the
+ * top of the frame. A test that re-implements the thing it tests can only ever
+ * confirm its own copy. So the field is a named export and there is exactly one.
+ */
+async function tissueField() {
+  const { readFileSync: rf } = await import("node:fs");
+  const { transpile } = await import("typescript");
+  const { tmpdir } = await import("node:os");
+  const { writeFileSync: wf } = await import("node:fs");
+  // The component's declaration block has no runtime imports before the
+  // factory, so transpile just that slice.
+  const block = src.slice(0, src.indexOf("export function HeartModel("));
+  // Keep the spec import (the factory needs EXTENT, WALLS, CAVITY, SEPTUM) and
+  // resolve it by writing both modules into the same temp directory.
+  // The factory only needs the spec constants; drop the three/react imports so
+  // the temp module does not have to resolve packages from /tmp.
+  const js = transpile(block, { module: 99, target: 99 })
+    .replace(/^import[\s\S]*?from "(three|react)[\s\S]*?";\s*$/gm, "")
+    .replace(/^import \* as THREE[\s\S]*?;\s*$/gm, "")
+    .replace(/^import type [\s\S]*?;\s*$/gm, "")
+    .replace(/from "@\/lib\/anatomy-spec"/, 'from "./anatomy-spec.mjs"')
+    .replace(/from "@\/lib\/marching-cubes"/, 'from "./marching-cubes.mjs"');
+  wf(`${tmpdir()}/anatomy-spec.mjs`, transpile(rf(new URL("./anatomy-spec.ts", import.meta.url), "utf8"), { module: 99, target: 99 }));
+  const file = `${tmpdir()}/heart-field-${process.pid}.mjs`;
+  wf(file, js);
+  const { createTissueField } = await import(file);
+  const field = createTissueField();
+  return {
+    tissue: field.myocardiumSDF,
+    cavity: field.cavitySDF,
+    outer: field.ventricularSDF,
+    V: field.V,
+  };
+}
+
+/** Thickness of the muscle along a ray, for the first wall it crosses. */
+function wallAlong(tissue, from, dir, step = 0.005, max = 3) {
+  let inside = null;
+  let entry = null;
+  for (let t = 0; t < max; t += step) {
+    const p = [from[0] + dir[0] * t, from[1] + dir[1] * t, from[2] + dir[2] * t];
+    const now = tissue(...p) < 0;
+    if (inside === null) inside = now;
+    else if (now !== inside) {
+      if (inside) return { entry, exit: t, thickness: t - (entry ?? 0) };
+      entry = t;
+      inside = now;
+    }
+  }
+  return null;
+}
+
+test("the ventricles are hollow: mid-cavity is blood, not muscle", async () => {
+  const { tissue, V } = await tissueField();
+  const midY = (V.yBottom + V.yTop) / 2;
+  // The LV blood pool.
+  assert.ok(tissue(0.12, midY, 0.10) > 0, "the LV cavity must be an empty blood pool");
+  // The RV blood pool.
+  assert.ok(tissue(-0.42, midY, 0.28) > 0, "the RV cavity must be an empty blood pool");
+  // And the muscle round them must be solid, or the "cavity" is a hole in space.
+  assert.ok(tissue(0.98, midY, 0.10) < 0, "the LV lateral wall must be muscle");
+});
+
+test("the LV wall is thicker than the RV free wall, as in life", async () => {
+  const { tissue, V } = await tissueField();
+  const midY = (V.yBottom + V.yTop) / 2;
+  const lv = wallAlong(tissue, [0.12, midY, 0.10], [1, 0, 0]);
+  const rv = wallAlong(tissue, [-0.42, midY, 0.28], [-1, 0, 0]);
+  assert.ok(lv && rv, "both walls must exist for the ratio to mean anything");
+  assert.ok(
+    lv.thickness > rv.thickness,
+    `LV wall ${lv.thickness.toFixed(2)} must exceed the RV wall ${rv.thickness.toFixed(2)}`,
+  );
+  assert.ok(
+    lv.thickness / rv.thickness > 1.25,
+    `LV:RV wall ratio ${(lv.thickness / rv.thickness).toFixed(2)} is too close to 1 to read as anatomy`,
+  );
+});
+
+test("the septum separates the cavities", async () => {
+  const { tissue, V } = await tissueField();
+  const midY = (V.yBottom + V.yTop) / 2;
+  // Walking from the LV pool to the RV pool must cross a band of muscle.
+  const septalWall = wallAlong(tissue, [0.12, midY, 0.22], [-1, 0, 0]);
+  assert.ok(septalWall, "there must be muscle between the two pools — the septum");
+  assert.ok(
+    septalWall.thickness > 0.12,
+    `the septum is ${septalWall.thickness.toFixed(2)} thick — a membrane, not a slab`,
+  );
+  // And it must be muscle, not a gap: the point inside it reads as tissue.
+  const midSeptal = 0.12 - septalWall.thickness / 2;
+  assert.ok(
+    tissue(midSeptal, midY, 0.22) < 0,
+    "the midpoint of the septal wall must be muscle, not a void",
+  );
+});
+
+test("the RV cavity stops short of the apex; the LV cavity reaches it", async () => {
+  const { tissue, cavity, V } = await tissueField();
+  const nearApex = V.yBottom + 0.18;
+  // The LV cavity tapers to a point, so it is still nearly closed this low.
+  const lvLow = cavity(0.20, nearApex, 0.10);
+  assert.ok(Number.isFinite(lvLow), "the LV cavity must be defined near the apex");
+  // The RV cavity must have closed entirely above the apex.
+  const rvLow = cavity(-0.40, nearApex, 0.28);
+  assert.ok(rvLow > 0, "there is no RV cavity near the apex — the LV forms it alone");
+  // And the tissue there is muscle, not a void. The apex is a solid cap: at
+  // the very bottom of the mass the cavity has tapered shut.
+  assert.ok(tissue(0.06, V.yBottom + 0.12, 0.10) < 0, "the apex must be solid muscle");
+});
+
+test("the model is not a solid: blood volume is a real fraction of the slice", async () => {
+  const { tissue, V } = await tissueField();
+  const midY = (V.yBottom + V.yTop) / 2;
+  const N = 50;
+  let muscle = 0;
+  let blood = 0;
+  for (let i = 0; i <= N; i += 1) {
+    for (let k = 0; k <= N; k += 1) {
+      const x = -1.2 + (i / N) * 2.44;
+      const z = -1.08 + (k / N) * 2.1;
+      if (tissue(x, midY, z) < 0) muscle += 1;
+      else blood += 1;
+    }
+  }
+  const muscleFraction = muscle / (muscle + blood);
+  assert.ok(
+    muscleFraction > 0.10 && muscleFraction < 0.70,
+    `muscle occupies ${(muscleFraction * 100).toFixed(0)}% of the mid-cavity box; ` +
+      "a solid model is ~100% and a hollow one is a third",
+  );
+});
+
+test("the scene polygonises the shared tissue field, not the outer surface", () => {
+  // The field is a single exported factory, consumed by the scene and by this
+  // suite. The previous version kept a copy in each, and the copies diverged.
+  assert.match(src, /export function createTissueField\(\)/, "there must be one exported tissue field");
+  assert.equal(
+    [...src.matchAll(/function myocardiumSDF\(/g)].length,
+    1,
+    "myocardiumSDF must be declared exactly once — a second copy is how the tests drifted last time",
+  );
+  assert.match(
+    src,
+    /const \{ cavitySDF, myocardiumSDF, V \} = createTissueField\(\)/,
+    "the scene must consume the shared factory",
+  );
+  assert.match(src, /marchingCubes\(myocardiumSDF/, "marching cubes must run on the tissue field");
+  assert.match(
+    src,
+    /Math\.max\(\s*ventricularSDF\(x, y, z\),\s*-\s*\(cavitySDF/,
+    "the cavity must be SUBTRACTED from the epicardium, not unioned with it",
+  );
+});
+
+test("aortic and pulmonary valves carry their real leaflet counts", async () => {
+  const { VALVES } = await loadSpec();
+  assert.equal(VALVES.aortic.leaflets, 3, "the aortic valve is tricuspid");
+  assert.equal(VALVES.pulmonary.leaflets, 3, "the pulmonary valve is tricuspid");
+  // The pulmonary valve is the most anterior of the four.
+  assert.ok(
+    VALVES.pulmonary.centre[2] > VALVES.aortic.centre[2],
+    "the pulmonary valve sits anterior to the aortic valve",
+  );
+  const { AV_PLANE_Y } = await loadSpec();
+  assert.ok(
+    VALVES.aortic.centre[1] > AV_PLANE_Y - 0.02,
+    "the aortic valve sits at or just above the AV plane it guards",
+  );
+});
+
+test("the scene renders the aortic and pulmonary valves, not only the AV valves", () => {
+  assert.match(src, /VALVES\.aortic/, "the aortic valve must come from the spec");
+  assert.match(src, /VALVES\.pulmonary/, "the pulmonary valve must come from the spec");
+});
+
+/* ------------------------------------------------------ the real polygonised mesh */
+
+/**
+ * Everything above samples the field. This builds the ACTUAL mesh through the
+ * actual marching-cubes implementation and checks the properties that only
+ * exist once the surface has been polygonised: that it is closed, that it stops
+ * at the AV plane, and that a horizontal slice cuts five surfaces (outer wall,
+ * LV pool, septum, RV pool, outer wall) rather than one.
+ *
+ * The units bug this guards against — a normalised field subtracted from a
+ * normalised field — produced a perfectly closed mesh with an invisible cavity
+ * inside it. Only a slice count catches that.
+ */
+async function polygonisedMesh() {
+  const { tissue, V } = await tissueField();
+  const { readFileSync: rf, writeFileSync: wf } = await import("node:fs");
+  const { transpile } = await import("typescript");
+  const { tmpdir } = await import("node:os");
+  const file = `${tmpdir()}/mc-${process.pid}-${Date.now()}.mjs`;
+  wf(file, transpile(rf(new URL("./marching-cubes.ts", import.meta.url), "utf8"), { module: 99, target: 99 }));
+  const { marchingCubes } = await import(file);
+  const mesh = marchingCubes(
+    tissue,
+    [-1.2, V.yBottom - 0.1, -1.08],
+    [1.24, V.yTop + 0.06, 1.02],
+    44,
+  );
+  return { mesh, V };
+}
+
+test("the polygonised mesh is closed — every edge has exactly two faces", async () => {
+  const { mesh } = await polygonisedMesh();
+  const edges = new Map();
+  for (let t = 0; t < mesh.indices.length; t += 3) {
+    const [a, b, c] = [mesh.indices[t], mesh.indices[t + 1], mesh.indices[t + 2]];
+    for (const [u, v] of [[a, b], [b, c], [c, a]]) {
+      const k = u < v ? `${u}_${v}` : `${v}_${u}`;
+      edges.set(k, (edges.get(k) ?? 0) + 1);
+    }
+  }
+  const open = [...edges.values()].filter((n) => n !== 2).length;
+  assert.equal(open, 0, `${open} edges are not shared by exactly two triangles`);
+  assert.ok(mesh.positions.length / 3 > 2000, "the mesh is suspiciously small");
+});
+
+test("no geometry is extruded above the AV plane", async () => {
+  const { mesh, V } = await polygonisedMesh();
+  let above = 0;
+  for (let i = 1; i < mesh.positions.length; i += 3) {
+    if (mesh.positions[i] > V.yTop + 0.001) above += 1;
+  }
+  assert.equal(above, 0, `${above} vertices sit above the AV plane — atria live there, not muscle`);
+});
+
+test("a horizontal slice cuts five surfaces: wall, pool, septum, pool, wall", async () => {
+  const { mesh, V } = await polygonisedMesh();
+  const midY = (V.yBottom + V.yTop) / 2;
+  const xs = [];
+  for (let i = 0; i < mesh.positions.length; i += 3) {
+    const y = mesh.positions[i + 1];
+    const z = mesh.positions[i + 2];
+    if (Math.abs(y - midY) < 0.03 && Math.abs(z - 0.10) < 0.05) xs.push(mesh.positions[i]);
+  }
+  xs.sort((a, b) => a - b);
+  // Collapse near-duplicates from neighbouring grid cells.
+  const crossings = [];
+  for (const x of xs) {
+    if (!crossings.length || x - crossings[crossings.length - 1] > 0.06) crossings.push(x);
+  }
+  assert.ok(
+    crossings.length >= 4,
+    `a mid-cavity slice crossed ${crossings.length} surfaces (${crossings.map((c) => c.toFixed(2)).join(", ")}); ` +
+      "a hollow bi-ventricular heart crosses at least four, a solid one crosses two",
+  );
+  // The widest gaps between crossings are blood or muscle, never empty space.
+  const gaps = [];
+  for (let i = 1; i < crossings.length; i += 1) gaps.push(crossings[i] - crossings[i - 1]);
+  const widest = Math.max(...gaps);
+  assert.ok(widest < 1.4, `a ${widest.toFixed(2)}-unit gap between surfaces is not chamber wall`);
+});

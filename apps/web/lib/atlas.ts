@@ -28,7 +28,7 @@ export type AtlasBinding = {
 
 /** Structure ids that exist in HeartModel.tsx — the contract with the 3D scene. */
 export const ATLAS_STRUCTURE_IDS = [
-  "lv", "rv", "la", "ra", "aorta", "pa", "mitral", "tricuspid",
+  "lv", "rv", "la", "ra", "aorta", "pa", "mitral", "tricuspid", "aortic", "pulmonary",
   "avnode", "lad", "lcx", "rca", "sanode", "purkinje", "pericardium", "papillary",
 ] as const;
 
