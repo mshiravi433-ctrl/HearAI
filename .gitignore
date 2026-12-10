@@ -39,3 +39,6 @@ apps/mobile/.packages
 
 # Local agent tooling
 .arena/
+
+# Generated Vercel deployment payloads
+.vercel-payload/
