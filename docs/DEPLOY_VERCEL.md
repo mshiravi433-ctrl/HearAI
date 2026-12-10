@@ -1,57 +1,42 @@
 # Deploying CardioAI to Vercel
 
-Two Vercel projects run from this one repo. The web app proxies every API call,
-so the browser only ever talks to the web domain.
+Two projects run from this one repo. The browser only ever talks to the web
+domain; Next.js proxies every API call.
 
 ```
-https://cardioai.vercel.app  ──/api/v1/*──▶  https://cardioai-api.vercel.app
-        (Next.js)                                    (FastAPI)
+https://cardioai-omega.vercel.app  ──/api/v1/*──▶  https://cardioai-api.vercel.app
+            (Next.js)                                       (FastAPI)
 ```
 
-## Blocked right now: Vercel fair-use limit
+## Live deployment
 
-The Vercel team `mshiravi433-ctrls-projects` (Hobby plan) is soft-blocked:
-
-| Field | Value |
+| | URL |
 |---|---|
-| `softBlock.reason` | `FAIR_USE_LIMITS_EXCEEDED` |
-| `blockedDueToOverageType` | `fluidCpuDuration` |
-| `blockedAt` | 2026-12-04 20:59 UTC |
-| `unpauseAt` | **2026-12-25 20:59 UTC** (auto-lift) |
+| Web app | <https://cardioai-omega.vercel.app> |
+| Deployment status | <https://cardioai-omega.vercel.app/status> |
+| API landing page | <https://cardioai-api.vercel.app> |
+| API docs (Swagger) | <https://cardioai-api.vercel.app/api/docs> |
+| Health (JSON) | <https://cardioai-api.vercel.app/api/v1/health> |
 
-Every mutating call returns `402 Payment Required` while this is set —
-project creation, deployment and env-var writes all fail. Nothing in this
-repo can work around it; it is an account-level meter.
+Team `shiravi's projects` (`team_IbnGeofh6frlTuPZlAqq81IO`), Hobby plan.
 
-To unblock sooner:
-1. Go to **Vercel → team → Settings → Billing** and upgrade to Pro (removes the
-   fair-use CPU cap), **or**
-2. Remove/archive the project that is consuming Fluid CPU
-   (`fbtcryp-kkxi` was the active production project when the block landed), **or**
-3. Wait for the automatic unpause on 2026-12-25.
+Expected health response:
 
-Confirm the current state:
-
-```bash
-curl -s -H "Authorization: Bearer $VERCEL_TOKEN" \
-  https://api.vercel.com/v2/teams/team_JOxkUjvZFH0lRzniTW5VR5do \
-  | jq '.softBlock, .billing.plan'
+```json
+{"status":"ok","version":"0.1.0","environment":"production",
+ "knowledge_base":{"diseases":16,"drugs":57,"interactions":68,"calculators":11}}
 ```
 
 ---
 
 ## Project 1 — `cardioai-api` (FastAPI)
 
-The Python service is exposed as one serverless function through
-`api/index.py`, which imports the real app from `apps/api/app`.
-
 | Setting | Value |
 |---|---|
-| Framework preset | **Other** (no framework) |
+| Framework preset | **Python** |
 | Root directory | `.` (repo root) |
-| Install command | `pip install -r apps/api/requirements.txt` |
-| Build command | `bash scripts/vercel-build.sh` |
-| Output directory | *(empty)* |
+| Install command | *(default — Vercel reads root `requirements.txt` with uv)* |
+| Build command | *(default)* |
 | Function memory / duration | 1024 MB / 60 s (`vercel.json`) |
 
 Environment variables:
@@ -60,48 +45,44 @@ Environment variables:
 |---|---|---|
 | `CARDIOAI_ENVIRONMENT` | `production` | production, preview |
 | `CARDIOAI_DATA_DIR` | `data/seed` | production, preview |
-| `CARDIOAI_AUDIT_LOG_ENABLED` | `true` | production, preview |
 
-What `vercel.json` does:
+`api/index.py` is the entrypoint: it puts `apps/api` on `sys.path`, imports the
+real FastAPI app, and adds `_StripFunctionPrefix` middleware. The app must stay
+a genuine `FastAPI` instance — Vercel's Python runtime detects ASGI by type, so
+wrapping it in a bare class breaks the function.
+
+`vercel.json` (repo root):
 
 ```json
 {
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "memory": 1024,
-      "includeFiles": "data/seed/**"
+      "includeFiles": "{apps/api/app,data/seed}/**"
     }
   },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index/$1" }]
 }
 ```
 
-`includeFiles` is the important line: the knowledge base is JSON on disk, so it
-must be bundled with the Lambda. Without it every endpoint returns an empty
-list.
+Two things here are load-bearing:
 
-Verify after deploy:
+- **`includeFiles`** — the knowledge base is JSON on disk, so it must be bundled
+  with the function. Without it every endpoint returns empty lists. It must be a
+  single glob **string**; an array is rejected by the API.
+- **`/$1` in the rewrite** — Vercel routes by the rewritten destination path, so
+  without the captured group FastAPI receives `/api/index` for every request and
+  answers 404 to everything. The middleware then strips the prefix.
 
-```bash
-curl https://cardioai-api.vercel.app/api/v1/health
-# {"status":"ok","version":"0.1.0","environment":"production",
-#  "knowledge_base":{"diseases":16,"drugs":57,"interactions":68,"calculators":11}}
+### Serverless caveats (handled in code)
 
-curl https://cardioai-api.vercel.app/api/docs          # Swagger UI
-```
-
-### Serverless caveats (already handled in code)
-
-- **Read-only filesystem.** `Settings.runtime_var_dir` switches the audit log and
-  the demo patient store to `/tmp/cardioai` when `VERCEL` is set
+- **Read-only filesystem.** `Settings.runtime_var_dir` points the audit log and
+  demo patient store at `/tmp/cardioai` when `VERCEL` is set
   (`apps/api/app/core/config.py`).
-- **Ephemeral `/tmp`.** Patient records written to `/tmp` vanish on cold start.
-  The demo store is fine for a preview; production needs PostgreSQL
-  (`infra/db/schema.sql`).
-- **Cold starts.** First request can take 1–3 s while Python imports. Fine for a
-  demo, not for an emergency pathway — move to a always-warm container
-  (Fly/Render/Cloud Run) before clinical use.
+- **Ephemeral `/tmp`.** Patient records vanish on cold start. Fine for a demo;
+  production needs PostgreSQL (`infra/db/schema.sql`).
+- **Cold starts.** The first request after idle takes ~1 s. Not acceptable for an
+  emergency pathway — use an always-warm container before clinical use.
 
 ---
 
@@ -110,54 +91,66 @@ curl https://cardioai-api.vercel.app/api/docs          # Swagger UI
 | Setting | Value |
 |---|---|
 | Framework preset | **Next.js** |
-| Root directory | **`apps/web`** |
-| Install command | *(default: `npm install`)* |
-| Build command | *(default: `next build`)* |
-| Node version | 22.x |
-
-The monorepo root `package.json` and `apps/web/package.json` are both present, so
-Vercel's npm workspace detection installs the right tree.
+| Root directory | `apps/web` |
+| Install command | `npm ci` |
+| Build command | `next build` |
+| Output directory | `.next` |
 
 Environment variables:
 
 | Key | Value | Environments |
 |---|---|---|
 | `CARDIOAI_API_URL` | `https://cardioai-api.vercel.app` | production, preview |
+| `NEXT_TELEMETRY_DISABLED` | `1` | production, preview |
 
-That value is the **origin only** — `next.config.mjs` appends `/api/v1/...`.
-A trailing slash is stripped automatically.
+`apps/web/vercel.json` pins these same settings next to the app.
 
-Verify after deploy:
+> **Important:** that file must exist. Without it the project inherits the
+> repository-root `vercel.json`, registers the FastAPI function and the
+> `/api/index/$1` rewrite against the web project, and every `/api/v1/*` request
+> on the web domain is swallowed by the Python function instead of the Next.js
+> proxy. The symptom is a UI that says "API offline" while the API is healthy.
 
-```bash
-curl https://cardioai.vercel.app/api/v1/health     # proxied — must return the same JSON
-curl -o /dev/null -w '%{http_code}\n' https://cardioai.vercel.app/          # 200
-curl -o /dev/null -w '%{http_code}\n' https://cardioai.vercel.app/anatomy   # 200
-```
+`CARDIOAI_API_URL` is the **origin only** — `next.config.mjs` appends
+`/api/v1/...`. A trailing slash is stripped.
 
-If the homepage renders but every panel shows "API offline", the proxy env var
-is wrong. Check `CARDIOAI_API_URL`, then **Redeploy** — Vercel bakes env vars at
-build time, so changing them requires a new deployment.
+Checking a deployment:
+
+- `/status` is server-rendered and probes both the API directly and through the
+  proxy, printing status code, latency, content type and response body.
+- The landing page fetches the knowledge-base counts **on the server**, so the
+  numbers are in the initial HTML rather than appearing after hydration.
 
 ---
 
-## Deploying from the CLI (once unblocked)
+## Platform notes
+
+- **Vercel Authentication.** New projects default to Standard Protection
+  (`ssoProtection.deploymentType = "all_except_custom_domains"`). Only the
+  project's production **domain** (`cardioai-api.vercel.app`) is public; the
+  team-scoped hostnames (`cardioai-api-shiravis-projects.vercel.app`) and all
+  preview URLs redirect to Vercel login. That is expected — test the domain, not
+  the generated deployment URL.
+- **Next.js version.** Vercel refuses to build Next.js versions affected by
+  CVE-2025-66478 (`VULNERABLE_NEXTJS_VERSION`, CVSS 10.0). The project now pins
+  `next@15.5.29` and `react@19.2.9`; the advisory's patched floor for that line
+  is 15.5.7.
+- **`npm ci` needs a matching lockfile.** `package-lock.json` must contain every
+  workspace, including `@cardioai/shared`, or the install fails with
+  `Missing: @cardioai/shared@0.1.0 from lock file`. Regenerate with
+  `npm install --package-lock-only`.
+
+## Deploying a change
 
 ```bash
-# API
-vercel link --project cardioai-api
-vercel env add CARDIOAI_ENVIRONMENT production
-vercel env add CARDIOAI_DATA_DIR production      # data/seed
-vercel deploy --prod
-
-# Web
-cd apps/web
-vercel link --project cardioai
-vercel env add CARDIOAI_API_URL production       # https://cardioai-api.vercel.app
-vercel deploy --prod
+git push origin arena/82010e90-hearai
 ```
 
-## Alternative hosts for the API (not blocked, cheaper cold starts)
+Vercel's Git integration is disabled for these projects, so trigger a deployment
+through the Vercel connector/API with the branch ref, or reconnect the repository
+in the dashboard and let pushes deploy automatically.
+
+## Alternative hosts for the API
 
 The API is a plain ASGI app, so any container host works unchanged:
 
@@ -168,22 +161,21 @@ docker run -p 8000:8000 cardioai-api
 
 | Host | Notes |
 |---|---|
-| **Fly.io** | `fly launch --dockerfile infra/docker/api.Dockerfile`; scale-to-zero |
+| **Fly.io** | scale-to-zero, persistent volumes available |
 | **Render** | Docker service, free tier sleeps after 15 min |
-| **Cloud Run** | `gcloud run deploy --source apps/api`; min-instances=1 for warm |
-| **Railway** | Docker or buildpack, persistent volume optional |
+| **Cloud Run** | `--min-instances=1` keeps it warm |
+| **Railway** | Docker or buildpack |
 
-If you host the API elsewhere, point `CARDIOAI_API_URL` on the Vercel web
-project at that origin — the Next.js project does not need to change.
+Point `CARDIOAI_API_URL` on the web project at the new origin — nothing else
+changes.
 
 ## Checklist
 
-- [ ] Vercel team unblocked (billing page shows no soft block)
-- [ ] `cardioai-api` created with root `.` and the three env vars
-- [ ] `https://cardioai-api.vercel.app/api/v1/health` returns 16/57/68/11
-- [ ] `/api/docs` renders Swagger
-- [ ] `cardioai` created with root `apps/web` and `CARDIOAI_API_URL`
-- [ ] web homepage loads with live counts (not "API offline")
-- [ ] `/interactions` returns a contraindicated pair for warfarin + ibuprofen
-- [ ] `/calculators` returns 5.4% for the ASCVD reference case
-- [ ] Persian is the default language and RTL is applied
+- [x] `cardioai-api` created, built and promoted to production
+- [x] `https://cardioai-api.vercel.app/api/v1/health` returns 16/57/68/11
+- [x] `/api/docs` renders Swagger with all endpoints
+- [x] `cardioai` created with root `apps/web` and `CARDIOAI_API_URL`
+- [x] web homepage shows live counts, no "API offline"
+- [x] `/status` reports both probes ok
+- [x] pages load with real data (`/diseases` shows 16, `/calculators` all scores)
+- [x] Persian is the default language with RTL applied

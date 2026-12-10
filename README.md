@@ -1,5 +1,7 @@
 # CardioAI — Cardiovascular Intelligence Platform
 
+> **Live:** [app](https://cardioai-omega.vercel.app) · [API](https://cardioai-api.vercel.app) · [API docs](https://cardioai-api.vercel.app/api/docs) · [deployment status](https://cardioai-omega.vercel.app/status)
+
 A bilingual (Persian / English) platform that unifies a cardiology knowledge base,
 deterministic clinical calculators, a drug-interaction engine, ECG rule analysis,
 a multi-agent consult orchestrator, patient records with PDF reports, and an
@@ -80,8 +82,10 @@ docs          CARDIOAI_MASTER_SPEC.md ← the single developer specification
   API, data model, testing gates, compliance, roadmap, anti-patterns, runbook.
 - [`apps/api/README.md`](apps/api/README.md) — backend specifics.
 - [`apps/mobile/README.md`](apps/mobile/README.md) — mobile conventions.
-- [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md) — two-project Vercel deployment
-  (FastAPI + Next.js), env vars, serverless caveats and the verification checklist.
+- [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md) — live Vercel deployment
+  (web <https://cardioai-omega.vercel.app>, API
+  <https://cardioai-api.vercel.app>), project settings, serverless caveats and
+  the verification checklist.
 
 ## Licence & content
 
