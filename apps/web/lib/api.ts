@@ -357,6 +357,13 @@ export const api = {
 
   reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
 
+  compareDrugs: (a: string, b: string) =>
+    request<Record<string, unknown>>(
+      `/pharmacology/compare?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`,
+    ),
+
+  drugClasses: () => request<{ classes: unknown[]; total_classes: number }>("/pharmacology/classes"),
+
   structuredAnswer: (question: string, lang: Lang = "fa") =>
     request<{ structured: StructuredAnswer; citations: unknown[] }>("/ai/answer", {
       method: "POST",

@@ -66,6 +66,15 @@ export default function DrugsPage() {
         }
       />
 
+      <div className="mb-3">
+        <Link
+          href="/drugs/compare"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-brand-cyan/30 bg-brand-cyan/[0.07] px-3 py-1.5 text-[11.5px] text-brand-cyan transition hover:bg-brand-cyan/15"
+        >
+          {fa ? "مقایسه دو دارو" : "Compare two drugs"} →
+        </Link>
+      </div>
+
       <div className="mb-4 flex flex-col gap-2.5 sm:flex-row">
         <div className="relative flex-1">
           <IconSearch className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
