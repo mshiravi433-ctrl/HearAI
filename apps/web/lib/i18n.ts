@@ -15,6 +15,10 @@ export const dict = {
       calculators: "Calculators",
       patients: "Patients",
       education: "Education",
+      prescription: "Prescription",
+      procedures: "Procedures",
+      monographs: "Monographs",
+      analyser: "Analyser",
       docs: "API Docs",
     },
     disclaimer:
@@ -49,6 +53,10 @@ export const dict = {
       calculators: "محاسبه‌گرها",
       patients: "بیماران",
       education: "آموزش",
+      prescription: "نسخه",
+      procedures: "عمل‌ها",
+      monographs: "جزوه‌ها",
+      analyser: "تحلیل‌گر",
       docs: "مستندات API",
     },
     disclaimer:

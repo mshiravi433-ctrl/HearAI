@@ -93,6 +93,46 @@ class ECGRequest(BaseModel):
     file: str | None = None
 
 
+class VitalsInput(BaseModel):
+    sbp: float | None = Field(default=None, ge=40, le=300)
+    dbp: float | None = Field(default=None, ge=20, le=200)
+    heart_rate: float | None = Field(default=None, ge=20, le=300)
+    spo2: float | None = Field(default=None, ge=40, le=100)
+    temperature_c: float | None = Field(default=None, ge=30, le=45)
+    respiratory_rate: float | None = Field(default=None, ge=4, le=80)
+
+
+class AnalyzeRequest(BaseModel):
+    """One request can carry every signal the analyser can fuse."""
+
+    symptoms: list[str] = Field(default_factory=list, max_length=40)
+    age: int | None = Field(default=None, ge=0, le=120)
+    sex: Literal["male", "female"] | None = None
+    risk_factors: list[str] = Field(default_factory=list)
+    red_flags: list[str] = Field(default_factory=list)
+    duration_days: int | None = Field(default=None, ge=0, le=3650)
+    vitals: VitalsInput | None = None
+    labs: dict[str, float] = Field(default_factory=dict)
+    ecg: ECGRequest | None = None
+    drugs: list[str] = Field(default_factory=list)
+    lang: Literal["en", "fa"] = "en"
+
+
+class PrescriptionRequest(BaseModel):
+    """Precision prescription draft request (نسخه دقیق)."""
+
+    drugs: list[str] = Field(min_length=1, max_length=20)
+    indication: str = Field(min_length=2, max_length=300)
+    age: int | None = Field(default=None, ge=0, le=120)
+    sex: Literal["male", "female"] | None = None
+    weight_kg: float | None = Field(default=None, ge=1, le=400)
+    egfr: float | None = Field(default=None, ge=1, le=200)
+    pregnant: bool = False
+    allergies: list[str] = Field(default_factory=list, max_length=20)
+    current_drugs: list[str] = Field(default_factory=list, max_length=30)
+    lang: Literal["en", "fa"] = "en"
+
+
 class AgentRequest(BaseModel):
     task: Literal[
         "diagnosis", "symptoms", "ecg", "drugs", "interactions", "risk", "emergency", "education", "general"

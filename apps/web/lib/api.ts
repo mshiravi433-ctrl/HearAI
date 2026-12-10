@@ -9,6 +9,7 @@
 
 import type {
   AgentResult,
+  PrescriptionDraft,
   CalcResult,
   Disease,
   DiseaseDetail,
@@ -137,6 +138,105 @@ export const api = {
     request<{ agents: { name: string; role: string }[]; engine: string; llm_used: boolean; note: string }>(
       "/agents",
     ),
+
+  procedures: (lang: Lang = "en", q?: string, category?: string) => {
+    const params = new URLSearchParams({ lang });
+    if (q) params.set("q", q);
+    if (category) params.set("category", category);
+    return request<{
+      count: number;
+      categories: string[];
+      items: {
+        slug: string; name: string; name_en: string; name_fa: string;
+        category: string; icd9: string | null; cpt: string | null;
+        summary: string; duration_min: number | null; hospital_days: number | null;
+        anesthesia: string | null;
+      }[];
+    }>(`/procedures?${params}`);
+  },
+
+  procedure: (slug: string, lang: Lang = "en") =>
+    request<{
+      slug: string; name: string; name_en: string; name_fa: string;
+      category: string; icd9: string | null; cpt: string | null;
+      summary: string; indications: string[]; contraindications: string[];
+      approach: string; anesthesia: string | null;
+      duration_min: number | null; hospital_days: number | null;
+      risk: string; complications: string[]; followup: string;
+      related_drugs: { slug: string; name: string }[];
+      related_diseases: { slug: string; name: string }[];
+      guidelines: { source: string; year: number; ref?: string }[];
+      pearls: string[]; disclaimer: string;
+    }>(`/procedures/${slug}?lang=${lang}`),
+
+  monographs: (lang: Lang = "en", topic?: string) => {
+    const params = new URLSearchParams({ lang });
+    if (topic) params.set("topic", topic);
+    return request<{
+      count: number;
+      topics: string[];
+      items: {
+        slug: string; title: string; topic: string; level: string | null;
+        read_minutes: number | null; sections: number; summary: string;
+      }[];
+    }>(`/monographs?${params}`);
+  },
+
+  monograph: (slug: string, lang: Lang = "en") =>
+    request<{
+      slug: string; title: string; topic: string; level: string | null;
+      read_minutes: number | null; summary: string; objectives: string[];
+      sections: { heading: string; body: string; bullets: string[] }[];
+      key_points: string[];
+      exam_questions: { q_en: string; q_fa: string; a_en: string; a_fa: string }[];
+      references: { source: string; year: number }[];
+      disclaimer: string;
+    }>(`/monographs/${slug}?lang=${lang}`),
+
+  analyse: (payload: Record<string, unknown>) =>
+    request<{
+      engine: string; status: string; overall_severity?: string;
+      urgencies?: { source: string; level: string; explanation_en: string; explanation_fa: string; rules: string[] }[];
+      findings?: {
+        rule_id: string; severity: string; domain: string;
+        title_en: string; title_fa: string; detail_en: string; detail_fa: string;
+        evidence?: string;
+      }[];
+      cross_signals?: {
+        rule_id: string; severity: string; domain: string;
+        title_en: string; title_fa: string; detail_en: string; detail_fa: string;
+      }[];
+      medication_issues?: {
+        requested: string[];
+        unknown_drugs: string[];
+        ddi: {
+          interactions: {
+            id: string; drug_a: string; drug_b: string; severity: string;
+            mechanism_en: string; mechanism_fa: string;
+            management_en: string; management_fa: string;
+          }[];
+          max_severity: string | null;
+          counts: Record<string, number>;
+        } | null;
+      };
+      differential?: DifferentialResult | null;
+      data_gaps?: string[];
+      next_steps_en?: string[]; next_steps_fa?: string[];
+      limitations_en?: string; limitations_fa?: string;
+      message_en?: string; message_fa?: string;
+    }>("/analyse", { method: "POST", body: JSON.stringify(payload) }),
+
+  prescription: (payload: {
+    drugs: string[];
+    indication: string;
+    age?: number;
+    sex?: "male" | "female";
+    weight_kg?: number;
+    egfr?: number;
+    pregnant?: boolean;
+    allergies?: string[];
+    lang?: Lang;
+  }) => request<PrescriptionDraft>("/prescription", { method: "POST", body: JSON.stringify(payload) }),
 
   patients: () => request<Patient[]>("/patients"),
 

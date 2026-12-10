@@ -19,6 +19,8 @@ _SEED_FILES = {
     "drugs": "drugs.json",
     "interactions": "interactions.json",
     "calculators": "calculators.json",
+    "procedures": "procedures.json",
+    "monographs": "monographs.json",
 }
 
 
@@ -58,6 +60,8 @@ class KnowledgeBase:
         self._drugs: list[dict[str, Any]] = []
         self._interactions: list[dict[str, Any]] = []
         self._calculators: list[dict[str, Any]] = []
+        self._procedures: list[dict[str, Any]] = []
+        self._monographs: list[dict[str, Any]] = []
         self.reload()
 
     # ------------------------------------------------------------------ load
@@ -66,6 +70,8 @@ class KnowledgeBase:
         self._drugs = self._read("drugs")
         self._interactions = [i for i in self._read("interactions") if not i.get("deprecated")]
         self._calculators = self._read("calculators") if (_SEED_FILES["calculators"]) else []
+        self._procedures = self._read("procedures")
+        self._monographs = self._read("monographs")
 
     def _read(self, key: str) -> list[dict[str, Any]]:
         path = self.dir / _SEED_FILES[key]
@@ -94,11 +100,25 @@ class KnowledgeBase:
     def calculators(self) -> list[dict[str, Any]]:
         return self._calculators
 
+    @property
+    def procedures(self) -> list[dict[str, Any]]:
+        return self._procedures
+
+    @property
+    def monographs(self) -> list[dict[str, Any]]:
+        return self._monographs
+
     def disease_by_slug(self, slug: str) -> dict[str, Any] | None:
         return next((d for d in self._diseases if d["slug"] == slug), None)
 
     def drug_by_slug(self, slug: str) -> dict[str, Any] | None:
         return next((d for d in self._drugs if d["slug"] == slug), None)
+
+    def procedure_by_slug(self, slug: str) -> dict[str, Any] | None:
+        return next((p for p in self._procedures if p["slug"] == slug), None)
+
+    def monograph_by_slug(self, slug: str) -> dict[str, Any] | None:
+        return next((m for m in self._monographs if m["slug"] == slug), None)
 
     def interactions_for(self, slugs: set[str]) -> list[dict[str, Any]]:
         return [i for i in self._interactions if i["drug_a"] in slugs and i["drug_b"] in slugs]
@@ -109,6 +129,9 @@ class KnowledgeBase:
             "drugs": len(self._drugs),
             "interactions": len(self._interactions),
             "calculators": len(self._calculators),
+            "procedures": len(self._procedures),
+            "monographs": len(self._monographs),
+            "herbal_drugs": sum(1 for d in self._drugs if d.get("origin") in {"herbal", "supplement"}),
         }
 
 

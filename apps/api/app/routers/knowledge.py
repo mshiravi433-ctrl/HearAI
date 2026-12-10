@@ -125,6 +125,8 @@ def list_drugs(
                 "drug_class": d["drug_class"],
                 "class_code": d["class_code"],
                 "high_alert": bool(d.get("high_alert")),
+                "origin": d.get("origin", "synthetic"),
+                "brand_names": d.get("brand_names", [])[:3],
             }
             for d in items
         ],
@@ -145,6 +147,11 @@ def get_drug(slug: str, request: Request, lang: str = Query("en", pattern="^(en|
         "drug_class": d["drug_class"],
         "class_code": d["class_code"],
         "high_alert": bool(d.get("high_alert")),
+        "origin": d.get("origin", "synthetic"),
+        "otc": bool(d.get("otc")),
+        "herbal_name": d.get("herbal_name"),
+        "pregnancy_risk": d.get("pregnancy_risk"),
+        "cost_tier": d.get("cost_tier"),
         "mechanism": pick(d, "mechanism", lang),
         "indications": d.get("indications", []),
         "contraindications": d.get("contraindications", []),
@@ -169,3 +176,154 @@ def get_drug_interactions(slug: str) -> dict[str, Any]:
     if "error" in result:
         raise HTTPException(status_code=404, detail={"error": "drug_not_found", "slug": slug})
     return result
+
+
+# ---------------------------------------------------------------- procedures
+_PROC_SUMMARY_FIELDS = (
+    "slug", "name_en", "name_fa", "category", "icd9", "cpt",
+    "summary_en", "summary_fa", "duration_min", "hospital_days", "anesthesia",
+)
+
+
+@router.get("/procedures")
+def list_procedures(
+    request: Request,
+    lang: str = Query("en", pattern="^(en|fa)$"),
+    q: str | None = Query(None, max_length=120),
+    category: str | None = Query(None, max_length=60),
+) -> dict[str, Any]:
+    kb = get_kb()
+    items = kb.procedures
+    if q:
+        needle = q.lower()
+        items = [
+            p
+            for p in items
+            if needle in p["name_en"].lower() or needle in p["name_fa"] or needle in p["slug"]
+        ]
+    if category:
+        items = [p for p in items if p["category"] == category]
+    _audit(request, "procedures.list", {"count": len(items), "q": q})
+    return {
+        "count": len(items),
+        "categories": sorted({p["category"] for p in kb.procedures}),
+        "items": [
+            {
+                "slug": p["slug"],
+                "name": pick(p, "name", lang),
+                "name_en": p["name_en"],
+                "name_fa": p["name_fa"],
+                "category": p["category"],
+                "icd9": p.get("icd9"),
+                "cpt": p.get("cpt"),
+                "summary": pick(p, "summary", lang),
+                "duration_min": p.get("duration_min"),
+                "hospital_days": p.get("hospital_days"),
+                "anesthesia": p.get("anesthesia"),
+            }
+            for p in items
+        ],
+    }
+
+
+@router.get("/procedures/{slug}")
+def get_procedure(
+    slug: str, request: Request, lang: str = Query("en", pattern="^(en|fa)$")
+) -> dict[str, Any]:
+    kb = get_kb()
+    proc = kb.procedure_by_slug(slug)
+    if proc is None:
+        raise HTTPException(status_code=404, detail={"error": "procedure_not_found", "slug": slug})
+    _audit(request, "procedures.get", {"slug": slug})
+    drug_names = {d["slug"]: d["generic_name"] for d in kb.drugs}
+    disease_names = {d["slug"]: pick(d, "name", lang) for d in kb.diseases}
+    return {
+        "slug": proc["slug"],
+        "name": pick(proc, "name", lang),
+        "name_en": proc["name_en"],
+        "name_fa": proc["name_fa"],
+        "category": proc["category"],
+        "icd9": proc.get("icd9"),
+        "cpt": proc.get("cpt"),
+        "summary": pick(proc, "summary", lang),
+        "indications": pick(proc, "indications", lang),
+        "contraindications": pick(proc, "contraindications", lang),
+        "approach": pick(proc, "approach", lang),
+        "anesthesia": proc.get("anesthesia"),
+        "duration_min": proc.get("duration_min"),
+        "hospital_days": proc.get("hospital_days"),
+        "risk": pick(proc, "risk", lang),
+        "complications": pick(proc, "complications", lang),
+        "followup": pick(proc, "followup", lang),
+        "related_drugs": [
+            {"slug": s, "name": drug_names.get(s, s)} for s in proc.get("related_drugs", [])
+        ],
+        "related_diseases": [
+            {"slug": s, "name": disease_names.get(s, s)} for s in proc.get("related_diseases", [])
+        ],
+        "guidelines": proc.get("guidelines", []),
+        "pearls": proc.get("pearls", []),
+        "disclaimer": "Education only — procedural decisions require a specialist heart team.",
+    }
+
+
+# ---------------------------------------------------------------- monographs
+@router.get("/monographs")
+def list_monographs(
+    request: Request,
+    lang: str = Query("en", pattern="^(en|fa)$"),
+    topic: str | None = Query(None, max_length=60),
+) -> dict[str, Any]:
+    kb = get_kb()
+    items = kb.monographs
+    if topic:
+        items = [m for m in items if m["topic"] == topic]
+    _audit(request, "monographs.list", {"count": len(items), "topic": topic})
+    return {
+        "count": len(items),
+        "topics": sorted({m["topic"] for m in kb.monographs}),
+        "items": [
+            {
+                "slug": m["slug"],
+                "title": pick(m, "title", lang),
+                "topic": m["topic"],
+                "level": m.get("level"),
+                "read_minutes": m.get("read_minutes"),
+                "sections": len(m.get("sections", [])),
+                "summary": pick(m, "summary", lang),
+            }
+            for m in items
+        ],
+    }
+
+
+@router.get("/monographs/{slug}")
+def get_monograph(
+    slug: str, request: Request, lang: str = Query("en", pattern="^(en|fa)$")
+) -> dict[str, Any]:
+    kb = get_kb()
+    m = kb.monograph_by_slug(slug)
+    if m is None:
+        raise HTTPException(status_code=404, detail={"error": "monograph_not_found", "slug": slug})
+    _audit(request, "monographs.get", {"slug": slug})
+    return {
+        "slug": m["slug"],
+        "title": pick(m, "title", lang),
+        "topic": m["topic"],
+        "level": m.get("level"),
+        "read_minutes": m.get("read_minutes"),
+        "summary": pick(m, "summary", lang),
+        "objectives": pick(m, "objectives", lang),
+        "sections": [
+            {
+                "heading": pick(s, "heading", lang),
+                "body": pick(s, "body", lang),
+                "bullets": s.get("bullets", []),
+            }
+            for s in m.get("sections", [])
+        ],
+        "key_points": pick(m, "key_points", lang),
+        "exam_questions": m.get("exam_questions", []),
+        "references": m.get("references", []),
+        "disclaimer": "Study material — not a substitute for clinical guidelines or supervision.",
+    }

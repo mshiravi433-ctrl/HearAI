@@ -1,0 +1,1056 @@
+[
+  {
+    "slug": "ecg-stepwise",
+    "title_en": "ECG interpretation: a stepwise method",
+    "title_fa": "تفسیر نوار قلب: روش گام‌به‌گام",
+    "topic": "ecg",
+    "level": "foundation",
+    "read_minutes": 22,
+    "summary_en": "A reproducible 7-step system for reading any 12-lead ECG, from rate and rhythm to ischaemia patterns, with the red flags that must never be missed.",
+    "summary_fa": "یک سیستم تکرارپذیر ۷ مرحله‌ای برای خواندن هر نوار قلب ۱۲ لید، از ضربان و ریتم تا الگوهای ایسکمی، همراه با علائم هشدار که هرگز نباید از دست بروند.",
+    "objectives_en": [
+      "Read any ECG in a fixed order",
+      "Distinguish benign variants from emergencies",
+      "Identify STEMI, VT and blocks quickly"
+    ],
+    "objectives_fa": [
+      "خواندن هر نوار در یک ترتیب ثابت",
+      "تفکیک تغییرات خوش‌خیم از اورژانس‌ها",
+      "تشخیص سریع STEMI، VT و بلوک‌ها"
+    ],
+    "sections": [
+      {
+        "heading_en": "Step 1 — Calibration and rate",
+        "heading_fa": "گام ۱ — کالیبراسیون و ضربان",
+        "body_en": "Confirm 25 mm/s and 10 mm/mV. Count the R–R interval: 300 ÷ large squares gives the rate; use the 10-second strip × 6 for irregular rhythms. A rate below 60 is bradycardia, above 100 tachycardia — but rate alone never makes a diagnosis.",
+        "body_fa": "کالیبراسیون ۲۵ میلی‌متر بر ثانیه و ۱۰ میلی‌متر بر میلی‌ولت را تأیید کنید. فاصله R–R را بشمارید: ۳۰۰ تقسیم بر تعداد مربع بزرگ، ضربان را می‌دهد؛ در ریتم نامنظم از نوار ۱۰ ثانیه‌ای ضربدر ۶ استفاده کنید. زیر ۶۰ برادی‌کاردی و بالای ۱۰۰ تاکی‌کاردی است — اما ضربان به‌تنهایی تشخیص نیست.",
+        "bullets": [
+          "Rule of 300: 1 large square = 300, 2 = 150, 3 = 100, 4 = 75 bpm",
+          "A paper speed of 50 mm/s doubles all measurements — check first"
+        ]
+      },
+      {
+        "heading_en": "Step 2 — Rhythm and P waves",
+        "heading_fa": "گام ۲ — ریتم و امواج P",
+        "body_en": "Ask: is there a P wave before every QRS, and a QRS after every P? If P waves are absent and the R–R interval is irregularly irregular, suspect atrial fibrillation. Sawtooth waves indicate flutter, usually at an atrial rate of ~300.",
+        "body_fa": "بپرسید: آیا قبل از هر QRS یک P وجود دارد و بعد از هر P یک QRS؟ اگر P نیست و R–R به‌طور نامنظم نامنظم است، به AF شک کنید. امواج دندانه‌اره‌ای فلاتر را مطرح می‌کنند، معمولاً با ضربان دهلیزی حدود ۳۰۰.",
+        "bullets": [
+          "AF: no distinct P waves + irregularly irregular rhythm",
+          "Flutter: sawtooth, atrial ~300 with 2:1 or 3:1 conduction"
+        ]
+      },
+      {
+        "heading_en": "Step 3 — Axis",
+        "heading_fa": "گام ۳ — محور",
+        "body_en": "Use leads I and aVF. Both positive = normal axis. I positive + aVF negative = left axis deviation (check lead II to confirm). Both negative = extreme axis — think VT, lead misplacement or severe RV disease.",
+        "body_fa": "از لیدهای I و aVF استفاده کنید. هر دو مثبت = محور طبیعی. I مثبت و aVF منفی = انحراف محور به چپ (برای تأیید لید II). هر دو منفی = محور اکسترم — به VT، جابه‌جایی لید یا بیماری شدید RV فکر کنید.",
+        "bullets": [
+          "Left axis beyond −30° suggests left anterior fascicular block",
+          "A new extreme axis with wide QRS is VT until proven otherwise"
+        ]
+      },
+      {
+        "heading_en": "Step 4 — Intervals",
+        "heading_fa": "گام ۴ — فواصل",
+        "body_en": "PR 120–200 ms, QRS < 120 ms, QTc < 450 ms (men) / 470 ms (women). A prolonged PR is first-degree block; a QRS > 120 ms with the right morphology suggests bundle branch block.",
+        "body_fa": "PR ۱۲۰ تا ۲۰۰ میلی‌ثانیه، QRS کمتر از ۱۲۰، QTc کمتر از ۴۵۰ (مرد) یا ۴۷۰ (زن). PR طولانی بلوک درجه یک است؛ QRS بیش از ۱۲۰ با مورفولوژی راست، بلوک شاخه راست را مطرح می‌کند.",
+        "bullets": [
+          "QTc > 500 ms is a high-risk marker for torsades",
+          "Dropped beats with progressive PR lengthening = Wenckebach (Mobitz I)"
+        ]
+      },
+      {
+        "heading_en": "Step 5 — Hypertrophy and chamber enlargement",
+        "heading_fa": "گام ۵ — هیپرتروفی و بزرگ‌شدن حفرات",
+        "body_en": "LVH: S in V1 + R in V5/V6 > 35 mm (Sokolow–Lyon). RVH: dominant R in V1 with right axis. Left atrial enlargement: broad notched P in lead II or a deep terminal negative P in V1.",
+        "body_fa": "LVH: موج S در V1 به‌علاوه R در V5/V6 بیشتر از ۳۵ میلی‌متر (Sokolow–Lyon). RVH: R غالب در V1 با محور راست. بزرگ‌شدن دهلیز چپ: P پهن و دندانه‌دار در II یا P منفی عمیق در V1.",
+        "bullets": [
+          "LVH does not equal hypertrophy on echo — voltage criteria are sensitive, not specific",
+          "A strain pattern (down-sloping ST) adds specificity"
+        ]
+      },
+      {
+        "heading_en": "Step 6 — Ischaemia, injury and infarction",
+        "heading_fa": "گام ۶ — ایسکمی، آسیب و انفارکتوس",
+        "body_en": "Look for ST elevation in contiguous leads (anterior V1–V4, inferior II/III/aVF, lateral I/aVL/V5–V6), reciprocal depression, and hyperacute T waves. Posterior MI shows ST depression in V1–V3 with a tall R — get posterior leads.",
+        "body_fa": "به بالا رفتن ST در لیدهای مجاور (قدامی V1–V4، تحتانی II/III/aVF، لترال I/aVL/V5–V6)، افت متقابل و امواج T فوق‌حاد نگاه کنید. MI خلفی افت ST در V1–V3 با R بلند دارد — لیدهای خلفی بگیرید.",
+        "bullets": [
+          "ST elevation ≥ 1 mm in two contiguous limb leads or ≥ 2 mm in V2–V3 (men) is an emergency",
+          "De Winter T waves and Wellens pattern herald a proximal LAD occlusion"
+        ]
+      },
+      {
+        "heading_en": "Step 7 — Compare and decide",
+        "heading_fa": "گام ۷ — مقایسه و تصمیم",
+        "body_en": "Always compare with a previous ECG. A new block, new ST change or new Q wave is far more significant than a chronic abnormality. Then ask the only question that matters at triage: does this patient need reperfusion, pacing or a rhythm-control drug right now?",
+        "body_fa": "همیشه با نوار قبلی مقایسه کنید. بلوک جدید، تغییر جدید ST یا Q جدید بسیار مهم‌تر از یافته مزمن است. سپس تنها سؤال مهم در تریاژ را بپرسید: آیا این بیمار همین حالا به بازگشایی، پیسینگ یا داروی کنترل ریتم نیاز دارد؟",
+        "bullets": [
+          "A normal ECG does not exclude ACS — repeat in 15–30 min if symptoms persist",
+          "Document your interpretation in the same order every time"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "Read in a fixed order — it prevents you from anchoring on the first abnormality you notice.",
+      "The three never-miss patterns are STEMI, wide-complex tachycardia and complete heart block.",
+      "A normal ECG with ongoing chest pain must be repeated, not filed."
+    ],
+    "key_points_fa": [
+      "خواندن با ترتیب ثابت از لنگر انداختن روی اولین یافته جلوگیری می‌کند.",
+      "سه الگوی هرگز-نباید-از-دست-برود: STEMI، تاکی‌کاردی کمپلکس پهن و بلوک کامل قلبی.",
+      "نوار طبیعی در درد قفسه سینه ادامه‌دار باید تکرار شود، نه بایگانی."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "Which finding most strongly suggests VT rather than SVT with aberrancy?",
+        "q_fa": "کدام یافته به‌طور قوی‌تر VT را نسبت به SVT با آبرانسی مطرح می‌کند؟",
+        "a_en": "AV dissociation, extreme axis and concordance across precordial leads.",
+        "a_fa": "جدایی AV، محور اکسترم و هم‌جهتی در لیدهای پرکوردیال."
+      }
+    ],
+    "references": [
+      {
+        "source": "ESC 2023 ACS",
+        "year": 2023
+      },
+      {
+        "source": "AHA/ACCF/HRS Recommendations for the Standardization of the ECG",
+        "year": 2009
+      }
+    ]
+  },
+  {
+    "slug": "hf-gdmt",
+    "title_en": "Heart failure: the four pillars and beyond",
+    "title_fa": "نارسایی قلبی: چهار ستون و فراتر از آن",
+    "topic": "heart-failure",
+    "level": "intermediate",
+    "read_minutes": 25,
+    "summary_en": "How to start, sequence and titrate guideline-directed medical therapy in HFrEF, how to recognise congestion, and when to escalate to devices or transplant.",
+    "summary_fa": "چگونگی شروع، ترتیب و تنظیم درمان دارویی هدایت‌شده توسط گایدلاین در HFrEF، تشخیص احتقان و زمان ارتقا به دستگاه یا پیوند.",
+    "objectives_en": [
+      "Apply the four pillars safely in real patients",
+      "Recognise and treat congestion",
+      "Know the device indications"
+    ],
+    "objectives_fa": [
+      "به‌کارگیری ایمن چهار ستون در بیمار واقعی",
+      "تشخیص و درمان احتقان",
+      "شناخت اندیکاسیون‌های دستگاه"
+    ],
+    "sections": [
+      {
+        "heading_en": "The four pillars",
+        "heading_fa": "چهار ستون",
+        "body_en": "ARNI (or ACEi/ARB), an evidence-based beta-blocker (bisoprolol, carvedilol, metoprolol succinate), an MRA and an SGLT2 inhibitor. Each independently reduces mortality by roughly 15–30%. Start all four within weeks at low dose — waiting for one to be titrated before starting the next costs lives.",
+        "body_fa": "ARNI (یا ACEi/ARB)، بتا-بلوکر با شواهد (بیزوپرولول، کارودیلول، متوپرولول سوکسینات)، MRA و SGLT2i. هر یک به‌طور مستقل مرگ‌ومیر را حدود ۱۵ تا ۳۰٪ کاهش می‌دهد. هر چهار را ظرف چند هفته با دوز پایین شروع کنید — انتظار برای تنظیم یکی پیش از شروع بعدی، جان بیمار را می‌گیرد.",
+        "bullets": [
+          "ARNI: no ACEi within 36 h",
+          "MRA: check K+ and creatinine at 1–2 weeks",
+          "SGLT2i: works regardless of diabetes"
+        ]
+      },
+      {
+        "heading_en": "Titration and monitoring",
+        "heading_fa": "تنظیم دوز و پایش",
+        "body_en": "Double the dose every 2 weeks toward target or the maximum tolerated. Check BP, heart rate, weight, K+ and creatinine at each step. A creatinine rise of up to 30% with stable K+ is acceptable and expected — do not stop therapy for it.",
+        "body_fa": "هر ۲ هفته دوز را دو برابر کنید تا هدف یا حداکثر دوز تحمل‌شده. در هر مرحله فشار، ضربان، وزن، پتاسیم و کراتینین را بررسی کنید. افزایش کراتینین تا ۳۰٪ با پتاسیم پایدار قابل قبول و مورد انتظار است — به این دلیل درمان را قطع نکنید.",
+        "bullets": [
+          "Target doses: bisoprolol 10 mg, carvedilol 25 mg BD, sacubitril/valsartan 97/103 mg BD",
+          "Stop only for symptomatic hypotension, K+ > 5.5 or eGFR < 20"
+        ]
+      },
+      {
+        "heading_en": "Assessing congestion",
+        "heading_fa": "ارزیابی احتقان",
+        "body_en": "Congestion is the commonest reason for admission. Look for raised JVP, crackles, a third heart sound, oedema and a rapid weight gain. Use point-of-care lung ultrasound when available. Treat with loop diuretics to euvolemia, then optimise GDMT.",
+        "body_fa": "احتقان شایع‌ترین علت بستری است. به JVP بالا، کراکل، S3، ادم و افزایش سریع وزن نگاه کنید. در صورت امکان از سونوگرافی ریه بالینی استفاده کنید. با دیورتیک لوپ تا رسیدن به حجم طبیعی درمان کنید، سپس GDMT را بهینه کنید.",
+        "bullets": [
+          "A weight gain of 2 kg in 3 days is significant",
+          "Diuretic resistance: double the dose, add metolazone, or use hypertonic saline protocols"
+        ]
+      },
+      {
+        "heading_en": "Devices and advanced therapy",
+        "heading_fa": "دستگاه‌ها و درمان پیشرفته",
+        "body_en": "After ≥ 3 months of optimal GDMT: ICD if LVEF ≤ 35%, CRT if LBBB with QRS ≥ 150 ms. Refer for transplant or LVAD when INTERMACS profile worsens despite therapy.",
+        "body_fa": "پس از حداقل ۳ ماه GDMT بهینه: ICD اگر LVEF ≤ ۳۵٪، CRT در LBBB با QRS ≥ ۱۵۰. ارجاع برای پیوند یا LVAD در صورت بدتر شدن پروفایل INTERMACS با وجود درمان.",
+        "bullets": [
+          "Reassess LVEF at least 3 months after optimal therapy",
+          "Up to 30% of patients improve EF and no longer need an ICD"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "Start low, go fast — all four pillars early beats perfect titration of one.",
+      "A 30% creatinine bump is expected, not a reason to stop.",
+      "Reassess EF before implanting a device."
+    ],
+    "key_points_fa": [
+      "دوز پایین شروع کنید و سریع پیش بروید — چهار ستون زودهنگام بهتر از تنظیم کامل یکی است.",
+      "افزایش ۳۰٪ کراتینین مورد انتظار است، نه دلیلی برای قطع.",
+      "قبل از کاشت دستگاه EF را دوباره بسنجید."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "A patient on sacubitril/valsartan develops a creatinine rise of 25% with stable potassium. What do you do?",
+        "q_fa": "بیماری تحت ساکوبیتریل/والسارتان، افزایش ۲۵٪ کراتینین با پتاسیم پایدار دارد. چه می‌کنید؟",
+        "a_en": "Continue the drug and recheck in 1–2 weeks; this is expected.",
+        "a_fa": "دارو را ادامه دهید و ۱ تا ۲ هفته بعد دوباره بررسی کنید؛ این مورد انتظار است."
+      }
+    ],
+    "references": [
+      {
+        "source": "ESC 2021 Heart Failure",
+        "year": 2021
+      },
+      {
+        "source": "AHA/ACC/HFSA 2022",
+        "year": 2022
+      }
+    ]
+  },
+  {
+    "slug": "acs-pathway",
+    "title_en": "Acute coronary syndrome: from door to reperfusion",
+    "title_fa": "سندرم کرونری حاد: از در تا بازگشایی",
+    "topic": "acs",
+    "level": "intermediate",
+    "read_minutes": 24,
+    "summary_en": "A time-critical pathway for STEMI and NSTE-ACS: immediate actions, risk stratification, reperfusion choices and secondary prevention.",
+    "summary_fa": "مسیر وابسته به زمان برای STEMI و NSTE-ACS: اقدامات فوری، طبقه‌بندی خطر، انتخاب روش بازگشایی و پیشگیری ثانویه.",
+    "objectives_en": [
+      "Run the first 10 minutes of an ACS presentation",
+      "Choose between PCI, fibrinolysis and CABG",
+      "Prescribe secondary prevention correctly"
+    ],
+    "objectives_fa": [
+      "اجرای ۱۰ دقیقه اول برخورد با ACS",
+      "انتخاب بین PCI، فیبرینولیز و CABG",
+      "تجویز صحیح پیشگیری ثانویه"
+    ],
+    "sections": [
+      {
+        "heading_en": "First 10 minutes",
+        "heading_fa": "۱۰ دقیقه اول",
+        "body_en": "ECG within 10 minutes, aspirin 162–325 mg chewed, oxygen only if SpO2 < 90%, sublingual nitrate unless contraindicated, and continuous monitoring with defibrillator availability. Take a focused history: onset, radiation, diaphoresis, and prior CAD.",
+        "body_fa": "نوار قلب ظرف ۱۰ دقیقه، آسپرین ۱۶۲ تا ۳۲۵ میلی‌گرم جویده، اکسیژن فقط اگر SpO2 کمتر از ۹۰٪، نیترات زیرزبانی جز در صورت منع، و مانیتورینگ مداوم با آمادگی دفیبریلاتور. شرح حال متمرکز: شروع، انتشار، تعریق و CAD قبلی.",
+        "bullets": [
+          "Aspirin is the single intervention that most improves survival",
+          "Avoid NSAIDs — they increase cardiovascular events"
+        ]
+      },
+      {
+        "heading_en": "STEMI: reperfusion",
+        "heading_fa": "STEMI: بازگشایی",
+        "body_en": "Primary PCI is preferred if it can be delivered within 120 minutes of first medical contact. Otherwise give fibrinolysis (if no contraindication) and transfer for rescue or routine angiography. Time is myocardium — every 30 minutes of delay costs lives.",
+        "body_fa": "PCI اولیه ترجیح دارد اگر ظرف ۱۲۰ دقیقه از اولین تماس پزشکی قابل انجام باشد. در غیر این صورت فیبرینولیز (در صورت نبود منع) و انتقال برای آنژیوگرافی نجات یا روتین. زمان یعنی میوکارد — هر ۳۰ دقیقه تأخیر جان می‌گیرد.",
+        "bullets": [
+          "Door-to-balloon < 90 min, or < 120 min from first medical contact",
+          "Fibrinolysis: alteplase/tenecteplase within 12 h of symptom onset"
+        ]
+      },
+      {
+        "heading_en": "NSTE-ACS: risk stratification",
+        "heading_fa": "NSTE-ACS: طبقه‌بندی خطر",
+        "body_en": "Use GRACE for prognosis and TIMI for early risk. High-risk features (dynamic ST changes, troponin rise, instability, GRACE > 140) mandate early invasive strategy within 24 hours. Low-risk patients may be managed with a selective invasive approach.",
+        "body_fa": "از GRACE برای پیش‌آگهی و TIMI برای خطر اولیه استفاده کنید. ویژگی‌های پرخطر (تغییر دینامیک ST، افزایش تروپونین، ناپایداری، GRACE بالای ۱۴۰) استراتژی تهاجمی زودهنگام ظرف ۲۴ ساعت را الزامی می‌کند. بیماران کم‌خطر می‌توانند با رویکرد انتخابی مدیریت شوند.",
+        "bullets": [
+          "A single normal troponin does not exclude MI — use serial hs-cTn",
+          "TIMI 0–1 with negative troponins may be discharged with follow-up"
+        ]
+      },
+      {
+        "heading_en": "Secondary prevention",
+        "heading_fa": "پیشگیری ثانویه",
+        "body_en": "Dual antiplatelet therapy for 12 months (aspirin plus a P2Y12 inhibitor), high-intensity statin to LDL < 55 mg/dL, beta-blocker, ACEi/ARB especially with LV dysfunction, and an MRA if EF ≤ 40%. Add SGLT2i if diabetes or HF.",
+        "body_fa": "DAPT به مدت ۱۲ ماه (آسپرین + مهارکننده P2Y12)، استاتین با شدت بالا تا LDL کمتر از ۵۵، بتا-بلوکر، ACEi/ARB به‌ویژه با اختلال LV، و MRA اگر EF ≤ ۴۰٪. در دیابت یا HF، SGLT2i اضافه کنید.",
+        "bullets": [
+          "Never stop DAPT early without cardiology review — stent thrombosis is catastrophic",
+          "Consider colchicine 0.5 mg for residual inflammatory risk"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "Aspirin within minutes, ECG within 10 minutes, reperfusion within 120.",
+      "Fibrinolysis is a bridge, not a destination — always transfer.",
+      "LDL < 55 mg/dL is the target after ACS."
+    ],
+    "key_points_fa": [
+      "آسپرین در دقیقه‌های اول، نوار ظرف ۱۰ دقیقه، بازگشایی ظرف ۱۲۰.",
+      "فیبرینولیز پل است، نه مقصد — همیشه انتقال دهید.",
+      "هدف LDL کمتر از ۵۵ پس از ACS."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "A patient presents 3 hours after symptom onset with STEMI at a hospital without PCI, 3 hours from the nearest cath lab. What is the best strategy?",
+        "q_fa": "بیماری ۳ ساعت پس از شروع علائم با STEMI به بیمارستانی بدون PCI می‌رسد؛ ۳ ساعت از نزدیک‌ترین کت‌لب. بهترین راهبرد چیست؟",
+        "a_en": "Fibrinolysis now if no contraindication, then transfer for angiography.",
+        "a_fa": "فیبرینولیز همین حالا در صورت نبود منع، سپس انتقال برای آنژیوگرافی."
+      }
+    ],
+    "references": [
+      {
+        "source": "ESC 2023 ACS",
+        "year": 2023
+      },
+      {
+        "source": "AHA/ACC 2025 ACS",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "slug": "af-management",
+    "title_en": "Atrial fibrillation: rate, rhythm, and the anticoagulation decision",
+    "title_fa": "فیبریلاسیون دهلیزی: کنترل ضربان، ریتم و تصمیم ضدانعقاد",
+    "topic": "arrhythmia",
+    "level": "intermediate",
+    "read_minutes": 20,
+    "summary_en": "A practical framework for AF: confirm the diagnosis, decide on anticoagulation by stroke risk, choose rate vs rhythm control, and know when to ablate.",
+    "summary_fa": "چارچوب عملی برای AF: تأیید تشخیص، تصمیم ضدانعقاد بر اساس خطر سکته، انتخاب کنترل ضربان یا ریتم و زمان ابلیشن.",
+    "objectives_en": [
+      "Apply CHA₂DS₂-VASc and HAS-BLED correctly",
+      "Choose a rate-control drug safely",
+      "Know the ablation indications"
+    ],
+    "objectives_fa": [
+      "به‌کارگیری صحیح CHA₂DS₂-VASc و HAS-BLED",
+      "انتخاب ایمن داروی کنترل ضربان",
+      "شناخت اندیکاسیون‌های ابلیشن"
+    ],
+    "sections": [
+      {
+        "heading_en": "Confirm and classify",
+        "heading_fa": "تأیید و طبقه‌بندی",
+        "body_en": "AF requires ECG documentation. Classify as paroxysmal (self-terminating < 7 days), persistent (> 7 days), long-standing persistent (> 1 year) or permanent (rhythm control abandoned). Screen for reversible triggers: thyrotoxicosis, alcohol, sepsis, surgery, sleep apnoea.",
+        "body_fa": "AF نیازمند مستندسازی با نوار قلب است. طبقه‌بندی: حمله‌ای (خودبه‌خود کمتر از ۷ روز)، پایدار (بیش از ۷ روز)، طولانی‌مدت پایدار (بیش از ۱ سال) یا دائمی (کنترل ریتم کنار گذاشته شده). محرک‌های برگشت‌پذیر را بررسی کنید: تیروتوکسیکوز، الکل، سپسیس، جراحی، آپنه خواب.",
+        "bullets": [
+          "AF is a diagnosis of exclusion for secondary causes",
+          "Up to 30% of new AF has a reversible precipitant"
+        ]
+      },
+      {
+        "heading_en": "Anticoagulation",
+        "heading_fa": "ضدانعقاد",
+        "body_en": "Use CHA₂DS₂-VASc: ≥ 2 (men) or ≥ 3 (women) mandates OAC; 1 (men) or 2 (women) should be considered. DOACs are preferred over warfarin in non-valvular AF. HAS-BLED guides risk-factor modification, not withholding therapy.",
+        "body_fa": "از CHA₂DS₂-VASc استفاده کنید: ≥ ۲ (مرد) یا ≥ ۳ (زن) OAC را الزامی می‌کند؛ ۱ (مرد) یا ۲ (زن) باید در نظر گرفته شود. DOAC بر وارفارین در AF غیردریچه‌ای ترجیح دارد. HAS-BLED برای اصلاح عوامل خطر است، نه قطع درمان.",
+        "bullets": [
+          "Never withhold OAC because of HAS-BLED ≥ 3 — modify modifiable risks",
+          "Mechanical valve and severe MS = warfarin only"
+        ]
+      },
+      {
+        "heading_en": "Rate vs rhythm control",
+        "heading_fa": "کنترل ضربان در برابر ریتم",
+        "body_en": "Rate control first-line: beta-blocker or non-dihydropyridine calcium-channel blocker, targeting < 110 bpm at rest (lenient) unless symptomatic. Rhythm control is preferred for young, symptomatic, HFrEF or recently diagnosed patients — early rhythm control reduces events.",
+        "body_fa": "کنترل ضربان خط اول: بتا-بلوکر یا بلاکر کانال کلسیم غیر-دی‌هیدروپیریدینی، با هدف کمتر از ۱۱۰ در استراحت (سهل‌گیرانه) جز در علامت‌دارها. کنترل ریتم در جوانان، علامت‌داران، HFrEF یا تازه‌تشخیص‌ها ترجیح دارد — کنترل ریتم زودهنگام رخدادها را کم می‌کند.",
+        "bullets": [
+          "EF < 40%: avoid diltiazem/verapamil — use beta-blocker or digoxin",
+          "EAST-AFNET 4: early rhythm control reduces cardiovascular events"
+        ]
+      },
+      {
+        "heading_en": "Ablation and cardioversion",
+        "heading_fa": "ابلیشن و کاردیوورژن",
+        "body_en": "Catheter ablation (pulmonary vein isolation) is first-line for paroxysmal AF in selected patients and for AF with HFrEF. Electrical cardioversion needs ≥ 3 weeks of adequate anticoagulation (or TEE guidance) in AF > 48 h.",
+        "body_fa": "ابلیشن کاتتر (ایزولاسیون وریدهای ریوی) در AF حمله‌ای منتخب و AF با HFrEF خط اول است. کاردیوورژن الکتریکی در AF بیش از ۴۸ ساعت به ضدانعقاد کافی حداقل ۳ هفته (یا هدایت TEE) نیاز دارد.",
+        "bullets": [
+          "Anticoagulation is decided by stroke risk, not rhythm status",
+          "Screening with wearables should be confirmed with ECG before treating"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "Treat the stroke risk, not the rhythm, when deciding anticoagulation.",
+      "DOACs are preferred — except mechanical valves and severe mitral stenosis.",
+      "Avoid calcium-channel blockers in HFrEF."
+    ],
+    "key_points_fa": [
+      "در تصمیم ضدانعقاد، خطر سکته را درمان کنید نه ریتم را.",
+      "DOAC ترجیح دارد — جز دریچه مکانیکی و تنگی شدید میترال.",
+      "در HFrEF از بلاکر کانال کلسیم بپرهیزید."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "A 72-year-old man with AF has a CHA₂DS₂-VASc of 2 and a HAS-BLED of 4. Should you anticoagulate?",
+        "q_fa": "مرد ۷۲ ساله با AF، CHA₂DS₂-VASc برابر ۲ و HAS-BLED برابر ۴ دارد. آیا باید ضدانعقاد شروع شود؟",
+        "a_en": "Yes — OAC is indicated; address modifiable bleeding risks instead of withholding it.",
+        "a_fa": "بله — OAC اندیکاسیون دارد؛ به‌جای قطع، عوامل خطر خونریزی قابل اصلاح را برطرف کنید."
+      }
+    ],
+    "references": [
+      {
+        "source": "ESC 2024 Atrial Fibrillation",
+        "year": 2024
+      }
+    ]
+  },
+  {
+    "slug": "antithrombotic-pharm",
+    "title_en": "Antithrombotic pharmacology: antiplatelets, anticoagulants and reversal",
+    "title_fa": "فارماکولوژی ضدترومبوز: ضدپلاکت، ضدانعقاد و برگردان",
+    "topic": "pharmacology",
+    "level": "advanced",
+    "read_minutes": 26,
+    "summary_en": "Mechanisms, monitoring, interactions and reversal agents for the drugs that cause most iatrogenic bleeding in cardiology.",
+    "summary_fa": "مکانیسم، پایش، تداخل و داروهای برگردان برای داروهایی که بیشترین خونریزی یاتروژنیک را در قلب ایجاد می‌کنند.",
+    "objectives_en": [
+      "Choose the right antithrombotic for the clinical scenario",
+      "Monitor warfarin and DOACs appropriately",
+      "Reverse anticoagulation in an emergency"
+    ],
+    "objectives_fa": [
+      "انتخاب ضدترومبوز مناسب برای هر سناریو",
+      "پایش صحیح وارفارین و DOAC",
+      "برگردان ضدانعقاد در اورژانس"
+    ],
+    "sections": [
+      {
+        "heading_en": "Antiplatelet mechanisms",
+        "heading_fa": "مکانیسم‌های ضدپلاکت",
+        "body_en": "Aspirin irreversibly acetylates COX-1. Clopidogrel and ticagrelor block the P2Y12 receptor — clopidogrel is a prodrug requiring CYP2C19 activation (loss-of-function carriers respond poorly), ticagrelor is direct and reversible. Glycoprotein IIb/IIIa inhibitors block the final common pathway.",
+        "body_fa": "آسپرین COX-1 را برگشت‌ناپذیر استیله می‌کند. کلوپیدوگرل و تیکاگرلور رسپتور P2Y12 را مسدود می‌کنند — کلوپیدوگرل پیش‌دارو و نیازمند فعال‌سازی CYP2C19 است (حاملان از دست‌رفته پاسخ ضعیف می‌دهند)، تیکاگرلور مستقیم و برگشت‌پذیر است. مهارکننده‌های گلیکوپروتئین IIb/IIIa مسیر نهایی مشترک را می‌بندند.",
+        "bullets": [
+          "Ticagrelor is more potent but causes more dyspnoea and bleeding",
+          "Never combine two P2Y12 inhibitors"
+        ]
+      },
+      {
+        "heading_en": "Warfarin vs DOACs",
+        "heading_fa": "وارفارین در برابر DOAC",
+        "body_en": "Warfarin inhibits vitamin K epoxide reductase, affecting factors II, VII, IX, X; monitored by INR. DOACs (apixaban, rivaroxaban, edoxaban — Xa inhibitors; dabigatran — thrombin inhibitor) have predictable kinetics but renal clearance and specific interactions (P-gp/CYP3A4).",
+        "body_fa": "وارفارین ویتامین K اپوکسید ردوکتاز را مهار می‌کند و فاکتورهای II، VII، IX، X را تحت تأثیر قرار می‌دهد؛ با INR پایش می‌شود. DOACها (آپیکسابان، ریواروکسابان، ادوکسابان — مهارکننده Xa؛ دابیگاتران — مهارکننده ترومبین) سینتیک قابل پیش‌بینی دارند اما کلیرانس کلیوی و تداخلات اختصاصی (P-gp/CYP3A4).",
+        "bullets": [
+          "Warfarin: INR 2.0–3.0 (2.5–3.5 for mechanical valves)",
+          "Apixaban has the lowest GI bleeding risk among DOACs"
+        ]
+      },
+      {
+        "heading_en": "Interactions that matter",
+        "heading_fa": "تداخلات مهم",
+        "body_en": "Amiodarone, metronidazole, trimethoprim and fluconazole raise INR. Rifampicin, carbamazepine and St John's wort lower it. DOAC levels rise with strong CYP3A4/P-gp inhibitors (clarithromycin, azoles, verapamil) and fall with inducers.",
+        "body_fa": "آمیودارون، مترونیدازول، تری‌متوپریم و فلوکونازول INR را بالا می‌برند. ریفامپیسین، کاربامازپین و گل راعی آن را پایین می‌آورند. سطح DOAC با مهارکننده‌های قوی CYP3A4/P-gp (کلاریترومایسین، آزول‌ها، وراپامیل) بالا و با القاکننده‌ها پایین می‌رود.",
+        "bullets": [
+          "Warfarin + ibuprofen = bleeding contraindication",
+          "Herbal products (ginkgo, garlic, ginseng) are frequent hidden interactors"
+        ]
+      },
+      {
+        "heading_en": "Reversal",
+        "heading_fa": "برگردان",
+        "body_en": "Warfarin: vitamin K 5–10 mg IV plus 4-factor PCC. Dabigatran: idarucizumab. Xa inhibitors: andexanet alfa where available, otherwise PCC. Protamine reverses heparin partially; it does not reverse LMWH fully.",
+        "body_fa": "وارفارین: ویتامین K وریدی ۵ تا ۱۰ میلی‌گرم به‌همراه PCC چهارعاملی. دابیگاتران: ایداروسیزوماب. مهارکننده‌های Xa: آندکسانت آلفا در صورت دسترسی، وگرنه PCC. پروتامین هپارین را نسبی خنثی می‌کند؛ LMWH را کامل خنثی نمی‌کند.",
+        "bullets": [
+          "Do not give vitamin K alone for life-threatening bleeding — add PCC",
+          "Dialysis removes dabigatran but not apixaban"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "Aspirin + NSAID is a bleeding combination — avoid.",
+      "DOAC dosing depends on age, weight, renal function and interacting drugs — check all four.",
+      "Reversal is a bridge: stop the source of bleeding."
+    ],
+    "key_points_fa": [
+      "آسپرین + NSAID ترکیب خونریزی‌ده است — اجتناب کنید.",
+      "دوز DOAC به سن، وزن، عملکرد کلیه و داروهای متداخل بستگی دارد — هر چهار را بررسی کنید.",
+      "برگردان پل است: منبع خونریزی را متوقف کنید."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "A patient on apixaban presents with an intracranial haemorrhage. Which reversal agent is specific?",
+        "q_fa": "بیماری تحت آپیکسابان با خونریزی داخل‌جمجمه مراجعه می‌کند. کدام داروی برگردان اختصاصی است؟",
+        "a_en": "Andexanet alfa (or 4-factor PCC if unavailable).",
+        "a_fa": "آندکسانت آلفا (یا PCC چهارعاملی در صورت عدم دسترسی)."
+      }
+    ],
+    "references": [
+      {
+        "source": "ESC 2021/2024 Antithrombotic guidance",
+        "year": 2024
+      },
+      {
+        "source": "EHRA 2021 DOAC practical guide",
+        "year": 2021
+      }
+    ]
+  },
+  {
+    "slug": "valvular-disease",
+    "title_en": "Valvular heart disease: when to intervene",
+    "title_fa": "بیماری دریچه‌ای قلب: چه زمانی مداخله کنیم",
+    "topic": "valve",
+    "level": "intermediate",
+    "read_minutes": 21,
+    "summary_en": "Severity criteria, timing of intervention and the choice between surgery and transcatheter therapy for aortic and mitral disease.",
+    "summary_fa": "معیارهای شدت، زمان مداخله و انتخاب بین جراحی و درمان ترانس‌کاتتر در بیماری آئورت و میترال.",
+    "objectives_en": [
+      "Grade severity on echo",
+      "Know the class I intervention triggers",
+      "Choose TAVR vs SAVR vs repair"
+    ],
+    "objectives_fa": [
+      "درجه‌بندی شدت با اکو",
+      "شناخت اندیکاسیون‌های کلاس I مداخله",
+      "انتخاب TAVR در برابر SAVR و ترمیم"
+    ],
+    "sections": [
+      {
+        "heading_en": "Aortic stenosis",
+        "heading_fa": "تنگی آئورت",
+        "body_en": "Severe AS: peak velocity ≥ 4 m/s, mean gradient ≥ 40 mmHg, or valve area ≤ 1.0 cm² (≤ 0.6 cm²/m²). Intervene for symptoms, LVEF < 55%, or a positive stress test. Low-flow low-gradient AS needs dobutamine stress echo.",
+        "body_fa": "AS شدید: سرعت اوج ≥ ۴ متر بر ثانیه، گرادیان متوسط ≥ ۴۰ میلی‌متر جیوه، یا سطح دریچه ≤ ۱٫۰ سانتی‌متر مربع (≤ ۰٫۶ بر متر مربع). مداخله برای علائم، LVEF کمتر از ۵۵٪ یا تست استرس مثبت. AS کم‌جریان کم‌گرادیان نیازمند اکو استرس دوبوتامین است.",
+        "bullets": [
+          "Asymptomatic severe AS with LVEF < 55% is an indication to operate",
+          "Do not delay for a 'watch and wait' once symptoms appear — mortality rises steeply"
+        ]
+      },
+      {
+        "heading_en": "Mitral regurgitation",
+        "heading_fa": "بی‌کفایتی میترال",
+        "body_en": "Primary MR is a valve problem — repair when severe with symptoms, LVEF ≤ 60% or LVESD ≥ 40 mm. Secondary MR is a ventricular problem — optimise GDMT first; consider TEER or surgery for persistent severe MR.",
+        "body_fa": "MR اولیه مشکل دریچه است — ترمیم در موارد شدید با علائم، LVEF ≤ ۶۰٪ یا LVESD ≥ ۴۰ میلی‌متر. MR ثانویه مشکل بطن است — ابتدا GDMT را بهینه کنید؛ برای MR شدید پایدار TEER یا جراحی را در نظر بگیرید.",
+        "bullets": [
+          "Repair outperforms replacement for primary MR",
+          "TEER (MitraClip) for high surgical risk"
+        ]
+      },
+      {
+        "heading_en": "Choice of procedure",
+        "heading_fa": "انتخاب روش",
+        "body_en": "TAVR is preferred for age > 75 or high/intermediate surgical risk; SAVR for younger low-risk patients or when concomitant CABG is needed. Mechanical valves require lifelong warfarin; bioprostheses degenerate but need no long-term anticoagulation.",
+        "body_fa": "TAVR برای سن بالای ۷۵ یا ریسک جراحی بالا/متوسط ترجیح دارد؛ SAVR برای جوان‌ترهای کم‌ریسک یا نیاز به CABG همزمان. دریچه مکانیکی وارفارین مادام‌العمر می‌خواهد؛ بیولوژیک دژنره می‌شود اما ضدانعقاد طولانی‌مدت نمی‌خواهد.",
+        "bullets": [
+          "Never use a DOAC with a mechanical valve",
+          "Endocarditis prophylaxis after any prosthetic valve"
+        ]
+      },
+      {
+        "heading_en": "Prosthetic valves and follow-up",
+        "heading_fa": "دریچه‌های مصنوعی و پیگیری",
+        "body_en": "Every prosthetic valve needs a baseline echo after implantation and then annually. Mechanical valves carry thromboembolic risk that is highest in the mitral position; anticoagulation intensity differs by position and valve design. Bioprosthetic valves degenerate slowly — typically after 10–15 years, faster in younger patients and in the renal failure population. Any new murmur, fever or embolic event in a patient with a prosthetic valve must trigger blood cultures and echocardiography before antibiotics are started, because prosthetic valve endocarditis carries a mortality above 20%.",
+        "body_fa": "هر دریچه مصنوعی نیازمند یک اکوی پایه پس از کاشت و سپس سالانه است. دریچه‌های مکانیکی خطر ترومبوآمبولیک دارند که در موقعیت میترال بیشترین است؛ شدت ضدانعقاد بر اساس موقعیت و طراحی دریچه متفاوت است. دریچه‌های بیولوژیک به‌آرامی دژنره می‌شوند — معمولاً پس از ۱۰ تا ۱۵ سال، در بیماران جوان‌تر و در نارسایی کلیه سریع‌تر. هر سوفل جدید، تب یا رخداد آمبولیک در بیمار با دریچه مصنوعی باید قبل از شروع آنتی‌بیوتیک، کشت خون و اکوکاردیوگرافی را برانگیزد، زیرا اندوکاردیت دریچه مصنوعی مرگ‌ومیر بالای ۲۰٪ دارد.",
+        "bullets": [
+          "Mitral mechanical valves need a higher INR target than aortic ones",
+          "Fever + prosthetic valve = blood cultures before antibiotics",
+          "Bioprosthetic degeneration accelerates in CKD and in younger patients"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "Symptoms, not the number, often trigger intervention in AS.",
+      "Primary MR: repair. Secondary MR: treat the ventricle.",
+      "Mechanical valve = warfarin forever."
+    ],
+    "key_points_fa": [
+      "در AS اغلب علائم تعیین‌کننده مداخله است، نه عدد.",
+      "MR اولیه: ترمیم. MR ثانویه: درمان بطن.",
+      "دریچه مکانیکی = وارفارین برای همیشه."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "Which patients with severe AS should undergo intervention even without symptoms?",
+        "q_fa": "کدام بیماران با AS شدید حتی بدون علائم باید مداخله شوند؟",
+        "a_en": "Those with LVEF < 55%, a positive stress test, or very severe AS with rapid progression.",
+        "a_fa": "کسانی با LVEF کمتر از ۵۵٪، تست استرس مثبت، یا AS بسیار شدید با پیشرفت سریع."
+      }
+    ],
+    "references": [
+      {
+        "source": "ESC/EACTS 2021 Valvular Heart Disease",
+        "year": 2021
+      },
+      {
+        "source": "AHA/ACC 2020 VHD",
+        "year": 2020
+      }
+    ]
+  },
+  {
+    "slug": "cardiac-arrest",
+    "title_en": "Cardiac arrest and post-resuscitation care",
+    "title_fa": "ایست قلبی و مراقبت پس از احیا",
+    "topic": "emergency",
+    "level": "foundation",
+    "read_minutes": 18,
+    "summary_en": "High-quality CPR, shockable vs non-shockable algorithms, reversible causes, and the first 24 hours after ROSC.",
+    "summary_fa": "CPR با کیفیت بالا، الگوریتم‌های شوک‌پذیر و غیرشوک‌پذیر، علل برگشت‌پذیر و ۲۴ ساعت اول پس از بازگشت گردش خون.",
+    "objectives_en": [
+      "Deliver high-quality CPR",
+      "Run the shockable and non-shockable algorithms",
+      "Manage post-ROSC care"
+    ],
+    "objectives_fa": [
+      "انجام CPR با کیفیت بالا",
+      "اجرای الگوریتم شوک‌پذیر و غیرشوک‌پذیر",
+      "مدیریت مراقبت پس از ROSC"
+    ],
+    "sections": [
+      {
+        "heading_en": "High-quality CPR",
+        "heading_fa": "CPR با کیفیت بالا",
+        "body_en": "Compression rate 100–120/min, depth 5–6 cm, full recoil, minimal interruptions, and a compression fraction above 60%. Switch compressor every 2 minutes. Ventilate with 30:2 without hyperventilation.",
+        "body_fa": "سرعت فشردن ۱۰۰ تا ۱۲۰ در دقیقه، عمق ۵ تا ۶ سانتی‌متر، بازگشت کامل، حداقل وقفه و کسر فشردن بالای ۶۰٪. هر ۲ دقیقه فشرده‌کننده را عوض کنید. تهویه با نسبت ۳۰:۲ بدون هیپرونتیلاسیون.",
+        "bullets": [
+          "Avoid leaning on the chest — allow full recoil",
+          "Do not delay compressions for intubation"
+        ]
+      },
+      {
+        "heading_en": "Rhythm algorithms",
+        "heading_fa": "الگوریتم‌های ریتم",
+        "body_en": "Shockable (VF/pVT): defibrillate immediately, then CPR 2 min, adrenaline every 3–5 min, amiodarone after the third shock. Non-shockable (asystole/PEA): CPR, adrenaline, and search for reversible causes.",
+        "body_fa": "شوک‌پذیر (VF/pVT): دفیبریلاسیون فوری، سپس ۲ دقیقه CPR، آدرنالین هر ۳ تا ۵ دقیقه، آمیودارون پس از شوک سوم. غیرشوک‌پذیر (آسیستول/PEA): CPR، آدرنالین و جستجوی علل برگشت‌پذیر.",
+        "bullets": [
+          "Defibrillation within 3–5 min of collapse improves survival dramatically",
+          "Refractory VF: consider esmolol or dual sequential defibrillation"
+        ]
+      },
+      {
+        "heading_en": "Reversible causes (4H/4T)",
+        "heading_fa": "علل برگشت‌پذیر (4H/4T)",
+        "body_en": "Hypoxia, hypovolaemia, hypo/hyperkalaemia, hypothermia; thrombosis, tamponade, toxins, tension pneumothorax. Point-of-care ultrasound can identify tamponade and RV strain in seconds.",
+        "body_fa": "هیپوکسی، هیپوولمی، هیپو/هیپرکالمی، هیپوترمی؛ ترومبوز، تامپوناد، سموم، پنوموتوراکس فشاری. سونوگرافی بالینی می‌تواند در چند ثانیه تامپوناد و کشش RV را نشان دهد.",
+        "bullets": [
+          "PEA with distended neck veins: think tamponade or PE",
+          "Do not stop CPR for ultrasound — use pulse checks"
+        ]
+      },
+      {
+        "heading_en": "Post-ROSC care",
+        "heading_fa": "مراقبت پس از ROSC",
+        "body_en": "Target SpO2 94–98%, normocapnia, mean arterial pressure ≥ 65 mmHg, targeted temperature management 32–37.5°C for comatose survivors, and urgent coronary angiography if STEMI.",
+        "body_fa": "هدف SpO2 ۹۴ تا ۹۸٪، نرموکاپنی، فشار متوسط شریانی ≥ ۶۵، مدیریت دمای هدف ۳۲ تا ۳۷٫۵ درجه برای بازماندگان کماتوز، و آنژیوگرافی کرونر فوری در STEMI.",
+        "bullets": [
+          "Avoid hyperoxia — it increases reperfusion injury",
+          "Prognostication no earlier than 72 h after ROSC"
+        ]
+      },
+      {
+        "heading_en": "Team dynamics and documentation",
+        "heading_fa": "دینامیک تیم و مستندسازی",
+        "body_en": "A resuscitation lives or dies on closed-loop communication. Assign a team leader who does not perform compressions, a compressor who rotates every 2 minutes, an airway operator and a recorder who timestamps every intervention. Announce each drug and shock with the clock time. Debrief within 24 hours — the errors that kill are usually system errors (delayed adrenaline, interrupted compressions, unrecognised tamponade), not knowledge errors. Document the initial rhythm, downtime, number of shocks, drugs with times, and the reason resuscitation was stopped.",
+        "body_fa": "احیا با ارتباط حلقه‌بسته زنده می‌ماند یا می‌میرد. یک رهبر تیم که فشردن انجام نمی‌دهد، یک فشرده‌کننده که هر ۲ دقیقه عوض می‌شود، یک اپراتور راه هوایی و یک ثبت‌کننده که زمان هر مداخله را ثبت می‌کند تعیین کنید. هر دارو و شوک را با ساعت اعلام کنید. حداکثر ظرف ۲۴ ساعت دی‌بریف کنید — خطاهایی که می‌کشند معمولاً خطاهای سیستمی‌اند (تأخیر آدرنالین، وقفه در فشردن، تامپوناد ناشناخته)، نه خطاهای دانش. ریتم اولیه، زمان ایست، تعداد شوک‌ها، داروها با زمان و دلیل توقف احیا را مستند کنید.",
+        "bullets": [
+          "Closed-loop communication: name, order, confirm",
+          "A debrief is part of the intervention, not an optional extra"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "Compression quality is the strongest modifiable survival factor.",
+      "Defibrillate promptly — every minute of delay reduces survival ~10%.",
+      "Find and fix the reversible cause."
+    ],
+    "key_points_fa": [
+      "کیفیت فشردن قوی‌ترین عامل قابل‌تغییر بقاست.",
+      "دفیبریلاسیون سریع — هر دقیقه تأخیر بقا را حدود ۱۰٪ کم می‌کند.",
+      "علت برگشت‌پذیر را پیدا و اصلاح کنید."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "What is the compression-to-ventilation ratio for a single rescuer in adult cardiac arrest?",
+        "q_fa": "نسبت فشردن به تهویه برای یک امدادگر در ایست قلبی بزرگسال چقدر است؟",
+        "a_en": "30:2; use continuous compressions with asynchronous ventilation once an advanced airway is in place.",
+        "a_fa": "۳۰:۲؛ پس از قرار دادن راه هوایی پیشرفته، فشردن مداوم با تهویه ناهمزمان."
+      }
+    ],
+    "references": [
+      {
+        "source": "ERC 2021 Guidelines",
+        "year": 2021
+      },
+      {
+        "source": "AHA 2020 ACLS",
+        "year": 2020
+      }
+    ]
+  },
+  {
+    "slug": "lipidology",
+    "title_en": "Lipid management: targets, statins and non-statin therapy",
+    "title_fa": "مدیریت چربی: اهداف، استاتین و درمان غیراستاتینی",
+    "topic": "prevention",
+    "level": "intermediate",
+    "read_minutes": 19,
+    "summary_en": "Risk stratification, LDL targets, statin intensity and when to add ezetimibe, PCSK9 inhibitors or bempedoic acid.",
+    "summary_fa": "طبقه‌بندی خطر، اهداف LDL، شدت استاتین و زمان افزودن ازتیمایب، مهارکننده PCSK9 یا بومپدوئیک اسید.",
+    "objectives_en": [
+      "Stratify cardiovascular risk",
+      "Prescribe the right statin intensity",
+      "Escalate therapy to reach LDL targets"
+    ],
+    "objectives_fa": [
+      "طبقه‌بندی خطر قلبی‌عروقی",
+      "تجویز شدت مناسب استاتین",
+      "ارتقای درمان برای رسیدن به هدف LDL"
+    ],
+    "sections": [
+      {
+        "heading_en": "Risk categories and targets",
+        "heading_fa": "طبقه‌بندی خطر و اهداف",
+        "body_en": "Very high risk (established ASCVD, diabetes with target-organ damage): LDL < 55 mg/dL and ≥ 50% reduction. High risk: < 70 mg/dL. Moderate: < 100 mg/dL. These are ESC targets — AHA/ACC uses percentage reduction plus absolute thresholds.",
+        "body_fa": "خطر بسیار بالا (ASCVD شناخته‌شده، دیابت با آسیب اندام هدف): LDL کمتر از ۵۵ و کاهش حداقل ۵۰٪. خطر بالا: کمتر از ۷۰. متوسط: کمتر از ۱۰۰. این‌ها اهداف ESC هستند — AHA/ACC از درصد کاهش به‌همراه آستانه مطلق استفاده می‌کند.",
+        "bullets": [
+          "Every 1 mmol/L (39 mg/dL) LDL reduction cuts major vascular events ~22%",
+          "Diabetes alone is a risk enhancer, not an automatic high-risk label"
+        ]
+      },
+      {
+        "heading_en": "Statin intensity",
+        "heading_fa": "شدت استاتین",
+        "body_en": "High-intensity: atorvastatin 40–80 mg or rosuvastatin 20–40 mg (LDL reduction ≥ 50%). Moderate: atorvastatin 10–20, rosuvastatin 5–10, simvastatin 20–40. Muscle symptoms are common but true myopathy is rare.",
+        "body_fa": "شدت بالا: آتورواستاتین ۴۰ تا ۸۰ یا روزوواستاتین ۲۰ تا ۴۰ (کاهش LDL حداقل ۵۰٪). متوسط: آتورواستاتین ۱۰ تا ۲۰، روزوواستاتین ۵ تا ۱۰، سیمواستاتین ۲۰ تا ۴۰. علائم عضلانی شایع‌اند اما میوپاتی واقعی نادر است.",
+        "bullets": [
+          "Atorvastatin 80 mg is the evidence-based dose after ACS",
+          "Statin-associated muscle symptoms: rechallenge at low dose or alternate day"
+        ]
+      },
+      {
+        "heading_en": "Non-statin add-ons",
+        "heading_fa": "افزودنی‌های غیراستاتینی",
+        "body_en": "Ezetimibe 10 mg adds ~20% LDL reduction. PCSK9 monoclonal antibodies (evolocumab, alirocumab) and inclisiran (siRNA) add 50–60%. Bempedoic acid is an option for statin intolerance. Bempedoic acid and PCSK9 inhibitors reduce events.",
+        "body_fa": "ازتیمایب ۱۰ میلی‌گرم حدود ۲۰٪ کاهش LDL می‌دهد. آنتی‌بادی‌های مونوکلونال PCSK9 (اِوولوکوماب، آلی‌روکوماب) و اینکلیسیران (siRNA) ۵۰ تا ۶۰٪ اضافه می‌کنند. بومپدوئیک اسید گزینه عدم تحمل استاتین است. بومپدوئیک اسید و مهارکننده‌های PCSK9 رخدادها را کم می‌کنند.",
+        "bullets": [
+          "Inclisiran is given twice yearly after loading — good for adherence",
+          "Bempedoic acid raises uric acid — watch for gout"
+        ]
+      },
+      {
+        "heading_en": "Triglycerides and residual risk",
+        "heading_fa": "تری‌گلیسرید و خطر باقیمانده",
+        "body_en": "Severe hypertriglyceridaemia (> 500 mg/dL) risks pancreatitis — fibrates or icosapent ethyl. Residual inflammatory risk may justify colchicine 0.5 mg daily after ACS.",
+        "body_fa": "هیپرتری‌گلیسریدمی شدید (بالای ۵۰۰) خطر پانکراتیت دارد — فیبرات یا ایکوساپنت اتیل. خطر التهابی باقیمانده ممکن است کولشیسین ۰٫۵ میلی‌گرم روزانه پس از ACS را توجیه کند.",
+        "bullets": [
+          "Fenofibrate + statin is safer than gemfibrozil + statin",
+          "Check TSH before blaming statins for muscle pain"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "Lower LDL is better — no floor in very high-risk patients.",
+      "Add ezetimibe before PCSK9 in most patients (cost).",
+      "True statin myopathy is rare; most muscle symptoms are nocebo."
+    ],
+    "key_points_fa": [
+      "LDL پایین‌تر بهتر است — در بیماران پرخطر کف ندارد.",
+      "در بیشتر بیماران ازتیمایب قبل از PCSK9 (هزینه).",
+      "میوپاتی واقعی استاتین نادر است؛ بیشتر علائم عضلانی نوسبو هستند."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "A post-MI patient on atorvastatin 80 mg has LDL 78 mg/dL. What next?",
+        "q_fa": "بیماری پس از MI تحت آتورواستاتین ۸۰ میلی‌گرم، LDL برابر ۷۸ دارد. قدم بعدی؟",
+        "a_en": "Add ezetimibe; if LDL remains > 55, add a PCSK9 inhibitor.",
+        "a_fa": "افزودن ازتیمایب؛ اگر LDL بالای ۵۵ ماند، افزودن مهارکننده PCSK9."
+      }
+    ],
+    "references": [
+      {
+        "source": "ESC 2019/2023 Dyslipidaemias",
+        "year": 2023
+      },
+      {
+        "source": "AHA/ACC 2022 Cholesterol",
+        "year": 2022
+      }
+    ]
+  },
+  {
+    "slug": "cardiac-emergencies",
+    "title_en": "Cardiac emergencies: the first 60 minutes",
+    "title_fa": "اورژانس‌های قلبی: ۶۰ دقیقه اول",
+    "topic": "emergency",
+    "level": "advanced",
+    "read_minutes": 23,
+    "summary_en": "Recognition and immediate management of the five cardiac emergencies that kill fastest: STEMI, tamponade, aortic dissection, pulmonary embolism and cardiogenic shock.",
+    "summary_fa": "تشخیص و درمان فوری پنج اورژانس قلبی که سریع‌ترین کشنده‌اند: STEMI، تامپوناد، دایسکشن آئورت، آمبولی ریه و شوک کاردیوژنیک.",
+    "objectives_en": [
+      "Recognise each emergency in minutes",
+      "Start the correct immediate treatment",
+      "Avoid the classic harmful errors"
+    ],
+    "objectives_fa": [
+      "تشخیص هر اورژانس در چند دقیقه",
+      "شروع درمان فوری صحیح",
+      "پرهیز از خطاهای کلاسیک مضر"
+    ],
+    "sections": [
+      {
+        "heading_en": "STEMI",
+        "heading_fa": "STEMI",
+        "body_en": "Chest pain + ST elevation in contiguous leads. Give aspirin, start heparin, activate the cath lab, and give nitrates if not hypotensive. Do not wait for troponin.",
+        "body_fa": "درد قفسه سینه + بالا رفتن ST در لیدهای مجاور. آسپرین، شروع هپارین، فعال‌سازی کت‌لب و نیترات در صورت نبود افت فشار. برای تروپونین صبر نکنید.",
+        "bullets": [
+          "Inferior STEMI + hypotension: think RV infarction — give fluids, avoid nitrates",
+          "Right-sided leads confirm RV involvement"
+        ]
+      },
+      {
+        "heading_en": "Cardiac tamponade",
+        "heading_fa": "تامپوناد قلبی",
+        "body_en": "Beck's triad (hypotension, distended neck veins, muffled heart sounds) plus pulsus paradoxus. Echocardiography shows a swinging heart and diastolic collapse. Immediate pericardiocentesis is curative.",
+        "body_fa": "تریاد بک (افت فشار، ورید ژوگولار متسع، صدای قلب خفه) به‌همراه پالس پارادوکس. اکو قلب لرزان و کلاپس دیاستولیک را نشان می‌دهد. پریکاردیوسنتز فوری شفابخش است.",
+        "bullets": [
+          "Do not give diuretics — they worsen preload and can kill",
+          "In aortic dissection with effusion, call surgery, do not drain"
+        ]
+      },
+      {
+        "heading_en": "Aortic dissection",
+        "heading_fa": "دایسکشن آئورت",
+        "body_en": "Tearing chest pain radiating to the back, pulse deficit, and widened mediastinum. Type A is surgical — control heart rate and BP with a beta-blocker first, then transfer to theatre immediately.",
+        "body_fa": "درد پاره‌شدن قفسه سینه با انتشار به پشت، نقص نبض و پهن شدن مدیاستن. نوع A جراحی است — ابتدا ضربان و فشار را با بتا-بلوکر کنترل کنید و سپس فوراً به اتاق عمل منتقل کنید.",
+        "bullets": [
+          "Target HR < 60 and SBP 100–120 before imaging if stable",
+          "Never give a vasodilator before a beta-blocker — reflex tachycardia worsens shear"
+        ]
+      },
+      {
+        "heading_en": "Pulmonary embolism and shock",
+        "heading_fa": "آمبولی ریه و شوک",
+        "body_en": "Sudden dyspnoea, pleuritic pain, tachycardia, RV strain on echo. High-risk PE with hypotension needs systemic thrombolysis or embolectomy; otherwise anticoagulate. Cardiogenic shock needs inotropes and mechanical support.",
+        "body_fa": "تنگی نفس ناگهانی، درد پلورتیک، تاکی‌کاردی و کشش RV در اکو. PE پرخطر با افت فشار نیازمند ترومبولیز سیستمیک یا آمبولکتومی است؛ در غیر این صورت ضدانعقاد. شوک کاردیوژنیک نیازمند اینوتروپ و حمایت مکانیکی.",
+        "bullets": [
+          "SBP < 90 + RV strain = high-risk PE — thrombolyse",
+          "Submassive PE: monitor for deterioration, consider catheter-directed therapy"
+        ]
+      },
+      {
+        "heading_en": "The shared first minutes",
+        "heading_fa": "دقیقه‌های اول مشترک",
+        "body_en": "All five emergencies share the same opening moves: call for help, put the patient on a monitor, obtain IV access, draw blood, and get a 12-lead ECG and bedside ultrasound. What separates them is a single decisive finding — ST elevation, a swinging heart, a pulse deficit with a widened mediastinum, RV strain, or a lactate with cold extremities. Train yourself to look for that one finding while the rest of the resuscitation proceeds in parallel. Delay comes not from ignorance of the diagnosis but from performing tasks in series instead of in parallel.",
+        "body_fa": "هر پنج اورژانس حرکات آغازین یکسانی دارند: درخواست کمک، اتصال مانیتور، دسترسی وریدی، گرفتن خون، نوار قلب ۱۲ لید و سونوگرافی بالینی. آنچه آن‌ها را جدا می‌کند یک یافته قاطع است — بالا رفتن ST، قلب لرزان، نقص نبض با مدیاستن پهن، کشش RV، یا لاکتات بالا با اندام‌های سرد. خود را آموزش دهید که در حین پیش رفتن بقیه احیا به‌صورت موازی، به دنبال همان یک یافته باشید. تأخیر از ناآگاهی به تشخیص نیست، بلکه از انجام سریال وظایف به‌جای موازی است.",
+        "bullets": [
+          "Do tasks in parallel, never in series",
+          "One decisive finding tells you which emergency you are in"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "The fastest killers are STEMI, tamponade, dissection, PE and shock.",
+      "Fluids help RV infarct and tamponade; diuretics kill.",
+      "Beta-blocker before vasodilator in dissection."
+    ],
+    "key_points_fa": [
+      "سریع‌ترین قاتل‌ها: STEMI، تامپوناد، دایسکشن، PE و شوک.",
+      "مایع در انفارکتوس RV و تامپوناد کمک می‌کند؛ دیورتیک می‌کشد.",
+      "در دایسکشن، بتا-بلوکر قبل از گشادکننده عروق."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "A patient with inferior STEMI becomes hypotensive after sublingual nitrate. What is the diagnosis and treatment?",
+        "q_fa": "بیماری با STEMI تحتانی پس از نیترات زیرزبانی دچار افت فشار می‌شود. تشخیص و درمان؟",
+        "a_en": "RV infarction — stop nitrates, give IV fluids, consider inotropes.",
+        "a_fa": "انفارکتوس بطن راست — قطع نیترات، مایع وریدی، در صورت لزوم اینوتروپ."
+      }
+    ],
+    "references": [
+      {
+        "source": "ESC 2023 ACS",
+        "year": 2023
+      },
+      {
+        "source": "ESC 2019 Pulmonary Embolism",
+        "year": 2019
+      },
+      {
+        "source": "ESC 2014 Aortic Diseases",
+        "year": 2014
+      }
+    ]
+  },
+  {
+    "slug": "heart-failure-nursing",
+    "title_en": "Practical heart failure care: daily monitoring and self-management",
+    "title_fa": "مراقبت عملی نارسایی قلبی: پایش روزانه و خودمدیریتی",
+    "topic": "nursing",
+    "level": "foundation",
+    "read_minutes": 16,
+    "summary_en": "A practical guide for nurses, pharmacists and patients: daily weights, symptom diaries, medication adherence and when to call for help.",
+    "summary_fa": "راهنمای عملی برای پرستاران، داروسازان و بیماران: وزن روزانه، دفتر علائم، پایبندی دارویی و زمان تماس با اورژانس.",
+    "objectives_en": [
+      "Teach patients to monitor weight and symptoms",
+      "Recognise early decompensation",
+      "Counsel on diet and medication safety"
+    ],
+    "objectives_fa": [
+      "آموزش پایش وزن و علائم به بیمار",
+      "تشخیص زودهنگام بدتر شدن",
+      "مشاوره رژیم و ایمنی دارو"
+    ],
+    "sections": [
+      {
+        "heading_en": "Daily monitoring",
+        "heading_fa": "پایش روزانه",
+        "body_en": "Weigh every morning after voiding, before breakfast, in similar clothing. Report a gain of 2 kg in 3 days or 2.5 kg in a week. Record dyspnoea (NYHA class), orthopnoea and oedema.",
+        "body_fa": "هر صبح پس از تخلیه مثانه و قبل از صبحانه با لباس مشابه وزن کنید. افزایش ۲ کیلوگرم در ۳ روز یا ۲٫۵ کیلوگرم در یک هفته را گزارش دهید. تنگی نفس (کلاس NYHA)، ارتوپنه و ادم را ثبت کنید.",
+        "bullets": [
+          "A 1 kg weight change can be a litre of fluid",
+          "Keep a symptom diary for the next clinic visit"
+        ]
+      },
+      {
+        "heading_en": "Medication adherence",
+        "heading_fa": "پایبندی دارویی",
+        "body_en": "Missing GDMT doses is the commonest cause of readmission. Use pill organisers, reminders and simplified regimens. Educate that the drugs are for survival, not just symptoms.",
+        "body_fa": "از دست دادن دوزهای GDMT شایع‌ترین علت بستری مجدد است. از جعبه دارویی، یادآور و رژیم ساده‌شده استفاده کنید. آموزش دهید که این داروها برای بقا هستند نه فقط علائم.",
+        "bullets": [
+          "Never stop a beta-blocker abruptly",
+          "Diuretics are for congestion, not for survival"
+        ]
+      },
+      {
+        "heading_en": "Diet and lifestyle",
+        "heading_fa": "رژیم و سبک زندگی",
+        "body_en": "Limit sodium to < 2 g/day (5 g salt), avoid excess fluid if hyponatraemic, stop alcohol, and get vaccinated against influenza and pneumococcus. Cardiac rehabilitation improves function and survival.",
+        "body_fa": "سدیم را کمتر از ۲ گرم در روز (۵ گرم نمک) نگه دارید، در هیپوناترمی از مایع اضافه پرهیز کنید، الکل را قطع کنید و واکسیناسیون آنفلوانزا و پنوموکوک انجام دهید. بازتوانی قلبی عملکرد و بقا را بهبود می‌دهد.",
+        "bullets": [
+          "Weigh the same way every day",
+          "Report syncope or a heart rate below 50 immediately"
+        ]
+      },
+      {
+        "heading_en": "When to seek help",
+        "heading_fa": "چه زمانی کمک بگیرید",
+        "body_en": "Call emergency services for chest pain, resting dyspnoea, fainting, or SpO2 < 90%. Call the clinic for weight gain, increasing oedema, or new cough.",
+        "body_fa": "در درد قفسه سینه، تنگی نفس در استراحت، غش یا SpO2 کمتر از ۹۰٪ با اورژانس تماس بگیرید. برای افزایش وزن، ادم فزاینده یا سرفه جدید با کلینیک تماس بگیرید.",
+        "bullets": [
+          "Fainting on GDMT means the dose is too high or the rhythm is wrong — review",
+          "Do not self-adjust diuretics without advice"
+        ]
+      },
+      {
+        "heading_en": "Working with the heart failure team",
+        "heading_fa": "همکاری با تیم نارسایی قلبی",
+        "body_en": "Nurses and pharmacists are the people who actually deliver GDMT. A structured handover at each transition of care prevents most readmissions: current doses of all four pillars, reason for any gap, latest potassium and creatinine, weight trend, and the patient's own goal. Teach-back — asking the patient to explain the plan in their own words — is more effective than a printed leaflet. Escalate early to the heart failure nurse when weight rises, a diuretic dose changes, or a new drug such as an NSAID is bought over the counter.",
+        "body_fa": "پرستاران و داروسازان کسانی هستند که واقعاً GDMT را تحویل می‌دهند. یک تحویل ساختاریافته در هر انتقال مراقبت بیشتر بستری‌های مجدد را پیشگیری می‌کند: دوزهای فعلی هر چهار ستون، دلیل هر شکاف، آخرین پتاسیم و کراتینین، روند وزن و هدف خود بیمار. آموزش بازگویی — اینکه بیمار برنامه را با کلمات خودش توضیح دهد — از پمفلت چاپی مؤثرتر است. در صورت افزایش وزن، تغییر دوز دیورتیک یا خرید یک داروی جدید مانند NSAID بدون نسخه، زود به پرستار نارسایی قلبی ارجاع دهید.",
+        "bullets": [
+          "Structured handover at every transition",
+          "Ask: what did you buy at the pharmacy without a prescription?"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "Daily weights catch decompensation before breathlessness does.",
+      "Adherence to all four pillars is a survival intervention.",
+      "Teach the red flags explicitly."
+    ],
+    "key_points_fa": [
+      "وزن روزانه بدتر شدن را قبل از تنگی نفس می‌گیرد.",
+      "پایبندی به هر چهار ستون یک مداخله بقاست.",
+      "علائم هشدار را صریح آموزش دهید."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "A patient gains 2.5 kg in one week without breathlessness. What should they do?",
+        "q_fa": "بیماری در یک هفته ۲٫۵ کیلوگرم افزایش وزن بدون تنگی نفس دارد. چه باید بکند؟",
+        "a_en": "Contact the heart failure team for diuretic review before symptoms worsen.",
+        "a_fa": "قبل از بدتر شدن علائم با تیم نارسایی قلبی برای بازبینی دیورتیک تماس بگیرد."
+      }
+    ],
+    "references": [
+      {
+        "source": "ESC 2021 Heart Failure",
+        "year": 2021
+      }
+    ]
+  },
+  {
+    "slug": "pregnancy-cardiac",
+    "title_en": "Cardiac disease in pregnancy",
+    "title_fa": "بیماری قلبی در بارداری",
+    "topic": "special-population",
+    "level": "advanced",
+    "read_minutes": 20,
+    "summary_en": "Physiological changes, risk stratification (mWHO), safe drugs, and the emergencies of pregnancy: pre-eclampsia, peripartum cardiomyopathy and pulmonary hypertension.",
+    "summary_fa": "تغییرات فیزیولوژیک، طبقه‌بندی خطر (mWHO)، داروهای ایمن و اورژانس‌های بارداری: پره‌اکلامپسی، کاردیومیوپاتی پری‌پارتوم و پرفشاری ریوی.",
+    "objectives_en": [
+      "Interpret normal physiological changes",
+      "Choose pregnancy-safe cardiac drugs",
+      "Manage peripartum cardiomyopathy"
+    ],
+    "objectives_fa": [
+      "تفسیر تغییرات فیزیولوژیک طبیعی",
+      "انتخاب داروی قلبی ایمن در بارداری",
+      "مدیریت کاردیومیوپاتی پری‌پارتوم"
+    ],
+    "sections": [
+      {
+        "heading_en": "Physiology",
+        "heading_fa": "فیزیولوژی",
+        "body_en": "Plasma volume rises 40–50%, cardiac output 30–50%, and heart rate 10–20 bpm. Blood pressure falls in the second trimester. A systolic murmur and mild oedema are normal. BNP rises modestly.",
+        "body_fa": "حجم پلاسما ۴۰ تا ۵۰٪، برون‌ده قلبی ۳۰ تا ۵۰٪ و ضربان ۱۰ تا ۲۰ افزایش می‌یابد. فشار در سه‌ماهه دوم افت می‌کند. سوفل سیستولیک و ادم خفیف طبیعی است. BNP کمی بالا می‌رود.",
+        "bullets": [
+          "Dyspnoea at rest is not normal — investigate",
+          "Risk is highest in the third trimester and postpartum"
+        ]
+      },
+      {
+        "heading_en": "Risk stratification",
+        "heading_fa": "طبقه‌بندی خطر",
+        "body_en": "mWHO class I is low risk; class IV (pulmonary arterial hypertension, severe LV dysfunction, mechanical valve) carries high maternal mortality and needs specialist care. Pre-pregnancy counselling is essential.",
+        "body_fa": "کلاس I mWHO کم‌خطر است؛ کلاس IV (پرفشاری شریان ریوی، اختلال شدید LV، دریچه مکانیکی) مرگ‌ومیر بالای مادری دارد و نیازمند مراقبت تخصصی است. مشاوره پیش از بارداری ضروری است.",
+        "bullets": [
+          "Mechanical valve + pregnancy = high risk of thrombosis and bleeding",
+          "Contraception counselling is part of cardiac care"
+        ]
+      },
+      {
+        "heading_en": "Safe drugs",
+        "heading_fa": "داروهای ایمن",
+        "body_en": "Safe: beta-blockers (metoprolol, labetalol), hydralazine, nitrates, heparin/LMWH, adenosine. Avoid: ACEi/ARB/ARNI, spironolactone, warfarin (first trimester), statins (relative), amiodarone.",
+        "body_fa": "ایمن: بتا-بلوکرها (متوپرولول، لابتالول)، هیدرالازین، نیترات، هپارین/LMWH، آدنوزین. اجتناب: ACEi/ARB/ARNI، اسپیرونولاکتون، وارفارین (سه‌ماهه اول)، استاتین (نسبی)، آمیودارون.",
+        "bullets": [
+          "LMWH does not cross the placenta — preferred anticoagulant",
+          "Warfarin embryopathy occurs in weeks 6–12"
+        ]
+      },
+      {
+        "heading_en": "Peripartum cardiomyopathy",
+        "heading_fa": "کاردیومیوپاتی پری‌پارتوم",
+        "body_en": "Heart failure with LVEF < 45% in the last month of pregnancy or within 5 months postpartum. Treat with beta-blocker, diuretic and hydralazine/nitrate; bromocriptine is used in selected cases. Recovery in ~50%.",
+        "body_fa": "نارسایی قلبی با LVEF کمتر از ۴۵٪ در ماه آخر بارداری یا تا ۵ ماه پس از زایمان. درمان با بتا-بلوکر، دیورتیک و هیدرالازین/نیترات؛ بروموکریپتین در موارد منتخب. بهبود در حدود ۵۰٪.",
+        "bullets": [
+          "Do not give ACEi during pregnancy — switch after delivery",
+          "Subsequent pregnancy carries recurrence risk"
+        ]
+      },
+      {
+        "heading_en": "Delivery planning and postpartum",
+        "heading_fa": "برنامه‌ریزی زایمان و پس از آن",
+        "body_en": "The delivery plan is written by the pregnancy heart team before 36 weeks: mode of delivery, anaesthesia, monitoring level, drugs to have available, and the plan for the first 48 hours postpartum, when most deaths occur. Vaginal delivery with epidural is preferred for most cardiac patients because it avoids surgical stress and blood loss; caesarean section is reserved for obstetric or aortic indications. Continue LMWH through delivery planning, stop it 12–24 hours before neuraxial anaesthesia, and restart postpartum according to bleeding risk. Breastfeeding is compatible with most beta-blockers and with LMWH.",
+        "body_fa": "برنامه زایمان توسط تیم قلب-بارداری قبل از هفته ۳۶ نوشته می‌شود: روش زایمان، بیهوشی، سطح پایش، داروهای آماده و برنامه ۴۸ ساعت اول پس از زایمان که بیشتر مرگ‌ها رخ می‌دهد. زایمان واژینال با اپیدورال برای بیشتر بیماران قلبی ترجیح دارد چون استرس جراحی و از دست رفتن خون را حذف می‌کند؛ سزارین برای اندیکاسیون‌های مامایی یا آئورت نگه داشته می‌شود. LMWH را در برنامه‌ریزی زایمان ادامه دهید، ۱۲ تا ۲۴ ساعت قبل از بیهوشی نئوراکسیال قطع و پس از زایمان بر اساس خطر خونریزی شروع کنید. شیردهی با بیشتر بتا-بلوکرها و LMWH سازگار است.",
+        "bullets": [
+          "Most cardiac deaths occur in the first 48 hours postpartum",
+          "Stop LMWH 12–24 h before neuraxial anaesthesia"
+        ]
+      }
+    ],
+    "key_points_en": [
+      "Pregnancy is a cardiac stress test — risk peaks at delivery and postpartum.",
+      "ACEi/ARB are contraindicated; LMWH is the anticoagulant of choice.",
+      "Counsel before pregnancy, not after."
+    ],
+    "key_points_fa": [
+      "بارداری یک تست استرس قلبی است — خطر در زایمان و پس از آن اوج می‌گیرد.",
+      "ACEi/ARB منع مصرف دارند؛ LMWH ضدانعقاد انتخابی است.",
+      "قبل از بارداری مشاوره دهید، نه بعد از آن."
+    ],
+    "exam_questions": [
+      {
+        "q_en": "Which antihypertensive class must be stopped before conception?",
+        "q_fa": "کدام گروه ضدفشار خون باید قبل از بارداری قطع شود؟",
+        "a_en": "ACE inhibitors, ARBs and ARNI — fetotoxic (renal dysgenesis).",
+        "a_fa": "مهارکننده‌های ACE، ARB و ARNI — سمیت جنینی (دیس‌ژنزی کلیه)."
+      }
+    ],
+    "references": [
+      {
+        "source": "ESC 2018 Cardiovascular Diseases during Pregnancy",
+        "year": 2018
+      }
+    ]
+  }
+]

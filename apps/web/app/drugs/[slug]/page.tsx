@@ -36,6 +36,16 @@ export default function DrugDetailPage() {
       <header className="card p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <span className="chip">{data.drug_class}</span>
+          {(data.origin === "herbal" || data.origin === "supplement") && (
+            <span className="chip border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
+              {data.origin === "herbal" ? (fa ? "گیاهی" : "Herbal") : fa ? "مکمل" : "Supplement"}
+            </span>
+          )}
+          {data.pregnancy_risk && (
+            <span className={`chip ${data.pregnancy_risk === "X" || data.pregnancy_risk === "D" ? "border-coral-500/30 bg-coral-500/10 text-coral-400" : ""}`}>
+              {fa ? "طبقه بارداری" : "Pregnancy"} {data.pregnancy_risk}
+            </span>
+          )}
           {data.high_alert && (
             <span className="chip border-coral-500/30 bg-coral-500/10 text-coral-400">
               <IconAlert className="h-3 w-3" />
@@ -44,6 +54,11 @@ export default function DrugDetailPage() {
           )}
         </div>
         <h1 className="mt-3 font-display text-2xl font-semibold text-white">{data.name}</h1>
+        {data.herbal_name && (
+          <p className="mt-1 text-[12px] text-emerald-300/80">
+            {fa ? "نام رایج" : "Common name"}: {data.herbal_name}
+          </p>
+        )}
         {data.brand_names.length > 0 && (
           <p className="mt-1 text-[12px] text-slate-500">
             {fa ? "نام‌های تجاری" : "Brand names"}: {data.brand_names.join(" · ")}

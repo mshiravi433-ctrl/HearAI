@@ -15,6 +15,7 @@ export default function DrugsPage() {
   const [classes, setClasses] = useState<string[]>([]);
   const [q, setQ] = useState("");
   const [cls, setCls] = useState("");
+  const [origin, setOrigin] = useState<"" | "herbal" | "synthetic">("");
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
 
   const load = () => {
@@ -32,10 +33,21 @@ export default function DrugsPage() {
 
   const filtered = useMemo(() => {
     const n = q.trim().toLowerCase();
-    return items.filter(
-      (d) => (!cls || d.class_code === cls) && (!n || d.name.toLowerCase().includes(n) || d.slug.includes(n)),
-    );
-  }, [items, q, cls]);
+    return items.filter((d) => {
+      if (cls && d.class_code !== cls) return false;
+      const isHerbal = d.origin === "herbal" || d.origin === "supplement";
+      if (origin === "herbal" && !isHerbal) return false;
+      if (origin === "synthetic" && isHerbal) return false;
+      if (!n) return true;
+      return (
+        d.name.toLowerCase().includes(n) ||
+        d.slug.includes(n) ||
+        (d.brand_names ?? []).some((b) => b.toLowerCase().includes(n))
+      );
+    });
+  }, [items, q, cls, origin]);
+
+  const herbalCount = items.filter((d) => d.origin === "herbal" || d.origin === "supplement").length;
 
   return (
     <div className="animate-fade-up">
@@ -54,12 +66,31 @@ export default function DrugsPage() {
           <IconSearch className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <input className="field ps-9" placeholder={fa ? "جستجوی دارو…" : "Search drugs…"} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
-        <select className="field sm:w-56" value={cls} onChange={(e) => setCls(e.target.value)}>
+        <select className="field sm:w-48" value={cls} onChange={(e) => setCls(e.target.value)}>
           <option value="">{fa ? "همه کلاس‌ها" : "All classes"}</option>
           {classes.map((c) => (
             <option key={c} value={c}>{c.replaceAll("-", " ")}</option>
           ))}
         </select>
+        <div className="flex gap-1.5">
+          {([
+            ["", fa ? "همه" : "All"],
+            ["synthetic", fa ? "دارویی" : "Conventional"],
+            ["herbal", fa ? `گیاهی (${herbalCount})` : `Herbal (${herbalCount})`],
+          ] as const).map(([key, label]) => (
+            <button
+              key={key}
+              onClick={() => setOrigin(key)}
+              className={`rounded-lg px-2.5 py-2 text-[11px] font-medium transition ${
+                origin === key
+                  ? "bg-mint-500/15 text-mint-300 ring-1 ring-mint-400/30"
+                  : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {state === "loading" && <Spinner />}
@@ -79,6 +110,17 @@ export default function DrugsPage() {
                 )}
               </div>
               <p className="mt-1 line-clamp-2 text-[12px] text-slate-500">{d.drug_class}</p>
+              {(d.origin === "herbal" || d.origin === "supplement") && (
+                <span className="mt-1.5 inline-flex rounded bg-emerald-500/10 px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-emerald-300">
+                  {d.origin === "herbal" ? (fa ? "گیاهی" : "Herbal") : fa ? "مکمل" : "Supplement"}
+                </span>
+              )}
+              {d.brand_names?.length ? (
+                <p className="mt-1 line-clamp-1 text-[10.5px] text-slate-600">
+                  {fa ? "نام تجاری: " : "Brands: "}
+                  {d.brand_names.slice(0, 3).join(" · ")}
+                </p>
+              ) : null}
               <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-mint-400/80 group-hover:text-mint-300">
                 {fa ? "جزئیات دارو" : "Drug detail"}
                 <IconArrow className="h-3.5 w-3.5 flip-rtl" />

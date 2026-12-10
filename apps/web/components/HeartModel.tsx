@@ -31,7 +31,13 @@ export const STRUCTURES: Structure[] = [
   { id: "mitral", name_en: "Mitral valve", name_fa: "دریچه میترال", note_en: "Left AV valve — stenosis is usually rheumatic; regurgitation can be degenerative.", note_fa: "دریچه دهلیزی-بطنی چپ — تنگی معمولاً روماتیسمی؛ بی‌کفایتی می‌تواند دژنراتیو باشد." },
   { id: "tricuspid", name_en: "Tricuspid valve", name_fa: "دریچه تریکوسپید", note_en: "Right AV valve; commonly involved in infective endocarditis in IV drug use.", note_fa: "دریچه دهلیزی-بطنی راست؛ در اندوکاردیت عفونی مصرف‌کنندگان تزریقی شایع است." },
   { id: "avnode", name_en: "AV node", name_fa: "گره AV", note_en: "The only electrical bridge between atria and ventricles — blockade causes AV block.", note_fa: "تنها پل الکتریکی بین دهلیز و بطن — مسدود شدن آن بلوک AV ایجاد می‌کند." },
-  { id: "lad", name_en: "Left anterior descending (LAD)", name_fa: "شریان LAD", note_en: "Supplies the anterior wall and apex; occlusion causes a large anterior MI.", note_fa: "دیواره قدامی و نوک قلب را خون‌رسانی می‌کند؛ انسداد آن سکته قلبی قدامی وسیع می‌دهد." },
+  { id: "lad", name_en: "Left anterior descending (LAD)", name_fa: "شریان LAD", note_en: "Supplies the anterior wall and apex; occlusion causes a large anterior MI. The proximal LAD is the highest-risk single lesion in the heart.", note_fa: "دیواره قدامی و نوک قلب را خون‌رسانی می‌کند؛ انسداد آن سکته قلبی قدامی وسیع می‌دهد. تنگی پروگزیمال LAD پرخطرترین ضایعه تک‌رگه است." },
+  { id: "lcx", name_en: "Left circumflex (LCx)", name_fa: "شریان سیرکومفلکس چپ", note_en: "Runs in the AV groove; supplies the lateral and posterior wall. Dominance determines whether it feeds the AV node and inferior wall.", note_fa: "در شیار AV حرکت می‌کند؛ دیواره لترال و خلفی را خون‌رسانی می‌کند. نوع دمینانس تعیین می‌کند گره AV و دیواره تحتانی از آن تغذیه شوند." },
+  { id: "rca", name_en: "Right coronary artery (RCA)", name_fa: "شریان کرونر راست", note_en: "Supplies the right ventricle and, in 80–85% of people, the inferior wall and SA/AV nodes. Occlusion causes inferior MI with bradycardia.", note_fa: "بطن راست و در ۸۰ تا ۸۵٪ افراد دیواره تحتانی و گره‌های SA/AV را خون‌رسانی می‌کند. انسداد آن سکته تحتانی با برادی‌کاردی می‌دهد." },
+  { id: "sanode", name_en: "SA node", name_fa: "گره سینوسی", note_en: "The natural pacemaker, 60–100/min, in the upper right atrium at the RCA/LCx junction. Ischaemia here causes sick sinus syndrome.", note_fa: "پیسمیکر طبیعی، ۶۰ تا ۱۰۰ در دقیقه، در دهلیز راست فوقانی. ایسکمی این ناحیه سندرم گره سینوسی می‌دهد." },
+  { id: "purkinje", name_en: "Purkinje network", name_fa: "شبکه پورکنژ", note_en: "Rapid conduction fibres that activate the ventricles from apex to base — the target of ablation for ventricular arrhythmias.", note_fa: "فیبرهای هدایت سریع که بطن‌ها را از نوک به قاعده فعال می‌کنند — هدف ابلیشن آریتمی‌های بطنی." },
+  { id: "pericardium", name_en: "Pericardium", name_fa: "پریکارد", note_en: "The fibrous sac around the heart. Fluid accumulation here causes tamponade; inflammation causes pericarditis.", note_fa: "کیسه فیبری اطراف قلب. تجمع مایع تامپوناد و التهاب پریکاردیت ایجاد می‌کند." },
+  { id: "papillary", name_en: "Papillary muscles & chordae", name_fa: "عضلات پاپیلری و کوردا", note_en: "Anchor the mitral and tricuspid leaflets. Rupture after MI causes acute severe mitral regurgitation and pulmonary oedema.", note_fa: "برگچه‌های میترال و تریکوسپید را نگه می‌دارند. پارگی پس از MI باعث بی‌کفایتی حاد شدید میترال و ادم ریه می‌شود." },
 ];
 
 const COLORS: Record<string, number> = {
@@ -45,7 +51,108 @@ const COLORS: Record<string, number> = {
   tricuspid: 0xd8c8a0,
   avnode: 0xf5c04f,
   lad: 0xe0776a,
+  lcx: 0xd95f8f,
+  rca: 0x9c6ad9,
+  sanode: 0x66e3b8,
+  purkinje: 0x8ef0c8,
+  pericardium: 0x94a3b8,
+  papillary: 0xe8b4a0,
 };
+
+/**
+ * Pathology overlays: each scenario highlights the structures that are
+ * affected and suppresses the ones that are not, so the learner sees the
+ * anatomy *through* the disease rather than next to it.
+ */
+export const SCENARIOS: {
+  id: string;
+  label_en: string;
+  label_fa: string;
+  focus: string[];
+  note_en: string;
+  note_fa: string;
+}[] = [
+  {
+    id: "anterior-mi",
+    label_en: "Anterior STEMI",
+    label_fa: "STEMI قدامی",
+    focus: ["lad", "lv", "papillary"],
+    note_en:
+      "Proximal LAD occlusion. Look at the LAD territory (anterior wall + apex) and at the papillary muscles — rupture causes acute mitral regurgitation.",
+    note_fa:
+      "انسداد پروگزیمال LAD. به قلمرو LAD (دیواره قدامی و نوک) و عضلات پاپیلری نگاه کنید — پارگی آن‌ها بی‌کفایتی حاد میترال می‌دهد.",
+  },
+  {
+    id: "inferior-mi",
+    label_en: "Inferior STEMI",
+    label_fa: "STEMI تحتانی",
+    focus: ["rca", "avnode", "rv"],
+    note_en:
+      "RCA occlusion. AV-node ischaemia explains bradycardia and heart block; RV involvement explains hypotension that responds to fluids, not nitrates.",
+    note_fa:
+      "انسداد RCA. ایسکمی گره AV برادی‌کاردی و بلوک قلبی را توضیح می‌دهد؛ درگیری RV افت فشاری پاسخ‌دهنده به مایع (نه نیترات) را توضیح می‌دهد.",
+  },
+  {
+    id: "lateral-mi",
+    label_en: "Lateral ischaemia (LCx)",
+    label_fa: "ایسکمی لترال (LCx)",
+    focus: ["lcx", "la"],
+    note_en:
+      "LCx occlusion is often electrically silent on the standard 12-lead — suspect it with isolated lateral ST changes or a posterior pattern (tall R in V1).",
+    note_fa:
+      "انسداد LCx اغلب در ۱۲ لید استاندارد بی‌صدا است — با تغییرات ST لترال منفرد یا الگوی خلفی (R بلند در V1) به آن شک کنید.",
+  },
+  {
+    id: "tamponade",
+    label_en: "Cardiac tamponade",
+    label_fa: "تامپوناد قلبی",
+    focus: ["pericardium", "rv", "ra"],
+    note_en:
+      "Fluid in the pericardial sac compresses the low-pressure right chambers first, so hypotension precedes pulmonary oedema. Pericardiocentesis is curative.",
+    note_fa:
+      "مایع در کیسه پریکارد ابتدا حفرات راست کم‌فشار را می‌فشارد، بنابراین افت فشار قبل از ادم ریه رخ می‌دهد. پریکاردیوسنتز شفابخش است.",
+  },
+  {
+    id: "complete-heart-block",
+    label_en: "Complete heart block",
+    label_fa: "بلوک کامل قلبی",
+    focus: ["avnode", "sanode", "purkinje"],
+    note_en:
+      "Atria and ventricles beat independently. The escape rhythm is slow and the patient may need pacing — the conduction system is the whole story here.",
+    note_fa:
+      "دهلیز و بطن مستقل می‌تپند. ریتم فرار کند است و بیمار ممکن است نیاز به پیسینگ داشته باشد — در اینجا همه ماجرا سیستم هدایت است.",
+  },
+  {
+    id: "af",
+    label_en: "Atrial fibrillation",
+    label_fa: "فیبریلاسیون دهلیزی",
+    focus: ["la", "ra"],
+    note_en:
+      "Chaotic atrial activation, usually triggered at the pulmonary vein ostia into the left atrium. The appendage is where 90% of thrombi form — the target of LAAO.",
+    note_fa:
+      "فعال‌سازی آشفته دهلیزی، معمولاً با شروع از دهانه وریدهای ریوی در دهلیز چپ. ۹۰٪ ترومبوس‌ها در زائده تشکیل می‌شوند — هدف LAAO.",
+  },
+  {
+    id: "hfref",
+    label_en: "Dilated HFrEF",
+    label_fa: "HFrEF گشادشده",
+    focus: ["lv", "mitral", "papillary"],
+    note_en:
+      "A dilated, spherical LV pulls the papillary muscles apart (tethering) and distorts the mitral annulus — functional MR is a ventricular problem, not a valve problem.",
+    note_fa:
+      "بطن چپ گشاد و کروی، عضلات پاپیلری را از هم می‌کشد (tethering) و آنولوس میترال را بدشکل می‌کند — MR عملکردی مشکل بطن است، نه دریچه.",
+  },
+  {
+    id: "aortic-dissection",
+    label_en: "Aortic dissection",
+    label_fa: "دایسکشن آئورت",
+    focus: ["aorta"],
+    note_en:
+      "An intimal tear in the ascending aorta propagates distally. Coronary involvement causes MI, and a false lumen can rupture into the pericardium to cause tamponade.",
+    note_fa:
+      "پارگی اینتیما در آئورت صعودی به سمت دیستال پیشرفت می‌کند. درگیری کرونر MI می‌دهد و لومن کاذب می‌تواند به پریکارد پاره و تامپوناد ایجاد کند.",
+  },
+];
 
 export function HeartModel({ lang }: { lang: Lang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -63,6 +170,7 @@ export function HeartModel({ lang }: { lang: Lang }) {
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [rotate, setRotate] = useState(true);
   const [section, setSection] = useState(false);
+  const [scenario, setScenario] = useState<string | null>(null);
   const [error, setError] = useState(false);
 
   // Build scene once
@@ -257,6 +365,148 @@ export function HeartModel({ lang }: { lang: Lang }) {
     store("lad", lad);
     group.add(lad);
 
+    // ------------------------------------------------------ full coronary tree
+    // LCx — runs in the left AV groove, lateral to the LV
+    const lcx = new THREE.Group();
+    const lcxTube = vessel(
+      [
+        [-0.52, 0.6, 0.44],
+        [-0.86, 0.3, 0.22],
+        [-1.02, -0.1, -0.12],
+        [-0.92, -0.5, -0.42],
+      ],
+      0.055,
+      COLORS.lcx,
+    );
+    lcx.add(lcxTube);
+    for (const [x, y, z] of [[-0.92, 0.12, 0.08], [-0.98, -0.28, -0.28]]) {
+      lcx.add(vessel([[x, y, z], [x - 0.24, y - 0.16, z - 0.2]], 0.03, COLORS.lcx));
+    }
+    store("lcx", lcx);
+    group.add(lcx);
+
+    // RCA — courses in the right AV groove toward the crux
+    const rca = new THREE.Group();
+    const rcaTube = vessel(
+      [
+        [0.28, 0.82, 0.5],
+        [0.72, 0.62, 0.62],
+        [1.06, 0.12, 0.5],
+        [1.12, -0.42, 0.2],
+      ],
+      0.06,
+      COLORS.rca,
+    );
+    rca.add(rcaTube);
+    // conus + RV marginal branches
+    for (const [x, y, z] of [[0.55, 0.6, 0.66], [1.02, 0.0, 0.54], [1.1, -0.5, 0.28]]) {
+      rca.add(vessel([[x, y, z], [x + 0.16, y - 0.18, z - 0.06]], 0.028, COLORS.rca));
+    }
+    store("rca", rca);
+    group.add(rca);
+
+    // ------------------------------------------------ conduction: SA -> AV -> His
+    const sanode = new THREE.Group();
+    const saMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.085, 22, 16),
+      new THREE.MeshStandardMaterial({
+        color: COLORS.sanode,
+        emissive: COLORS.sanode,
+        emissiveIntensity: 0.9,
+        roughness: 0.3,
+      }),
+    );
+    saMesh.position.set(0.52, 1.5, 0.34);
+    sanode.add(saMesh);
+    // internodal pathway arc from SA to AV node
+    sanode.add(
+      vessel(
+        [
+          [0.5, 1.44, 0.34],
+          [0.42, 1.02, 0.36],
+          [0.3, 0.66, 0.28],
+        ],
+        0.018,
+        COLORS.sanode,
+      ),
+    );
+    store("sanode", sanode);
+    group.add(sanode);
+
+    // Purkinje fan — apex-up activation
+    const purkinje = new THREE.Group();
+    const purkinjeMat = new THREE.MeshStandardMaterial({
+      color: COLORS.purkinje,
+      emissive: COLORS.purkinje,
+      emissiveIntensity: 0.55,
+      roughness: 0.4,
+      transparent: true,
+      opacity: 0.85,
+    });
+    for (let i = 0; i < 7; i += 1) {
+      const a = (i / 7) * Math.PI * 1.5 - Math.PI * 0.75;
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.18, -0.2, 0.2),
+        new THREE.Vector3(Math.sin(a) * 0.55, -0.85 + i * 0.05, Math.cos(a) * 0.5),
+        new THREE.Vector3(Math.sin(a) * 0.78, -1.42, Math.cos(a) * 0.62),
+      ]);
+      const fib = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.016, 8, false), purkinjeMat);
+      purkinje.add(fib);
+    }
+    materials.set(purkinjeMat, { color: COLORS.purkinje, opacity: 0.85 });
+    store("purkinje", purkinje);
+    group.add(purkinje);
+
+    // ------------------------------------------------------------- pericardium
+    // A thin translucent shell that can be toggled to explain tamponade.
+    const pericardium = new THREE.Group();
+    const sacMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(1.92, 48, 32),
+      new THREE.MeshStandardMaterial({
+        color: COLORS.pericardium,
+        roughness: 0.75,
+        transparent: true,
+        opacity: 0.075,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+    );
+    sacMesh.scale.set(1.0, 1.18, 0.92);
+    sacMesh.position.set(0, -0.12, 0.05);
+    pericardium.add(sacMesh);
+    materials.set(sacMesh.material as THREE.Material, { color: COLORS.pericardium, opacity: 0.075 });
+    store("pericardium", pericardium);
+    group.add(pericardium);
+
+    // -------------------------------------------------- papillary & chordae
+    const papillary = new THREE.Group();
+    for (const [x, y, z, s2] of [
+      [-0.34, -0.28, 0.4, 1.0],
+      [0.22, -0.3, 0.38, 0.9],
+    ]) {
+      const muscle = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.075, 0.24, 8, 16),
+        new THREE.MeshStandardMaterial({ color: COLORS.papillary, roughness: 0.55 }),
+      );
+      muscle.position.set(x, y, z);
+      muscle.scale.setScalar(s2);
+      papillary.add(muscle);
+      for (const dx of [-0.06, 0, 0.06]) {
+        papillary.add(
+          vessel(
+            [
+              [x + dx * 0.4, y + 0.14, z],
+              [x + dx, y + 0.62, z + 0.02],
+            ],
+            0.006,
+            COLORS.papillary,
+          ),
+        );
+      }
+    }
+    store("papillary", papillary);
+    group.add(papillary);
+
     // AV node — conduction system highlight
     const avnode = new THREE.Group();
     const node = new THREE.Mesh(
@@ -372,32 +622,39 @@ export function HeartModel({ lang }: { lang: Lang }) {
   }, [active]);
 
   useEffect(() => {
-    const { meshes, rotate: shouldRotate } = stateRef.current;
+    const { meshes } = stateRef.current;
     stateRef.current.rotate = rotate;
-    void shouldRotate;
+    const focus = scenario ? (SCENARIOS.find((sc) => sc.id === scenario)?.focus ?? []) : null;
+    const faded = new Set<string>();
+
     for (const [id, objects] of Object.entries(meshes)) {
+      const outOfFocus = focus !== null && !focus.includes(id);
+      // The pericardial sac is a shell: keep it faint even when in focus.
+      const isShell = id === "pericardium";
       for (const obj of objects) {
         obj.traverse((o) => {
           const mesh = o as THREE.Mesh;
-          if (mesh.isMesh) {
-            const mat = mesh.material as THREE.MeshStandardMaterial;
-            const color = COLORS[id] ?? 0xcccccc;
-            if (hidden.has(id)) {
-              mesh.visible = false;
-            } else {
-              mesh.visible = true;
-              const dim = active !== null && active !== id;
-              mat.color.setHex(color);
-              mat.emissive.setHex(active === id ? color : 0x000000);
-              mat.emissiveIntensity = active === id ? 0.42 : 1;
-              mat.opacity = dim ? 0.22 : 0.96;
-              mat.transparent = true;
-            }
+          if (!mesh.isMesh) return;
+          const mat = mesh.material as THREE.MeshStandardMaterial;
+          const color = COLORS[id] ?? 0xcccccc;
+          if (hidden.has(id)) {
+            mesh.visible = false;
+            return;
           }
+          mesh.visible = true;
+          const highlighted = active === id || (focus !== null && focus.includes(id));
+          const dim = (active !== null && active !== id && !highlighted) || outOfFocus;
+          if (dim) faded.add(id);
+          mat.color.setHex(color);
+          mat.emissive.setHex(highlighted ? color : 0x000000);
+          mat.emissiveIntensity = active === id ? 0.5 : highlighted ? 0.34 : 1;
+          mat.opacity = outOfFocus ? 0.06 : dim ? 0.2 : isShell ? 0.16 : 0.96;
+          mat.transparent = true;
+          mat.depthWrite = !isShell;
         });
       }
     }
-  }, [active, hidden, section, rotate]);
+  }, [active, hidden, section, rotate, scenario]);
 
   const info = STRUCTURES.find((s) => s.id === active);
 
@@ -421,7 +678,7 @@ export function HeartModel({ lang }: { lang: Lang }) {
               {rotate ? (lang === "fa" ? "توقف چرخش" : "Pause") : lang === "fa" ? "چرخش" : "Rotate"}
             </button>
             <button
-              onClick={() => { setSection((s) => !s); setHidden(section ? new Set() : new Set(["rv", "ra", "pa"])); }}
+              onClick={() => { setSection((s) => !s); setHidden(section ? new Set() : new Set(["rv", "ra", "pa", "pericardium"])); }}
               className={`chip backdrop-blur ${section ? "border-mint-400/40 bg-mint-400/15 text-mint-300" : "bg-ink-950/70"}`}
             >
               {lang === "fa" ? "نمای مقطع" : "Section view"}
@@ -463,7 +720,35 @@ export function HeartModel({ lang }: { lang: Lang }) {
           )}
         </div>
 
-        <div className="card max-h-[398px] overflow-y-auto p-2 scrollbar-thin">
+        <div className="card p-3">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            {lang === "fa" ? "پوشش بیماری" : "Pathology overlay"}
+          </h3>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {SCENARIOS.map((sc) => (
+              <button
+                key={sc.id}
+                onClick={() => { setScenario(scenario === sc.id ? null : sc.id); setActive(null); }}
+                className={`rounded-lg px-2 py-1 text-[10.5px] font-medium ring-1 transition ${
+                  scenario === sc.id
+                    ? "bg-coral-500/15 text-coral-300 ring-coral-400/30"
+                    : "text-slate-400 ring-transparent hover:bg-white/[0.05] hover:text-slate-200"
+                }`}
+              >
+                {lang === "fa" ? sc.label_fa : sc.label_en}
+              </button>
+            ))}
+          </div>
+          {scenario && (
+            <p className="mt-2 rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5 text-[11.5px] leading-relaxed text-slate-300">
+              {lang === "fa"
+                ? SCENARIOS.find((sc) => sc.id === scenario)?.note_fa
+                : SCENARIOS.find((sc) => sc.id === scenario)?.note_en}
+            </p>
+          )}
+        </div>
+
+        <div className="card max-h-[330px] overflow-y-auto p-2 scrollbar-thin">
           {STRUCTURES.map((s) => (
             <button
               key={s.id}

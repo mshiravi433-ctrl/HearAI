@@ -29,6 +29,8 @@ export type DrugSummary = {
   drug_class: string;
   class_code: string;
   high_alert: boolean;
+  origin?: "synthetic" | "herbal" | "supplement";
+  brand_names?: string[];
 };
 
 export type DrugInteraction = {
@@ -44,6 +46,11 @@ export type DrugInteraction = {
 
 export type DrugDetail = DrugSummary & {
   brand_names: string[];
+  origin?: "synthetic" | "herbal" | "supplement";
+  otc?: boolean;
+  herbal_name?: string | null;
+  pregnancy_risk?: string | null;
+  cost_tier?: string | null;
   mechanism: string;
   indications: string[];
   contraindications: string[];
@@ -168,4 +175,75 @@ export type DifferentialResult = {
   missing_information: string[];
   next_steps_en: string[];
   next_steps_fa: string[];
+};
+
+
+// ---------------------------------------------------------- prescription
+export type PrescriptionLine = {
+  drug: string;
+  slug: string;
+  drug_class: string;
+  brand_examples: string[];
+  origin: "synthetic" | "herbal" | "supplement";
+  dose: string;
+  dose_translated: boolean;
+  routes: string[];
+  high_alert: boolean;
+  renal_adjustment: string;
+  hepatic_adjustment: string;
+  monitoring: string[];
+  pregnancy_note: string;
+  pregnancy_risk?: string | null;
+  cost_tier?: string | null;
+  egfr?: number;
+  ckd_stage?: string;
+  warnings: {
+    type: "renal" | "pregnancy" | "allergy" | "weight_based";
+    severity: "critical" | "major" | "info";
+    en: string;
+    fa: string;
+  }[];
+};
+
+export type PrescriptionDraft = {
+  status: "draft" | "insufficient_input";
+  requires_clinician_signature?: boolean;
+  message_en?: string;
+  message_fa?: string;
+  prescription?: {
+    indication: string;
+    patient: {
+      age?: number | null;
+      sex?: string | null;
+      weight_kg?: number | null;
+      egfr?: number | null;
+      ckd_stage?: string | null;
+      pregnant: boolean;
+      allergies: string[];
+    };
+    lines: PrescriptionLine[];
+    interaction_summary: {
+      max_severity: string | null;
+      counts: Record<string, number>;
+      all: {
+        id: string;
+        drug_a: string;
+        drug_b: string;
+        severity: string;
+        mechanism_en: string;
+        mechanism_fa: string;
+        management_en: string;
+        management_fa: string;
+      }[];
+    };
+    duplication_and_safety_warnings: { type: string; severity: string; en: string; fa: string }[];
+    blocking_issues: { drug_a: string; drug_b: string; en: string; fa: string }[];
+    unknown_drugs: string[];
+    translation_gaps: string[];
+  };
+  safety_checklist_en?: string[];
+  safety_checklist_fa?: string[];
+  limitations_en?: string;
+  limitations_fa?: string;
+  disclaimer_global?: string;
 };

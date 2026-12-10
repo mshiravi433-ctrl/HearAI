@@ -20,19 +20,24 @@ import {
   IconUsers,
   IconX,
   IconGlobe,
+  IconShield,
 } from "./Icons";
 
 const items = [
   { href: "/", key: "dashboard" as const, Icon: IconPulse },
   { href: "/ai-doctor", key: "aiDoctor" as const, Icon: IconBrain },
+  { href: "/analyser", key: "analyser" as const, Icon: IconActivity },
   { href: "/anatomy", key: "anatomy" as const, Icon: IconCube },
   { href: "/diseases", key: "diseases" as const, Icon: IconHeart },
   { href: "/drugs", key: "drugs" as const, Icon: IconPill },
   { href: "/interactions", key: "interactions" as const, Icon: IconSwap },
   { href: "/ecg", key: "ecg" as const, Icon: IconActivity },
   { href: "/calculators", key: "calculators" as const, Icon: IconCalc },
+  { href: "/prescription", key: "prescription" as const, Icon: IconShield },
+  { href: "/procedures", key: "procedures" as const, Icon: IconCube },
   { href: "/patients", key: "patients" as const, Icon: IconUsers },
   { href: "/education", key: "education" as const, Icon: IconGrad },
+  { href: "/monographs", key: "monographs" as const, Icon: IconBook },
 ];
 
 const bottomNav = [

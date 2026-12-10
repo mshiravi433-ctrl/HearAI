@@ -9,12 +9,16 @@ from fastapi import APIRouter, HTTPException, Request
 from app.core.i18n import DISCLAIMER
 from app.core.knowledge import get_kb
 from app.engines import calculators
+from app.engines.analyzer import analyse
 from app.engines.differential import diagnose
 from app.engines.ecg import analyse_ecg
 from app.engines.interactions import check_interactions
+from app.engines.prescription import build_prescription
 from app.engines.triage import triage
 from app.models.schemas import (
+    AnalyzeRequest,
     DiagnosisRequest,
+    PrescriptionRequest,
     ECGRequest,
     InteractionCheckRequest,
     TriageRequest,
@@ -101,5 +105,57 @@ def differential_endpoint(req: DiagnosisRequest, request: Request) -> dict[str, 
 def ecg_endpoint(req: ECGRequest, request: Request) -> dict[str, Any]:
     result = analyse_ecg(req.model_dump(exclude_none=True))
     _audit(request, "ecg.analyse", {"status": result.get("status")})
+    result["disclaimer_global"] = DISCLAIMER
+    return result
+
+
+@router.post("/analyse")
+def analyse_endpoint(req: AnalyzeRequest, request: Request) -> dict[str, Any]:
+    """Fuse symptoms, vitals, labs, ECG and medications into one clinical picture."""
+    kb = get_kb()
+    result = analyse(
+        kb,
+        symptoms=req.symptoms,
+        age=req.age,
+        sex=req.sex,
+        risk_factors=req.risk_factors,
+        red_flags=req.red_flags,
+        duration_days=req.duration_days,
+        vitals=req.vitals.model_dump(exclude_none=True) if req.vitals else None,
+        labs=req.labs or None,
+        ecg=req.ecg.model_dump(exclude_none=True) if req.ecg else None,
+        drugs=req.drugs,
+    )
+    _audit(
+        request,
+        "analyse.run",
+        {"status": result.get("status"), "severity": result.get("overall_severity")},
+    )
+    result["disclaimer_global"] = DISCLAIMER
+    return result
+
+
+@router.post("/prescription")
+def prescription_endpoint(req: PrescriptionRequest, request: Request) -> dict[str, Any]:
+    """Build a reviewable, safety-checked prescription draft (نسخه دقیق)."""
+    kb = get_kb()
+    result = build_prescription(
+        kb,
+        drug_slugs=req.drugs,
+        indication=req.indication,
+        age=req.age,
+        sex=req.sex,
+        weight_kg=req.weight_kg,
+        egfr=req.egfr,
+        pregnant=req.pregnant,
+        allergies=req.allergies,
+        current_drugs=req.current_drugs,
+        lang=req.lang,
+    )
+    _audit(
+        request,
+        "prescription.draft",
+        {"drugs": req.drugs, "status": result.get("status")},
+    )
     result["disclaimer_global"] = DISCLAIMER
     return result

@@ -1,0 +1,1237 @@
+[
+  {
+    "slug": "cabg",
+    "name_en": "Coronary artery bypass grafting (CABG)",
+    "name_fa": "پیوند بای‌پس شریان کرونر (CABG)",
+    "category": "coronary-revascularisation",
+    "icd9": "36.1",
+    "cpt": "33533",
+    "summary_en": "Surgical bypass of severely diseased coronary arteries using arterial and/or venous conduits to restore blood flow to ischaemic myocardium. Preferred over PCI in complex multivessel disease, LM disease and diabetes with multivessel disease (SYNTAX score-guided).",
+    "summary_fa": "بای‌پس جراحی عروق کرونر شدیداً درگیر با گرافت شریانی و/یا وریدی برای بازگرداندن جریان خون به میوکارد ایسکمیک. در بیماری چندرگه پیچیده، تنگی شریان اصلی چپ و دیابت با بیماری چندرگه (بر اساس SYNTAX) بر PCI ترجیح دارد.",
+    "indications_en": [
+      "Significant left main stenosis",
+      "Three-vessel disease, particularly with SYNTAX score > 32 or diabetes",
+      "Failed PCI with ongoing ischaemia",
+      "Ischaemic MR needing repair"
+    ],
+    "indications_fa": [
+      "تنگی قابل‌توجه شریان اصلی چپ",
+      "بیماری سه‌رگه، به‌ویژه با SYNTAX بیش از ۳۲ یا دیابت",
+      "شکست PCI با ایسکمی مداوم",
+      "MR ایسکمیک نیازمند ترمیم"
+    ],
+    "contraindications_en": [
+      "Unfixable distal targets",
+      "Severe comorbidity with prohibitive surgical risk",
+      "Active sepsis",
+      "Patient refusal"
+    ],
+    "contraindications_fa": [
+      "عروق دیستال غیرقابل بازسازی",
+      "همراهی شدید با ریسک جراحی غیرقابل قبول",
+      "سپسیس فعال",
+      "امتناع بیمار"
+    ],
+    "approach_en": "Median sternotomy with cardiopulmonary bypass (on-pump) or off-pump; LIMA to LAD is the standard conduit; SVG to other targets.",
+    "approach_fa": "استرنوتومی میانی با بای‌پس قلبی‌ریوی (on-pump) یا off-pump؛ گرافت LIMA به LAD استاندارد است؛ SVG برای سایر اهداف.",
+    "anesthesia": "general",
+    "duration_min": 240,
+    "hospital_days": 5,
+    "risk_en": "Operative mortality 1–3% in elective low-risk, higher in emergency/redo. Stroke ~1–2%.",
+    "risk_fa": "مرگ‌ومیر حین عمل ۱ تا ۳٪ در جراحی انتخابی کم‌ریسک، بالاتر در اورژانس/redo. سکته ~۱ تا ۲٪.",
+    "complications_en": [
+      "Perioperative MI",
+      "Stroke",
+      "Bleeding/re-exploration",
+      "Sternal wound infection",
+      "AKI",
+      "Atrial fibrillation",
+      "Graft occlusion"
+    ],
+    "complications_fa": [
+      "MI حین عمل",
+      "سکته مغزی",
+      "خونریزی/اکسپلور مجدد",
+      "عفونت زخم استرنوم",
+      "AKI",
+      "فیبریلاسیون دهلیزی",
+      "انسداد گرافت"
+    ],
+    "followup_en": "Lifelong aspirin; DAPT if recent ACS/PCI; statin; cardiac rehab; graft surveillance if symptoms recur.",
+    "followup_fa": "آسپرین مادام‌العمر؛ DAPT در صورت ACS/PCI اخیر؛ استاتین؛ بازتوانی قلبی؛ پایش گرافت در صورت بازگشت علائم.",
+    "related_drugs": [
+      "aspirin",
+      "clopidogrel",
+      "atorvastatin",
+      "metoprolol",
+      "amiodarone"
+    ],
+    "related_diseases": [
+      "ccs",
+      "stemi",
+      "nstemi",
+      "hfref"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC/EACTS 2018 Myocardial Revascularisation",
+        "year": 2018,
+        "ref": "CABG class I for LM and 3VD with high SYNTAX"
+      }
+    ],
+    "pearls": [
+      "LIMA–LAD patency exceeds 90% at 10 years — always use it when feasible.",
+      "Start aspirin within 6 h post-op unless bleeding.",
+      "Pre-op beta-blocker reduces post-op AF but avoid hypotension."
+    ]
+  },
+  {
+    "slug": "pci-stent",
+    "name_en": "Percutaneous coronary intervention (PCI with stent)",
+    "name_fa": "مداخله از راه پوست کرونر (PCI با استنت)",
+    "category": "coronary-revascularisation",
+    "icd9": "36.06",
+    "cpt": "92928",
+    "summary_en": "Catheter-based revascularisation of coronary stenoses using balloon angioplasty and drug-eluting stents (DES). The default reperfusion strategy for STEMI when timely primary PCI is available.",
+    "summary_fa": "بازگشایی کرونر با کاتتر، آنژیوپلاستی بالونی و استنت آزادکننده دارو (DES). راهبرد پیش‌فرض بازگشایی در STEMI در صورت دسترسی به PCI اولیه به‌موقع.",
+    "indications_en": [
+      "Acute STEMI (primary PCI)",
+      "NSTE-ACS with high-risk features",
+      "Stable angina refractory to medical therapy"
+    ],
+    "indications_fa": [
+      "STEMI حاد (PCI اولیه)",
+      "NSTE-ACS با ویژگی‌های پرخطر",
+      "آنژین پایدار مقاوم به درمان دارویی"
+    ],
+    "contraindications_en": [
+      "No viable myocardium",
+      "Severe contrast allergy (premedicate)",
+      "Life expectancy < 1 year from non-cardiac cause"
+    ],
+    "contraindications_fa": [
+      "میوکارد غیرقابل نجات",
+      "حساسیت شدید به کنتراست (پیش‌درمان)",
+      "طول عمر کمتر از ۱ سال به علت غیرقلبی"
+    ],
+    "approach_en": "Radial (preferred) or femoral arterial access; guide catheter, wire, balloon, DES; adjunctive DAPT.",
+    "approach_fa": "دسترسی رادیال (ترجیحی) یا فمورال؛ کاتتر راهنما، سیم، بالون، DES؛ DAPT کمکی.",
+    "anesthesia": "conscious-sedation",
+    "duration_min": 60,
+    "hospital_days": 1,
+    "risk_en": "Major adverse events < 1% in elective, 2–5% in ACS. Contrast nephropathy 5–10% in CKD.",
+    "risk_fa": "رخدادهای نامطلوب عمده کمتر از ۱٪ در انتخابی، ۲ تا ۵٪ در ACS. نفروپاتی کنتراست ۵ تا ۱۰٪ در CKD.",
+    "complications_en": [
+      "Stent thrombosis",
+      "Restenosis (rare with DES)",
+      "Access-site haematoma/pseudoaneurysm",
+      "Contrast nephropathy",
+      "Coronary perforation",
+      "Radiation skin injury"
+    ],
+    "complications_fa": [
+      "ترومبوز استنت",
+      "تنگی مجدد (با DES نادر)",
+      "هماتوم/شبه‌آنوریسم محل دسترسی",
+      "نفروپاتی کنتراست",
+      "پرفوراسیون کرونر",
+      "آسیب پوستی ناشی از اشعه"
+    ],
+    "followup_en": "Aspirin lifelong + P2Y12 inhibitor 6–12 months (1 month if high bleeding risk); statin; BP/LDL targets; cardiac rehab.",
+    "followup_fa": "آسپرین مادام‌العمر + مهارکننده P2Y12 به مدت ۶ تا ۱۲ ماه (در ریسک خونریزی بالا ۱ ماه)؛ استاتین؛ اهداف LDL و فشار؛ بازتوانی قلبی.",
+    "related_drugs": [
+      "aspirin",
+      "clopidogrel",
+      "ticagrelor",
+      "atorvastatin",
+      "heparin",
+      "nitroglycerin"
+    ],
+    "related_diseases": [
+      "ccs",
+      "stemi",
+      "nstemi"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2023 ACS",
+        "year": 2023,
+        "ref": "Primary PCI within 120 min of first medical contact"
+      }
+    ],
+    "pearls": [
+      "Femoral access increases bleeding — radial is preferred.",
+      "Never stop DAPT early without cardiology review (stent thrombosis).",
+      "Hydrate and minimise contrast in CKD."
+    ]
+  },
+  {
+    "slug": "tavr",
+    "name_en": "Transcatheter aortic valve implantation (TAVR/TAVI)",
+    "name_fa": "کاشت دریچه آئورت از راه کاتتر (TAVR/TAVI)",
+    "category": "valve-intervention",
+    "icd9": "35.05",
+    "cpt": "33361",
+    "summary_en": "Catheter-delivered bioprosthetic aortic valve for severe symptomatic aortic stenosis. Preferred for patients > 75 years or high/intermediate surgical risk; increasingly used in low-risk patients.",
+    "summary_fa": "دریچه آئورت بیولوژیک که با کاتتر کارگذاشته می‌شود، برای تنگی شدید علامت‌دار آئورت. ترجیح در سن بالای ۷۵ سال یا ریسک جراحی بالا/متوسط؛ به‌طور فزاینده در بیماران کم‌ریسک.",
+    "indications_en": [
+      "Severe symptomatic AS with high/prohibitive surgical risk",
+      "Severe AS with LV dysfunction",
+      "Bicuspid anatomy in selected cases"
+    ],
+    "indications_fa": [
+      "تنگی شدید AS علامت‌دار با ریسک جراحی بالا/غیرقابل تحمل",
+      "AS شدید با اختلال عملکرد LV",
+      "آناتومی بی‌کوسپید در موارد انتخابی"
+    ],
+    "contraindications_en": [
+      "Life expectancy < 1 year",
+      "Unfavorable anatomy (annulus size, access)",
+      "Active endocarditis",
+      "Severe frailty"
+    ],
+    "contraindications_fa": [
+      "طول عمر کمتر از ۱ سال",
+      "آناتومی نامناسب (اندازه آنولوس، دسترسی)",
+      "اندوکاردیت فعال",
+      "Frailty شدید"
+    ],
+    "approach_en": "Transfemoral (preferred), transapical or transaortic; balloon-expandable or self-expanding valve; CT planning.",
+    "approach_fa": "ترانس‌فمورال (ترجیحی)، ترانس‌آپیکال یا ترانس‌آئورت؛ دریچه بالونی یا خودگشادشونده؛ برنامه‌ریزی با CT.",
+    "anesthesia": "general",
+    "duration_min": 90,
+    "hospital_days": 3,
+    "risk_en": "30-day mortality 2–5% (low risk) to 10% (high risk); stroke ~2–4%; paravalvular leak.",
+    "risk_fa": "مرگ‌ومیر ۳۰ روزه ۲ تا ۵٪ (کم‌ریسک) تا ۱۰٪ (پرریسک)؛ سکته ~۲ تا ۴٪؛ نشت پاراوالولار.",
+    "complications_en": [
+      "Stroke",
+      "Vascular access complications",
+      "Paravalvular leak",
+      "Permanent pacemaker (self-expanding)",
+      "Coronary obstruction",
+      "AKI"
+    ],
+    "complications_fa": [
+      "سکته مغزی",
+      "عوارض عروقی دسترسی",
+      "نشت پاراوالولار",
+      "پیسمیکر دائمی (دریچه خودگشادشونده)",
+      "انسداد کرونر",
+      "AKI"
+    ],
+    "followup_en": "Echo at 30 days and annually; DAPT or aspirin per protocol; endocarditis prophylaxis for dental procedures.",
+    "followup_fa": "اکو در ۳۰ روز و سپس سالانه؛ DAPT یا آسپرین طبق پروتکل؛ پیشگیری از اندوکاردیت برای اقدامات دندانی.",
+    "related_drugs": [
+      "aspirin",
+      "clopidogrel",
+      "vancomycin",
+      "ceftriaxone"
+    ],
+    "related_diseases": [
+      "severe-as"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC/EACTS 2021 Valvular Heart Disease",
+        "year": 2021,
+        "ref": "TAVI class I for age > 75 with severe AS"
+      }
+    ],
+    "pearls": [
+      "CT sizing of the annulus is essential to avoid paravalvular leak.",
+      "Self-expanding valves cause more conduction disturbances than balloon-expandable.",
+      "Lifetime anticoagulation is NOT required after TAVR (unlike mechanical AVR)."
+    ]
+  },
+  {
+    "slug": "savr",
+    "name_en": "Surgical aortic valve replacement (SAVR)",
+    "name_fa": "تعویض جراحی دریچه آئورت (SAVR)",
+    "category": "valve-intervention",
+    "icd9": "35.21",
+    "cpt": "33405",
+    "summary_en": "Open surgical replacement of the aortic valve with a mechanical or bioprosthetic valve. Preferred in younger, lower-risk patients or when concomitant surgery (e.g., CABG) is needed.",
+    "summary_fa": "تعویض جراحی باز دریچه آئورت با دریچه مکانیکی یا بیولوژیک. ترجیح در بیماران جوان‌تر و کم‌ریسک‌تر یا نیاز به جراحی همزمان (مثل CABG).",
+    "indications_en": [
+      "Severe symptomatic AS with low surgical risk",
+      "Severe AS + concomitant CABG/aortic surgery",
+      "Endocarditis with valve destruction"
+    ],
+    "indications_fa": [
+      "AS شدید علامت‌دار با ریسک جراحی پایین",
+      "AS شدید همراه CABG/جراحی آئورت",
+      "اندوکاردیت با تخریب دریچه"
+    ],
+    "contraindications_en": [
+      "Prohibitive surgical risk",
+      "Active sepsis",
+      "Severe frailty"
+    ],
+    "contraindications_fa": [
+      "ریسک جراحی غیرقابل تحمل",
+      "سپسیس فعال",
+      "Frailty شدید"
+    ],
+    "approach_en": "Median sternotomy, cardiopulmonary bypass, excision and replacement of the valve.",
+    "approach_fa": "استرنوتومی میانی، بای‌پس قلبی‌ریوی، برداشتن و جایگزینی دریچه.",
+    "anesthesia": "general",
+    "duration_min": 180,
+    "hospital_days": 5,
+    "risk_en": "Operative mortality 1–3% in low-risk. Mechanical valve: lifelong anticoagulation; bleeding and thromboembolism.",
+    "risk_fa": "مرگ‌ومیر عمل ۱ تا ۳٪ در کم‌ریسک. دریچه مکانیکی: ضدانعقاد مادام‌العمر؛ خطر خونریزی و ترومبوآمبولی.",
+    "complications_en": [
+      "Bleeding (mechanical)",
+      "Thromboembolism",
+      "Perivalvular leak",
+      "Prosthetic valve endocarditis",
+      "Complete heart block"
+    ],
+    "complications_fa": [
+      "خونریزی (مکانیکی)",
+      "ترومبوآمبولی",
+      "نشت پیراوالولار",
+      "اندوکاردیت دریچه مصنوعی",
+      "بلوک کامل قلبی"
+    ],
+    "followup_en": "Mechanical: lifelong warfarin (INR 2.5–3.5), endocarditis prophylaxis. Bioprosthetic: aspirin ± 3 months OAC; structural degeneration tracking.",
+    "followup_fa": "مکانیکی: وارفارین مادام‌العمر (INR ۲٫۵ تا ۳٫۵)، پیشگیری از اندوکاردیت. بیولوژیک: آسپرین ± ۳ ماه ضدانعقاد؛ پایش دژنراسیون.",
+    "related_drugs": [
+      "warfarin",
+      "aspirin",
+      "enoxaparin",
+      "ceftriaxone",
+      "vancomycin"
+    ],
+    "related_diseases": [
+      "severe-as",
+      "infective-endocarditis"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC/EACTS 2021 Valvular Heart Disease",
+        "year": 2021,
+        "ref": "SAVR vs TAVI according to age and risk"
+      }
+    ],
+    "pearls": [
+      "Do not use DOACs with mechanical valves — warfarin only.",
+      "Bioprosthetic valves degenerate faster in younger patients.",
+      "Always give endocarditis prophylaxis before dental work."
+    ]
+  },
+  {
+    "slug": "mitral-repair",
+    "name_en": "Mitral valve repair / replacement",
+    "name_fa": "ترمیم یا تعویض دریچه میترال",
+    "category": "valve-intervention",
+    "icd9": "35.12",
+    "cpt": "33430",
+    "summary_en": "Surgical repair (preferred whenever feasible) or replacement of the mitral valve for severe regurgitation or stenosis. Repair preserves the native valve and avoids anticoagulation.",
+    "summary_fa": "ترمیم جراحی (ترجیحی در صورت امکان) یا تعویض دریچه میترال برای بی‌کفایتی یا تنگی شدید. ترمیم دریچه طبیعی را حفظ و نیاز به ضدانعقاد را کم می‌کند.",
+    "indications_en": [
+      "Severe primary MR with symptoms or LV dysfunction",
+      "Severe secondary MR with CABG",
+      "Severe rheumatic MS with symptoms"
+    ],
+    "indications_fa": [
+      "Severe MR علامت‌دار اولیه یا با اختلال LV",
+      "MR ثانویه شدید همراه CABG",
+      "تنگی روماتیسمی شدید با علائم"
+    ],
+    "contraindications_en": [
+      "Severe LV dysfunction (LVEF < 30%) unless repair possible",
+      "Irreversible pulmonary hypertension"
+    ],
+    "contraindications_fa": [
+      "اختلال شدید LV (LVEF کمتر از ۳۰٪) مگر امکان ترمیم",
+      "پرفشاری ریوی برگشت‌ناپذیر"
+    ],
+    "approach_en": "Median sternotomy or right mini-thoracotomy; repair (annuloplasty, leaflet resection) or replacement with chordal preservation.",
+    "approach_fa": "استرنوتومی میانی یا مینی‌توراکوتومی راست؛ ترمیم (آنولوپلاستی، ریزش برگچه) یا تعویض با حفظ کوردا.",
+    "anesthesia": "general",
+    "duration_min": 240,
+    "hospital_days": 5,
+    "risk_en": "Operative mortality 1–5%; repair durability > 90% at 10 years in experienced centres.",
+    "risk_fa": "مرگ‌ومیر عمل ۱ تا ۵٪؛ دوام ترمیم بیش از ۹۰٪ در ۱۰ سال در مراکز مجرب.",
+    "complications_en": [
+      "Residual MR",
+      "Bleeding",
+      "Thromboembolism (mechanical)",
+      "Heart block",
+      "Endocarditis"
+    ],
+    "complications_fa": [
+      "MR باقیمانده",
+      "خونریزی",
+      "ترومبوآمبولی (مکانیکی)",
+      "بلوک قلبی",
+      "اندوکاردیت"
+    ],
+    "followup_en": "Echo before discharge and at 1 year; anticoagulation per valve type.",
+    "followup_fa": "اکو قبل از ترخیص و در ۱ سال؛ ضدانعقاد بر اساس نوع دریچه.",
+    "related_drugs": [
+      "warfarin",
+      "metoprolol",
+      "apixaban",
+      "furosemide"
+    ],
+    "related_diseases": [
+      "hfref",
+      "af",
+      "severe-as"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC/EACTS 2021 Valvular Heart Disease",
+        "year": 2021,
+        "ref": "Repair over replacement for primary MR"
+      }
+    ],
+    "pearls": [
+      "Repair is preferred over replacement for primary MR.",
+      "Secondary MR is a ventricular disease — treat the ventricle.",
+      "Consider TEER (MitraClip) in high-risk primary MR."
+    ]
+  },
+  {
+    "slug": "laac",
+    "name_en": "Left atrial appendage closure (LAAO)",
+    "name_fa": "بستن دهلیز چپ (LAAO)",
+    "category": "structural-heart",
+    "icd9": "37.90",
+    "cpt": "33340",
+    "summary_en": "Implantation of a device (Watchman, Amulet) to occlude the left atrial appendage, the source of ~90% of cardioembolic strokes in AF. An alternative for AF patients with contraindications to long-term anticoagulation.",
+    "summary_fa": "کارگذاری دستگاه (Watchman، Amulet) برای بستن دهلیز چپ، منبع حدود ۹۰٪ سکته‌های کاردیوآمبولیک در AF. جایگزین برای بیماران AF با منع ضدانعقاد طولانی‌مدت.",
+    "indications_en": [
+      "AF with high bleeding risk and contraindication to OAC",
+      "AF patients with prior major bleeding on OAC"
+    ],
+    "indications_fa": [
+      "AF با ریسک خونریزی بالا و منع OAC",
+      "بیمار AF با خونریزی عمده قبلی زیر OAC"
+    ],
+    "contraindications_en": [
+      "Mechanical valve",
+      "Severe mitral stenosis",
+      "LAA thrombus",
+      "Pericardial effusion"
+    ],
+    "contraindications_fa": [
+      "دریچه مکانیکی",
+      "تنگی شدید میترال",
+      "ترومبوز LAA",
+      "افیوژن پریکارد"
+    ],
+    "approach_en": "Transseptal puncture via femoral vein; device deployed in the LAA os; TEE-guided.",
+    "approach_fa": "پانکچر ترانس‌سپتال از ورید فمورال؛ کارگذاری دستگاه در دهانه LAA؛ با هدایت TEE.",
+    "anesthesia": "conscious-sedation",
+    "duration_min": 60,
+    "hospital_days": 1,
+    "risk_en": "Procedure success 95–98%; stroke/TIA ~1–2%; pericardial effusion 2–4%.",
+    "risk_fa": "موفقیت پروسیجر ۹۵ تا ۹۸٪؛ سکته/TIA ~۱ تا ۲٪؛ افیوژن پریکارد ۲ تا ۴٪.",
+    "complications_en": [
+      "Pericardial effusion/tamponade",
+      "Device embolisation",
+      "Thrombus on device",
+      "Air embolism",
+      "Access-site bleeding"
+    ],
+    "complications_fa": [
+      "افیوژن/تامپوناد پریکارد",
+      "آمبولی دستگاه",
+      "ترومبوز روی دستگاه",
+      "آمبولی هوا",
+      "خونریزی محل دسترسی"
+    ],
+    "followup_en": "DAPT 1–6 months then aspirin; TEE at 45 days to confirm sealing; endocarditis prophylaxis not standard.",
+    "followup_fa": "DAPT ۱ تا ۶ ماه سپس آسپرین؛ TEE در ۴۵ روز برای تأیید بستن؛ پیشگیری از اندوکاردیت استاندارد نیست.",
+    "related_drugs": [
+      "aspirin",
+      "clopidogrel",
+      "apixaban",
+      "warfarin"
+    ],
+    "related_diseases": [
+      "af"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2024 Atrial Fibrillation",
+        "year": 2024,
+        "ref": "LAAO class IIb for long-term OAC contraindication"
+      }
+    ],
+    "pearls": [
+      "LAAO is NOT better than OAC — it is for those who cannot take OAC.",
+      "Confirm sealing with imaging before stopping anticoagulation.",
+      "Do not use with mechanical valves or severe mitral stenosis."
+    ]
+  },
+  {
+    "slug": "pacemaker",
+    "name_en": "Permanent pacemaker implantation (dual-chamber)",
+    "name_fa": "کارگذاری پیسمیکر دائمی (دومحفظه‌ای)",
+    "category": "electrophysiology",
+    "icd9": "37.83",
+    "cpt": "33208",
+    "summary_en": "Implantation of a pacemaker to restore rate when the sinus node or AV conduction fails. Dual-chamber (DDD) pacing maintains AV synchrony.",
+    "summary_fa": "کارگذاری پیسمیکر برای بازگرداندن ضربان در نارسایی گره سینوسی یا هدایت AV. تحریک دو محفظه (DDD) هماهنگی AV را حفظ می‌کند.",
+    "indications_en": [
+      "Symptomatic bradycardia",
+      "Complete AV block",
+      "Mobitz II block",
+      "Sick sinus syndrome with symptoms"
+    ],
+    "indications_fa": [
+      "برادی‌کاردی علامت‌دار",
+      "بلوک کامل AV",
+      "بلوک Mobitz II",
+      "سندرم گره سینوسی با علائم"
+    ],
+    "contraindications_en": [
+      "Reversible cause not corrected",
+      "Active systemic infection",
+      "Patient not committed to follow-up"
+    ],
+    "contraindications_fa": [
+      "علت برگشت‌پذیر اصلاح‌نشده",
+      "عفونت سیستمیک فعال",
+      "عدم تعهد بیمار به پیگیری"
+    ],
+    "approach_en": "Subclavian/axillary vein access; leads to right atrium and right ventricle; generator pocket in the prepectoral fascia.",
+    "approach_fa": "دسترسی ورید ساب‌کلاویان/آگزیلاری؛ سیم‌ها در دهلیز و بطن راست؛ جیب مولد در فاسیای پیش‌سینه‌ای.",
+    "anesthesia": "conscious-sedation",
+    "duration_min": 60,
+    "hospital_days": 1,
+    "risk_en": "Major complications 3–5%: pneumothorax, lead dislodgement, infection, perforation.",
+    "risk_fa": "عوارض عمده ۳ تا ۵٪: پنوموتوراکس، جابه‌جایی سیم، عفونت، پرفوراسیون.",
+    "complications_en": [
+      "Pneumothorax",
+      "Lead dislodgement",
+      "Pocket infection",
+      "Pericardial effusion",
+      "Venous thrombosis",
+      "Twiddler's syndrome"
+    ],
+    "complications_fa": [
+      "پنوموتوراکس",
+      "جابه‌جایی سیم",
+      "عفونت جیب",
+      "افیوژن پریکارد",
+      "ترومبوز وریدی",
+      "سندرم Twiddler"
+    ],
+    "followup_en": "Device check at 1–2 weeks, 3 months, then every 6–12 months; MRI-conditional devices preferred; avoid DAPT if possible.",
+    "followup_fa": "بررسی دستگاه در ۱ تا ۲ هفته، ۳ ماه و سپس هر ۶ تا ۱۲ ماه؛ دستگاه‌های سازگار با MRI ترجیح داده می‌شوند؛ در صورت امکان از DAPT اجتناب.",
+    "related_drugs": [
+      "amiodarone",
+      "metoprolol",
+      "bisoprolol",
+      "ceftriaxone"
+    ],
+    "related_diseases": [
+      "complete-av-block",
+      "af"
+    ],
+    "guidelines": [
+      {
+        "source": "ACC/AHA/HRS 2018 Bradycardia",
+        "year": 2018,
+        "ref": "Pacing indications for symptomatic bradycardia"
+      }
+    ],
+    "pearls": [
+      "Antibiotic prophylaxis at implantation reduces pocket infection.",
+      "Do not pace asymptomatic type I AV block.",
+      "MRI-conditional devices are the default now."
+    ]
+  },
+  {
+    "slug": "icd",
+    "name_en": "Implantable cardioverter-defibrillator (ICD)",
+    "name_fa": "دفیبریلاتور کاشتنی (ICD)",
+    "category": "electrophysiology",
+    "icd9": "37.94",
+    "cpt": "33249",
+    "summary_en": "Implantation of a device that detects and terminates ventricular arrhythmias. Primary prevention in LVEF ≤ 35% on optimal therapy with > 1 year expected survival.",
+    "summary_fa": "کارگذاری دستگاه تشخیص و خاتمه آریتمی بطنی. پیشگیری اولیه در LVEF ≤ ۳۵٪ با درمان بهینه و امید به زندگی بیش از ۱ سال.",
+    "indications_en": [
+      "LVEF ≤ 35% despite ≥ 3 months GDMT",
+      "Survivor of VF/hemodynamically unstable VT (secondary prevention)",
+      "HCM/ARVC with high-risk features"
+    ],
+    "indications_fa": [
+      "LVEF ≤ ۳۵٪ با وجود GDMT حداقل ۳ ماه",
+      "بازمانده VF/VT ناپایدار (پیشگیری ثانویه)",
+      "HCM/ARVC با ویژگی‌های پرخطر"
+    ],
+    "contraindications_en": [
+      "Expected survival < 1 year",
+      "Reversible cause not corrected",
+      "Ongoing psychiatric condition affecting consent"
+    ],
+    "contraindications_fa": [
+      "امید به زندگی کمتر از ۱ سال",
+      "علت برگشت‌پذیر اصلاح‌نشده",
+      "اختلال روانی فعال مؤثر بر رضایت"
+    ],
+    "approach_en": "Transvenous (single/dual chamber or CRT-D) or subcutaneous ICD (S-ICD); generator in prepectoral pocket.",
+    "approach_fa": "ترانس‌ونوس (تک/دومحفظه‌ای یا CRT-D) یا ICD زیرجلدی (S-ICD)؛ مولد در جیب پیش‌سینه‌ای.",
+    "anesthesia": "conscious-sedation",
+    "duration_min": 90,
+    "hospital_days": 1,
+    "risk_en": "Perioperative risk 1–3%; inappropriate shocks 10–20% over 5 years; device infection 1–2%.",
+    "risk_fa": "ریسک حین عمل ۱ تا ۳٪؛ شوک نامناسب ۱۰ تا ۲۰٪ در ۵ سال؛ عفونت دستگاه ۱ تا ۲٪.",
+    "complications_en": [
+      "Inappropriate shocks",
+      "Device infection",
+      "Lead fracture",
+      "Pneumothorax",
+      "Perforation",
+      "Psychological distress"
+    ],
+    "complications_fa": [
+      "شوک نامناسب",
+      "عفونت دستگاه",
+      "شکستگی سیم",
+      "پنوموتوراکس",
+      "پرفوراسیون",
+      "استرس روانی"
+    ],
+    "followup_en": "Wireless remote monitoring; device check every 3–6 months; endocarditis prophylaxis; drive restriction 1 week.",
+    "followup_fa": "پایش از راه دور بی‌سیم؛ بررسی دستگاه هر ۳ تا ۶ ماه؛ پیشگیری از اندوکاردیت؛ محدودیت رانندگی ۱ هفته.",
+    "related_drugs": [
+      "amiodarone",
+      "sotalol",
+      "metoprolol",
+      "carvedilol"
+    ],
+    "related_diseases": [
+      "hfref",
+      "vt",
+      "hcm",
+      "long-qt"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2022 Ventricular Arrhythmias",
+        "year": 2022,
+        "ref": "Primary prevention ICD in LVEF ≤ 35%"
+      }
+    ],
+    "pearls": [
+      "ICD does not treat the underlying disease — optimise GDMT first.",
+      "S-ICD avoids endovascular leads but cannot pace.",
+      "Deactivate shock therapy at end of life with patient consent."
+    ]
+  },
+  {
+    "slug": "crt",
+    "name_en": "Cardiac resynchronisation therapy (CRT)",
+    "name_fa": "درمان همزمان‌سازی قلبی (CRT)",
+    "category": "electrophysiology",
+    "icd9": "00.53",
+    "cpt": "33224",
+    "summary_en": "Biventricular pacing to correct dyssynchrony in HFrEF with LBBB and QRS ≥ 150 ms, improving symptoms and mortality.",
+    "summary_fa": "تحریک دو بطنی برای اصلاح دیس‌سینکرونی در HFrEF با LBBB و QRS ≥ ۱۵۰ میلی‌ثانیه؛ بهبود علائم و مرگ‌ومیر.",
+    "indications_en": [
+      "LVEF ≤ 35%, LBBB, QRS ≥ 150 ms, NYHA II–IV",
+      "HF with high RV pacing burden"
+    ],
+    "indications_fa": [
+      "LVEF ≤ ۳۵٪، LBBB، QRS ≥ ۱۵۰ ms، NYHA II–IV",
+      "HF با بار بالای تحریک RV"
+    ],
+    "contraindications_en": [
+      "Non-LBBB with QRS < 150 ms (limited benefit)",
+      "Irreversible severe HF",
+      "Life expectancy < 1 year"
+    ],
+    "contraindications_fa": [
+      "غیر-LBBB با QRS کمتر از ۱۵۰ ms (سود محدود)",
+      "HF شدید برگشت‌ناپذیر",
+      "امید به زندگی کمتر از ۱ سال"
+    ],
+    "approach_en": "Transvenous LV lead via coronary sinus to a lateral/posterolateral vein; RV and RA leads as needed.",
+    "approach_fa": "سیم LV از طریق سینوس کرونری به ورید لترال/پوسترولترال؛ سیم RV و RA بر حسب نیاز.",
+    "anesthesia": "conscious-sedation",
+    "duration_min": 120,
+    "hospital_days": 1,
+    "risk_en": "30–40% are non-responders; procedural failure to cannulate CS 5–10%.",
+    "risk_fa": "۳۰ تا ۴۰٪ پاسخ‌نمی‌دهند؛ شکست در کانولاسیون CS ۵ تا ۱۰٪.",
+    "complications_en": [
+      "CS dissection",
+      "LV lead dislodgement",
+      "Phrenic nerve stimulation",
+      "Infection",
+      "Bleeding"
+    ],
+    "complications_fa": [
+      "دایسکشن CS",
+      "جابه‌جایی سیم LV",
+      "تحریک عصب فرنیک",
+      "عفونت",
+      "خونریزی"
+    ],
+    "followup_en": "Echo (CRT response) at 3–6 months; device optimisation; remote monitoring.",
+    "followup_fa": "اکو (پاسخ CRT) در ۳ تا ۶ ماه؛ بهینه‌سازی دستگاه؛ پایش از راه دور.",
+    "related_drugs": [
+      "bisoprolol",
+      "sacubitril-valsartan",
+      "spironolactone",
+      "furosemide"
+    ],
+    "related_diseases": [
+      "hfref"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2021 Heart Failure",
+        "year": 2021,
+        "ref": "CRT class I for LBBB QRS ≥ 150 ms"
+      }
+    ],
+    "pearls": [
+      "LBBB + wide QRS predicts the best response.",
+      "Consider His-bundle/left bundle branch pacing in selected patients.",
+      "Optimise medical therapy regardless of device."
+    ]
+  },
+  {
+    "slug": "ablation-af",
+    "name_en": "Catheter ablation for atrial fibrillation",
+    "name_fa": "ابلیشن کاتتر برای فیبریلاسیون دهلیزی",
+    "category": "electrophysiology",
+    "icd9": "37.34",
+    "cpt": "93656",
+    "summary_en": "Pulmonary vein isolation (PVI) by radiofrequency or cryoballoon to eliminate AF triggers. Rhythm control option superior to drugs in maintaining sinus rhythm.",
+    "summary_fa": "ایزولاسیون وریدهای ریوی (PVI) با رادیوفرکوئنسی یا کریوبالون برای حذف محرک‌های AF. گزینه کنترل ریتم با برتری بر دارو در حفظ ریتم سینوسی.",
+    "indications_en": [
+      "Symptomatic paroxysmal AF refractory to antiarrhythmics",
+      "AF with HFrEF (selected)",
+      "Patient preference for rhythm control"
+    ],
+    "indications_fa": [
+      "AF علامت‌دار حمله‌ای مقاوم به ضدآریتمی",
+      "AF با HFrEF (منتخب)",
+      "ترجیح بیمار برای کنترل ریتم"
+    ],
+    "contraindications_en": [
+      "Left atrial thrombus",
+      "Severe LA dilatation (lower success)",
+      "Bleeding disorder",
+      "Recent stroke (delay)"
+    ],
+    "contraindications_fa": [
+      "ترومبوز دهلیز چپ",
+      "اتساع شدید LA (موفقیت کمتر)",
+      "اختلال خونریزی",
+      "سکته اخیر (تأخیر)"
+    ],
+    "approach_en": "Femoral venous access; transseptal puncture; PVI ± additional lines; often with cryoballoon or contact-force RF.",
+    "approach_fa": "دسترسی وریدی فمورال؛ پانکچر ترانس‌سپتال؛ PVI ± خطوط اضافی؛ اغلب با کریوبالون یا RF کنتاکت‌فورس.",
+    "anesthesia": "conscious-sedation",
+    "duration_min": 180,
+    "hospital_days": 1,
+    "risk_en": "Major complications 1–3%; 1-year freedom from AF 70–80% paroxysmal, 50–60% persistent.",
+    "risk_fa": "عوارض عمده ۱ تا ۳٪؛ آزادی از AF یک‌ساله ۷۰ تا ۸۰٪ حمله‌ای، ۵۰ تا ۶۰٪ پایدار.",
+    "complications_en": [
+      "Atrio-oesophageal fistula (rare, fatal)",
+      "Tamponade",
+      "Stroke",
+      "Pulmonary vein stenosis",
+      "Phrenic nerve injury (cryo)"
+    ],
+    "complications_fa": [
+      "فیستول آتریو-ازوفاژیال (نادر، کشنده)",
+      "تامپوناد",
+      "سکته",
+      "تنگی ورید ریوی",
+      "آسیب عصب فرنیک (کریو)"
+    ],
+    "followup_en": "Continue OAC ≥ 2 months (often lifelong per CHA₂DS₂-VASc); monitor with wearable; repeat ablation in 20–30%.",
+    "followup_fa": "ادامه OAC حداقل ۲ ماه (اغلب مادام‌العمر بر اساس CHA₂DS₂-VASc)؛ پایش با پوشیدنی؛ تکرار ابلیشن در ۲۰ تا ۳۰٪.",
+    "related_drugs": [
+      "apixaban",
+      "rivaroxaban",
+      "amiodarone",
+      "dronedarone",
+      "metoprolol"
+    ],
+    "related_diseases": [
+      "af",
+      "hfref"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2024 Atrial Fibrillation",
+        "year": 2024,
+        "ref": "PVI first-line for paroxysmal AF in selected patients"
+      }
+    ],
+    "pearls": [
+      "Anticoagulation is decided by stroke risk, not rhythm status.",
+      "Fever/odynophagia post-ablation = urgent endoscopy (fistula).",
+      "Screening for AF recurrence needs prolonged monitoring."
+    ]
+  },
+  {
+    "slug": "cardioversion",
+    "name_en": "Electrical cardioversion",
+    "name_fa": "کاردیوورژن الکتریکی",
+    "category": "electrophysiology",
+    "icd9": "99.04",
+    "cpt": "92960",
+    "summary_en": "Synchronised DC shock to restore sinus rhythm in AF, atrial flutter or stable VT. Not for VF (unsynchronised).",
+    "summary_fa": "شوک DC سنکرون برای بازگرداندن ریتم سینوسی در AF، فلاتر دهلیزی یا VT پایدار. برای VF (غیرسنکرون) نیست.",
+    "indications_en": [
+      "Symptomatic AF/flutter refractory to drugs",
+      "Pre-excited AF with instability",
+      "Stable VT with pulse"
+    ],
+    "indications_fa": [
+      "AF/فلاتر علامت‌دار مقاوم به دارو",
+      "AF با پیش‌تحریک و ناپایداری",
+      "VT پایدار با نبض"
+    ],
+    "contraindications_en": [
+      "Digoxin toxicity",
+      "Severe electrolyte imbalance",
+      "Insufficient anticoagulation in AF > 48 h"
+    ],
+    "contraindications_fa": [
+      "مسمومیت دیگوکسین",
+      "اختلال شدید الکترولیت",
+      "ضدانعقاد ناکافی در AF بیش از ۴۸ ساعت"
+    ],
+    "approach_en": "Sedation; synchronised shock 50–200 J (biphasic); pre-treat with antiarrhythmic if recurrent.",
+    "approach_fa": "سداسیون؛ شوک سنکرون ۵۰ تا ۲۰۰ ژول (بی‌فازیک)؛ پیش‌درمان با ضدآریتمی در صورت عود.",
+    "anesthesia": "conscious-sedation",
+    "duration_min": 15,
+    "hospital_days": 1,
+    "risk_en": "Success 90%+; early recurrence 20–30% within 1 month; thromboembolism < 1% with adequate OAC.",
+    "risk_fa": "موفقیت بیش از ۹۰٪؛ عود زودهنگام ۲۰ تا ۳۰٪ در ۱ ماه؛ ترومبوآمبولی کمتر از ۱٪ با OAC کافی.",
+    "complications_en": [
+      "Thromboembolism",
+      "Skin burns",
+      "Arrhythmia relapse",
+      "Anaesthesia complications"
+    ],
+    "complications_fa": [
+      "ترومبوآمبولی",
+      "سوختگی پوست",
+      "عود آریتمی",
+      "عوارض بیهوشی"
+    ],
+    "followup_en": "Anticoagulate ≥ 3 weeks before and 4 weeks after (AF > 48 h or unknown duration); TEE-guided if urgent.",
+    "followup_fa": "ضدانعقاد حداقل ۳ هفته قبل و ۴ هفته بعد (AF بیش از ۴۸ ساعت یا نامشخص)؛ با هدایت TEE در موارد فوری.",
+    "related_drugs": [
+      "apixaban",
+      "amiodarone",
+      "metoprolol",
+      "warfarin"
+    ],
+    "related_diseases": [
+      "af",
+      "vt"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2024 Atrial Fibrillation",
+        "year": 2024,
+        "ref": "Cardioversion requires adequate anticoagulation"
+      }
+    ],
+    "pearls": [
+      "Always synchronise — unsynchronised shock can induce VF.",
+      "Pre-excited AF needs procainamide/ibutilide, NOT AV nodal blockers.",
+      "Success without antiarrhythmic maintenance is often short-lived."
+    ]
+  },
+  {
+    "slug": "cardiac-cath",
+    "name_en": "Diagnostic coronary angiography (cardiac catheterisation)",
+    "name_fa": "آنژیوگرافی تشخیصی کرونر (کاتتریسم قلبی)",
+    "category": "diagnostic",
+    "icd9": "88.56",
+    "cpt": "93458",
+    "summary_en": "Invasive contrast imaging of the coronary arteries and haemodynamics to define coronary anatomy, LV function and pressures.",
+    "summary_fa": "تصویربرداری تهاجمی با کنتراست از عروق کرونر و همودینامیک برای تعیین آناتومی کرونر، عملکرد LV و فشارها.",
+    "indications_en": [
+      "Suspected CAD with high clinical likelihood",
+      "Pre-operative assessment for valve surgery",
+      "Evaluation of heart failure/cardiomyopathy"
+    ],
+    "indications_fa": [
+      "شک به CAD با احتمال بالینی بالا",
+      "ارزیابی پیش از جراحی دریچه",
+      "ارزیابی نارسایی قلبی/کاردیومیوپاتی"
+    ],
+    "contraindications_en": [
+      "Severe contrast allergy",
+      "AKI with high risk (weigh benefit)",
+      "Active bleeding"
+    ],
+    "contraindications_fa": [
+      "حساسیت شدید به کنتراست",
+      "AKI با ریسک بالا (سنجش سود/ضرر)",
+      "خونریزی فعال"
+    ],
+    "approach_en": "Radial or femoral arterial access; selective coronary angiography; LV gram and pressure measurements.",
+    "approach_fa": "دسترسی شریانی رادیال یا فمورال؛ آنژیوگرافی انتخابی کرونر؛ LV گرام و اندازه‌گیری فشار.",
+    "anesthesia": "conscious-sedation",
+    "duration_min": 30,
+    "hospital_days": 0,
+    "risk_en": "Major complications < 1% (death/MI/stroke); access-site complications 1–3%.",
+    "risk_fa": "عوارض عمده کمتر از ۱٪ (مرگ/MI/سکته)؛ عوارض محل دسترسی ۱ تا ۳٪.",
+    "complications_en": [
+      "Vascular injury",
+      "Contrast nephropathy",
+      "Arrhythmia",
+      "Cholesterol embolisation"
+    ],
+    "complications_fa": [
+      "آسیب عروقی",
+      "نفروپاتی کنتراست",
+      "آریتمی",
+      "آمبولی کلسترول"
+    ],
+    "followup_en": "Discuss with the heart team before revascularisation; hydrate and monitor renal function.",
+    "followup_fa": "مشاوره با تیم قلب قبل از بازگشایی؛ هیدراتاسیون و پایش عملکرد کلیه.",
+    "related_drugs": [
+      "nitroglycerin",
+      "heparin",
+      "aspirin",
+      "atorvastatin"
+    ],
+    "related_diseases": [
+      "ccs",
+      "stemi",
+      "nstemi",
+      "hfref"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2019 CCS",
+        "year": 2019,
+        "ref": "Invasive angiography for high-risk anatomy"
+      }
+    ],
+    "pearls": [
+      "Radial access reduces bleeding and mortality.",
+      "Never treat the angiogram — treat the patient.",
+      "Hydrate high-risk patients before contrast."
+    ]
+  },
+  {
+    "slug": "ecmo-va",
+    "name_en": "Veno-arterial ECMO (VA-ECMO)",
+    "name_fa": "ECMO شریانی-وریدی",
+    "category": "mechanical-support",
+    "icd9": "39.65",
+    "cpt": "33946",
+    "summary_en": "Extracorporeal membrane oxygenation provides temporary circulatory support in cardiogenic shock or cardiac arrest, with an oxygenator and pump bypassing the heart and lungs.",
+    "summary_fa": "اکسیژناسیون غشایی خارج‌بدنی برای حمایت موقت گردش خون در شوک کاردیوژنیک یا ایست قلبی؛ با اکسیژناتور و پمپ که قلب و ریه را دور می‌زند.",
+    "indications_en": [
+      "Refractory cardiogenic shock",
+      "Cardiac arrest (ECPR) in selected patients",
+      "Bridge to recovery/transplant/decision"
+    ],
+    "indications_fa": [
+      "شوک کاردیوژنیک مقاوم",
+      "ایست قلبی (ECPR) در بیماران منتخب",
+      "پل به بازیابی/پیوند/تصمیم"
+    ],
+    "contraindications_en": [
+      "Irreversible organ failure",
+      "Unwitnessed prolonged arrest",
+      "Severe aortic regurgitation (VA)",
+      "Uncontrolled bleeding"
+    ],
+    "contraindications_fa": [
+      "نارسایی برگشت‌ناپذیر اندام",
+      "ایست طولانی بدون شاهد",
+      "نارسایی شدید آئورت (VA)",
+      "خونریزی کنترل‌نشده"
+    ],
+    "approach_en": "Central (thoracotomy) or peripheral (femoral) cannulation; oxygenator, centrifugal pump, heat exchanger.",
+    "approach_fa": "کانولاسیون مرکزی (توراکوتومی) یا محیطی (فمورال)؛ اکسیژناتور، پمپ سانتریفیوژ، مبدل حرارتی.",
+    "anesthesia": "general",
+    "duration_min": 60,
+    "hospital_days": 7,
+    "risk_en": "Survival to discharge 30–50% in cardiogenic shock, lower in ECPR. High resource intensity.",
+    "risk_fa": "بقا تا ترخیص ۳۰ تا ۵۰٪ در شوک کاردیوژنیک، کمتر در ECPR. مصرف منابع بالا.",
+    "complications_en": [
+      "Bleeding",
+      "Thrombosis",
+      "Limb ischaemia",
+      "Haemolysis",
+      "Infection",
+      "Neurological injury",
+      "Harlequin syndrome"
+    ],
+    "complications_fa": [
+      "خونریزی",
+      "ترومبوز",
+      "ایسکمی اندام",
+      "همولیز",
+      "عفونت",
+      "آسیب نورولوژیک",
+      "سندرم هارلکین"
+    ],
+    "followup_en": "Wean when native recovery; bridge to durable LVAD or transplant if not; anticoagulation per protocol.",
+    "followup_fa": "قطع تدریجی با بازیابی قلبی؛ پل به LVAD دائمی یا پیوند در غیر این صورت؛ ضدانعقاد طبق پروتکل.",
+    "related_drugs": [
+      "heparin",
+      "norepinephrine",
+      "furosemide",
+      "amiodarone"
+    ],
+    "related_diseases": [
+      "stemi",
+      "hfref",
+      "vt"
+    ],
+    "guidelines": [
+      {
+        "source": "ELSO Guidelines",
+        "year": 2021,
+        "ref": "VA-ECMO for refractory cardiogenic shock"
+      }
+    ],
+    "pearls": [
+      "Distal perfusion limb ischaemia is reduced by a distal perfusion cannula.",
+      "LV distension on VA-ECMO needs venting.",
+      "Decide escalation ceiling before cannulation."
+    ]
+  },
+  {
+    "slug": "lvad",
+    "name_en": "Left ventricular assist device (LVAD)",
+    "name_fa": "دستگاه کمک بطنی چپ (LVAD)",
+    "category": "mechanical-support",
+    "icd9": "37.66",
+    "cpt": "33979",
+    "summary_en": "Implantable continuous-flow pump that takes blood from the LV apex and returns it to the ascending aorta — destination therapy or bridge to transplant for advanced HFrEF.",
+    "summary_fa": "پمپ جریان مداوم کاشتنی که خون را از نوک LV می‌گیرد و به آئورت صعودی می‌رساند — درمان مقصد یا پل به پیوند در HFrEF پیشرفته.",
+    "indications_en": [
+      "INTERMACS 2–4 advanced HFrEF refractory to GDMT",
+      "Bridge to transplant",
+      "Destination therapy"
+    ],
+    "indications_fa": [
+      "HFrEF پیشرفته INTERMACS ۲ تا ۴ مقاوم به GDMT",
+      "پل به پیوند",
+      "درمان مقصد"
+    ],
+    "contraindications_en": [
+      "Right ventricular failure (relative)",
+      "Active infection",
+      "Severe aortic regurgitation without closure",
+      "Non-adherence"
+    ],
+    "contraindications_fa": [
+      "نارسایی بطن راست (نسبی)",
+      "عفونت فعال",
+      "نارسایی شدید آئورت بدون بستن",
+      "عدم پایبندی"
+    ],
+    "approach_en": "Median sternotomy; pump pocket at LV apex; outflow graft to ascending aorta; driveline exits skin.",
+    "approach_fa": "استرنوتومی میانی؛ جیب پمپ در نوک LV؛ گرافت خروجی به آئورت صعودی؛ خط درایو از پوست خارج می‌شود.",
+    "anesthesia": "general",
+    "duration_min": 240,
+    "hospital_days": 14,
+    "risk_en": "30-day mortality 5–10%; 1-year survival 80–85%; driveline infection 20–30% at 2 years.",
+    "risk_fa": "مرگ‌ومیر ۳۰ روزه ۵ تا ۱۰٪؛ بقای یک‌ساله ۸۰ تا ۸۵٪؛ عفونت درایو ۲۰ تا ۳۰٪ در ۲ سال.",
+    "complications_en": [
+      "Driveline infection",
+      "GI bleeding (AVM)",
+      "Stroke",
+      "Pump thrombosis",
+      "RV failure",
+      "Arrhythmia"
+    ],
+    "complications_fa": [
+      "عفونت درایو",
+      "خونریزی گوارشی (AVM)",
+      "سکته",
+      "ترومبوز پمپ",
+      "نارسایی RV",
+      "آریتمی"
+    ],
+    "followup_en": "Anticoagulation (warfarin + aspirin); driveline care; echo ramp study; LVAD coordinator follow-up.",
+    "followup_fa": "ضدانعقاد (وارفارین + آسپرین)؛ مراقبت درایو؛ مطالعه ramp اکو؛ پیگیری هماهنگ‌کننده LVAD.",
+    "related_drugs": [
+      "warfarin",
+      "aspirin",
+      "amiodarone",
+      "metoprolol"
+    ],
+    "related_diseases": [
+      "hfref"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2021 Heart Failure",
+        "year": 2021,
+        "ref": "LVAD for advanced HF and bridge to transplant"
+      }
+    ],
+    "pearls": [
+      "Driveline infection is the Achilles heel — teach meticulous care.",
+      "Arteriovenous malformations cause GI bleeding on continuous flow.",
+      "Assess RV function before implant — RV failure is a common killer."
+    ]
+  },
+  {
+    "slug": "pericardiocentesis",
+    "name_en": "Pericardiocentesis",
+    "name_fa": "پریکاردیوسنتز",
+    "category": "emergency",
+    "icd9": "37.0",
+    "cpt": "33015",
+    "summary_en": "Ultrasound-guided needle aspiration of pericardial fluid to relieve tamponade or obtain diagnostic fluid.",
+    "summary_fa": "آسپیراسیون سوزنی مایع پریکارد با هدایت سونوگرافی برای رفع تامپوناد یا نمونه‌گیری تشخیصی.",
+    "indications_en": [
+      "Cardiac tamponade",
+      "Symptomatic large effusion",
+      "Diagnostic sampling of unexplained effusion"
+    ],
+    "indications_fa": [
+      "تامپوناد قلبی",
+      "افیوژن بزرگ علامت‌دار",
+      "نمونه‌گیری تشخیصی از افیوژن نامشخص"
+    ],
+    "contraindications_en": [
+      "Aortic dissection with effusion (surgery first)",
+      "Severe coagulopathy (relative)",
+      "Small effusion without compromise"
+    ],
+    "contraindications_fa": [
+      "دایسکشن آئورت با افیوژن (اول جراحی)",
+      "کواگولوپاتی شدید (نسبی)",
+      "افیوژن کوچک بدون اختلال"
+    ],
+    "approach_en": "Subxiphoid approach under echocardiography; catheter left in situ for drainage.",
+    "approach_fa": "رویکرد زیرآپاندیس (زیر زائده خنجری) با هدایت اکوکاردیوگرافی؛ کاتتر برای درناژ در محل می‌ماند.",
+    "anesthesia": "local",
+    "duration_min": 30,
+    "hospital_days": 2,
+    "risk_en": "Complication rate 1–5%; success > 95% with ultrasound guidance.",
+    "risk_fa": "عوارض ۱ تا ۵٪؛ موفقیت بیش از ۹۵٪ با هدایت سونوگرافی.",
+    "complications_en": [
+      "Chamber perforation",
+      "Arrhythmia",
+      "Pneumothorax",
+      "Bleeding",
+      "Infection"
+    ],
+    "complications_fa": [
+      "پرفوراسیون حفره",
+      "آریتمی",
+      "پنوموتوراکس",
+      "خونریزی",
+      "عفونت"
+    ],
+    "followup_en": "Send fluid for cytology, culture, ADA; drain until < 30 mL/day; echo follow-up.",
+    "followup_fa": "ارسال مایع برای سیتولوژی، کشت، ADA؛ درناژ تا کمتر از ۳۰ میلی‌لیتر در روز؛ پیگیری اکو.",
+    "related_drugs": [
+      "colchicine",
+      "ibuprofen",
+      "aspirin",
+      "ceftriaxone"
+    ],
+    "related_diseases": [
+      "acute-pericarditis",
+      "takotsubo"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2015 Pericardial Diseases",
+        "year": 2015,
+        "ref": "Echo-guided pericardiocentesis for tamponade"
+      }
+    ],
+    "pearls": [
+      "Aortic dissection with effusion: call the surgeon, do not drain.",
+      "Never drain a loculated effusion blindly.",
+      "Send fluid for cytology even if you think it is viral."
+    ]
+  },
+  {
+    "slug": "right-heart-cath",
+    "name_en": "Right heart catheterisation (Swan-Ganz)",
+    "name_fa": "کاتتریسم راست قلب (سوان-گانز)",
+    "category": "diagnostic",
+    "icd9": "89.63",
+    "cpt": "93503",
+    "summary_en": "Measurement of right atrial, pulmonary artery and wedge pressures and cardiac output to define haemodynamic phenotype and guide therapy in shock or pulmonary hypertension.",
+    "summary_fa": "اندازه‌گیری فشارهای دهلیز راست، شریان ریوی و گُوِج و برون‌ده قلبی برای تعیین فنوتیپ همودینامیک و هدایت درمان در شوک یا پرفشاری ریوی.",
+    "indications_en": [
+      "Cardiogenic shock and mixed shock",
+      "Pulmonary hypertension evaluation",
+      "HF with unclear haemodynamics"
+    ],
+    "indications_fa": [
+      "شوک کاردیوژنیک و شوک مختلط",
+      "ارزیابی پرفشاری ریوی",
+      "HF با همودینامیک نامشخص"
+    ],
+    "contraindications_en": [
+      "Severe right-sided endocarditis (relative)",
+      "Mechanical tricuspid valve",
+      "Bleeding disorder"
+    ],
+    "contraindications_fa": [
+      "اندوکاردیت شدید راست (نسبی)",
+      "دریچه تریکوسپید مکانیکی",
+      "اختلال خونریزی"
+    ],
+    "approach_en": "Internal jugular or femoral vein; balloon-tipped catheter through the right heart to the PA; Fick or thermodilution output.",
+    "approach_fa": "ورید ژوگولار داخلی یا فمورال؛ کاتتر نوک‌بالونی از قلب راست به PA؛ برون‌ده به روش Fick یا ترموادیلوشن.",
+    "anesthesia": "conscious-sedation",
+    "duration_min": 45,
+    "hospital_days": 0,
+    "risk_en": "Major complications < 1%; arrhythmia and pulmonary artery rupture (rare).",
+    "risk_fa": "عوارض عمده کمتر از ۱٪؛ آریتمی و پارگی شریان ریوی (نادر).",
+    "complications_en": [
+      "Arrhythmia",
+      "PA rupture",
+      "Infection",
+      "Pneumothorax",
+      "Balloon rupture"
+    ],
+    "complications_fa": [
+      "آریتمی",
+      "پارگی PA",
+      "عفونت",
+      "پنوموتوراکس",
+      "پارگی بالون"
+    ],
+    "followup_en": "Remove when no longer needed; interpret in the clinical context.",
+    "followup_fa": "خارج کردن در صورت عدم نیاز؛ تفسیر در بستر بالینی.",
+    "related_drugs": [
+      "norepinephrine",
+      "dopamine",
+      "furosemide",
+      "nitroprusside"
+    ],
+    "related_diseases": [
+      "hfref",
+      "pulmonary-embolism",
+      "stemi"
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2022 Pulmonary Hypertension",
+        "year": 2022,
+        "ref": "RHC required for PH diagnosis"
+      }
+    ],
+    "pearls": [
+      "A normal wedge pressure rules out left heart disease as the cause of PH.",
+      "Measure oxygen saturations to detect a shunt.",
+      "Do not use a PA catheter as a substitute for clinical judgement."
+    ]
+  }
+]

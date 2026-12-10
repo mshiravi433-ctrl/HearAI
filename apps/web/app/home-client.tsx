@@ -8,15 +8,25 @@ import {
   IconActivity,
   IconArrow,
   IconBrain,
+  IconBook,
   IconCalc,
   IconCube,
   IconHeart,
   IconPill,
   IconPulse,
+  IconShield,
   IconSwap,
 } from "@/components/Icons";
 
-export type Stats = { diseases: number; drugs: number; interactions: number; calculators: number };
+export type Stats = {
+  diseases: number;
+  drugs: number;
+  interactions: number;
+  calculators: number;
+  procedures?: number;
+  monographs?: number;
+  herbal_drugs?: number;
+};
 
 const modules = [
   { href: "/ai-doctor", Icon: IconBrain, en: "AI Doctor", fa: "دکتر هوشمند", dEn: "Multi-agent consult with evidence and confidence", dFa: "مشاوره چندعاملی با شواهد و سطح اطمینان" },
@@ -24,6 +34,10 @@ const modules = [
   { href: "/drugs", Icon: IconPill, en: "Drug Library", fa: "بانک دارو", dEn: "Mechanism, dosing, monitoring and toxicity", dFa: "مکانیسم، دوز، پایش و سمیت" },
   { href: "/interactions", Icon: IconSwap, en: "Drug Interactions", fa: "تداخل دارویی", dEn: "Curated high-risk pairs with management advice", dFa: "جفت‌های پرخطر با راهنمای مدیریت" },
   { href: "/calculators", Icon: IconCalc, en: "Risk Calculators", fa: "محاسبه‌گرهای ریسک", dEn: "Deterministic, auditable clinical scores", dFa: "امتیازهای بالینی قطعی و قابل ممیزی" },
+  { href: "/analyser", Icon: IconPulse, en: "Unified Analyser", fa: "تحلیل‌گر یکپارچه", dEn: "Symptoms, labs, ECG and meds read together", dFa: "علائم، آزمایش، ECG و دارو در یک تصویر" },
+  { href: "/procedures", Icon: IconCube, en: "Procedures", fa: "عمل‌ها", dEn: "Cardiac surgery and interventions, step by step", dFa: "جراحی و مداخلات قلبی، گام‌به‌گام" },
+  { href: "/monographs", Icon: IconBook, en: "Monographs", fa: "جزوه‌ها", dEn: "Structured study guides with exam questions", dFa: "جزوه‌های ساختارمند با پرسش آزمون" },
+  { href: "/prescription", Icon: IconShield, en: "Prescription", fa: "نسخه دقیق", dEn: "Safety-checked draft for clinician signature", dFa: "پیش‌نویس با بررسی ایمنی برای امضای پزشک" },
   { href: "/ecg", Icon: IconActivity, en: "ECG Analysis", fa: "تحلیل نوار قلب", dEn: "Interval rules with emergency escalation", dFa: "قواعد فاصله با ارجاع اورژانسی" },
   { href: "/anatomy", Icon: IconCube, en: "3D Heart Atlas", fa: "اطلس سه‌بعدی قلب", dEn: "Interactive anatomy (Phase 4 preview)", dFa: "آناتومی تعاملی (پیش‌نمایش فاز ۴)" },
   { href: "/patients", Icon: IconPulse, en: "Patient Records", fa: "پرونده بیماران", dEn: "Structured records with PDF reports", dFa: "پرونده ساختاریافته با گزارش PDF" },
@@ -90,6 +104,8 @@ export function HomeClient({ initialStats }: { initialStats: Stats | null }) {
         <StatCard label={fa ? "دارو" : "Drugs"} value={stats?.drugs} state={apiState} />
         <StatCard label={fa ? "تداخل دارویی" : "Interactions"} value={stats?.interactions} state={apiState} />
         <StatCard label={fa ? "محاسبه‌گر" : "Calculators"} value={stats?.calculators} state={apiState} />
+        <StatCard label={fa ? "عمل جراحی" : "Procedures"} value={stats?.procedures} state={apiState} />
+        <StatCard label={fa ? "جزوه" : "Monographs"} value={stats?.monographs} state={apiState} />
       </section>
 
       <section className="mt-8">
