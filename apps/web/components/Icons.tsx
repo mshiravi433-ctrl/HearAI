@@ -84,3 +84,25 @@ export const IconFlask = (p: P) => (
     <path d="M7 15h10" />
   </svg>
 );
+
+export const IconSun = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+);
+export const IconMoon = (p: P) => (
+  <svg {...base(p)}><path d="M21 13a8.5 8.5 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z" /></svg>
+);
+export const IconChevron = (p: P) => (
+  <svg {...base(p)}><path d="m9 6 6 6-6 6" /></svg>
+);
+export const IconCommand = (p: P) => (
+  <svg {...base(p)}><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3Z" /></svg>
+);
+export const IconLayers = (p: P) => (
+  <svg {...base(p)}><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></svg>
+);
+export const IconTrend = (p: P) => (
+  <svg {...base(p)}><path d="M4 17l5-5 3.5 3.5L20 8" /><path d="M15 8h5v5" /></svg>
+);
