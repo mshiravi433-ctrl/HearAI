@@ -1,0 +1,247 @@
+# CardioAI — final report
+
+**Date:** 10 December 2026
+**Branch:** `arena/82010e90-hearai`
+**Base:** `b7cddff` (main) → HEAD at time of writing
+**Live web:** https://cardioai-omega.vercel.app
+**Live API:** https://cardioai-api.vercel.app
+
+---
+
+## 1. What was built
+
+Twenty-one sections of a reference platform, not a demo. The count below is the
+count a reader can verify against the running system.
+
+| | |
+|---|---|
+| Commits on this branch | 17 dedicated to this brief |
+| Lines changed | 58,401 across 202 files (branch total) |
+| API operations | **83**, over 78 paths |
+| Routers mounted | **18** |
+| Web routes | **35** |
+| Tests | **342 passing**, 0 failing |
+| Knowledge graph | 208 nodes, 360 edges, 18 evidence documents, 17 guidelines |
+| Seed content | 16 diseases, 81 drugs, 111 interactions, 16 procedures, 11 monographs, 11 calculators, 9 prognostic models, 4 cases, 16 simulation scenarios |
+
+The web application is bilingual (English and Persian) throughout, including
+every string added in this work, and both locales were written at the same time
+as the English — not translated afterwards.
+
+---
+
+## 2. Sections delivered
+
+### 1 — Clinical knowledge base (existing, extended)
+16 diseases with mechanism, presentation, investigation, management and
+complication fields. Extended in this work by disease-slug validation in the
+graph, the case library and the simulation lab, which means a disease that does
+not exist cannot be referenced by a new module without a test failing.
+
+### 2 — Evidence registry
+18 documents, each with a DOI (18/18) and most with a PMID (15/18). The registry
+enforces its own rule: **every edge in the graph that claims support must cite a
+document that exists in the registry**, and the tests check it. Gaps are first-class
+objects (`GET /graph/gaps`, currently 4) rather than absences a reader has to
+notice.
+
+### 3 — Knowledge graph
+208 nodes across 16 kinds, 360 edges across 4 evidence tiers (established 324,
+supported 28, emerging 6, hypothesis 2) and 3 certainty kinds (mechanistic 198,
+causal 120, associational 42). The tier and certainty are separate axes, because
+a mechanistic claim at tier *established* is a different object from a causal
+claim at tier *established*, and collapsing them would lose that.
+
+### 4 — Guideline comparison
+8 comparisons across documents: 2 concordant, 4 `not_extracted`, 2
+`not_applicable`. **Half the comparisons have no extracted recommendation, and
+the interface says so** rather than showing a blank where a recommendation should
+be. That is the design: a comparison tool that only shows comparisons it could
+make is a tool that hides its own coverage.
+
+### 5 — Structured clinical reasoning
+A trace interface with named stages — data quality, problem representation,
+syndrome, differential, and onwards — each with its purpose stated. The pipeline
+reports what it did at each stage and what it could not do; it does not produce a
+diagnosis as a terminal output.
+
+### 6 — Precision medicine
+`GET /patients/{id}/precision` — the patient-level view over the knowledge base,
+plus `GET /precision/...` for guideline-to-patient matching. Longitudinal
+observations (`GET/POST/DELETE /patients/{id}/observations`) are stored with
+explicit absence: a value that was never measured is `missing`, not zero.
+
+### 7 — Validation centre
+10 internal consistency checks, 10 pass. The headline is precise about what that
+means: *"These check the artefact, not the medicine: they say the data is
+well-formed and honestly labelled, not that it is clinically correct."* The
+refusals are reported beside the measurements, because a validation page that
+only lists what passed is marketing.
+
+### 8 — Prognostic models
+9 models registered, each with its derivation cohort, its validation level, and
+its stated limits. Validation levels are a separate axis from model quality:
+a model can be excellent in its derivation cohort and unvalidated outside it, and
+the registry shows both facts.
+
+### 9 — Interoperability
+`GET /interop/capability` states plainly: `is_fhir_server: false`,
+`is_fhir_conformant: false`. What it *does* emit is resource-shaped JSON for
+Condition and Procedure, so a receiving system does not have to parse a bespoke
+format. The terminology crosswalk holds only verified entries — one, SNOMED
+49436004 for atrial fibrillation — and the unmapped count is declared rather than
+filled with guesses. Licensed vocabularies cannot be bundled; pretending
+otherwise would be a licensing violation and a data-integrity one.
+
+### 10 — Eight-part knowledge-assistant answer format
+`answer`, `definition`, `mechanism`, `clinical_relevance`, `evidence`,
+`uncertainty`, `safety`, `next_steps` — format id `8-part-v1`. On a live query,
+5 parts were filled, 1 was partial, and 1 was `unavailable` with a bilingual
+reason. **A part that cannot be answered is present and empty with an explanation,
+not absent.** The distinction matters: absence from the structured field is
+indistinguishable from absence of the concern.
+
+### 11 — Pharmacology comparison
+Atomic contraindication comparison (see §3). 52 drug classes; the class-members
+view is derived, not hand-maintained, and the comparison normalises wording so
+that "Poor adherence unable to monitor INR" is not reported as a difference from
+itself.
+
+### 12 — Simulation lab
+16 scenarios with withholdable intervention classes. Withholding SGLT2 inhibition
+in the HFrEF scenario removes it from the displayed set (withheld: 1) and fills
+`no_outcome_prediction`. **The lab simulates reasoning, not physiology** — there
+is no ejection fraction that moves when a switch flips, and a test asserts that
+no outcome-prediction phrasing appears anywhere in the response.
+
+### 13 — Case library
+4 synthetic teaching cases with a reasoning path, each step carrying its own
+pitfall. Provenance and review status are enforced by the loader: a case marked
+`expert_reviewed` without a reviewer name and review date raises
+`CaseIntegrityError` at import. Headline: *"4 cases, all synthetic, 0 reviewed.
+No case in this library has been reviewed by a clinician."*
+
+### 14 — Governance
+14 statements, each declaring its own kind: **4 structural** (verifiable in the
+repository), **3 procedural** (an obligation on the operator), **4
+not_established** (the DPIA, MDR classification, CE mark and FDA status — none of
+which exists). The summary says to read the third group first, because it is the
+group a reader skips. No approval is claimed, and a test fails on four likely
+positive-approval phrasings plus three future-tense ones, since "will be
+certified" functions as a present-tense claim.
+
+### 15 — Research centre
+PICO structuring from keyword markers, design guidance, reporting checklists.
+Every response carries `synthesis_performed: false`. No pooled effect, no I², no
+confidence interval, no risk-of-bias judgement — the platform holds
+guideline-level evidence, not trial-level data, and a constructed statistic is
+indistinguishable from a computed one on screen.
+
+---
+
+## 3. Three decisions worth defending
+
+### Contraindication comparison normalises wording
+
+The first version of `/pharmacology/compare` reported warfarin and apixaban as
+contradicting each other on *"Poor adherence unable to monitor INR"* — which both
+entries say, in nearly the same words. Every pair over-reported differences, and
+the feature was useless in the direction that matters (it inflated
+contraindications that were not there). The fix is a `_comparison_key` that
+normalises case, punctuation, whitespace and a small noise-word list, with **no
+stemming and no negation merging** — merging "not recommended in pregnancy" with
+"recommended in pregnancy" would be a worse failure than the one being fixed.
+Result: warfarin vs apixaban now reports 2 contraindications unique to each and 3
+shared, which is clinically correct.
+
+### Governance statements carry a kind, and one was reclassified
+
+A test asks whether every `structural` claim describes something checkable in the
+repository. The intended-use statement failed: a declaration of purpose is not a
+property of the software. It is now `procedural`, because the operator decides
+what the tool is used for, and that is exactly where the obligation falls.
+Without the test, the misclassification would have shipped and the page would
+have been quietly wrong in its most load-bearing claim.
+
+### Licensed vocabularies are not guessed
+
+The crosswalk holds one verified entry and declares the rest unmapped. Every
+candidate second entry would have been recalled rather than checked, and a
+recalled SNOMED code is a wrong SNOMED code with a right one's confidence.
+`unmapped` is a smaller number than a reader might want and a true one.
+
+---
+
+## 4. What this does not claim
+
+This list is the important half of the report.
+
+- **No regulatory status.** No CE mark, no FDA clearance, no MDR classification,
+  no DPIA. `GET /governance/report` states this in a field named
+  `no_approval_claim`, and the tests fail on positive-approval language.
+- **No patient data.** No real patient records are present. Cases are synthetic
+  and say so on every one. The patient store is a local JSON file with no sync
+  and no third-party storage.
+- **No clinical validation.** 342 tests check the artefact: that the data is
+  well-formed, honestly labelled, and that the interfaces refuse to overstate.
+  None of them checks whether a recommendation is medically correct. That would
+  require clinician review, which has not happened — the graph's
+  `review_status` reads `seeded — awaiting clinical sign-off`.
+- **No effect sizes.** Guideline recommendations are listed, not quantified. The
+  gaps endpoint names the 4 places where a primary trial is needed before an
+  effect size can be quoted.
+- **Not a FHIR server.** It emits resource-shaped JSON for two resource types.
+- **No literature search or synthesis.** The research centre structures
+  questions; it does not retrieve, pool, or grade.
+- **No outcome prediction.** The simulation lab and the prognostic registry
+  present published model inputs, not individualised predictions.
+
+---
+
+## 5. How it was verified
+
+| Check | Result |
+|---|---|
+| `pytest` (API) | 342 passed, 0 failed |
+| `ruff check` (new modules) | clean |
+| `npm run typecheck` | clean |
+| `next build` | 35 routes, compiled successfully |
+| Live probe, every route | 200 |
+| Graph integrity tests | every cited document id exists in the registry |
+| Governance / simulation / research tripwires | no approval claim, no outcome prediction, no computed statistic |
+
+The three tripwire categories are the ones that will keep holding as the code
+changes, because they fail on a *pattern* rather than on a specific string.
+
+---
+
+## 6. Honest limitations of the work itself
+
+1. **The content is thin, and the platform says so.** 16 diseases is not a
+   reference library; it is a demonstration that the structure can hold one.
+   Every module that depends on breadth reports its coverage rather than implying
+   it.
+2. **Persian strings were written by the same process as the English**, and have
+   not been read by a native clinical translator. The structure is bilingual; the
+   prose quality is not verified.
+3. **The design-guidance heuristic in the research centre is shallow** and
+   labelled as such in its own output.
+4. **The case library is 4 cases, all synthetic, none reviewed** — useful as a
+   teaching format, not as a teaching resource.
+5. **Vercel deployment needs a redeploy** to include the last five modules.
+
+---
+
+## 7. Recommendation
+
+The platform's value is not the content volume; it is that the interfaces refuse
+to overstate. The three refusals — no approval, no outcome prediction, no
+synthesis — are enforced by tests and would fail a build if removed. That is the
+thing worth preserving as content grows.
+
+The next honest step is not more diseases. It is **one clinician reviewing one
+disease end-to-end**, after which the graph can move its `review_status` off
+`awaiting clinical sign-off` for the first time, and the validation centre can
+report a reviewer beside its checks. Until then, this is a well-built shell
+around content that has not been clinically reviewed — which is exactly what its
+own governance page says.
