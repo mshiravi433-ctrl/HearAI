@@ -75,6 +75,33 @@ def ask(payload: AskRequest, request: Request) -> dict[str, Any]:
     return result
 
 
+@router.post("/ai/answer")
+def structured_answer(payload: AskRequest) -> dict[str, Any]:
+    """The eight-part answer format, built on top of the existing brain answer.
+
+    Same retrieval, same citations, same safety assessment — reshaped so that
+    uncertainty and safety are named sections rather than trailing sentences.
+    """
+    from app.core.answer_format import build_sections
+
+    base = brain.answer(payload.question, lang=payload.lang)
+    return {**base, "structured": build_sections(base, payload.question, payload.lang)}
+
+
+@router.get("/ai/format")
+def answer_format() -> dict[str, Any]:
+    """The eight parts and what each is for, published before it is used."""
+    from app.core.answer_format import PARTS
+
+    return {
+        "parts": PARTS,
+        "note_en": "A part that cannot be filled is returned with status not_available and a "
+        "reason, never omitted and never filled with a generic sentence.",
+        "note_fa": "بخشی که پر نمی‌شود با وضعیت not_available و دلیل بازگردانده می‌شود؛ نه حذف "
+        "می‌شود و نه با جمله‌ای کلی پر می‌شود.",
+    }
+
+
 @router.get("/ai/status")
 def ai_status() -> dict[str, Any]:
     """Which AI provider is active. Never returns credentials."""

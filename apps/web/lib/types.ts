@@ -606,3 +606,31 @@ export type PrecisionView = {
   rule: { en: string; fa: string };
   limits: { en: string; fa: string };
 };
+
+/* ------------------------------------------- eight-part answer format */
+
+export type AnswerPart = {
+  key: string;
+  label: { en: string; fa: string };
+  purpose: { en: string; fa: string };
+  status: "filled" | "partial" | "not_available" | "not_applicable";
+  content_en: string;
+  content_fa: string;
+  reason_en: string;
+  reason_fa: string;
+};
+
+export type StructuredAnswer = {
+  format_version: string;
+  parts: { key: string; label: { en: string; fa: string }; purpose_en: string; purpose_fa: string }[];
+  sections: AnswerPart[];
+  summary: {
+    filled: number;
+    partial: number;
+    not_available: string[];
+    note_en: string;
+    note_fa: string;
+  };
+  language: string;
+  question: string;
+};

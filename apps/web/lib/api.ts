@@ -10,6 +10,7 @@
 import type {
   Observation,
   PrecisionView,
+  StructuredAnswer,
   AiStatus,
   BrainAnswer,
   EcgUpload,
@@ -355,6 +356,14 @@ export const api = {
     }),
 
   reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
+
+  structuredAnswer: (question: string, lang: Lang = "fa") =>
+    request<{ structured: StructuredAnswer; citations: unknown[] }>("/ai/answer", {
+      method: "POST",
+      body: JSON.stringify({ question, lang }),
+    }),
+
+  answerFormat: () => request<{ parts: unknown[] }>("/ai/format"),
 
   interopCapability: () => request<Record<string, unknown>>("/interop/capability"),
 

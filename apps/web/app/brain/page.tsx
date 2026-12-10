@@ -6,7 +6,7 @@ import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import { PageHeader, Disclaimer } from "@/components/ui";
 import { IconAlert, IconArrow, IconSearch, IconShield } from "@/components/Icons";
-import type { AiStatus, BrainAnswer, BrainCitation } from "@/lib/types";
+import type { AiStatus, BrainAnswer, BrainCitation, StructuredAnswer } from "@/lib/types";
 
 const EXAMPLES: { en: string; fa: string }[] = [
   { en: "Mechanism and monitoring of amiodarone", fa: "مکانیسم و پایش آمیودارون" },
@@ -24,11 +24,110 @@ const KIND_STYLE: Record<string, string> = {
   calculator: "border-white/15 bg-white/5 text-slate-300",
 };
 
+
+/* ------------------------------------------------ eight-part answer */
+
+const PART_STYLE: Record<
+  string,
+  { border: string; bg: string; text: string; dot: string }
+> = {
+  filled: {
+    border: "border-emerald-400/20",
+    bg: "bg-emerald-400/[0.04]",
+    text: "text-emerald-300",
+    dot: "bg-emerald-400",
+  },
+  partial: {
+    border: "border-sky-400/20",
+    bg: "bg-sky-400/[0.04]",
+    text: "text-sky-300",
+    dot: "bg-sky-400",
+  },
+  not_available: {
+    border: "border-amber-400/25",
+    bg: "bg-amber-400/[0.04]",
+    text: "text-amber-300",
+    dot: "bg-amber-400",
+  },
+  not_applicable: {
+    border: "border-slate-500/20",
+    bg: "bg-slate-500/[0.03]",
+    text: "text-slate-500",
+    dot: "bg-slate-500",
+  },
+};
+
+function StructuredAnswerView({
+  structured,
+  lang,
+}: {
+  structured: StructuredAnswer;
+  lang: string;
+}) {
+  const fa = lang === "fa";
+  return (
+    <div className="glass p-5">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-display text-base font-semibold text-white">
+          {fa ? "پاسخ هشت‌بخشی" : "Eight-part answer"}
+        </h2>
+        <span className="font-mono text-[9.5px] uppercase tracking-wider text-slate-600">
+          {structured.format_version} · {structured.summary.filled}/8{" "}
+          {fa ? "پر" : "filled"}
+          {structured.summary.not_available.length > 0 && (
+            <span className="text-amber-400/80">
+              {" "}· {structured.summary.not_available.length} {fa ? "غایب" : "unavailable"}
+            </span>
+          )}
+        </span>
+      </div>
+
+      <p className="mb-3 text-[10.5px] leading-relaxed text-slate-500">
+        {fa ? structured.summary.note_fa : structured.summary.note_en}
+      </p>
+
+      <div className="space-y-2">
+        {structured.sections.map((section) => {
+          const style = PART_STYLE[section.status] ?? PART_STYLE.not_available;
+          const body = fa ? section.content_fa : section.content_en;
+          const reason = fa ? section.reason_fa : section.reason_en;
+          const showReason = !body && !!reason;
+          return (
+            <div
+              key={section.key}
+              className={`rounded-xl border px-3 py-2.5 ${style.border} ${style.bg}`}
+            >
+              <div className="mb-1 flex flex-wrap items-center gap-2">
+                <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
+                <span className="text-[11.5px] font-semibold text-slate-200">
+                  {fa ? section.label.fa : section.label.en}
+                </span>
+                <span className={`font-mono text-[9px] uppercase tracking-wider ${style.text}`}>
+                  {section.status.replace(/_/g, " ")}
+                </span>
+              </div>
+              {body && (
+                <p className="whitespace-pre-wrap text-[11.5px] leading-relaxed text-slate-300">
+                  {body}
+                </p>
+              )}
+              {(showReason || (body && reason && section.status !== "filled")) && (
+                <p className="mt-1 text-[10px] leading-relaxed text-slate-500">{reason}</p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function BrainPage() {
   const { lang } = useLang();
   const fa = lang === "fa";
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState<BrainAnswer | null>(null);
+  const [structured, setStructured] = useState<StructuredAnswer | null>(null);
   const [status, setStatus] = useState<AiStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,9 +144,17 @@ export default function BrainPage() {
       setBusy(true);
       setError(null);
       setAnswer(null);
+      setStructured(null);
       const started = Date.now();
       try {
-        const res = await api.ask(trimmed, lang);
+        // Both are requested: the original answer keeps the page working even
+        // if the structured shape is unavailable, so a failure here degrades
+        // to the previous behaviour instead of losing the answer entirely.
+        const [res, structuredRes] = await Promise.all([
+          api.ask(trimmed, lang),
+          api.structuredAnswer(trimmed, lang).catch(() => null),
+        ]);
+        setStructured(structuredRes?.structured ?? null);
         // Keep a short minimum so the loading state does not flicker.
         const wait = Math.max(0, 320 - (Date.now() - started));
         if (timer.current) window.clearTimeout(timer.current);
@@ -236,6 +343,8 @@ export default function BrainPage() {
               </div>
             </>
           )}
+
+          {structured && <StructuredAnswerView structured={structured} lang={lang} />}
 
           {/* safety + limits */}
           <div className="grid gap-4 md:grid-cols-2">
