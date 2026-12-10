@@ -59,6 +59,24 @@ function dist(
     .map((k) => ({ label: names[k] ?? k, count: byLabel.get(k) ?? 0, tone: tones[k] }));
 }
 
+/** Dashboard sections the user can hide. Order matches the page. */
+const WIDGETS = [
+  { key: "hero", en: "Command hero", fa: "نمای فرمان" },
+  { key: "metrics", en: "Metric cards", fa: "کارت‌های شاخص" },
+  { key: "analytics", en: "Knowledge-base charts", fa: "نمودارهای پایگاه دانش" },
+  { key: "modules", en: "Module grid", fa: "شبکهٔ ماژول‌ها" },
+] as const;
+
+type WidgetKey = (typeof WIDGETS)[number]["key"];
+
+/** Nothing is hidden by default. */
+const ALL_VISIBLE: Record<WidgetKey, boolean> = {
+  hero: false,
+  metrics: false,
+  analytics: false,
+  modules: false,
+};
+
 type AiStatus = {
   enabled: boolean;
   corpus: { passages: number; kinds: string[] };
@@ -110,6 +128,38 @@ export function HomeClient({
   const [apiState, setApiState] = useState<"loading" | "up" | "down">(initialStats ? "up" : "loading");
   const [ai, setAi] = useState<AiStatus | null>(null);
 
+  // Widget visibility, persisted with the other cardioai.* preferences.
+  const [hidden, setHidden] = useState<Record<WidgetKey, boolean>>(ALL_VISIBLE);
+  const [showPanel, setShowPanel] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("cardioai.widgets");
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Partial<Record<WidgetKey, boolean>>;
+      setHidden((prev) => {
+        const next = { ...prev };
+        for (const k of Object.keys(next) as WidgetKey[]) {
+          if (typeof parsed[k] === "boolean") next[k] = parsed[k] as boolean;
+        }
+        return next;
+      });
+    } catch {
+      /* a corrupt preference must never break the dashboard */
+    }
+  }, []);
+
+  const toggleWidget = (k: WidgetKey) =>
+    setHidden((prev) => {
+      const next = { ...prev, [k]: !prev[k] };
+      try {
+        window.localStorage.setItem("cardioai.widgets", JSON.stringify(next));
+      } catch {
+        /* private mode: still works for this session */
+      }
+      return next;
+    });
+
   useEffect(() => {
     api
       .health()
@@ -135,6 +185,8 @@ export function HomeClient({
   return (
     <div className="animate-fade-up">
       {/* ------------------------------------------------------------ hero */}
+
+      {!hidden.hero && (
       <section className="relative overflow-hidden rounded-3xl border p-6 sm:p-9"
         style={{
           borderColor: "var(--glass-border)",
@@ -231,6 +283,8 @@ export function HomeClient({
           </div>
         </div>
       </section>
+      )}
+
 
       {/* -------------------------------------------------- status / alerts */}
       {apiState === "down" && (
@@ -243,7 +297,57 @@ export function HomeClient({
         </div>
       )}
 
+      {/* ---- widget customiser: every switch controls a real section ---- */}
+      <div className="mt-4 flex justify-end">
+        <button
+          type="button"
+          onClick={() => setShowPanel((v) => !v)}
+          aria-expanded={showPanel}
+          aria-controls="widget-panel"
+          className="chip hover:border-accent/40 hover:text-accent-soft"
+        >
+          {fa ? "چیدمان داشبورد" : "Dashboard layout"}
+        </button>
+      </div>
+
+      {showPanel && (
+        <section id="widget-panel" className="glass mt-2 p-3" aria-label={fa ? "چیدمان داشبورد" : "Dashboard layout"}>
+          <p className="mb-2 text-[11px] text-fg-muted">
+            {fa
+              ? "هر بخش را می‌توانید پنهان کنید. انتخاب شما در همین مرورگر ذخیره می‌شود."
+              : "Hide any section. Your choice is saved in this browser."}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {WIDGETS.map((w) => {
+              const visible = !hidden[w.key];
+              return (
+                <button
+                  key={w.key}
+                  type="button"
+                  onClick={() => toggleWidget(w.key)}
+                  aria-pressed={visible}
+                  className={`chip ${visible ? "border-accent/40 bg-accent/10 text-accent-soft" : "opacity-55"}`}
+                >
+                  <span aria-hidden className="me-1">{visible ? "◉" : "○"}</span>
+                  {fa ? w.fa : w.en}
+                </button>
+              );
+            })}
+          </div>
+          {Object.values(hidden).every(Boolean) && (
+            <p role="alert" className="mt-2 text-[11px] text-amberish-400">
+              {fa
+                ? "همهٔ بخش‌ها پنهان شده‌اند. برای بازگرداندن، یکی را روشن کنید."
+                : "Every section is hidden. Turn one on to see the dashboard again."}
+            </p>
+          )}
+        </section>
+      )}
+
       {/* ------------------------------------------------------ metric row */}
+
+
+      {!hidden.metrics && (
       <section className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <MedicalMetricCard
           label={fa ? "بیماری" : "Diseases"}
@@ -278,10 +382,16 @@ export function HomeClient({
           hint={fa ? "با کد ICD-9/CPT" : "with ICD-9/CPT codes"}
         />
       </section>
+      )}
+
 
       {/* ------------------------------------------------------ analytics */}
+
+
+
       {/* Real aggregates from /api/v1/stats. Nothing here is extrapolated:
           if the API is down the band renders an honest empty state. */}
+      {!hidden.analytics && (
       <section className="mt-7" aria-labelledby="kb-analytics">
         <div className="mb-3 flex items-end justify-between gap-3">
           <div>
@@ -391,8 +501,14 @@ export function HomeClient({
           </div>
         )}
       </section>
+      )}
+
 
       {/* -------------------------------------------------------- modules */}
+
+
+
+      {!hidden.modules && (
       <section className="mt-7">
         <div className="mb-3 flex items-end justify-between">
           <div>
@@ -432,6 +548,8 @@ export function HomeClient({
           ))}
         </div>
       </section>
+      )}
+
 
       {/* -------------------------------------------------------- safety */}
       <section className="mt-7 grid gap-3 lg:grid-cols-3">
