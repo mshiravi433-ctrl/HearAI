@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 
 from app.core.audit import AuditLog
 from app.core.config import settings
@@ -104,11 +104,45 @@ def reload_seed() -> JSONResponse:
     return JSONResponse({"reloaded": kb.stats()})
 
 
-@app.get("/", include_in_schema=False)
-def root() -> dict:
-    return {
-        "name": "CardioAI API",
-        "docs": "/api/docs",
-        "openapi": "/api/openapi.json",
-        "health": f"{settings.api_prefix}/health",
-    }
+@app.get("/", include_in_schema=False, response_class=HTMLResponse)
+def root():
+    """Human-readable landing page.
+
+    Browsers are the common way to confirm a deployment, so `/` renders the
+    status and knowledge-base counts as HTML instead of JSON. JSON clients can
+    use /api/v1/health.
+    """
+    kb = get_kb()
+    rows = "".join(
+        f"<tr><td>{label}</td><td style='text-align:right'>{count}</td></tr>"
+        for label, count in [
+            ("Diseases", len(kb.diseases)),
+            ("Drugs", len(kb.drugs)),
+            ("Interactions", len(kb.interactions)),
+            ("Calculators", len(kb.calculators)),
+        ]
+    )
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CardioAI API</title>
+<style>
+ body{{font:16px/1.6 system-ui,sans-serif;margin:0;padding:2.5rem;
+      background:#0b1220;color:#e6edf7}}
+ main{{max-width:34rem;margin:0 auto}}
+ h1{{font-size:1.5rem;margin:0 0 .25rem}}
+ .ok{{color:#4ade80;font-weight:600}}
+ table{{width:100%;border-collapse:collapse;margin:1.25rem 0}}
+ td{{padding:.45rem .2rem;border-bottom:1px solid #1e2c45}}
+ a{{color:#7dd3fc;margin-right:1rem}}
+ .note{{color:#94a3b8;font-size:.9rem}}
+</style></head>
+<body><main>
+<h1>CardioAI API</h1>
+<p class="ok">status: ok &middot; v{settings.version} &middot;
+ {settings.environment}</p>
+<table>{rows}</table>
+<p><a href="/api/docs">API docs</a><a href="{settings.api_prefix}/health">health
+ JSON</a><a href="/api/openapi.json">OpenAPI</a></p>
+<p class="note">Decision support only &mdash; not a diagnosis, prescription or
+treatment. Every clinical response carries evidence, confidence and a
+ disclaimer.</p>
+</main></body></html>"""
