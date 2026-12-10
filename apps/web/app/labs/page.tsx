@@ -149,6 +149,10 @@ export default function LabsPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "خوانش آزمایش" : "Labs" },
+        ]}
         eyebrow={fa ? "خوانش آزمایش" : "Lab reader"}
         title={fa ? "تفسیر آزمایش قلب" : "Cardiac laboratory interpretation"}
         description={

@@ -4,7 +4,8 @@ import { useMemo, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import type { ECGAnalysis, EcgUpload } from "@/lib/types";
-import { PageHeader, Disclaimer, ErrorBox, Spinner, Severity, EmergencyBanner } from "@/components/ui";
+import { PageHeader, Disclaimer, Severity, EmergencyBanner } from "@/components/ui";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { EcgWaveform } from "@/components/charts";
 import { GlassCard } from "@/components/design";
 import { IconActivity, IconAlert, IconCheck, IconUpload, IconX } from "@/components/Icons";
@@ -101,6 +102,10 @@ export default function ECGPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "نوار قلب" : "ECG" },
+        ]}
         eyebrow={fa ? "ECG Engine" : "ECG engine"}
         title={fa ? "تحلیل قاعده‌محور نوار قلب" : "ECG Rule Analysis"}
         description={
@@ -291,8 +296,22 @@ export default function ECGPage() {
         </form>
 
         <div className="space-y-4 lg:col-span-7">
-          {loading && <Spinner />}
-          {error && <ErrorBox message={fa ? "تحلیل ناموفق بود" : "Analysis failed"} />}
+          {loading && <LoadingSkeleton rows={3} />}
+          {error && (
+            <EmptyState
+              title={fa ? "تحلیل ناموفق بود" : "Analysis failed"}
+              description={
+                fa
+                  ? "موتور نتوانست پاسخ دهد. مقادیر را بررسی و دوباره تلاش کنید."
+                  : "The engine did not respond. Check the values and try again."
+              }
+              action={
+                <button type="button" onClick={() => setError(false)} className="btn-ghost !py-1.5 !text-xs">
+                  {fa ? "تأیید" : "Dismiss"}
+                </button>
+              }
+            />
+          )}
           {!result && !loading && (
             <div className="glass flex min-h-52 flex-col items-center justify-center p-8 text-center">
               <IconActivity className="h-8 w-8 text-slate-700" />

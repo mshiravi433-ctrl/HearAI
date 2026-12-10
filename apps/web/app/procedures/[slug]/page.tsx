@@ -4,6 +4,7 @@ import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import { useLang } from "@/components/LangProvider";
 import { Disclaimer, ErrorBox, PageHeader, Spinner } from "@/components/ui";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconAlert, IconArrow, IconCheck, IconShield } from "@/components/Icons";
 import { api } from "@/lib/api";
 
@@ -32,16 +33,31 @@ export default function ProcedureDetail({ params }: { params: Promise<{ slug: st
   if (error) {
     return (
       <div className="animate-fade-up">
-        <ErrorBox message={fa ? "این پروسیجر یافت نشد." : "Procedure not found."} />
-        <Link href="/procedures" className="btn-ghost mt-3 inline-flex">
-          <IconArrow className="h-4 w-4 flip-rtl" />
-          {fa ? "بازگشت به عمل‌ها" : "Back to procedures"}
-        </Link>
+        <EmptyState
+          title={fa ? "این پروسیجر یافت نشد." : "Procedure not found."}
+          description={
+            fa
+              ? "این شناسه در فهرست عمل‌ها نیست."
+              : "That identifier is not in the procedure list."
+          }
+          action={
+            <Link href="/procedures" className="btn-ghost !py-1.5 !text-xs">
+              <IconArrow className="h-3.5 w-3.5 flip-rtl" />
+              {fa ? "بازگشت به عمل‌ها" : "Back to procedures"}
+            </Link>
+          }
+        />
       </div>
     );
   }
 
-  if (!data) return <Spinner label={fa ? "در حال بارگذاری…" : "Loading…"} />;
+  if (!data)
+    return (
+      <div className="space-y-3">
+        <LoadingSkeleton rows={2} />
+        <LoadingSkeleton rows={4} />
+      </div>
+    );
 
   const stats = [
     { label: fa ? "مدت" : "Duration", value: data.duration_min ? `${data.duration_min} ${fa ? "دقیقه" : "min"}` : "—" },

@@ -66,6 +66,10 @@ export default function BrainPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "مغز پزشکی" : "Medical Brain" },
+        ]}
         eyebrow={fa ? "مغز پزشکی" : "Medical brain"}
         title={fa ? "پرسش بالینی با استناد" : "Clinical question, with citations"}
         description={

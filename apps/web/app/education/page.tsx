@@ -192,6 +192,10 @@ export default function EducationPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "آموزش" : "Education" },
+        ]}
         eyebrow={fa ? "آموزش پزشکی" : "Medical education"}
         title={fa ? "آزمون و مرور بالینی" : "Clinical Quiz & Review"}
         description={

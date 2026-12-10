@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import type { DiseaseDetail } from "@/lib/types";
-import { Disclaimer, Spinner, ErrorBox } from "@/components/ui";
+import { Disclaimer, ErrorBox } from "@/components/ui";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconAlert, IconArrow, IconBook, IconHeart, IconPill } from "@/components/Icons";
 import { atlasFor } from "@/lib/atlas";
 
@@ -24,8 +25,29 @@ export default function DiseaseDetailPage() {
     api.disease(slug, lang).then(setData).catch(() => setError(true));
   }, [slug, lang]);
 
-  if (error) return <ErrorBox message={fa ? "بیماری پیدا نشد." : "Disease not found."} />;
-  if (!data) return <Spinner />;
+  if (error)
+    return (
+      <EmptyState
+        title={fa ? "بیماری پیدا نشد." : "Disease not found."}
+        description={
+          fa
+            ? "این شناسه در پایگاه دانش نیست. فهرست بیماری‌ها را ببینید."
+            : "That identifier is not in the knowledge base. Browse the disease list instead."
+        }
+        action={
+          <Link href="/diseases" className="btn-ghost !py-1.5 !text-xs">
+            {fa ? "همهٔ بیماری‌ها" : "All diseases"}
+          </Link>
+        }
+      />
+    );
+  if (!data)
+    return (
+      <div className="space-y-3">
+        <LoadingSkeleton rows={2} />
+        <LoadingSkeleton rows={4} />
+      </div>
+    );
 
   const binding = atlasFor(slug ?? "");
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { useLang } from "./LangProvider";
 import { IconAlert, IconShield } from "./Icons";
@@ -31,9 +32,9 @@ export function PageHeader({
             <span key={`${b.label}-${i}`} className="flex items-center gap-1">
               {i > 0 && <span className="text-slate-600">/</span>}
               {b.href ? (
-                <a href={b.href} className="text-slate-500 transition hover:text-slate-300">
+                <Link href={b.href} className="text-slate-500 transition hover:text-slate-300">
                   {b.label}
-                </a>
+                </Link>
               ) : (
                 <span className="text-slate-400">{b.label}</span>
               )}

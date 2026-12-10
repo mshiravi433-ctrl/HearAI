@@ -53,6 +53,10 @@ export default function DrugsPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "داروها" : "Drugs" },
+        ]}
         eyebrow={fa ? "فارماکولوژی" : "Pharmacology"}
         title={fa ? "بانک جامع داروها" : "Drug Library"}
         description={

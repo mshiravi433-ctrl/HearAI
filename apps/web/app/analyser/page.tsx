@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLang } from "@/components/LangProvider";
 import { Disclaimer, ErrorBox, PageHeader, Severity } from "@/components/ui";
+import { EmptyState } from "@/components/design";
 import { IconAlert, IconBrain, IconCheck, IconPulse, IconShield } from "@/components/Icons";
 import { api } from "@/lib/api";
 
@@ -141,6 +142,10 @@ export default function AnalyserPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "تحلیل‌گر" : "Analyser" },
+        ]}
         eyebrow={fa ? "موتور تحلیل‌گر" : "Analyser engine"}
         title={fa ? "تحلیل یکپارچه بیمار" : "Unified Patient Analyser"}
         description={
@@ -271,7 +276,21 @@ export default function AnalyserPage() {
         </div>
 
         <div className="space-y-3 lg:col-span-7">
-          {error && <ErrorBox message={fa ? "تحلیل ناموفق بود." : "Analysis failed."} />}
+          {error && (
+            <EmptyState
+              title={fa ? "تحلیل ناموفق بود." : "Analysis failed."}
+              description={
+                fa
+                  ? "اتصال به API برقرار نشد. داده‌های واردشده حفظ شده‌اند."
+                  : "The API could not be reached. Your inputs are preserved."
+              }
+              action={
+                <button onClick={submit} className="btn-ghost !py-1.5 !text-xs">
+                  {fa ? "تلاش دوباره" : "Try again"}
+                </button>
+              }
+            />
+          )}
 
           {!result && !error && (
             <div className="glass flex flex-col items-center justify-center p-10 text-center">

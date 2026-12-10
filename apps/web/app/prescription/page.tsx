@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLang } from "@/components/LangProvider";
 import { Disclaimer, ErrorBox, PageHeader, Severity } from "@/components/ui";
+import { EmptyState } from "@/components/design";
 import { IconAlert, IconCheck, IconPill, IconShield } from "@/components/Icons";
 import { api } from "@/lib/api";
 import type { PrescriptionDraft } from "@/lib/types";
@@ -74,6 +75,10 @@ export default function PrescriptionPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "نسخه" : "Prescription" },
+        ]}
         eyebrow={fa ? "نسخه دقیق" : "Precision prescription"}
         title={fa ? "ساخت نسخه ساختارمند" : "Structured Prescription Builder"}
         description={
@@ -194,7 +199,21 @@ export default function PrescriptionPage() {
         </div>
 
         <div className="space-y-3 lg:col-span-7">
-          {error && <ErrorBox message={fa ? "ساخت نسخه ناموفق بود." : "Could not build the draft."} />}
+          {error && (
+            <EmptyState
+              title={fa ? "ساخت نسخه ناموفق بود." : "Could not build the draft."}
+              description={
+                fa
+                  ? "اتصال به API برقرار نشد. داروهای انتخاب‌شده حفظ شده‌اند."
+                  : "The API could not be reached. Your selected drugs are preserved."
+              }
+              action={
+                <button onClick={build} className="btn-ghost !py-1.5 !text-xs">
+                  {fa ? "تلاش دوباره" : "Try again"}
+                </button>
+              }
+            />
+          )}
           {result?.status === "insufficient_input" && (
             <ErrorBox message={fa ? (result.message_fa ?? "") : (result.message_en ?? "")} />
           )}

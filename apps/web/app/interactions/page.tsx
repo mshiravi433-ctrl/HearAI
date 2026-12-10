@@ -45,6 +45,10 @@ export default function InteractionsPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "تداخل دارویی" : "Interactions" },
+        ]}
         eyebrow={fa ? "ایمنی دارویی" : "Medication safety"}
         title={fa ? "بررسی تداخل دارویی" : "Drug Interaction Checker"}
         description={

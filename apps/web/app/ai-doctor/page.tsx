@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import type { AgentResult, DrugSummary } from "@/lib/types";
 import { PageHeader, Disclaimer, ErrorBox, Spinner, EmergencyBanner, ConfidenceBar, Severity } from "@/components/ui";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconAlert, IconBrain, IconCheck, IconShield } from "@/components/Icons";
 
 const SYMPTOMS = [
@@ -95,6 +96,10 @@ export default function AIDoctorPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "دکتر هوشمند" : "AI Doctor" },
+        ]}
         eyebrow={fa ? "Central Cardio Brain" : "Central Cardio Brain"}
         title={fa ? "دکتر هوشمند" : "AI Doctor"}
         description={
@@ -218,8 +223,17 @@ export default function AIDoctorPage() {
         </div>
 
         <div className="space-y-4 lg:col-span-7">
-          {loading && <Spinner label={fa ? "عوامل در حال پردازش…" : "Agents processing…"} />}
-          {error && <ErrorBox message={fa ? "مشاوره ناموفق بود" : "Consult failed"} />}
+          {loading && <LoadingSkeleton rows={4} />}
+          {error && (
+            <EmptyState
+              title={fa ? "مشاوره ناموفق بود" : "Consult failed"}
+              description={
+                fa
+                  ? "مغز مرکزی پاسخ نداد. علائم را بررسی و دوباره بفرستید."
+                  : "The central brain did not respond. Review the inputs and send again."
+              }
+            />
+          )}
           {!result && !loading && !error && (
             <div className="glass flex min-h-80 flex-col items-center justify-center p-8 text-center">
               <div className="grid h-14 w-14 place-items-center rounded-2xl bg-mint-500/10 ring-1 ring-mint-400/25">

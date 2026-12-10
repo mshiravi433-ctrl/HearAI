@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLang } from "@/components/LangProvider";
 import { Disclaimer, ErrorBox, PageHeader, Spinner } from "@/components/ui";
-import { LoadingSkeleton } from "@/components/design";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconArrow, IconCube, IconSearch, IconShield } from "@/components/Icons";
 import { api } from "@/lib/api";
 
@@ -72,6 +72,10 @@ export default function ProceduresPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "عمل‌ها" : "Procedures" },
+        ]}
         eyebrow={fa ? "قلب و عروق" : "Cardiovascular"}
         title={fa ? "عمل‌ها و پروسیجرها" : "Surgeries & Procedures"}
         description={
@@ -118,9 +122,14 @@ export default function ProceduresPage() {
 
       {state === "loading" && <LoadingSkeleton rows={3} />}
       {state === "error" && (
-        <ErrorBox
-          message={fa ? "بارگذاری پروسیجرها ناموفق بود." : "Could not load procedures."}
-          onRetry={() => setCat((c) => c)}
+        <EmptyState
+          title={fa ? "بارگذاری پروسیجرها ناموفق بود." : "Could not load procedures."}
+          description={fa ? "اتصال به API برقرار نشد." : "The API could not be reached."}
+          action={
+            <button onClick={() => setCat((c) => c)} className="btn-ghost !py-1.5 !text-xs">
+              {fa ? "تلاش دوباره" : "Try again"}
+            </button>
+          }
         />
       )}
 

@@ -77,6 +77,10 @@ export default function PatientsPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "بیماران" : "Patients" },
+        ]}
         eyebrow={fa ? "Clinical workspace" : "Clinical workspace"}
         title={fa ? "پرونده بیماران" : "Patient Records"}
         description={

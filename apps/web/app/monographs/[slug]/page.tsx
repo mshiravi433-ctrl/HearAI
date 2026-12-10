@@ -4,6 +4,7 @@ import Link from "next/link";
 import { use, useEffect, useMemo, useState } from "react";
 import { useLang } from "@/components/LangProvider";
 import { Disclaimer, ErrorBox, PageHeader, Spinner } from "@/components/ui";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconArrow, IconCheck, IconShield } from "@/components/Icons";
 import { api } from "@/lib/api";
 
@@ -44,16 +45,31 @@ export default function MonographPage({ params }: { params: Promise<{ slug: stri
   if (error) {
     return (
       <div className="animate-fade-up">
-        <ErrorBox message={fa ? "این جزوه یافت نشد." : "Monograph not found."} />
-        <Link href="/monographs" className="btn-ghost mt-3 inline-flex">
-          <IconArrow className="h-4 w-4 flip-rtl" />
-          {fa ? "بازگشت به جزوه‌ها" : "Back to monographs"}
-        </Link>
+        <EmptyState
+          title={fa ? "این جزوه یافت نشد." : "Monograph not found."}
+          description={
+            fa
+              ? "این شناسه در فهرست جزوه‌ها نیست."
+              : "That identifier is not in the monograph list."
+          }
+          action={
+            <Link href="/monographs" className="btn-ghost !py-1.5 !text-xs">
+              <IconArrow className="h-3.5 w-3.5 flip-rtl" />
+              {fa ? "بازگشت به جزوه‌ها" : "Back to monographs"}
+            </Link>
+          }
+        />
       </div>
     );
   }
 
-  if (!data) return <Spinner label={fa ? "در حال بارگذاری جزوه…" : "Loading monograph…"} />;
+  if (!data)
+    return (
+      <div className="space-y-3">
+        <LoadingSkeleton rows={2} />
+        <LoadingSkeleton rows={4} />
+      </div>
+    );
 
   return (
     <div className="animate-fade-up">

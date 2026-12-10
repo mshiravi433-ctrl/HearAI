@@ -56,6 +56,10 @@ export default function CalculatorsPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "محاسبه‌گرها" : "Calculators" },
+        ]}
         eyebrow={fa ? "موتور قواعد" : "Rules engine"}
         title={fa ? "محاسبه‌گرهای ریسک قلبی" : "Cardiac Risk Calculators"}
         description={

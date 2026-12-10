@@ -45,6 +45,10 @@ export default function DiseasesPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "بیماری‌ها" : "Diseases" },
+        ]}
         eyebrow={fa ? "پایگاه دانش" : "Knowledge base"}
         title={fa ? "اطلس بیماری‌های قلبی" : "Disease Atlas"}
         description={

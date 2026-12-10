@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLang } from "@/components/LangProvider";
 import { Disclaimer, ErrorBox, PageHeader, Spinner } from "@/components/ui";
-import { LoadingSkeleton } from "@/components/design";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconArrow, IconBook, IconGrad } from "@/components/Icons";
 import { api } from "@/lib/api";
 
@@ -59,6 +59,10 @@ export default function MonographsPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "جزوه‌ها" : "Monographs" },
+        ]}
         eyebrow={fa ? "جزوه آموزشی" : "Study monographs"}
         title={fa ? "جزوه‌های دقیق قلب" : "Detailed Cardiac Monographs"}
         description={
@@ -100,7 +104,17 @@ export default function MonographsPage() {
       </div>
 
       {state === "loading" && <LoadingSkeleton rows={3} />}
-      {state === "error" && <ErrorBox message={fa ? "بارگذاری جزوه‌ها ناموفق بود." : "Could not load monographs."} />}
+      {state === "error" && (
+        <EmptyState
+          title={fa ? "بارگذاری جزوه‌ها ناموفق بود." : "Could not load monographs."}
+          description={fa ? "اتصال به API برقرار نشد." : "The API could not be reached."}
+          action={
+            <button onClick={() => setTopic((t) => t)} className="btn-ghost !py-1.5 !text-xs">
+              {fa ? "تلاش دوباره" : "Try again"}
+            </button>
+          }
+        />
+      )}
 
       {state === "ready" && (
         <div className="grid gap-3 md:grid-cols-2">

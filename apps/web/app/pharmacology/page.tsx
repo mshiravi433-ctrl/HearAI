@@ -77,6 +77,10 @@ export default function PharmacologyPage() {
   return (
     <div className="animate-fade-up">
       <PageHeader
+        breadcrumb={[
+          { href: "/", label: fa ? "داشبورد" : "Dashboard" },
+          { label: fa ? "فارماکولوژی" : "Pharmacology" },
+        ]}
         eyebrow={fa ? "فارماکولوژی" : "Pharmacology"}
         title={fa ? "نمای کلی بانک دارو" : "Drug library analytics"}
         description={

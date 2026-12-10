@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import type { DrugDetail } from "@/lib/types";
-import { Disclaimer, ErrorBox, Severity, Spinner } from "@/components/ui";
+import { Disclaimer, Severity } from "@/components/ui";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconAlert, IconArrow, IconSwap } from "@/components/Icons";
 
 export default function DrugDetailPage() {
@@ -23,8 +24,29 @@ export default function DrugDetailPage() {
     api.drug(slug, lang).then(setData).catch(() => setError(true));
   }, [slug, lang]);
 
-  if (error) return <ErrorBox message={fa ? "دارو پیدا نشد." : "Drug not found."} />;
-  if (!data) return <Spinner />;
+  if (error)
+    return (
+      <EmptyState
+        title={fa ? "دارو پیدا نشد." : "Drug not found."}
+        description={
+          fa
+            ? "این شناسه در بانک دارو نیست. فهرست داروها را ببینید."
+            : "That identifier is not in the drug library. Browse the drug list instead."
+        }
+        action={
+          <Link href="/drugs" className="btn-ghost !py-1.5 !text-xs">
+            {fa ? "همهٔ داروها" : "All drugs"}
+          </Link>
+        }
+      />
+    );
+  if (!data)
+    return (
+      <div className="space-y-3">
+        <LoadingSkeleton rows={2} />
+        <LoadingSkeleton rows={4} />
+      </div>
+    );
 
   return (
     <div className="animate-fade-up">
