@@ -1,0 +1,4 @@
+# Vercel builds this project from the repository root and looks for a
+# requirements.txt at the root of the project. The real dependency list stays in
+# apps/api so local development and CI keep a single source of truth.
+-r apps/api/requirements.txt

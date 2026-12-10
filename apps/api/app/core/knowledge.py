@@ -22,12 +22,33 @@ _SEED_FILES = {
 }
 
 
+#: Directory holding this file: <repo>/apps/api/app/core.
+_HERE = Path(__file__).resolve()
+#: <repo>/apps/api  — the historical base for a relative `data_dir`.
+_API_ROOT = _HERE.parents[2]
+#: <repo> — where `data/seed` actually lives.
+_REPO_ROOT = _HERE.parents[3]
+
+
 def _data_dir() -> Path:
-    p = Path(settings.data_dir)
-    if not p.is_absolute():
-        # config is relative to apps/api; resolve from this file to be safe
-        p = (Path(__file__).resolve().parents[2] / p).resolve()
-    return p
+    """Resolve the knowledge-base directory.
+
+    `CARDIOAI_DATA_DIR` may be absolute, or relative to either the API package
+    or the repository root. Both are tried so that the same code works when the
+    app runs from `apps/api` in development and from the repository root on a
+    serverless host (where the bundled data keeps its `data/seed` path).
+    """
+    configured = Path(settings.data_dir)
+    if configured.is_absolute():
+        return configured
+
+    for base in (_API_ROOT, _REPO_ROOT, Path.cwd()):
+        candidate = (base / configured).resolve()
+        if candidate.is_dir():
+            return candidate
+    # Nothing matched — return the documented location so the error message
+    # points at an intelligible path.
+    return (_API_ROOT / configured).resolve()
 
 
 class KnowledgeBase:
