@@ -14,11 +14,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from app.core.config import settings
+
 
 class AuditLog:
     def __init__(self, path: Path | None = None, enabled: bool = True) -> None:
         self.enabled = enabled
-        self.path = path or (Path(__file__).resolve().parent.parent.parent / "var" / "audit.jsonl")
+        self.path = path or (settings.runtime_var_dir / "audit.jsonl")
         self._lock = threading.Lock()
 
     def record(self, action: str, detail: dict[str, Any] | None = None, actor: str = "anonymous") -> None:

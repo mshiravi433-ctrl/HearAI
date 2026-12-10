@@ -6,7 +6,9 @@ staging and production without code changes.
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -26,6 +28,10 @@ class Settings(BaseSettings):
     # Data directory (JSON knowledge base). Relative to apps/api unless absolute.
     data_dir: str = "../../data/seed"
 
+    # Writable directory for the demo patient store + audit log.
+    # Serverless platforms (Vercel, Lambda) have a read-only filesystem except /tmp.
+    var_dir: str = ""
+
     # AI configuration — the default "mock" engine needs no network access.
     llm_engine: str = "mock"  # mock | openai-compatible
     llm_base_url: str = ""
@@ -40,6 +46,18 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment.lower() in {"production", "prod"}
+
+    @property
+    def runtime_var_dir(self) -> Path:
+        """Writable directory for runtime artefacts.
+
+        Order: explicit CARDIOAI_VAR_DIR → /tmp on serverless → apps/api/var.
+        """
+        if self.var_dir:
+            return Path(self.var_dir)
+        if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+            return Path("/tmp/cardioai")
+        return Path(__file__).resolve().parents[2] / "var"
 
 
 @lru_cache

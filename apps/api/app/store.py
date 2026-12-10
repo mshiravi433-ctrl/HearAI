@@ -13,9 +13,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from app.core.config import settings
 from app.models.schemas import PatientCreate
 
-_VAR = Path(__file__).resolve().parent.parent / "var"
+_VAR = settings.runtime_var_dir
 _FILE = _VAR / "patients.json"
 
 
