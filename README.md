@@ -21,15 +21,19 @@ interactive 3D heart atlas.
 | Drug-interaction checker (111 curated pairs, 4 severities) | `/interactions` | ✅ |
 | 11 risk calculators incl. ASCVD (validated PCE) | `/calculators` | ✅ |
 | **Unified analyser** (symptoms + vitals + labs + ECG + meds) | `/analyser` | ✅ 21 rules + 7 cross-signals |
+| **ECG image upload** — quality + grid calibration | `/ecg` | ✅ no rhythm claim (see docs) |
 | **Precision prescription draft** (renal/pregnancy/allergy/DDI checks) | `/prescription` | ✅ clinician-signed |
 | **Cardiac procedures** (16 surgeries, ICD-9/CPT, risks, follow-up) | `/procedures` | ✅ |
 | **Study monographs** (11 guides, 52 sections, exam Q&A) | `/monographs` | ✅ |
+| **Medical brain** — cited answers over the curated corpus | `/brain` | ✅ retrieval + citations |
+| **Lab reader** — 29 analytes, units, patterns, PDF upload | `/labs` | ✅ real analysis |
 | Multi-agent consult (12 agents on deterministic engines) | `/ai-doctor` | ✅ mock (no LLM) |
 | ECG interval rule analysis with emergency escalation | `/ecg` | ✅ rules only |
 | Patient records + bilingual PDF export | `/patients` | ✅ demo store |
 | Interactive 3D heart atlas + 8 pathology overlays | `/anatomy` | ✅ procedural schematic |
+| **Disease → 3D anatomy** deep link (`?disease=`) | `/anatomy` | ✅ all 16 mapped |
 | Quiz engine (12 guideline questions) | `/education` | ✅ |
-| REST API + Swagger (26 paths / 29 operations) | `/api/docs` | ✅ |
+| REST API + Swagger (33 paths) | `/api/docs` | ✅ |
 | Flutter Android/iOS scaffold | `apps/mobile` | 🧱 scaffold |
 
 ## Quick start
