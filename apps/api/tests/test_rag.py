@@ -100,3 +100,20 @@ def test_context_block_numbers_sources(retriever):
     hits = retriever.search("warfarin bleeding", lang="en", top_k=3)
     block = retriever.context_block(hits)
     assert "[S1]" in block and "[S2]" in block
+
+
+def test_tail_cutoff_drops_diluting_matches(retriever):
+    """A strong hit must not be padded with barely-related passages.
+
+    "mechanism and monitoring of amiodarone" previously returned vancomycin and
+    ondansetron (they share one token). Those citations made the answer look
+    broader than the evidence supported.
+    """
+    hits = retriever.search("mechanism and monitoring of amiodarone", lang="en", top_k=8)
+    assert hits
+    assert hits[0]["doc_id"] == "drug:amiodarone"
+    kinds = {h["doc_id"].split(":")[0] for h in hits}
+    assert "vancomycin" not in " ".join(h["doc_id"] for h in hits)
+    # every returned hit must stay reasonably close to the leader
+    assert all(h["relevance"] >= 0.52 for h in hits), [h["relevance"] for h in hits]
+    assert "drug" in kinds

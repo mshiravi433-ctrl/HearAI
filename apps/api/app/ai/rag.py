@@ -166,6 +166,9 @@ def expand_query(query: str) -> list[str]:
 
 #: Expansion terms are down-weighted: a document that matches what the user
 #: literally typed must outrank one that only matches a synonym.
+#: Relative score below which a hit is dropped once stronger hits exist.
+_TAIL_CUTOFF = 0.52
+
 _ORIGINAL_WEIGHT = 2.0
 _EXPANSION_WEIGHT = 1.0
 
@@ -486,6 +489,12 @@ class Retriever:
                 continue
             norm = raw / best
             if norm < settings.rag_min_score:
+                continue
+            # Relevance cliff: once we already have strong hits, a passage that
+            # scores far below the leader is diluting the answer rather than
+            # supporting it. Keeping it would cite a drug page that merely shares
+            # a token with the question.
+            if out and norm < _TAIL_CUTOFF:
                 continue
             # Two foreign-script monographs can share an angle-bracket title and
             # an empty title hit both look identical; keep the stronger only.
