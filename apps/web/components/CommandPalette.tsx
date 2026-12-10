@@ -3,9 +3,12 @@
 /**
  * Global command palette (⌘K / Ctrl-K).
  *
- * Searches the real route table and the real knowledge base — it does not
- * invent results. Typing a clinical term runs `/ai/search` so the palette can
- * jump straight to the disease, drug or procedure page that matches.
+ * Searches the real route table and the whole knowledge platform — it does not
+ * invent results. Typing a clinical term runs `/search`, which spans diseases,
+ * drugs, procedures, monographs, calculators, the knowledge graph and the
+ * evidence registry. Each result carries its own collection label, so the
+ * palette can say whether a hit is a drug page or a monograph rather than
+ * presenting three identically-titled rows and leaving the user to guess.
  */
 
 import { useRouter } from "next/navigation";
@@ -75,18 +78,35 @@ export function CommandPalette() {
     setSearching(true);
     const t = setTimeout(() => {
       api
-        .search(q, lang, 6)
+        .unifiedSearch(q, 30)
         .then((res) => {
           if (cancelled) return;
-          const hits = (res.hits as { doc_id: string; title: string; kind: string; route: string }[]) ?? [];
+          const groups =
+            (res.groups as {
+              collection: string;
+              label: { en: string; fa: string };
+              items: {
+                id: string;
+                title_en: string;
+                title_fa: string;
+                subtitle_en: string;
+                href: string;
+              }[];
+            }[]) ?? [];
+          // Flatten the grouped response while keeping the collection name,
+          // which is the part that tells the user where a hit will take them.
           setItems(
-            hits.map((h) => ({
-              id: h.doc_id,
-              title: h.title,
-              subtitle: h.doc_id,
-              href: h.route,
-              kind: h.kind,
-            })),
+            groups.flatMap((group) =>
+              group.items.slice(0, 4).map((item) => ({
+                id: `${group.collection}:${item.id}`,
+                title: lang === "fa" && item.title_fa ? item.title_fa : item.title_en,
+                subtitle: `${group.label[lang === "fa" ? "fa" : "en"]}${
+                  item.subtitle_en ? ` · ${item.subtitle_en}` : ""
+                }`,
+                href: item.href,
+                kind: group.collection,
+              })),
+            ),
           );
         })
         .catch(() => !cancelled && setItems([]))

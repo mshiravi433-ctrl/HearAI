@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
@@ -54,14 +55,19 @@ const KIND_LABEL: Record<string, { en: string; fa: string }> = {
   prognostic_factor: { en: "Prognosis", fa: "پیش‌آگهی" },
 };
 
-export default function GraphPage() {
+function GraphPageInner() {
   const { lang } = useLang();
   const fa = lang === "fa";
 
   const [stats, setStats] = useState<GraphStats | null>(null);
   const [schema, setSchema] = useState<GraphSchema | null>(null);
   const [focus, setFocus] = useState<GraphFocus | null>(null);
-  const [selectedId, setSelectedId] = useState<string>("disease:hfpef");
+  const searchParams = useSearchParams();
+  // Deep links from unified search and from other pages arrive as
+  // /graph?focus=<node id>. Without this the links would land on the default
+  // node and look broken, so the parameter is read once at mount.
+  const linkedFocus = searchParams.get("focus");
+  const [selectedId, setSelectedId] = useState<string>(linkedFocus || "disease:hfpef");
   const [depth, setDepth] = useState(1);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<GraphNode[]>([]);
@@ -533,5 +539,25 @@ export default function GraphPage() {
         <Disclaimer />
       </div>
     </div>
+  );
+}
+
+
+/**
+ * `useSearchParams` opts the page out of static prerendering unless it sits
+ * inside a Suspense boundary. The fallback is a real loading state rather than
+ * null, so a slow graph fetch does not flash an empty page.
+ */
+export default function GraphPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="grid h-[60vh] place-items-center">
+          <Spinner label="…" />
+        </div>
+      }
+    >
+      <GraphPageInner />
+    </Suspense>
   );
 }

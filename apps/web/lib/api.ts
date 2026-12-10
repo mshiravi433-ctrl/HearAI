@@ -356,6 +356,24 @@ export const api = {
 
   reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
 
+  unifiedSearch: (q: string, limit = 40) =>
+    request<{
+      total: number;
+      groups: {
+        collection: string;
+        label: { en: string; fa: string };
+        items: {
+          id: string;
+          title_en: string;
+          title_fa: string;
+          subtitle_en: string;
+          href: string;
+        }[];
+      }[];
+      note_en: string;
+      note_fa: string;
+    }>(`/search?q=${encodeURIComponent(q)}&limit=${limit}`),
+
   graphComparisons: () =>
     request<{ summary: Record<string, unknown>; comparisons: unknown[] }>(
       "/graph/guidelines/compare",
