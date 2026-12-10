@@ -8,6 +8,7 @@ import { PageHeader, Disclaimer } from "@/components/ui";
 import { Spinner } from "@/components/ui";
 import { EmptyState, GlassSearch, LoadingSkeleton } from "@/components/design";
 import { atlasFor, DISEASE_ATLAS } from "@/lib/atlas";
+import { AtlasPanel, atlasStructureList } from "@/components/AtlasPanel";
 import type { Disease } from "@/lib/types";
 
 const HeartModel = dynamic(() => import("@/components/HeartModel").then((m) => m.HeartModel), {
@@ -50,6 +51,9 @@ function AnatomyView() {
   const linkedSlug = params.get("disease");
   // The user can also pick a disease in-page; that choice wins until the URL changes.
   const [pickedSlug, setPickedSlug] = useState<string | null>(null);
+  // The structure whose atlas spread is open. Defaulting to the LV is deliberate:
+  // it is the chamber every other structure is described relative to.
+  const [plateId, setPlateId] = useState<string>(() => params.get("structure") ?? "lv");
   const [query, setQuery] = useState("");
   const [diseases, setDiseases] = useState<Disease[]>([]);
   const [loadingList, setLoadingList] = useState(true);
@@ -157,7 +161,71 @@ function AnatomyView() {
         initialScenario={binding?.scenario ?? null}
         initialFocus={binding?.focus ?? null}
         initialLabel={label}
+        selected={plateId}
+        onSelect={(id) => id && setPlateId(id)}
       />
+
+      {/* EVERY STRUCTURE HAS ITS OWN PLATE.
+          The 3D scene is one way to explore; this is the other, and it does not
+          need a GPU. Selecting a plate also focuses the model, so the two views
+          stay in step. */}
+      <section className="mt-6" aria-labelledby="atlas-plates">
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="atlas-plates" className="text-sm font-semibold text-fg-strong">
+              {fa ? "اطلس ساختارها" : "Structure atlas"}
+            </h2>
+            <p className="mt-0.5 text-xs text-fg-muted">
+              {fa
+                ? "برای هر ساختار یک صفحهٔ کامل: اجزا، پیوستگی، ابعاد، شرح و کاربرد بالینی."
+                : "A full page for every structure: parts, continuity, dimensions, description, and clinical use."}
+            </p>
+          </div>
+          <label className="w-full sm:w-56">
+            <span className="sr-only">{fa ? "انتخاب ساختار" : "Choose a structure"}</span>
+            <select
+              value={plateId}
+              onChange={(e) => setPlateId(e.target.value)}
+              className="input !py-1.5 !text-[11px]"
+            >
+              {atlasStructureList().map((s, i) => (
+                <option key={s.id} value={s.id}>
+                  {String(i + 1).padStart(2, "0")} — {fa ? s.name_fa : s.name_en}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_380px]">
+          <AtlasPanel structureId={plateId} lang={lang} onSwitch={setPlateId} />
+          <div className="glass h-fit p-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+              {fa ? "همهٔ نوزده ساختار" : "All nineteen structures"}
+            </h3>
+            <ol className="mt-2 space-y-0.5">
+              {atlasStructureList().map((s, i) => (
+                <li key={s.id}>
+                  <button
+                    onClick={() => setPlateId(s.id)}
+                    aria-current={s.id === plateId ? "true" : undefined}
+                    className={`flex w-full items-baseline gap-2 rounded px-1.5 py-1 text-left text-[11px] transition ${
+                      s.id === plateId
+                        ? "bg-accent/12 text-accent-soft"
+                        : "text-fg hover:bg-white/5"
+                    }`}
+                  >
+                    <span className="font-mono text-[10px] tabular-nums opacity-45">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="truncate">{fa ? s.name_fa : s.name_en}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
 
       {/* Disease-driven highlighting, discoverable without a deep link. */}
       <section className="mt-6" aria-labelledby="atlas-picker">

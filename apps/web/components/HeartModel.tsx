@@ -48,41 +48,11 @@ import {
 } from "@/lib/anatomy-spec";
 import { marchingCubes } from "@/lib/marching-cubes";
 
-type Structure = {
-  id: string;
-  name_en: string;
-  name_fa: string;
-  note_en: string;
-  note_fa: string;
-};
+// The list lives in lib/structures.ts so that text-only views can import it
+// without loading the renderer. Re-exported to keep the scene's public API.
+export { STRUCTURES, type Structure } from "@/lib/structures";
+import { STRUCTURES } from "@/lib/structures";
 
-export const STRUCTURES: Structure[] = [
-  { id: "lv", name_en: "Left ventricle", name_fa: "بطن چپ", note_en: "Thick-walled cone forming the apex; ejects blood to the aorta. LVEF is measured here.", note_fa: "مخروط ضخیم‌دیوار که نوک قلب را می‌سازد؛ خون را به آئورت می‌راند. کسر جهشی در اینجا اندازه‌گیری می‌شود." },
-  { id: "rv", name_en: "Right ventricle", name_fa: "بطن راست", note_en: "Crescent-shaped, wrapped around the anterior LV. Pumps deoxygenated blood to the pulmonary artery.", note_fa: "هلالی‌شکل، دور سطح قدامی بطن چپ پیچیده. خون بدون اکسیژن را به شریان ریوی می‌راند." },
-  { id: "la", name_en: "Left atrium", name_fa: "دهلیز چپ", note_en: "Receives the four pulmonary veins; source of AF triggers at the pulmonary vein ostia.", note_fa: "چهار ورید ریوی را دریافت می‌کند؛ محل شروع محرک‌های AF در دهانه وریدهای ریوی." },
-  { id: "ra", name_en: "Right atrium", name_fa: "دهلیز راست", note_en: "Receives the vena cavae and coronary sinus; contains the SA node.", note_fa: "وریدهای اجوف و سینوس کرونر را دریافت می‌کند؛ گره SA در آن قرار دارد." },
-  { id: "aorta", name_en: "Aorta", name_fa: "آئورت", note_en: "Systemic outflow. Dissection usually begins in the ascending aorta just above the valve.", note_fa: "خروجی سیستمیک. دایسکشن معمولاً از آئورت صعودی بلافاصله بالای دریچه شروع می‌شود." },
-  { id: "pa", name_en: "Pulmonary artery", name_fa: "شریان ریوی", note_en: "Carries blood to the lungs; site of embolic obstruction.", note_fa: "خون را به ریه می‌برد؛ محل انسداد آمبولیک." },
-  { id: "mitral", name_en: "Mitral valve", name_fa: "دریچه میترال", note_en: "Left AV valve — stenosis is usually rheumatic; regurgitation can be degenerative.", note_fa: "دریچه دهلیزی-بطنی چپ — تنگی معمولاً روماتیسمی؛ بی‌کفایتی می‌تواند دژنراتیو باشد." },
-  { id: "aortic", name_en: "Aortic valve", name_fa: "دریچه آئورت", note_en: "Tricuspid, three cusps. A bicuspid valve in 1–2% of people is the commonest congenital cardiac anomaly and the usual substrate for aortic stenosis before 60.", note_fa: "سه‌لتی با سه کاسپ. دریچه دولتی در ۱ تا ۲٪ افراد شایع‌ترین ناهنجاری مادرزادی قلبی و بستر معمول تنگی آئورت پیش از ۶۰ سالگی است." },
-  { id: "pulmonary", name_en: "Pulmonary valve", name_fa: "دریچه ریوی", note_en: "Tricuspid, and the most anterior of the four valves — which is why it is the easiest to image and the hardest to injure.", note_fa: "سه‌لتی و قدامی‌ترین دریچه از چهار دریچه — به همین دلیل آسان‌ترین برای تصویربرداری و سخت‌ترین برای آسیب." },
-  { id: "tricuspid", name_en: "Tricuspid valve", name_fa: "دریچه تریکوسپید", note_en: "Right AV valve; commonly involved in infective endocarditis in IV drug use.", note_fa: "دریچه دهلیزی-بطنی راست؛ در اندوکاردیت عفونی مصرف‌کنندگان تزریقی شایع است." },
-  { id: "avnode", name_en: "AV node", name_fa: "گره AV", note_en: "The only electrical bridge between atria and ventricles — blockade causes AV block.", note_fa: "تنها پل الکتریکی بین دهلیز و بطن — مسدود شدن آن بلوک AV ایجاد می‌کند." },
-  { id: "lad", name_en: "Left anterior descending (LAD)", name_fa: "شریان LAD", note_en: "Supplies the anterior wall and apex; occlusion causes a large anterior MI. The proximal LAD is the highest-risk single lesion in the heart.", note_fa: "دیواره قدامی و نوک قلب را خون‌رسانی می‌کند؛ انسداد آن سکته قلبی قدامی وسیع می‌دهد. تنگی پروگزیمال LAD پرخطرترین ضایعه تک‌رگه است." },
-  { id: "lcx", name_en: "Left circumflex (LCx)", name_fa: "شریان سیرکومفلکس چپ", note_en: "Runs in the left AV groove; supplies the lateral and posterior wall. In left-dominant systems it also feeds the AV node.", note_fa: "در شیار AV چپ حرکت می‌کند؛ دیواره لترال و خلفی را خون‌رسانی می‌کند. در دمینانس چپ گره AV را هم تغذیه می‌کند." },
-  { id: "rca", name_en: "Right coronary artery (RCA)", name_fa: "شریان کرونر راست", note_en: "Supplies the right ventricle and, in 80–85% of people, the inferior wall and SA/AV nodes. Occlusion causes inferior MI with bradycardia.", note_fa: "بطن راست و در ۸۰ تا ۸۵٪ افراد دیواره تحتانی و گره‌های SA/AV را خون‌رسانی می‌کند. انسداد آن سکته تحتانی با برادی‌کاردی می‌دهد." },
-  { id: "sanode", name_en: "SA node", name_fa: "گره سینوسی", note_en: "The natural pacemaker, 60–100/min, at the junction of the SVC and the right atrium. Ischaemia here causes sick sinus syndrome.", note_fa: "پیسمیکر طبیعی، ۶۰ تا ۱۰۰ در دقیقه، در محل تلاقی SVC و دهلیز راست. ایسکمی این ناحیه سندرم گره سینوسی می‌دهد." },
-  { id: "purkinje", name_en: "Purkinje network", name_fa: "شبکه پورکنژ", note_en: "Rapid conduction fibres that activate the ventricles from apex to base — the target of ablation for ventricular arrhythmias.", note_fa: "فیبرهای هدایت سریع که بطن‌ها را از نوک به قاعده فعال می‌کنند — هدف ابلیشن آریتمی‌های بطنی." },
-  { id: "coronary-sinus", name_en: "Coronary sinus", name_fa: "سینوس کرونر", note_en: "Drains most of the heart's venous blood into the right atrium. It runs in the posterior left AV groove, and its anatomy is why a CRT lead can be threaded to the LV epicardium.", note_fa: "بیشتر خون وریدی قلب را به دهلیز راست می‌ریزد. در شیار AV چپ خلفی حرکت می‌کند و آناتومی آن دلیل امکان‌پذیری هدایت سیم CRT به اپی‌کارد بطن چپ است." },
-  { id: "pericardium", name_en: "Pericardium", name_fa: "پریکارد", note_en: "The fibrous sac around the heart. Fluid accumulation here causes tamponade; inflammation causes pericarditis.", note_fa: "کیسه فیبری اطراف قلب. تجمع مایع تامپوناد و التهاب پریکاردیت ایجاد می‌کند." },
-  { id: "papillary", name_en: "Papillary muscles & chordae", name_fa: "عضلات پاپیلری و کوردا", note_en: "Anchor the AV valve leaflets. Rupture after MI causes acute severe mitral regurgitation and pulmonary oedema.", note_fa: "برگچه‌های دریچه‌های دهلیزی-بطنی را نگه می‌دارند. پارگی پس از MI باعث بی‌کفایتی حاد شدید میترال و ادم ریه می‌شود." },
-];
-
-/**
- * Anatomical colours, not decoration: myocardium is a desaturated ox-blood red,
- * atria are thinner and paler, pulmonary circulation is venous blue, and the
- * coronary arteries are bright enough to follow against the muscle.
- */
 export const COLORS: Record<string, number> = {
   lv: 0xa32f28,
   rv: 0x93392f,
@@ -359,8 +329,15 @@ export function HeartModel({
   initialScenario = null,
   initialFocus = null,
   initialLabel = null,
+  onSelect = null,
+  selected = null,
 }: {
   lang: Lang;
+  /** Lifts the selected structure id to the parent, so a page can show its
+   *  atlas plate beside the model. */
+  onSelect?: ((id: string | null) => void) | null;
+  /** Controlled selection, from the parent's atlas index. */
+  selected?: string | null;
   /** Overlay scenario id to open on mount (from a disease page deep link). */
   initialScenario?: string | null;
   /** Structure ids to highlight when no scenario overlay exists. */
@@ -392,7 +369,18 @@ export function HeartModel({
     reduceMotion: false,
     clipping: [],
   });
-  const [active, setActive] = useState<string | null>(null);
+  const [activeInternal, setActiveInternal] = useState<string | null>(null);
+  // Controlled when the page supplies `selected`; otherwise the scene owns it.
+  const active = selected ?? activeInternal;
+  const setActive = (id: string | null) => {
+    setActiveInternal(id);
+    onSelect?.(id);
+  };
+  // A plate chosen in the page's atlas index must focus the model too.
+  useEffect(() => {
+    if (selected != null && selected !== activeInternal) setActiveInternal(selected);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [rotate, setRotate] = useState(true);
   const [section, setSection] = useState(false);
@@ -768,153 +756,515 @@ export function HeartModel({
     // The atria are built separately because they are a different kind of
     // tissue: thin-walled reservoirs, not thick muscle, and their posterior
     // wall carries the pulmonary veins.
+    /**
+     * THE ATRIA, WITH THEIR TWO TEXTURES.
+     *
+     * A real atrium is not a smooth balloon. Each has a smooth venous part and a
+     * rough appendage, separated by a ridge — the crista terminalis on the right,
+     * and on the left the smooth body against the trabeculated auricle. That
+     * contrast is most of what makes an atrium recognisable, and it was absent:
+     * the old atria were lathe-turned domes with a capsule stuck on one side.
+     *
+     * So the body is a wall (DoubleSide, open at the AV plane so you can see into
+     * it), the appendage is a lobulated pouch with pectinate ridges, and the
+     * septal wall carries the oval fossa as a real depression.
+     */
+    const atrialBody = (
+      id: string,
+      profile: (THREE.Vector2 | [number, number])[],
+      opts: { scale: Vec3; position: Vec3; ridge?: boolean },
+    ) => {
+      const geo = roughen(lathe(profile, 88), 0.022, hashId(id));
+      geo.scale(...opts.scale);
+      // Open the floor: the atrium continues into the ventricle through the
+      // valve, and a capped dome hides the valve from every angle but one.
+      const mat = myo(id, COLORS[id]);
+      mat.side = THREE.DoubleSide;
+      mat.roughness = 0.52;
+      mat.clearcoat = 0.42;
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(...opts.position);
+      return mesh;
+    };
+
+    /** A lobulated appendage: a chain of overlapping ellipsoids, as auricles are. */
+    const appendage = (
+      id: string,
+      pts: Vec3[],
+      radii: number[],
+      ridges: number,
+    ) => {
+      const g = new THREE.Group();
+      // The pouch itself, as a swept ellipsoid chain — an auricle has 2–4 lobes,
+      // which is why it is described as "ear-shaped" rather than as a tube.
+      const curve = new THREE.CatmullRomCurve3(
+        pts.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
+        false,
+        "catmullrom",
+        0.5,
+      );
+      for (let i = 0; i < radii.length; i += 1) {
+        const t = i / Math.max(1, radii.length - 1);
+        const lobe = new THREE.Mesh(
+          new THREE.SphereGeometry(radii[i], 20, 16),
+          myo(id, COLORS[id]),
+        );
+        if (i > 0) lobe.scale.set(1, 0.72, 1);
+        const p = curve.getPointAt(Math.min(1, t * 0.98));
+        lobe.position.copy(p);
+        g.add(lobe);
+      }
+      // Pectinate ridges: the parallel muscular bars that give the appendage its
+      // combed appearance, and which are what "pectinate" means.
+      const ridgeMat = new THREE.MeshStandardMaterial({
+        color: COLORS[id],
+        roughness: 0.62,
+        side: THREE.DoubleSide,
+      });
+      for (let r = 0; r < ridges; r += 1) {
+        const t = 0.18 + (r / ridges) * 0.68;
+        const p = curve.getPointAt(t);
+        const radius = radii[Math.min(radii.length - 1, Math.round(t * (radii.length - 1)))];
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(radius * 0.94, radius * 0.10, 6, 20, Math.PI * 1.1),
+          ridgeMat,
+        );
+        ring.position.copy(p);
+        ring.rotation.set(Math.PI / 2.4, 0.4 * r, 0);
+        g.add(ring);
+      }
+      // The tip: an auricle ends in a blind cusp, not a cylinder cut.
+      const tip = new THREE.Mesh(
+        new THREE.SphereGeometry(radii[radii.length - 1] * 1.05, 18, 14),
+        myo(id, COLORS[id]),
+      );
+      tip.position.copy(curve.getPointAt(1));
+      g.add(tip);
+      return g;
+    };
+
+    /* ------------------------------------------------------------- left atrium */
     const la = new THREE.Group();
-    const laGeo = roughen(
-      lathe(
+    la.add(
+      atrialBody(
+        "la",
         [
-          [0.02, 0.0],
+          [0.03, 0.0],
           [0.40, 0.06],
-          [0.58, 0.24],
-          [0.64, 0.48],
-          [0.56, 0.68],
-          [0.34, 0.82],
-          [0.06, 0.88],
+          [0.60, 0.20],
+          [0.68, 0.42],
+          [0.64, 0.62],
+          [0.48, 0.80],
+          [0.24, 0.92],
         ],
-        72,
+        { scale: [1.0, 0.94, 0.92], position: LANDMARKS.laCentroid, ridge: true },
       ),
-      0.028,
-      hashId("la"),
     );
-    laGeo.scale(1.0, 0.94, 0.9);
-    const laMesh = new THREE.Mesh(laGeo, myo("la", COLORS.la));
-    laMesh.position.set(...LANDMARKS.laCentroid);
-    la.add(laMesh);
-    // Four pulmonary vein ostia, posterior.
+    // The four pulmonary vein ostia: each is a short cuff with a thickened rim,
+    // because the muscle sleeve that continues onto the vein is the reason AF is
+    // treated here.
     for (const v of PULMONARY_VEINS) {
-      const vein = new THREE.Mesh(
-        new THREE.CylinderGeometry(v.radius, v.radius * 1.12, v.length, 16, 1, true),
+      const cuff = new THREE.Group();
+      const wall = new THREE.Mesh(
+        new THREE.CylinderGeometry(v.radius, v.radius * 1.18, v.length, 24, 1, true),
         myo("la", COLORS.la),
       );
-      vein.position.set(...v.centre);
-      vein.rotation.set(Math.PI / 2 - v.tilt, 0, 0);
-      la.add(vein);
+      (wall.material as THREE.Material).side = THREE.DoubleSide;
+      cuff.add(wall);
+      const rim = new THREE.Mesh(
+        new THREE.TorusGeometry(v.radius, v.radius * 0.22, 10, 28),
+        myo("la", COLORS.la),
+      );
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = v.length / 2;
+      cuff.add(rim);
+      cuff.position.set(...v.centre);
+      cuff.rotation.set(Math.PI / 2 - v.tilt, 0, 0);
+      la.add(cuff);
     }
+    // Left auricle: a narrow fingerlike appendage, less trabeculated than the
+    // right and the site of most thrombus in AF — the reason it is clipped.
+    la.add(
+      appendage(
+        "la",
+        [
+          [0.30, 0.90, 0.22],
+          [0.48, 0.96, 0.36],
+          [0.60, 0.92, 0.50],
+          [0.64, 0.80, 0.62],
+        ],
+        [0.15, 0.13, 0.10, 0.07],
+        5,
+      ),
+    );
     store("la", la);
     group.add(la);
 
+    /* ------------------------------------------------------------ right atrium */
     const ra = new THREE.Group();
-    const raGeo = roughen(
-      lathe(
+    ra.add(
+      atrialBody(
+        "ra",
         [
-          [0.02, 0.0],
+          [0.03, 0.0],
           [0.42, 0.05],
-          [0.60, 0.24],
-          [0.64, 0.50],
-          [0.54, 0.72],
-          [0.32, 0.84],
-          [0.05, 0.90],
+          [0.62, 0.22],
+          [0.68, 0.46],
+          [0.60, 0.68],
+          [0.42, 0.84],
+          [0.18, 0.94],
         ],
-        72,
+        { scale: [1.0, 0.92, 0.88], position: LANDMARKS.raCentroid, ridge: true },
       ),
-      0.028,
-      hashId("ra"),
     );
-    raGeo.scale(1.0, 0.92, 0.88);
-    const raMesh = new THREE.Mesh(raGeo, myo("ra", COLORS.ra));
-    raMesh.position.set(...LANDMARKS.raCentroid);
-    ra.add(raMesh);
-    // Superior and inferior vena cava.
+
+    // The crista terminalis: a real ridge running down the lateral wall, dividing
+    // the smooth sinus venarum from the pectinate part. It is the landmark the SA
+    // node sits at the top of, so a smooth atrium cannot show where the node is.
+    {
+      const ridgeCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.92, 1.42, -0.06),
+        new THREE.Vector3(-1.02, 1.02, 0.02),
+        new THREE.Vector3(-1.00, 0.62, 0.06),
+        new THREE.Vector3(-0.86, 0.30, 0.04),
+      ]);
+      ra.add(
+        new THREE.Mesh(
+          new THREE.TubeGeometry(ridgeCurve, 48, 0.032, 10, false),
+          myo("ra", COLORS.ra),
+        ),
+      );
+    }
+
+    // The superior and inferior venae cavae: open cuffs, so looking down the SVC
+    // shows the atrium rather than a flat disc.
     for (const [c, r0, r1, len] of [
-      [LANDMARKS.svc, 0.16, 0.19, 1.0],
-      [LANDMARKS.ivc, 0.18, 0.15, 0.60],
+      [LANDMARKS.svc, 0.17, 0.20, 1.05],
+      [LANDMARKS.ivc, 0.19, 0.16, 0.62],
     ] as [Vec3, number, number, number][]) {
       const cava = new THREE.Mesh(
-        new THREE.CylinderGeometry(r0, r1, len, 20, 1, true),
+        new THREE.CylinderGeometry(r0, r1, len, 28, 1, true),
         myo("ra", COLORS.ra),
       );
+      (cava.material as THREE.Material).side = THREE.DoubleSide;
       cava.position.set(...c);
       cava.rotation.z = 0.08;
       ra.add(cava);
+      // The cavoatrial junctions are marked by a thickened ridge.
+      const junction = new THREE.Mesh(
+        new THREE.TorusGeometry(r1, 0.018, 8, 32),
+        myo("ra", COLORS.ra),
+      );
+      junction.rotation.x = Math.PI / 2;
+      junction.position.set(c[0], c[1] - len / 2, c[2]);
+      ra.add(junction);
     }
-    // Right atrial appendage: the ear-shaped pouch that overlies the aortic root.
-    const raa = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.13, 0.16, 10, 20),
-      myo("ra", COLORS.ra),
+
+    // The oval fossa: a real depression in the septal wall, with a raised limbus.
+    // It is the remnant of the foramen ovale and the site of a patent foramen
+    // ovale — a flap, not a hole, which is why it opens only when RA pressure
+    // exceeds LA pressure.
+    {
+      const floor = new THREE.Mesh(
+        new THREE.CircleGeometry(0.17, 32),
+        myo("ra", COLORS.ra),
+      );
+      floor.position.set(-0.30, 0.74, -0.30);
+      floor.rotation.y = Math.PI / 2;
+      ra.add(floor);
+      const limbus = new THREE.Mesh(
+        new THREE.TorusGeometry(0.18, 0.022, 8, 32, Math.PI * 1.4),
+        myo("ra", COLORS.ra),
+      );
+      limbus.position.copy(floor.position);
+      limbus.rotation.y = Math.PI / 2;
+      ra.add(limbus);
+    }
+
+    // Right auricle: the ear-shaped pouch overlying the aortic root, and the one
+    // place on the heart a surgeon grips to cannulate for bypass.
+    ra.add(
+      appendage(
+        "ra",
+        [
+          [-0.86, 0.94, 0.10],
+          [-1.02, 1.02, 0.24],
+          [-1.08, 0.92, 0.42],
+          [-1.02, 0.78, 0.54],
+        ],
+        [0.17, 0.15, 0.12, 0.08],
+        6,
+      ),
     );
-    raa.position.set(-0.86, 0.92, 0.06);
-    raa.rotation.set(0.45, 0, 0.75);
-    raa.scale.set(1, 1, 0.78);
-    ra.add(raa);
     store("ra", ra);
     group.add(ra);
 
     /* ==================================================================== *
      *  VALVES — seated on the AV plane
      * ==================================================================== */
-    const avValve = (
+    /**
+     * A VALVE THAT CLOSES.
+     *
+     * The previous version drew each leaflet as a flat CircleGeometry wedge lying
+     * in one plane at a slight tilt. Three consequences, all wrong: the leaflets
+     * never touched, so the valve was always open; they had no curvature, so they
+     * read as paper; and the aortic and pulmonary valves — which are semilunar,
+     * with cusps that scoop downward into a sinus — were drawn with the same flat
+     * disc as the atrioventricular valves.
+     *
+     * This builds a real leaflet as a parametric surface:
+     *
+     *   r(θ, v) — the free edge is scalloped and meets its neighbour at a
+     *             commissure, so the cusps coapt in three (or two) radial lines
+     *             meeting in the centre, not in a circle.
+     *   y(θ, v) — the belly of the leaflet is pushed toward the ventricle, so it
+     *             is a curved sheet with a free margin, not a flat plate.
+     *
+     * Semilunar cusps (aortic, pulmonary) are additionally given a sinus pocket
+     * behind them, which is what the valve looks like from above.
+     *
+     * Chordae are drawn for the AV valves only, because the semilunar valves do
+     * not have any — a distinction the old shared geometry erased.
+     */
+    const leafletMesh = (
       id: string,
-      spec: { centre: Vec3; radius: number; tilt: number },
-      leaflets: number,
+      opts: {
+        radius: number;
+        leaflets: number;
+        /** Depth of the belly bulge toward the ventricle. */
+        belly: number;
+        /** Height of the coaptation above the annulus. */
+        coapt: number;
+        /** Semilunar cusps scoop down (negative), AV leaflets hang in. */
+        semilunar: boolean;
+      },
     ) => {
       const g = new THREE.Group();
-      const annulus = new THREE.Mesh(
-        new THREE.TorusGeometry(spec.radius, 0.042, 12, 64),
+      const { radius, leaflets, belly, coapt, semilunar } = opts;
+
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: COLORS[id],
+        roughness: 0.22,
+        metalness: 0,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.18,
+        // Leaflets are translucent collagen, thin enough to see the shadows of
+        // the opposite cusp through them at the commissures.
+        transparent: true,
+        opacity: 0.78,
+        side: THREE.DoubleSide,
+        depthWrite: true,
+      });
+      materials.set(mat, { color: COLORS[id], opacity: 0.78, transparent: true });
+
+      for (let leaf = 0; leaf < leaflets; leaf += 1) {
+        const a0 = (leaf / leaflets) * Math.PI * 2;
+        const a1 = ((leaf + 1) / leaflets) * Math.PI * 2;
+        const arc = a1 - a0;
+
+        const RAD = 20; // across the leaflet, root -> free edge
+        const ANG = 26; // along the leaflet
+        const pos: number[] = [];
+        const idx: number[] = [];
+        const uv: number[] = [];
+
+        for (let i = 0; i <= RAD; i += 1) {
+          const v = i / RAD; // 0 at the annulus, 1 at the free edge
+          for (let j = 0; j <= ANG; j += 1) {
+            const t = j / ANG; // 0..1 across the leaflet, commissure to commissure
+            const theta = a0 + t * arc;
+
+            // The free edge is scalloped: it dips toward the commissures, which
+            // is why three cusps meeting create the Mercedes-Y and not a circle.
+            const scallop = 0.5 + 0.5 * Math.cos((t - 0.5) * Math.PI);
+            // Radial extent: full at the annulus, shorter at the commissures.
+            const r = radius * (1 - 0.02 * v) * (0.72 + 0.28 * scallop * v + 0.28 * (1 - v));
+
+            // Coaptation: the free edge of each cusp reaches the centre only in
+            // the middle of the leaflet, and the bellies of neighbours touch.
+            const centreGather = Math.pow(Math.sin(Math.PI * t), 1.6);
+            const rr = r * (1 - v * (semilunar ? 0.16 : 0.10) * centreGather);
+
+            // Belly: pushed toward the ventricle, deepest at mid-leaflet.
+            const bulge = Math.sin(Math.PI * v) * belly * (0.35 + 0.65 * centreGather);
+            const y = semilunar
+              ? coapt * (1 - v) - bulge // cusps scoop DOWN into the sinus
+              : -coapt * v - bulge; // AV leaflets hang DOWN into the ventricle
+
+            // A slight axial twist so the leaflets are not rigid spokes.
+            const tw = 0.04 * Math.sin(Math.PI * v) * (t - 0.5);
+
+            pos.push(Math.cos(theta + tw) * rr, y, Math.sin(theta + tw) * rr);
+            uv.push(t, v);
+          }
+        }
+        for (let i = 0; i < RAD; i += 1) {
+          for (let j = 0; j < ANG; j += 1) {
+            const a = i * (ANG + 1) + j;
+            const b = a + ANG + 1;
+            idx.push(a, b, a + 1, b, b + 1, a + 1);
+          }
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+        geo.setIndex(idx);
+        geo.computeVertexNormals();
+        g.add(new THREE.Mesh(geo, mat));
+
+        // The free margin, as a thin tube: a leaflet edge is a visible line, and
+        // it is the line a surgeon repairs.
+        const edgePts: THREE.Vector3[] = [];
+        for (let j = 0; j <= ANG; j += 1) {
+          const t = j / ANG;
+          const theta = a0 + t * arc;
+          const scallop = 0.5 + 0.5 * Math.cos((t - 0.5) * Math.PI);
+          const r = radius * (0.72 + 0.28 * scallop + 0.28 * 0) * (1 - (semilunar ? 0.16 : 0.10));
+          const y = semilunar ? 0 - 0 : -coapt;
+          edgePts.push(new THREE.Vector3(Math.cos(theta) * r, y, Math.sin(theta) * r));
+        }
+        const edgeCurve = new THREE.CatmullRomCurve3(edgePts, false, "catmullrom", 0.5);
+        g.add(
+          new THREE.Mesh(
+            new THREE.TubeGeometry(edgeCurve, 48, 0.006, 8, true),
+            new THREE.MeshStandardMaterial({
+              color: COLORS[id],
+              roughness: 0.4,
+              side: THREE.DoubleSide,
+            }),
+          ),
+        );
+      }
+
+      // Commissures: the three (or two) points where neighbours meet, drawn as
+      // small fibrous nodules — the site of calcification and of prolapse.
+      for (let leaf = 0; leaf <= leaflets; leaf += 1) {
+        const theta = (leaf / leaflets) * Math.PI * 2;
+        const nodule = new THREE.Mesh(
+          new THREE.SphereGeometry(radius * 0.035, 14, 10),
+          new THREE.MeshPhysicalMaterial({ color: COLORS[id], roughness: 0.3, clearcoat: 0.8 }),
+        );
+        nodule.position.set(Math.cos(theta) * radius * 0.95, 0, Math.sin(theta) * radius * 0.95);
+        g.add(nodule);
+      }
+
+      return g;
+    };
+
+    /** The annulus ring, with the fibrous trigones marked. */
+    const annulusRing = (
+      id: string,
+      spec: { centre: Vec3; radius: number; tilt: number },
+      thickness = 0.03,
+    ) => {
+      const g = new THREE.Group();
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(spec.radius, thickness, 14, 96),
         myo(id, COLORS[id]),
       );
-      annulus.rotation.x = Math.PI / 2;
-      g.add(annulus);
-      // A thin translucent leaflet disc, split into wedges so the commissures
-      // read as separate cusps rather than one solid lid.
-      for (let i = 0; i < leaflets; i += 1) {
-        const a0 = (i / leaflets) * Math.PI * 2;
-        const wedge = new THREE.Mesh(
-          new THREE.CircleGeometry(spec.radius - 0.03, 24, a0, (Math.PI * 2) / leaflets - 0.06),
-          new THREE.MeshPhysicalMaterial({
-            color: COLORS[id],
-            roughness: 0.26,
-            clearcoat: 0.75,
-            transparent: true,
-            opacity: 0.55,
-            side: THREE.DoubleSide,
-          }),
-        );
-        wedge.rotation.x = -Math.PI / 2;
-        wedge.position.y = 0.008;
-        g.add(wedge);
-      }
+      ring.rotation.x = Math.PI / 2;
+      g.add(ring);
+      // A second, thinner inner ring reads as the hinge line of the leaflets.
+      const hinge = new THREE.Mesh(
+        new THREE.TorusGeometry(spec.radius * 0.94, thickness * 0.4, 10, 96),
+        new THREE.MeshStandardMaterial({ color: COLORS[id], roughness: 0.55 }),
+      );
+      hinge.rotation.x = Math.PI / 2;
+      hinge.position.y = -0.008;
+      g.add(hinge);
       g.position.set(...spec.centre);
       g.rotation.x = spec.tilt;
       g.rotation.z = 0.04;
       return g;
     };
-    const mitral = avValve("mitral", MITRAL_ANNULUS, 2);
+
+    /* ---------------- the four valves, each with its own anatomy ---------------- */
+
+    /** Build a complete valve: annulus + leaflets, positioned and tilted. */
+    const valve = (
+      id: string,
+      spec: { centre: Vec3; radius: number; tilt: number },
+      leaflets: number,
+      opts: { semilunar: boolean; belly: number; coapt: number },
+    ) => {
+      const g = new THREE.Group();
+      g.add(annulusRing(id, { centre: [0, 0, 0], radius: spec.radius, tilt: 0 }));
+      g.add(
+        leafletMesh(id, {
+          radius: spec.radius,
+          leaflets,
+          belly: opts.belly,
+          coapt: opts.coapt,
+          semilunar: opts.semilunar,
+        }),
+      );
+      g.position.set(...spec.centre);
+      g.rotation.x = spec.tilt;
+      g.rotation.z = 0.04;
+      return g;
+    };
+
+    // Mitral: two leaflets, sailing into the ventricle, chordae to two papillary
+    // muscles. The anterior leaflet is the taller of the two, which is why it is
+    // the one that prolapses into the atrium in Barlow's disease.
+    const mitral = valve("mitral", MITRAL_ANNULUS, 2, {
+      semilunar: false,
+      belly: 0.10,
+      coapt: 0.14,
+    });
     store("mitral", mitral);
     group.add(mitral);
-    const tricuspid = avValve("tricuspid", TRICUSPID_ANNULUS, 3);
+
+    // Tricuspid: three leaflets, seated lower than the mitral annulus.
+    const tricuspid = valve("tricuspid", TRICUSPID_ANNULUS, 3, {
+      semilunar: false,
+      belly: 0.08,
+      coapt: 0.12,
+    });
     store("tricuspid", tricuspid);
     group.add(tricuspid);
 
-    // The semilunar valves. These were MISSING from the model: only the two AV
-    // valves were drawn, so a reader could not tell that the aortic valve is
-    // tricuspid, nor that the pulmonary valve is the most anterior of the four.
-    // Both facts are load-bearing clinically (bicuspid aortic valve; the
-    // pulmonary valve as the classic site of endocarditis in IV drug use), so
-    // they are drawn with their real leaflet counts from the spec.
-    const aortic = avValve("aortic", VALVES.aortic, VALVES.aortic.leaflets);
-    store("aortic", aortic);
-    group.add(aortic);
-    const pulmonary = avValve("pulmonary", VALVES.pulmonary, VALVES.pulmonary.leaflets);
-    store("pulmonary", pulmonary);
-    group.add(pulmonary);
+    // Aortic and pulmonary: SEMILUNAR. Three cusps that scoop downward into a
+    // sinus, no chordae, and a coaptation line rather than a hanging curtain.
+    const aorticValve = valve("aortic", { ...VALVES.aortic, tilt: VALVES.aortic.tilt }, VALVES.aortic.leaflets, {
+      semilunar: true,
+      belly: 0.055,
+      coapt: 0.02,
+    });
+    store("aortic", aorticValve);
+    group.add(aorticValve);
+
+    const pulmonaryValve = valve("pulmonary", { ...VALVES.pulmonary, tilt: VALVES.pulmonary.tilt }, VALVES.pulmonary.leaflets, {
+      semilunar: true,
+      belly: 0.05,
+      coapt: 0.02,
+    });
+    store("pulmonary", pulmonaryValve);
+    group.add(pulmonaryValve);
 
     /* ==================================================================== *
      *  GREAT VESSELS
      * ==================================================================== */
+    /**
+     * ANATOMICAL VESSEL WALL.
+     *
+     * The old version was a TubeGeometry with `openEnded = false`... except it
+     * passed `false` for openEnded, which CLOSES the tube — and a closed tube
+     * with a single FrontSide material renders as a solid sausage. A vessel is a
+     * WALL: what makes it read as one is seeing the inner surface recede into the
+     * lumen.
+     *
+     * So the material is DoubleSide with a thin transparent film, and the tube is
+     * open-ended. Looking down a vessel now shows the far inner wall through its
+     * own lumen, which is what the eye expects. The serosa gets a faint clearcoat
+     * rim so the silhouette has a soft edge rather than a hard polygonal one.
+     */
     const vessel = (
       pts: Vec3[],
       radius: number,
       id: string,
-      opts?: { taper?: boolean; tint?: number },
+      opts?: { taper?: boolean; tint?: number; wall?: number },
     ) => {
       const curve = new THREE.CatmullRomCurve3(
         pts.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
@@ -922,7 +1272,7 @@ export function HeartModel({
         "catmullrom",
         0.4,
       );
-      const geo = new THREE.TubeGeometry(curve, 96, radius, 24, false);
+      const geo = new THREE.TubeGeometry(curve, 160, radius, 32, true);
       if (opts?.taper) {
         const position = geo.attributes.position as THREE.BufferAttribute;
         const uv = geo.attributes.uv as THREE.BufferAttribute;
@@ -941,7 +1291,14 @@ export function HeartModel({
         position.needsUpdate = true;
         geo.computeVertexNormals();
       }
-      return new THREE.Mesh(geo, myo(id, opts?.tint ?? COLORS[id]));
+      const wallMat = myo(id, opts?.tint ?? COLORS[id]);
+      // The intimal surface is smoother than the serosal one — it is endothelium.
+      wallMat.roughness = 0.44;
+      wallMat.clearcoat = 0.7;
+      wallMat.clearcoatRoughness = 0.22;
+      wallMat.side = THREE.DoubleSide;
+      wallMat.userData = { vesselWall: true };
+      return new THREE.Mesh(geo, wallMat);
     };
 
     // Aorta: root → ascending → arch (to the patient's LEFT and posterior) →

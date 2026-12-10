@@ -135,13 +135,16 @@ test("every scenario focus id is a real structure", async () => {
   }
 });
 
-/** STRUCTURES is exported and contains no runtime deps before the list. */
+/**
+ * The structure list now lives in lib/structures.ts — a dependency-free module,
+ * so that text-only views can import it without pulling in Three.js. The test
+ * follows the declaration rather than the old location, because the contract it
+ * protects (scenario focus ids are real structures) is unchanged.
+ */
 async function loadModule() {
   const { readFileSync } = await import("node:fs");
   const { transpile } = await import("typescript");
-  // Transpile rather than regex-strip: the declaration block now carries a
-  // multi-line type import, which a naive line filter mangles.
-  const block = src.slice(0, src.indexOf("export const COLORS")) + "\n";
+  const block = readFileSync(new URL("./structures.ts", import.meta.url), "utf8");
   const js = transpile(block, { module: 99, target: 99 });
   // Strip the three/runtime imports so nothing executes; keep only the data.
   const bare = js.replace(/^import[\s\S]*?;\s*$/gm, "");
@@ -456,9 +459,18 @@ async function tissueField() {
     .replace(/^import[\s\S]*?from "(three|react)[\s\S]*?";\s*$/gm, "")
     .replace(/^import \* as THREE[\s\S]*?;\s*$/gm, "")
     .replace(/^import type [\s\S]*?;\s*$/gm, "")
-    .replace(/from "@\/lib\/anatomy-spec"/, 'from "./anatomy-spec.mjs"')
-    .replace(/from "@\/lib\/marching-cubes"/, 'from "./marching-cubes.mjs"');
-  wf(`${tmpdir()}/anatomy-spec.mjs`, transpile(rf(new URL("./anatomy-spec.ts", import.meta.url), "utf8"), { module: 99, target: 99 }));
+    // ANY `@/lib/x` import must resolve inside the temp directory. This used to
+    // be one hard-coded rule for anatomy-spec, and the day the structure list
+    // moved to lib/structures.ts the field tests died with ERR_MODULE_NOT_FOUND.
+    // Rewriting the whole alias family is the fix that stays fixed.
+    .replace(/from "@\/lib\/([a-z0-9-]+)"/g, 'from "./$1.mjs"');
+  for (const mod of ["anatomy-spec", "structures"]) {
+    wf(
+      `${tmpdir()}/${mod}.mjs`,
+      transpile(rf(new URL(`./${mod}.ts`, import.meta.url), "utf8"), { module: 99, target: 99 })
+        .replace(/^import type [\s\S]*?;\s*$/gm, ""),
+    );
+  }
   const file = `${tmpdir()}/heart-field-${process.pid}.mjs`;
   wf(file, js);
   const { createTissueField } = await import(file);
