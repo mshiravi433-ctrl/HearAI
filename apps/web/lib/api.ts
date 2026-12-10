@@ -328,6 +328,14 @@ export const api = {
   // --- knowledge graph -----------------------------------------------------
   graphStats: () => request<GraphStats>("/graph/stats"),
 
+  reasoningTrace: (body: Record<string, unknown>) =>
+    request<{ stages: unknown[]; [key: string]: unknown }>("/reasoning/trace", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+
+  reasoningStages: () => request<{ order: unknown[] }>("/reasoning/stages"),
+
   graphComparisons: () =>
     request<{ summary: Record<string, unknown>; comparisons: unknown[] }>(
       "/graph/guidelines/compare",
