@@ -56,6 +56,7 @@ def _data_dir() -> Path:
 class KnowledgeBase:
     def __init__(self) -> None:
         self.dir = _data_dir()
+        self.generation = 0
         self._diseases: list[dict[str, Any]] = []
         self._drugs: list[dict[str, Any]] = []
         self._interactions: list[dict[str, Any]] = []
@@ -72,6 +73,7 @@ class KnowledgeBase:
         self._calculators = self._read("calculators") if (_SEED_FILES["calculators"]) else []
         self._procedures = self._read("procedures")
         self._monographs = self._read("monographs")
+        self.generation += 1
 
     def _read(self, key: str) -> list[dict[str, Any]]:
         path = self.dir / _SEED_FILES[key]

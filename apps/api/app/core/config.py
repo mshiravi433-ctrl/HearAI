@@ -32,12 +32,28 @@ class Settings(BaseSettings):
     # Serverless platforms (Vercel, Lambda) have a read-only filesystem except /tmp.
     var_dir: str = ""
 
-    # AI configuration — the default "mock" engine needs no network access.
-    llm_engine: str = "mock"  # mock | openai-compatible
-    llm_base_url: str = ""
+    # AI configuration. `mock` runs the whole pipeline offline with the
+    # deterministic RAG assembler and needs no network access. `openai` talks to
+    # any OpenAI-compatible /chat/completions endpoint (OpenAI, Azure OpenAI,
+    # OpenRouter, Groq, Together, vLLM, Ollama, ...). Keys stay server-side.
+    llm_engine: str = "mock"  # mock | openai
+    llm_base_url: str = "https://api.openai.com/v1"
     llm_api_key: str = ""
-    llm_model: str = ""
+    llm_model: str = "gpt-4o-mini"
     llm_timeout_seconds: int = 45
+    llm_max_tokens: int = 1200
+    llm_temperature: float = 0.2
+    # Ordered fallback providers, JSON list of {name,base_url,api_key,model}.
+    # Used when the primary provider errors or times out.
+    llm_fallbacks: list[dict] = []
+
+    # Retrieval-augmented generation.
+    rag_top_k: int = 8
+    rag_min_score: float = 0.06
+
+    # Uploads (ECG / echo / lab files). Bytes are processed in memory and never
+    # written to disk; only a SHA-256 digest is retained in the audit log.
+    upload_max_bytes: int = 8 * 1024 * 1024
 
     # Safety
     require_medical_disclaimer: bool = True
