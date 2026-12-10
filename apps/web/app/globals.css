@@ -70,3 +70,8 @@ body {
 
 /* Flip arrows / icons that imply direction in RTL */
 html[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+
+/* Deployment status page */
+main table td { padding: .4rem .5rem; border-bottom: 1px solid rgba(120,120,120,.2); }
+main table .ok { color: #16a34a; font-weight: 600; }
+main table .bad { color: #dc2626; font-weight: 600; }
