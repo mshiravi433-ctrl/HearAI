@@ -1,0 +1,50 @@
+"""CardioAI API — application settings.
+
+Everything is environment-overridable so the same image can run in dev,
+staging and production without code changes.
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="CARDIOAI_", env_file=".env", extra="ignore")
+
+    app_name: str = "CardioAI API"
+    version: str = "0.1.0"
+    environment: str = "development"
+    api_prefix: str = "/api/v1"
+
+    # CORS — the web app runs on :3000 in dev and talks to the API through a
+    # Next.js rewrite/proxy, but direct calls are allowed in dev too.
+    cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
+
+    # Data directory (JSON knowledge base). Relative to apps/api unless absolute.
+    data_dir: str = "../../data/seed"
+
+    # AI configuration — the default "mock" engine needs no network access.
+    llm_engine: str = "mock"  # mock | openai-compatible
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = ""
+    llm_timeout_seconds: int = 45
+
+    # Safety
+    require_medical_disclaimer: bool = True
+    audit_log_enabled: bool = True
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment.lower() in {"production", "prod"}
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings = get_settings()

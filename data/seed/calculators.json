@@ -1,0 +1,237 @@
+[
+  {
+    "key": "cha2ds2-vasc",
+    "name_en": "CHA₂DS₂-VASc",
+    "name_fa": "CHA₂DS₂-VASc",
+    "purpose_en": "Stroke risk in non-valvular atrial fibrillation.",
+    "purpose_fa": "ارزیابی ریسک سکته در فیبریلاسیون دهلیزی غیردریچه‌ای.",
+    "inputs": [
+      "age",
+      "sex",
+      "chf",
+      "hypertension",
+      "diabetes",
+      "stroke_tia",
+      "vascular_disease"
+    ],
+    "population_en": "Adults with AF",
+    "population_fa": "بزرگسالان با AF",
+    "limitation_en": "Sex category alone is not an indication for anticoagulation.",
+    "limitation_fa": "جنسیت زن به‌تنهایی اندیکاسیون ضدانعقاد نیست.",
+    "guideline": "ESC 2024 AF",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "cha2ds2-va",
+    "name_en": "CHA₂DS₂-VA",
+    "name_fa": "CHA₂DS₂-VA",
+    "purpose_en": "2024 ESC stroke risk score without the sex category.",
+    "purpose_fa": "امتیاز ریسک سکته ESC 2024 بدون دسته جنسیت.",
+    "inputs": [
+      "age",
+      "chf",
+      "hypertension",
+      "diabetes",
+      "stroke_tia",
+      "vascular_disease"
+    ],
+    "population_en": "Adults with AF",
+    "population_fa": "بزرگسالان با AF",
+    "limitation_en": "Newer score; local validation advised.",
+    "limitation_fa": "امتیاز جدیدتر؛ اعتبارسنجی محلی توصیه می‌شود.",
+    "guideline": "ESC 2024 AF",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "has-bled",
+    "name_en": "HAS-BLED",
+    "name_fa": "HAS-BLED",
+    "purpose_en": "Bleeding risk in patients on anticoagulation.",
+    "purpose_fa": "ریسک خونریزی در بیماران تحت ضدانعقاد.",
+    "inputs": [
+      "hypertension",
+      "abnormal_renal",
+      "abnormal_liver",
+      "stroke",
+      "bleeding",
+      "labile_inr",
+      "elderly",
+      "drugs",
+      "alcohol"
+    ],
+    "population_en": "Patients with AF being considered for anticoagulation",
+    "population_fa": "بیماران AF کاندید ضدانعقاد",
+    "limitation_en": "High score does not by itself justify withholding anticoagulation.",
+    "limitation_fa": "امتیاز بالا به‌تنهایی مجوز قطع ضدانعقاد نیست.",
+    "guideline": "ESC 2024 AF",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "heart",
+    "name_en": "HEART Score",
+    "name_fa": "امتیاز HEART",
+    "purpose_en": "Risk of MACE in emergency-department chest pain.",
+    "purpose_fa": "ریسک رویداد نامطلوب قلبی در درد قفسه سینه اورژانس.",
+    "inputs": [
+      "history",
+      "ecg",
+      "age",
+      "risk_factors",
+      "troponin"
+    ],
+    "population_en": "Adults with undifferentiated chest pain",
+    "population_fa": "بزرگسالان با درد قفسه سینه",
+    "limitation_en": "Not a rule-out; serial troponin still required.",
+    "limitation_fa": "قاعده رد نیست؛ تروپونین سریال الزامی است.",
+    "guideline": "ESC 2023 ACS",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "h2fpef",
+    "name_en": "H₂FPEF Score",
+    "name_fa": "امتیاز H₂FPEF",
+    "purpose_en": "Probability of HFpEF.",
+    "purpose_fa": "احتمال HFpEF.",
+    "inputs": [
+      "bmi",
+      "atrial_fibrillation",
+      "age",
+      "n_antihypertensives",
+      "e_over_e_prime",
+      "pulmonary_artery_pressure"
+    ],
+    "population_en": "Patients with suspected HFpEF",
+    "population_fa": "بیماران مشکوک به HFpEF",
+    "limitation_en": "Requires echocardiographic E/e' and PASP.",
+    "limitation_fa": "نیازمند E/e' و PASP در اکو.",
+    "guideline": "EHJ 2018",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "wells-pe",
+    "name_en": "Wells Score (PE)",
+    "name_fa": "امتیاز Wells (PE)",
+    "purpose_en": "Pretest probability of pulmonary embolism.",
+    "purpose_fa": "احتمال پیش‌آزمون آمبولی ریه.",
+    "inputs": [
+      "dvt_signs",
+      "pe_most_likely",
+      "tachycardia",
+      "immobilisation_or_surgery",
+      "previous_pe_dvt",
+      "haemoptysis",
+      "malignancy"
+    ],
+    "population_en": "Patients with suspected PE",
+    "population_fa": "بیماران مشکوک به PE",
+    "limitation_en": "Use with PERC/D-dimer; gestalt matters.",
+    "limitation_fa": "همراه PERC/D-dimer؛ قضاوت بالینی مهم است.",
+    "guideline": "ESC 2019 PE",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "grace",
+    "name_en": "GRACE 2.0",
+    "name_fa": "GRACE 2.0",
+    "purpose_en": "In-hospital mortality risk in ACS.",
+    "purpose_fa": "ریسک مرگ‌ومیر بیمارستانی در ACS.",
+    "inputs": [
+      "age",
+      "heart_rate",
+      "systolic_bp",
+      "creatinine_mg_dl",
+      "killip_class",
+      "cardiac_arrest",
+      "st_deviation",
+      "elevated_enzymes"
+    ],
+    "population_en": "Adults with ACS",
+    "population_fa": "بزرگسالان با ACS",
+    "limitation_en": "Demo approximation of the nomogram — must be replaced with the validated calculator.",
+    "limitation_fa": "تقریب نمایشی نوموگرام — باید با محاسبه‌گر اعتبارسنجی‌شده جایگزین شود.",
+    "guideline": "ESC 2023 ACS",
+    "source_status": "demo-unvalidated"
+  },
+  {
+    "key": "timi-nstemi",
+    "name_en": "TIMI Risk Score (UA/NSTEMI)",
+    "name_fa": "امتیاز TIMI (UA/NSTEMI)",
+    "purpose_en": "Risk stratification in non-ST-elevation ACS.",
+    "purpose_fa": "طبقه‌بندی ریسک در ACS بدون بالا رفتن ST.",
+    "inputs": [
+      "age_65_or_older",
+      "cad_risk_factors_3_or_more",
+      "known_cad_stenosis_50",
+      "acs_ecg_changes",
+      "aspirin_use_in_7_days",
+      "severe_angina_2_episodes_24h",
+      "st_deviation",
+      "positive_marker"
+    ],
+    "population_en": "Adults with UA/NSTEMI",
+    "population_fa": "بزرگسالان با UA/NSTEMI",
+    "limitation_en": "Demo implementation with 8 inputs; production uses the canonical 7-item form.",
+    "limitation_fa": "پیاده‌سازی نمایشی با ۸ ورودی؛ نسخه تولیدی از فرم استاندارد ۷ موردی استفاده می‌کند.",
+    "guideline": "JAMA 2000",
+    "source_status": "demo-unvalidated"
+  },
+  {
+    "key": "ascvd",
+    "name_en": "ASCVD 10-year Risk (PCE)",
+    "name_fa": "ریسک ۱۰ ساله ASCVD",
+    "purpose_en": "10-year atherosclerotic cardiovascular disease risk.",
+    "purpose_fa": "ریسک ۱۰ ساله بیماری آترواسکلروتیک قلبی-عروقی.",
+    "inputs": [
+      "age",
+      "sex",
+      "race",
+      "total_cholesterol",
+      "hdl",
+      "systolic_bp",
+      "treated_hypertension",
+      "smoker",
+      "diabetes"
+    ],
+    "population_en": "Adults 40–79 without clinical ASCVD",
+    "population_fa": "بزرگسالان ۴۰ تا ۷۹ سال بدون ASCVD بالینی",
+    "limitation_en": "PCE overestimates in some contemporary cohorts; PREVENT is preferred in the 2026 guideline.",
+    "limitation_fa": "PCE در برخی جمعیت‌های امروزی بیش‌برآورد دارد؛ PREVENT در گایدلاین ۲۰۲۶ ترجیح داده می‌شود.",
+    "guideline": "ACC/AHA 2013 (PCE); 2026 dyslipidaemia guideline",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "bmi",
+    "name_en": "Body Mass Index",
+    "name_fa": "شاخص توده بدنی",
+    "purpose_en": "Weight classification.",
+    "purpose_fa": "طبقه‌بندی وزن.",
+    "inputs": [
+      "weight_kg",
+      "height_cm"
+    ],
+    "population_en": "Adults",
+    "population_fa": "بزرگسالان",
+    "limitation_en": "Does not distinguish fat from muscle.",
+    "limitation_fa": "چربی را از عضله تمایز نمی‌دهد.",
+    "guideline": "WHO",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "egfr",
+    "name_en": "eGFR (CKD-EPI 2021)",
+    "name_fa": "eGFR (CKD-EPI 2021)",
+    "purpose_en": "Renal function for drug dosing.",
+    "purpose_fa": "عملکرد کلیه برای تنظیم دوز دارو.",
+    "inputs": [
+      "creatinine_mg_dl",
+      "age",
+      "sex"
+    ],
+    "population_en": "Adults with stable renal function",
+    "population_fa": "بزرگسالان با عملکرد کلیه پایدار",
+    "limitation_en": "Not validated in acute kidney injury or extremes of muscle mass.",
+    "limitation_fa": "در آسیب حاد کلیه یا توده عضلانی غیرمعمول اعتبارسنجی نشده است.",
+    "guideline": "NKF/ASN 2021",
+    "source_status": "standard-of-care"
+  }
+]

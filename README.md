@@ -1,1 +1,89 @@
-# HearAI
+# CardioAI — Cardiovascular Intelligence Platform
+
+A bilingual (Persian / English) platform that unifies a cardiology knowledge base,
+deterministic clinical calculators, a drug-interaction engine, ECG rule analysis,
+a multi-agent consult orchestrator, patient records with PDF reports, and an
+interactive 3D heart atlas.
+
+> **Clinical disclaimer.** CardioAI is a clinical decision-support and educational
+> tool. It does not provide a diagnosis, prescription or treatment. Every output
+> must be reviewed by a qualified clinician. In an emergency, call your local
+> emergency number.
+
+## What actually works right now
+
+| Capability | Where | Status |
+|---|---|---|
+| Disease atlas (16 conditions, bilingual, guideline refs) | `/diseases` | ✅ |
+| Drug library (57 drugs, mechanism/dosing/monitoring/toxicity) | `/drugs` | ✅ |
+| Drug-interaction checker (68 curated pairs, 4 severities) | `/interactions` | ✅ |
+| 9 runtime risk calculators incl. ASCVD (validated PCE) | `/calculators` | ✅ |
+| Multi-agent consult (12 agents on deterministic engines) | `/ai-doctor` | ✅ mock (no LLM) |
+| ECG interval rule analysis with emergency escalation | `/ecg` | ✅ rules only |
+| Patient records + bilingual PDF export | `/patients` | ✅ demo store |
+| Interactive 3D heart atlas | `/anatomy` | ✅ procedural schematic |
+| Quiz engine | `/education` | ✅ |
+| REST API + Swagger | `/api/docs` | ✅ |
+| Flutter Android/iOS scaffold | `apps/mobile` | 🧱 scaffold |
+
+## Quick start
+
+```bash
+# 1 — API
+cd apps/api
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+# 2 — Web (new terminal, repo root)
+npm install
+npm run dev            # http://localhost:3000
+```
+
+The web app proxies `/api/v1/*` and `/api/docs` to the API, so the browser only
+ever uses relative URLs.
+
+## Verify
+
+```bash
+cd apps/api && source .venv/bin/activate && pytest   # 50 tests
+python3 scripts/audit_knowledge.py                    # content gate
+npm run typecheck && npm run build
+```
+
+## Structure
+
+```
+apps/api      FastAPI · deterministic engines · mock orchestrator · 50 tests
+apps/web      Next.js 15 App Router · Tailwind · Three.js atlas · RTL/LTR
+apps/mobile   Flutter (Riverpod, go_router, Dio) scaffold
+data/seed     the knowledge base — reviewed by clinicians via pull requests
+packages/shared   TypeScript contracts
+infra         PostgreSQL+pgvector schema · Dockerfiles · compose
+docs          CARDIOAI_MASTER_SPEC.md ← the single developer specification
+```
+
+## Safety principles baked into the code
+
+1. **No LLM computes a clinical number.** Calculators, triage, interactions and
+   ECG rules are deterministic and unit-tested (`apps/api/app/engines/`).
+2. **Every response carries evidence, confidence *type*, and a disclaimer.**
+3. **Triage can only escalate.** It never returns reassurance from a negative.
+4. **Unvalidated calculators are labelled** `demo-unvalidated` and rendered amber.
+5. **Mock honesty.** The orchestrator reports `engine: "mock"` and `llm_used: false`.
+6. **Audit trail.** Clinical endpoints append to an audit log.
+
+## Documentation
+
+- [`docs/CARDIOAI_MASTER_SPEC.md`](docs/CARDIOAI_MASTER_SPEC.md) — the complete
+  implementation specification: architecture, AI contract, clinical engines,
+  API, data model, testing gates, compliance, roadmap, anti-patterns, runbook.
+- [`apps/api/README.md`](apps/api/README.md) — backend specifics.
+- [`apps/mobile/README.md`](apps/mobile/README.md) — mobile conventions.
+
+## Licence & content
+
+Code in this repository is a scaffold for internal development. Medical content
+must be re-verified against current official guidelines before any clinical use,
+and third-party drug/monograph data requires a commercial licence before
+redistribution (see Master Spec §8).

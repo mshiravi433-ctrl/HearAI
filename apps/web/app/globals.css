@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-ui: ui-sans-serif;
+  --font-display: ui-sans-serif;
+  color-scheme: dark;
+}
+
+html[dir="rtl"] body {
+  font-feature-settings: "ss01";
+}
+
+body {
+  @apply bg-ink-950 text-slate-200 antialiased;
+  background-image:
+    radial-gradient(80rem 40rem at 110% -10%, rgba(18, 199, 139, 0.13), transparent 60%),
+    radial-gradient(60rem 30rem at -10% 0%, rgba(242, 84, 61, 0.10), transparent 55%),
+    radial-gradient(50rem 40rem at 50% 120%, rgba(42, 58, 92, 0.35), transparent 60%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.08] bg-ink-900/70 shadow-card backdrop-blur;
+  }
+  .card-hover {
+    @apply transition duration-200 hover:border-mint-400/40 hover:bg-ink-800/80;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium tracking-wide text-slate-300;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint-400
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-mint-500 text-ink-950 hover:bg-mint-400;
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/[0.03] text-slate-200 hover:border-white/25 hover:bg-white/[0.07];
+  }
+  .btn-danger {
+    @apply btn bg-coral-500 text-white hover:bg-coral-400;
+  }
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2.5 text-sm text-slate-100
+      placeholder:text-slate-500 focus:border-mint-400/60 focus:outline-none focus:ring-1 focus:ring-mint-400/40;
+  }
+  .label {
+    @apply mb-1.5 block text-[12px] font-medium uppercase tracking-wider text-slate-400;
+  }
+  .section-title {
+    @apply font-display text-xl font-semibold text-white;
+  }
+  .muted {
+    @apply text-sm leading-relaxed text-slate-400;
+  }
+  .link {
+    @apply text-mint-300 underline-offset-4 hover:underline;
+  }
+}
+
+::selection { background: rgba(62, 224, 168, 0.28); }
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+
+/* Flip arrows / icons that imply direction in RTL */
+html[dir="rtl"] .flip-rtl { transform: scaleX(-1); }

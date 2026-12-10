@@ -1,0 +1,41 @@
+# Node / Next.js
+node_modules/
+.next/
+.next-build/
+out/
+dist/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Env & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local data / DB
+*.db
+*.sqlite3
+apps/api/var/
+
+# Flutter
+apps/mobile/build/
+apps/mobile/.dart_tool/
+apps/mobile/.flutter-plugins*
+apps/mobile/.packages
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Local agent tooling
+.arena/

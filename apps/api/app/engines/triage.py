@@ -1,0 +1,173 @@
+"""Symptom triage engine (rules-first, safety-by-escalation).
+
+Design rules (Master Spec §5.5):
+1. Triage can only *escalate* to emergency; it never de-escalates below the
+   highest rule that fired.
+2. Absence of a red flag is not reassurance. The UI shows "urgent assessment
+   advised" whenever chest pain or syncope is present, regardless of other
+   answers.
+3. Every decision lists the rules that fired so it can be audited.
+4. The output is labelled `educational-triage` and requires a clinician.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+# Each rule: id, required symptoms, optional modifiers, severity, action
+RED_FLAG_RULES = [
+    {
+        "id": "rf-chest-pain-radiating",
+        "requires": {"chest_pain"},
+        "modifiers": {"radiating_pain", "diaphoresis", "nausea", "dyspnoea"},
+        "min_modifiers": 1,
+        "severity": "emergency",
+        "en": "Chest pain with radiation, sweating, nausea or breathlessness suggests an acute coronary syndrome.",
+        "fa": "درد قفسه سینه همراه با انتشار، تعریق، تهوع یا تنگی نفس مطرح‌کننده سندرم کرونری حاد است.",
+    },
+    {
+        "id": "rf-syncope-exertional",
+        "requires": {"syncope"},
+        "modifiers": {"exertional", "palpitations"},
+        "min_modifiers": 1,
+        "severity": "emergency",
+        "en": "Exertional or palpitation-associated syncope raises concern for significant arrhythmia or structural heart disease.",
+        "fa": "سنکوپ در حین فعالیت یا همراه با تپش قلب، نگرانی آریتمی مهم یا بیماری ساختاری قلب را بالا می‌برد.",
+    },
+    {
+        "id": "rf-chest-pain-rest",
+        "requires": {"chest_pain"},
+        "modifiers": {"rest_pain", "severe_pain"},
+        "min_modifiers": 1,
+        "severity": "urgent",
+        "en": "Chest pain at rest or severe chest pain needs same-day clinical assessment.",
+        "fa": "درد قفسه سینه در استراحت یا درد شدید نیازمند ارزیابی بالینی همان روز است.",
+    },
+    {
+        "id": "rf-pulmonary-oedema",
+        "requires": {"dyspnoea"},
+        "modifiers": {"orthopnoea", "pnd", "weight_gain", "oedema"},
+        "min_modifiers": 2,
+        "severity": "emergency",
+        "en": "Breathlessness with orthopnoea, nocturnal dyspnoea, oedema or rapid weight gain suggests decompensated heart failure.",
+        "fa": "تنگی نفس همراه با ارتوپنه، تنگی نفس شبانه، ادم یا افزایش وزن سریع مطرح‌کننده نارسایی قلبی جبران‌نشده است.",
+    },
+    {
+        "id": "rf-palpitations-syncope",
+        "requires": {"palpitations"},
+        "modifiers": {"syncope", "dyspnoea", "chest_pain"},
+        "min_modifiers": 1,
+        "severity": "urgent",
+        "en": "Palpitations with syncope, chest pain or breathlessness require prompt ECG and assessment.",
+        "fa": "تپش قلب همراه با سنکوپ، درد قفسه سینه یا تنگی نفس نیازمند ECG و ارزیابی فوری است.",
+    },
+    {
+        "id": "rf-leg-swelling-unilateral",
+        "requires": {"leg_swelling"},
+        "modifiers": {"unilateral", "recent_immobilisation", "recent_surgery"},
+        "min_modifiers": 1,
+        "severity": "urgent",
+        "en": "Unilateral leg swelling after immobilisation or surgery raises suspicion of deep vein thrombosis.",
+        "fa": "تورم یک‌طرفه پا پس از بی‌حرکتی یا جراحی، شک به ترومبوز ورید عمقی را بالا می‌برد.",
+    },
+    {
+        "id": "rf-tearing-back-pain",
+        "requires": {"back_or_tearing_pain"},
+        "modifiers": {"sudden_onset", "severe_pain"},
+        "min_modifiers": 1,
+        "severity": "emergency",
+        "en": "Sudden severe tearing back or chest pain should prompt exclusion of aortic dissection.",
+        "fa": "درد ناگهانی شدید و پارگی‌مانند پشت یا قفسه سینه باید دلالت بر رد دایسکشن آئورت داشته باشد.",
+    },
+    {
+        "id": "rf-fever-new-murmur",
+        "requires": {"fever"},
+        "modifiers": {"new_murmur", "iv_drug_use", "prosthetic_valve"},
+        "min_modifiers": 1,
+        "severity": "urgent",
+        "en": "Fever with a new murmur or risk factors suggests infective endocarditis — blood cultures are needed.",
+        "fa": "تب همراه با سوفل جدید یا عوامل خطر مطرح‌کننده اندوکاردیت عفونی است — کشت خون لازم است.",
+    },
+]
+
+# Symptom → candidate diseases used by the differential engine.
+SYMPTOM_DISEASE_MAP = {
+    "chest_pain": ["stemi", "nstemi", "ccs", "acute-pericarditis", "aortic-dissection", "pulmonary-embolism"],
+    "dyspnoea": ["hfref", "hfpef", "pulmonary-embolism", "af", "severe-as", "stemi"],
+    "palpitations": ["af", "vt", "long-qt"],
+    "syncope": ["complete-av-block", "vt", "severe-as", "hcm", "pulmonary-embolism"],
+    "oedema": ["hfref", "hfpef"],
+    "leg_swelling": ["pulmonary-embolism"],
+    "fever": ["infective-endocarditis", "acute-pericarditis"],
+    "fatigue": ["hfref", "af", "severe-as"],
+    "back_or_tearing_pain": ["aortic-dissection"],
+    "orthopnoea": ["hfref", "hfpef"],
+    "pnd": ["hfref", "hfpef"],
+    "exertional": ["ccs", "severe-as", "hcm"],
+    "radiating_pain": ["stemi", "nstemi", "ccs"],
+    "diaphoresis": ["stemi", "nstemi"],
+}
+
+EMERGENCY_NUMBERS = "112 / 911 (or your local emergency number)"
+
+
+def triage(
+    symptoms: list[str], age: int | None = None, known_conditions: list[str] | None = None
+) -> dict[str, Any]:
+    present = {s.lower().strip() for s in symptoms if s}
+    fired: list[dict[str, Any]] = []
+    for rule in RED_FLAG_RULES:
+        if not rule["requires"].issubset(present):
+            continue
+        mods = rule["modifiers"] & present
+        if len(mods) >= rule.get("min_modifiers", 1):
+            fired.append(
+                {
+                    "rule_id": rule["id"],
+                    "severity": rule["severity"],
+                    "message_en": rule["en"],
+                    "message_fa": rule["fa"],
+                    "matched_modifiers": sorted(mods),
+                }
+            )
+
+    severities = [f["severity"] for f in fired]
+    if "emergency" in severities:
+        level, level_fa = "emergency", "اورژانس"
+        advice_en = f"Call emergency services now ({EMERGENCY_NUMBERS}) or go to the nearest emergency department. Do not drive yourself. Chew 300 mg aspirin only if advised by a dispatcher and you have no allergy or active bleeding."
+        advice_fa = f"همین حالا با اورژانس تماس بگیرید ({EMERGENCY_NUMBERS}) یا به نزدیک‌ترین اورژانس بروید. خودتان رانندگی نکنید. جویدن ۳۰۰ میلی‌گرم آسپرین فقط در صورت توصیه اپراتور و نبود حساسیت یا خونریزی فعال."
+    elif "urgent" in severities:
+        level, level_fa = "urgent", "فوری"
+        advice_en = "Seek same-day clinical assessment (urgent care, cardiology clinic or emergency department if symptoms worsen)."
+        advice_fa = (
+            "ارزیابی بالینی همان روز (مرکز مراقبت فوری، کلینیک قلب یا اورژانس در صورت بدتر شدن علائم)."
+        )
+    elif present & {"chest_pain", "syncope", "palpitations", "dyspnoea"}:
+        level, level_fa = "prompt", "به‌موقع"
+        advice_en = "No emergency red flags were captured, but these symptoms still warrant a prompt medical evaluation. A normal triage result does not exclude serious disease."
+        advice_fa = "هیچ علامت هشدار اورژانسی ثبت نشد، اما این علائم همچنان نیازمند ارزیابی پزشکی به‌موقع هستند. نتیجه طبیعی تریاژ بیماری جدی را رد نمی‌کند."
+    else:
+        level, level_fa = "routine", "روتین"
+        advice_en = "Book a routine appointment with a clinician to discuss these symptoms."
+        advice_fa = "برای بررسی این علائم یک نوبت روتین با پزشک رزرو کنید."
+
+    # Differential candidates
+    candidate_slugs: dict[str, int] = {}
+    for symptom in present:
+        for slug in SYMPTOM_DISEASE_MAP.get(symptom, []):
+            candidate_slugs[slug] = candidate_slugs.get(slug, 0) + 1
+    ranked = sorted(candidate_slugs.items(), key=lambda kv: kv[1], reverse=True)
+
+    return {
+        "level": level,
+        "level_fa": level_fa,
+        "symptom_score": len(present),
+        "fired_rules": fired,
+        "advice_en": advice_en,
+        "advice_fa": advice_fa,
+        "differential_candidates": [{"slug": s, "matched_symptoms": n} for s, n in ranked[:6]],
+        "limitations_en": "Rule-based triage only; it cannot see the whole clinical picture. Absence of red flags is not reassurance.",
+        "limitations_fa": "تریاژ قاعده‌محور؛ نمی‌تواند تصویر بالینی کامل را ببیند. نبود علامت هشدار به‌معنای اطمینان نیست.",
+        "requires_clinician": True,
+        "engine": "rules",
+    }

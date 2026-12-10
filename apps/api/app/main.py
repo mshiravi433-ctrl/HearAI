@@ -1,0 +1,114 @@
+"""CardioAI API entrypoint."""
+
+from __future__ import annotations
+
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+from app.core.audit import AuditLog
+from app.core.config import settings
+from app.core.i18n import DISCLAIMER
+from app.core.knowledge import get_kb
+from app.models.schemas import HealthResponse
+from app.routers import agents, clinical, knowledge, patients, reports
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.audit = AuditLog(enabled=settings.audit_log_enabled)
+    app.state.audit.record("app.startup", {"environment": settings.environment})
+    yield
+    app.state.audit.record("app.shutdown", {})
+
+
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.version,
+    description=(
+        "CardioAI — Cardiovascular Intelligence Platform API.\n\n"
+        "**Safety:** every clinical endpoint returns a disclaimer and evidence. "
+        "Calculators are deterministic. The agent orchestrator is a mock and does "
+        "not call an LLM. Nothing here is a diagnosis or a prescription."
+    ),
+    lifespan=lifespan,
+    # Docs live under /api/* so the Next.js proxy (and any reverse proxy) can
+    # reach them with relative URLs only.
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_origin_regex=r"https://.*\.e2b\.app",  # sandbox live-preview hosts
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Lifespan does not run under some test clients; ensure the audit log exists.
+app.state.audit = AuditLog(enabled=settings.audit_log_enabled)
+
+app.include_router(knowledge.router, prefix=settings.api_prefix)
+app.include_router(clinical.router, prefix=settings.api_prefix)
+app.include_router(agents.router, prefix=settings.api_prefix)
+app.include_router(patients.router, prefix=settings.api_prefix)
+app.include_router(reports.router, prefix=settings.api_prefix)
+
+
+@app.get(f"{settings.api_prefix}/health", response_model=HealthResponse, tags=["system"])
+def health() -> HealthResponse:
+    return HealthResponse(
+        status="ok",
+        version=settings.version,
+        environment=settings.environment,
+        knowledge_base=get_kb().stats(),
+    )
+
+
+@app.get(f"{settings.api_prefix}/meta", tags=["system"])
+def meta() -> dict:
+    return {
+        "name": "CardioAI",
+        "version": settings.version,
+        "languages": ["en", "fa"],
+        "engines": {
+            "calculators": "deterministic",
+            "interactions": "dataset-driven",
+            "differential": "weighted-evidence heuristic (uncalibrated)",
+            "ecg": "interval rules (not a validated classifier)",
+            "agents": "mock orchestrator (no LLM)",
+        },
+        "disclaimer": DISCLAIMER,
+    }
+
+
+@app.get(f"{settings.api_prefix}/admin/audit", tags=["system"])
+def audit_tail(limit: int = 100) -> dict:
+    log = getattr(app.state, "audit", None)
+    if log is None:
+        return {"entries": []}
+    return {"entries": log.tail(min(max(limit, 1), 1000))}
+
+
+@app.post(f"{settings.api_prefix}/admin/seed", tags=["system"])
+def reload_seed() -> JSONResponse:
+    if settings.is_production:
+        return JSONResponse({"error": "disabled_in_production"}, status_code=403)
+    kb = get_kb()
+    kb.reload()
+    return JSONResponse({"reloaded": kb.stats()})
+
+
+@app.get("/", include_in_schema=False)
+def root() -> dict:
+    return {
+        "name": "CardioAI API",
+        "docs": "/api/docs",
+        "openapi": "/api/openapi.json",
+        "health": f"{settings.api_prefix}/health",
+    }

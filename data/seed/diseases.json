@@ -1,0 +1,1780 @@
+[
+  {
+    "id": "d001",
+    "slug": "hfref",
+    "name_en": "Heart Failure with Reduced Ejection Fraction (HFrEF)",
+    "name_fa": "نارسایی قلبی با کسر جهشی کاهش‌یافته",
+    "category": "heart-failure",
+    "icd10": "I50.20",
+    "summary_en": "A clinical syndrome of congestion and/or hypoperfusion caused by a left ventricular ejection fraction of 40% or less. Four-pillar guideline-directed medical therapy (GDMT) reduces mortality and hospitalisation.",
+    "summary_fa": "سندرم بالینی احتقان و/یا کاهش خون‌رسانی بافتی ناشی از کسر جهشی بطن چپ ۴۰٪ یا کمتر. درمان چهار ستون اصلی GDMT مرگ‌ومیر و بستری را کاهش می‌دهد.",
+    "pathophysiology_en": "Neurohormonal activation (RAAS, sympathetic, natriuretic peptides) drives adverse remodelling, fibrosis and progressive pump failure. Common aetiologies: ischaemic cardiomyopathy, dilated cardiomyopathy, valvular disease, toxins (alcohol, cardiotoxic chemotherapy), tachycardiomyopathy.",
+    "symptoms": [
+      {
+        "en": "Exertional dyspnoea",
+        "fa": "تنگی نفس با فعالیت",
+        "key": true
+      },
+      {
+        "en": "Orthopnoea / paroxysmal nocturnal dyspnoea",
+        "fa": "ارتوپنه / تنگی نفس شبانه حمله‌ای",
+        "key": true
+      },
+      {
+        "en": "Ankle oedema",
+        "fa": "ادم مچ پا"
+      },
+      {
+        "en": "Fatigue, exercise intolerance",
+        "fa": "خستگی و کاهش تحمل فعالیت"
+      },
+      {
+        "en": "Weight gain from fluid retention",
+        "fa": "افزایش وزن به علت احتباس مایع"
+      }
+    ],
+    "red_flags": [
+      "Hypotension with hypoperfusion (cold extremities, lactate > 2 mmol/L, oliguria)",
+      "Pulmonary oedema with SpO2 < 90%",
+      "New atrial fibrillation with rapid ventricular response",
+      "Worsening renal function on GDMT up-titration"
+    ],
+    "diagnostics": [
+      {
+        "test": "NT-proBNP",
+        "finding": "> 125 pg/mL if ambulatory, > 300 pg/mL if acute — rules out HF when low",
+        "class": "I"
+      },
+      {
+        "test": "Transthoracic echocardiography",
+        "finding": "LVEF, chamber size, wall motion, valve disease, filling pressures (E/e')",
+        "class": "I"
+      },
+      {
+        "test": "ECG",
+        "finding": "QRS duration (LBBB for CRT), LVH, AF, prior MI",
+        "class": "I"
+      },
+      {
+        "test": "Laboratory",
+        "finding": "Creatinine/eGFR, potassium, sodium, iron studies, TSH, HbA1c",
+        "class": "I"
+      },
+      {
+        "test": "Cardiac MRI",
+        "finding": "Aetiology (myocarditis, infiltrative, scar burden) when unclear",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "GDMT — four pillars (all four started early, titrated every 2 weeks)",
+        "items": [
+          "ARNI (sacubitril/valsartan) or ACEi/ARB",
+          "Evidence-based beta-blocker (bisoprolol, carvedilol, metoprolol succinate)",
+          "MRA (spironolactone/eplerenone)",
+          "SGLT2 inhibitor (dapagliflozin/empagliflozin)"
+        ]
+      },
+      {
+        "line": "Congestion",
+        "items": [
+          "Loop diuretic titrated to euvolemia"
+        ]
+      },
+      {
+        "line": "Selected patients",
+        "items": [
+          "Ivabradine if sinus rhythm HR > 70 on max beta-blocker",
+          "Hydralazine/isosorbide dinitrate in self-identified Black patients",
+          "Vericiguat after worsening HF",
+          "IV iron for iron deficiency",
+          "Device therapy: ICD (primary prevention if EF ≤ 35% after 3 months GDMT), CRT if LBBB QRS ≥ 150 ms"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2021 Heart Failure",
+        "year": 2021,
+        "ref": "Four-pillar GDMT, class I"
+      },
+      {
+        "source": "AHA/ACC/HFSA 2022 Heart Failure",
+        "year": 2022,
+        "ref": "Stage C medical therapy"
+      }
+    ],
+    "related_drugs": [
+      "sacubitril-valsartan",
+      "bisoprolol",
+      "carvedilol",
+      "spironolactone",
+      "empagliflozin",
+      "furosemide",
+      "ivabradine"
+    ],
+    "prognosis_en": "With GDMT, 5-year mortality has improved but remains ~30–50% after first hospitalisation. Each of the four pillars independently reduces mortality ~15–30%.",
+    "pearls": [
+      "Do not delay GDMT until after devices — start all four pillars at low dose within weeks.",
+      "Check K+ and creatinine 1–2 weeks after starting/increasing MRA or ACEi/ARNI.",
+      "Do not start sacubitril/valsartan within 36 h of an ACE inhibitor (angioedema risk)."
+    ],
+    "symptom_keys": [
+      "dyspnoea",
+      "exertional",
+      "orthopnoea",
+      "pnd",
+      "oedema",
+      "fatigue",
+      "weight_gain"
+    ],
+    "key_symptom_keys": [
+      "dyspnoea",
+      "orthopnoea"
+    ]
+  },
+  {
+    "id": "d002",
+    "slug": "hfpef",
+    "name_en": "Heart Failure with Preserved Ejection Fraction (HFpEF)",
+    "name_fa": "نارسایی قلبی با کسر جهشی حفظ‌شده",
+    "category": "heart-failure",
+    "icd10": "I50.30",
+    "summary_en": "Signs and symptoms of heart failure with LVEF ≥ 50% and evidence of elevated filling pressures, usually driven by diastolic dysfunction and systemic comorbidities.",
+    "summary_fa": "علائم و نشانه‌های نارسایی قلبی با کسر جهشی ۵۰٪ یا بیشتر و شواهد افزایش فشار پرشدگی، معمولاً ناشی از اختلال عملکرد دیاستولیک و بیماری‌های همراه.",
+    "pathophysiology_en": "Impaired active relaxation and increased ventricular stiffness (hypertrophy, fibrosis, amyloid), with systemic inflammation from obesity, diabetes, hypertension, CKD and AF. High mortality and frequent hospitalisation.",
+    "symptoms": [
+      {
+        "en": "Dyspnoea on exertion",
+        "fa": "تنگی نفس با فعالیت",
+        "key": true
+      },
+      {
+        "en": "Reduced exercise capacity",
+        "fa": "کاهش ظرفیت فعالیت"
+      },
+      {
+        "en": "Oedema and weight gain",
+        "fa": "ادم و افزایش وزن"
+      },
+      {
+        "en": "Intolerance of vasodilators/volume (pressure-sensitive)",
+        "fa": "عدم تحمل وازودیلاتور و حجم"
+      }
+    ],
+    "red_flags": [
+      "Hypertensive pulmonary oedema",
+      "Signs suggesting cardiac amyloidosis (bilateral carpal tunnel, low-flow low-gradient AS, ECG-voltage/echo-mass mismatch)",
+      "Worsening renal function with diuresis"
+    ],
+    "diagnostics": [
+      {
+        "test": "H2FPEF / HFA-PEFF score",
+        "finding": "Supports HFpEF probability when echocardiographic data are borderline",
+        "class": "IIa"
+      },
+      {
+        "test": "Echocardiography",
+        "finding": "E/e' > 13, LA enlargement, TR velocity > 2.8 m/s, diastolic function grade",
+        "class": "I"
+      },
+      {
+        "test": "NT-proBNP",
+        "finding": "Lower levels than HFrEF; obesity lowers, AF raises",
+        "class": "I"
+      },
+      {
+        "test": "Cardiac MRI / Pyrophosphate scan",
+        "finding": "Amyloidosis if red flags present",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Foundation",
+        "items": [
+          "SGLT2 inhibitor (class I)",
+          "Diuretics for congestion",
+          "Treat hypertension, obesity, AF, sleep apnoea, diabetes"
+        ]
+      },
+      {
+        "line": "GLP-1 era",
+        "items": [
+          "Semaglutide improves symptoms and functional capacity in obesity-related HFpEF (verify current label/guideline status)"
+        ]
+      },
+      {
+        "line": "Avoid",
+        "items": [
+          "Routine nitrates",
+          "Non-steroidal anti-inflammatory drugs"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2021 Heart Failure",
+        "year": 2021,
+        "ref": "HFpEF diagnosis and SGLT2i"
+      },
+      {
+        "source": "AHA/ACC/HFSA 2022 Heart Failure",
+        "year": 2022,
+        "ref": "HFpEF SGLT2i class 2a"
+      }
+    ],
+    "related_drugs": [
+      "empagliflozin",
+      "furosemide",
+      "spironolactone",
+      "losartan"
+    ],
+    "prognosis_en": "Mortality similar to HFrEF, often driven by non-cardiovascular comorbidity. Recurrent hospitalisation is the dominant burden.",
+    "pearls": [
+      "Always screen for amyloidosis in HFpEF with red-flag features.",
+      "Atrial fibrillation is both a cause and consequence — rhythm control improves symptoms."
+    ],
+    "symptom_keys": [
+      "dyspnoea",
+      "exertional",
+      "oedema",
+      "weight_gain",
+      "fatigue"
+    ],
+    "key_symptom_keys": [
+      "dyspnoea"
+    ]
+  },
+  {
+    "id": "d003",
+    "slug": "stemi",
+    "name_en": "ST-Elevation Myocardial Infarction (STEMI)",
+    "name_fa": "سکته قلبی با بالا رفتن قطعه ST",
+    "category": "acute-coronary-syndrome",
+    "icd10": "I21.0",
+    "summary_en": "Acute transmural myocardial ischaemia due to complete coronary occlusion. Time-critical emergency: primary PCI within 120 minutes of first medical contact.",
+    "summary_fa": "ایسکمی حاد و تمام‌ضخامت میوکارد به علت انسداد کامل شریان کرونر. اورژانس وابسته به زمان: PCI اولیه حداکثر ۱۲۰ دقیقه پس از اولین تماس پزشکی.",
+    "pathophysiology_en": "Plaque rupture/erosion with occlusive thrombus, myocyte necrosis progressing from subendocardium to epicardium. Reperfusion limits infarct size — every 30 minutes of delay increases 1-year mortality.",
+    "symptoms": [
+      {
+        "en": "Crushing retrosternal chest pain > 20 min, not relieved by rest/nitrates",
+        "fa": "درد فشاری قفسه سینه بیش از ۲۰ دقیقه، تسکین‌نیابد با استراحت و نیترات",
+        "key": true
+      },
+      {
+        "en": "Diaphoresis, nausea, anxiety",
+        "fa": "تعریق، تهوع، اضطراب",
+        "key": true
+      },
+      {
+        "en": "Radiation to jaw/arm/back",
+        "fa": "انتشار به فک، بازو یا پشت"
+      },
+      {
+        "en": "Atypical: epigastric pain, dyspnoea, syncope (women, elderly, diabetes)",
+        "fa": "غیرتیپیک: درد اپی‌گاستر، تنگی نفس، سنکوپ (زنان، سالمندان، دیابت)"
+      }
+    ],
+    "red_flags": [
+      "Cardiogenic shock (SBP < 90, cool skin, oliguria, lactate > 2)",
+      "Ventricular fibrillation / haemodynamic instability",
+      "New complete heart block or Mobitz II",
+      "Acute severe mitral regurgitation (papillary muscle rupture)",
+      "Aortic dissection masquerading as STEMI — check pulse/BP asymmetry before fibrinolysis"
+    ],
+    "diagnostics": [
+      {
+        "test": "12-lead ECG within 10 min",
+        "finding": "ST elevation ≥ 1 mm in 2 contiguous leads (≥ 2 mm in V2–V3 men, ≥ 1.5 mm women); posterior or right ventricular involvement",
+        "class": "I"
+      },
+      {
+        "test": "High-sensitivity troponin",
+        "finding": "Elevated, but reperfusion must not wait for result",
+        "class": "I"
+      },
+      {
+        "test": "Bedside echocardiography",
+        "finding": "Regional wall motion abnormality, mechanical complications",
+        "class": "I"
+      },
+      {
+        "test": "Coronary angiography",
+        "finding": "Culprit lesion identification and revascularisation",
+        "class": "I"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Immediate",
+        "items": [
+          "Dual antiplatelet therapy (aspirin 162–325 mg load + P2Y12 inhibitor)",
+          "Primary PCI (preferred) ≤ 120 min; fibrinolysis if PCI unavailable within 120 min and symptom onset < 12 h",
+          "Anticoagulation (heparin) during PCI",
+          "Oxygen only if SpO2 < 90%",
+          "Nitrates if pain and no hypotension/inferior RV infarct/PDE5 inhibitor"
+        ]
+      },
+      {
+        "line": "Post-reperfusion secondary prevention",
+        "items": [
+          "DAPT 12 months (individualise bleeding risk)",
+          "High-intensity statin (LDL target < 1.4 mmol/L, ≥ 50% reduction)",
+          "Beta-blocker, ACEi/ARB, MRA if EF < 40%",
+          "Cardiac rehabilitation"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2023 Acute Coronary Syndromes",
+        "year": 2023,
+        "ref": "Reperfusion strategy and DAPT"
+      },
+      {
+        "source": "AHA/ACC 2025 ACS (verify current version)",
+        "year": 2025,
+        "ref": "STEMI systems of care"
+      }
+    ],
+    "related_drugs": [
+      "aspirin",
+      "ticagrelor",
+      "clopidogrel",
+      "heparin",
+      "atorvastatin",
+      "metoprolol",
+      "nitroglycerin"
+    ],
+    "prognosis_en": "In-hospital mortality 4–8% in contemporary registries; cardiogenic shock mortality remains 30–50%.",
+    "pearls": [
+      "Right-sided leads for inferior STEMI to detect RV infarction (nitrates contraindicated).",
+      "Inferior STEMI + hypotension: fluids first, not nitrates."
+    ],
+    "symptom_keys": [
+      "chest_pain",
+      "radiating_pain",
+      "diaphoresis",
+      "nausea",
+      "dyspnoea",
+      "syncope",
+      "severe_pain"
+    ],
+    "key_symptom_keys": [
+      "chest_pain",
+      "diaphoresis"
+    ]
+  },
+  {
+    "id": "d004",
+    "slug": "nstemi",
+    "name_en": "Non-ST-Elevation Myocardial Infarction (NSTEMI) / Unstable Angina",
+    "name_fa": "سکته قلبی بدون بالا رفتن ST / آنژین ناپایدار",
+    "category": "acute-coronary-syndrome",
+    "icd10": "I21.4",
+    "summary_en": "Acute coronary syndrome without persistent ST elevation; distinguished from unstable angina by troponin release. Risk-stratify with GRACE and treat invasively according to risk.",
+    "summary_fa": "سندروم حاد کرونری بدون بالا رفتن پایدار ST؛ با آزادسازی تروپونین از آنژین ناپایدار افتراق می‌یابد. ارزیابی ریسک با GRACE و درمان تهاجمی بر اساس ریسک.",
+    "pathophysiology_en": "Partial or intermittent coronary occlusion with distal embolisation and microvascular dysfunction; varied plaque morphology.",
+    "symptoms": [
+      {
+        "en": "Chest pain at rest or accelerated angina pattern",
+        "fa": "درد قفسه سینه در استراحت یا الگوی آنژین تشدیدشده",
+        "key": true
+      },
+      {
+        "en": "Dynamic ECG changes (ST depression, T inversion)",
+        "fa": "تغییرات دینامیک نوار قلب (افت ST، معکوس شدن T)",
+        "key": true
+      },
+      {
+        "en": "Troponin rise and fall",
+        "fa": "افزایش و افت تروپونین"
+      }
+    ],
+    "red_flags": [
+      "Refractory ischaemia",
+      "Haemodynamic instability",
+      "Malignant arrhythmias",
+      "GRACE > 140"
+    ],
+    "diagnostics": [
+      {
+        "test": "hs-troponin 0h/1h or 0h/2h algorithm",
+        "finding": "Rule-in/rule-out pathway",
+        "class": "I"
+      },
+      {
+        "test": "GRACE score",
+        "finding": "Invasive strategy timing: immediate (< 2 h) if very high risk, early (< 24 h) if high risk",
+        "class": "I"
+      },
+      {
+        "test": "Echocardiography",
+        "finding": "LV function, wall motion, alternative diagnoses",
+        "class": "I"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Antithrombotic",
+        "items": [
+          "Aspirin + P2Y12 inhibitor (pretreatment debated in NSTE-ACS)",
+          "Parenteral anticoagulation (enoxaparin or fondaparinux; UFH if early invasive)",
+          "DAPT ≥ 12 months with individualisation"
+        ]
+      },
+      {
+        "line": "Anti-ischaemic",
+        "items": [
+          "Beta-blocker, nitrates, oxygen only if hypoxic"
+        ]
+      },
+      {
+        "line": "Secondary prevention",
+        "items": [
+          "High-intensity statin, smoking cessation, cardiac rehab"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2023 Acute Coronary Syndromes",
+        "year": 2023,
+        "ref": "Risk-stratified invasive strategy"
+      }
+    ],
+    "related_drugs": [
+      "aspirin",
+      "clopidogrel",
+      "ticagrelor",
+      "enoxaparin",
+      "atorvastatin",
+      "metoprolol",
+      "nitroglycerin"
+    ],
+    "prognosis_en": "6-month mortality ~5–10%, driven by age, Killip class, renal function and troponin.",
+    "pearls": [
+      "Do not use fondaparinux in the cath lab (thrombosis on catheter).",
+      "Radial access reduces bleeding."
+    ],
+    "symptom_keys": [
+      "chest_pain",
+      "rest_pain",
+      "exertional",
+      "diaphoresis"
+    ],
+    "key_symptom_keys": [
+      "chest_pain",
+      "rest_pain"
+    ]
+  },
+  {
+    "id": "d005",
+    "slug": "ccs",
+    "name_en": "Chronic Coronary Syndrome (Stable Angina)",
+    "name_fa": "سندرم کرونری مزمن (آنژین پایدار)",
+    "category": "coronary-artery-disease",
+    "icd10": "I25.1",
+    "summary_en": "Stable, exertion-related myocardial ischaemia usually due to obstructive coronary artery disease. Management combines lifestyle, anti-anginal drugs and selective revascularisation.",
+    "summary_fa": "ایسکمی میوکارد پایدار و مرتبط با فعالیت که معمولاً ناشی از بیماری انسدادی عروق کرونر است. مدیریت شامل اصلاح سبک زندگی، داروهای ضدآنژین و بازسازی عروق در موارد انتخاب‌شده است.",
+    "pathophysiology_en": "Fixed atherosclerotic stenosis causes demand-supply mismatch; plaque erosion/rupture may cause events. Microvascular dysfunction and vasospasm are alternative mechanisms (ANOCA/INOCA).",
+    "symptoms": [
+      {
+        "en": "Substernal pressure provoked by exertion and relieved by rest/nitrates within minutes",
+        "fa": "فشار زیر جناغی با فعالیت که با استراحت یا نیترات در چند دقیقه تسکین می‌یابد",
+        "key": true
+      },
+      {
+        "en": "Equivalent: exertional dyspnoea",
+        "fa": "معادل: تنگی نفس با فعالیت"
+      },
+      {
+        "en": "Stable threshold over weeks-months",
+        "fa": "آستانه نسبتاً ثابت در طول هفته‌ها تا ماه‌ها"
+      }
+    ],
+    "red_flags": [
+      "Rest pain or crescendo pattern (unstable)",
+      "Pain at low workload",
+      "New heart failure or syncope"
+    ],
+    "diagnostics": [
+      {
+        "test": "Exercise treadmill ECG",
+        "finding": "ST depression ≥ 1 mm, hypotensive response, arrhythmia",
+        "class": "I"
+      },
+      {
+        "test": "Coronary CT angiography",
+        "finding": "Rule-out in low-intermediate pretest probability (< 50%)",
+        "class": "IIa"
+      },
+      {
+        "test": "Stress echocardiography / perfusion imaging / MRI",
+        "finding": "Functional ischaemia, viability",
+        "class": "I"
+      },
+      {
+        "test": "Invasive coronary angiography",
+        "finding": "Definitive anatomy ± FFR/iFR physiology assessment",
+        "class": "I"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Anti-anginal",
+        "items": [
+          "Beta-blocker (first line)",
+          "Nitrate PRN; long-acting nitrates with nitrate-free interval",
+          "Calcium-channel blocker (dihydropyridine preferred if HF)",
+          "Ivabradine if HR > 70 and beta-blocker insufficient",
+          "Ranolazine as add-on"
+        ]
+      },
+      {
+        "line": "Prognosis",
+        "items": [
+          "Aspirin 75–100 mg",
+          "High-intensity statin (LDL < 1.4 mmol/L)",
+          "ACEi if hypertension/diabetes/LV dysfunction",
+          "Revascularisation for refractory symptoms or high-risk anatomy (left main, proximal LAD, 3-vessel)"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2024 Chronic Coronary Syndromes",
+        "year": 2024,
+        "ref": "Diagnosis and long-term management"
+      }
+    ],
+    "related_drugs": [
+      "aspirin",
+      "atorvastatin",
+      "metoprolol",
+      "amlodipine",
+      "ivabradine",
+      "nitroglycerin",
+      "ranolazine"
+    ],
+    "prognosis_en": "Annual major adverse cardiac event risk 1–3% with guideline therapy; higher with multivessel disease and diabetes.",
+    "pearls": [
+      "Revascularisation relieves symptoms but has not consistently reduced mortality in stable CAD except in high-risk anatomy.",
+      "Screen for depression and sleep apnoea when symptoms exceed stenosis severity."
+    ],
+    "symptom_keys": [
+      "chest_pain",
+      "exertional",
+      "radiating_pain"
+    ],
+    "key_symptom_keys": [
+      "chest_pain",
+      "exertional"
+    ]
+  },
+  {
+    "id": "d006",
+    "slug": "af",
+    "name_en": "Atrial Fibrillation",
+    "name_fa": "فیبریلاسیون دهلیزی",
+    "category": "arrhythmia",
+    "icd10": "I48.91",
+    "summary_en": "Supraventricular tachyarrhythmia with uncoordinated atrial activation and ineffective atrial contraction. The most common sustained arrhythmia; main complications are stroke, heart failure and dementia.",
+    "summary_fa": "تاکی‌آریتمی فوق‌بطنی با فعالیت دهلیزی نامنظم و انقباض ناکارآمد دهلیز. شایع‌ترین آریتمی پایدار؛ عوارض اصلی سکته مغزی، نارسایی قلبی و زوال شناختی هستند.",
+    "pathophysiology_en": "Ectopic pulmonary vein triggers plus atrial remodelling (structural, electrical, autonomic) maintain the arrhythmia. Risk factors: age, hypertension, obesity, sleep apnoea, diabetes, alcohol, hyperthyroidism.",
+    "symptoms": [
+      {
+        "en": "Palpitations, irregular pulse",
+        "fa": "تپش قلب، نبض نامنظم",
+        "key": true
+      },
+      {
+        "en": "Fatigue and exercise intolerance",
+        "fa": "خستگی و کاهش تحمل فعالیت"
+      },
+      {
+        "en": "Dyspnoea, chest discomfort",
+        "fa": "تنگی نفس، ناراحتی قفسه سینه"
+      },
+      {
+        "en": "Asymptomatic (up to 30%)",
+        "fa": "بی‌علامت (تا ۳۰٪)"
+      }
+    ],
+    "red_flags": [
+      "Haemodynamic instability (hypotension, ischaemia, pulmonary oedema) — urgent synchronised cardioversion",
+      "Pre-excited AF (Wolff-Parkinson-White) — avoid AV nodal blockers",
+      "AF with acute stroke — avoid anticoagulation until imaging",
+      "Thyrotoxicosis or sepsis as precipitant"
+    ],
+    "diagnostics": [
+      {
+        "test": "12-lead ECG",
+        "finding": "Irregularly irregular RR, absent P waves, fibrillatory baseline",
+        "class": "I"
+      },
+      {
+        "test": "Ambulatory monitoring",
+        "finding": "Paroxysmal AF (patch, Holter, smartwatch-confirmed ECG)",
+        "class": "I"
+      },
+      {
+        "test": "Echocardiography",
+        "finding": "LA size, LV function, valve disease",
+        "class": "I"
+      },
+      {
+        "test": "CHA2DS2-VASc / HAS-BLED",
+        "finding": "Stroke and bleeding risk to guide anticoagulation",
+        "class": "I"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Stroke prevention",
+        "items": [
+          "DOAC preferred over VKA (except mechanical valve / moderate-severe mitral stenosis)",
+          "CHA2DS2-VASc ≥ 2 (men) / ≥ 3 (women): anticoagulation indicated",
+          "Score 1 (men) / 2 (women): consider",
+          "Left atrial appendage occlusion if anticoagulation contraindicated"
+        ]
+      },
+      {
+        "line": "Rate control",
+        "items": [
+          "Beta-blocker or non-dihydropyridine CCB (if no HFrEF)",
+          "Digoxin as add-on",
+          "Target HR < 110 bpm for lenient control"
+        ]
+      },
+      {
+        "line": "Rhythm control",
+        "items": [
+          "Catheter ablation (first-line in HFrEF and paroxysmal AF)",
+          "Antiarrhythmic: amiodarone, flecainide (no structural disease), dronedarone",
+          "Early rhythm control within 1 year reduces CV outcomes (EAST-AFNET 4)"
+        ]
+      },
+      {
+        "line": "Risk-factor modification",
+        "items": [
+          "Weight loss, alcohol reduction, sleep apnoea treatment, BP control"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2024 Atrial Fibrillation",
+        "year": 2024,
+        "ref": "AF-CARE pathway; DOAC preferred; ablation in HFrEF"
+      },
+      {
+        "source": "AHA/ACC/ACCP/HRS 2023 AF",
+        "year": 2023,
+        "ref": "Stroke risk and rhythm control"
+      }
+    ],
+    "related_drugs": [
+      "apixaban",
+      "rivaroxaban",
+      "dabigatran",
+      "warfarin",
+      "metoprolol",
+      "bisoprolol",
+      "diltiazem",
+      "digoxin",
+      "amiodarone",
+      "dronedarone"
+    ],
+    "prognosis_en": "Ischaemic stroke risk ~5%/year untreated with prior stroke; anticoagulation reduces stroke by ~65%. AF doubles heart-failure risk.",
+    "pearls": [
+      "Never use CHA2DS2-VASc alone to withhold anticoagulation in a patient with documented AF and a clear indication.",
+      "Pre-excited AF: use procainamide or electrical cardioversion — AV blockers can kill."
+    ],
+    "symptom_keys": [
+      "palpitations",
+      "irregular_rr",
+      "fatigue",
+      "dyspnoea",
+      "chest_pain"
+    ],
+    "key_symptom_keys": [
+      "palpitations",
+      "irregular_rr"
+    ]
+  },
+  {
+    "id": "d007",
+    "slug": "vt",
+    "name_en": "Ventricular Tachycardia",
+    "name_fa": "تاکی‌کاردی بطنی",
+    "category": "arrhythmia",
+    "icd10": "I47.2",
+    "summary_en": "A wide-complex tachycardia arising below the bundle of His. Sustained VT with haemodynamic compromise is a cardiac emergency.",
+    "summary_fa": "تاکی‌کاردی کمپلکس‌پهن با منشأ زیر بسته هیس. VT پایدار با اختلال همودینامیک یک اورژانس قلبی است.",
+    "pathophysiology_en": "Re-entry around scar (post-MI, cardiomyopathy), abnormal automaticity or triggered activity (long QT — torsades). Distinguish from SVT with aberrancy using Brugada/vereckei criteria.",
+    "symptoms": [
+      {
+        "en": "Palpitations with syncope or presyncope",
+        "fa": "تپش قلب همراه سنکوپ یا پیش‌سنکوپ",
+        "key": true
+      },
+      {
+        "en": "Chest pain, dyspnoea, shock",
+        "fa": "درد قفسه سینه، تنگی نفس، شوک"
+      },
+      {
+        "en": "Cardiac arrest",
+        "fa": "ایست قلبی"
+      }
+    ],
+    "red_flags": [
+      "Pulseless VT → defibrillation",
+      "Polymorphic VT / torsades de pointes",
+      "Ischaemic VT with ongoing pain",
+      "VT storm (> 3 episodes/24 h)"
+    ],
+    "diagnostics": [
+      {
+        "test": "12-lead ECG (if stable)",
+        "finding": "Wide QRS > 120 ms, AV dissociation, capture/fusion beats, extreme axis",
+        "class": "I"
+      },
+      {
+        "test": "Electrolytes and QT",
+        "finding": "Hypokalaemia, hypomagnesaemia, long QT",
+        "class": "I"
+      },
+      {
+        "test": "Echocardiography and coronary evaluation",
+        "finding": "Structural substrate",
+        "class": "I"
+      },
+      {
+        "test": "Electrophysiology study",
+        "finding": "Substrate mapping and ablation",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Unstable / pulseless",
+        "items": [
+          "Synchronised cardioversion if pulse present",
+          "Defibrillation if pulseless",
+          "ACLS algorithm"
+        ]
+      },
+      {
+        "line": "Stable monomorphic VT",
+        "items": [
+          "IV amiodarone or procainamide",
+          "Correct electrolytes",
+          "Treat ischaemia"
+        ]
+      },
+      {
+        "line": "Torsades de pointes",
+        "items": [
+          "IV magnesium sulfate",
+          "Stop QT-prolonging drugs, correct K+",
+          "Overdrive pacing or isoproterenol",
+          "Avoid amiodarone (may worsen)"
+        ]
+      },
+      {
+        "line": "Secondary prevention",
+        "items": [
+          "ICD if EF ≤ 35% or sustained VT with structural disease",
+          "Catheter ablation to reduce VT storm",
+          "Beta-blocker and optimal HF therapy"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2022 Ventricular Arrhythmias / SCD",
+        "year": 2022,
+        "ref": "ICD indications and VT ablation"
+      }
+    ],
+    "related_drugs": [
+      "amiodarone",
+      "metoprolol",
+      "lidocaine",
+      "magnesium-sulfate",
+      "sotalol"
+    ],
+    "prognosis_en": "Sustained VT with structural heart disease carries high recurrence; ICD reduces sudden death but not total mortality in all groups.",
+    "pearls": [
+      "Wide-complex tachycardia is VT until proven otherwise — especially with prior MI.",
+      "Never give AV nodal blockers for undifferentiated wide-complex tachycardia."
+    ],
+    "symptom_keys": [
+      "palpitations",
+      "syncope",
+      "presyncope",
+      "chest_pain",
+      "dyspnoea"
+    ],
+    "key_symptom_keys": [
+      "syncope",
+      "palpitations"
+    ]
+  },
+  {
+    "id": "d008",
+    "slug": "complete-av-block",
+    "name_en": "Complete (Third-Degree) AV Block",
+    "name_fa": "بلوک کامل دهلیزی-بطنی",
+    "category": "bradyarrhythmia",
+    "icd10": "I44.2",
+    "summary_en": "Complete loss of AV conduction with independent atrial and ventricular rhythms. Symptomatic or high-grade block requires pacing.",
+    "summary_fa": "از دست رفتن کامل هدایت دهلیزی-بطنی با ریتم مستقل دهلیز و بطن. بلوک علامت‌دار یا درجه بالا نیازمند پیس‌میکر است.",
+    "pathophysiology_en": "Idiopathic degeneration (Lenègre/Lev), post-MI, post-cardiac surgery, Lyme carditis, drugs (beta-blockers, CCBs, digoxin), infiltrative disease.",
+    "symptoms": [
+      {
+        "en": "Syncope or presyncope (Stokes-Adams attacks)",
+        "fa": "سنکوپ یا پیش‌سنکوپ (حملات استوکس-آدامز)",
+        "key": true
+      },
+      {
+        "en": "Fatigue, dyspnoea, confusion",
+        "fa": "خستگی، تنگی نفس، گیجی"
+      },
+      {
+        "en": "Bradycardia with wide pulse pressure",
+        "fa": "برادی‌کاردی با فشار نبض پهن"
+      }
+    ],
+    "red_flags": [
+      "Syncope",
+      "HF or hypotension",
+      "Ventricular escape rate < 40",
+      "Posterior MI with inferior block"
+    ],
+    "diagnostics": [
+      {
+        "test": "12-lead ECG",
+        "finding": "P waves and QRS independent; PP and RR regular; no fixed PR",
+        "class": "I"
+      },
+      {
+        "test": "Electrolytes, TSH, drug review",
+        "finding": "Reversible causes",
+        "class": "I"
+      },
+      {
+        "test": "Echocardiography",
+        "finding": "Structural disease",
+        "class": "I"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Acute",
+        "items": [
+          "Atropine (may be ineffective in His-Purkinje block)",
+          "Transcutaneous pacing",
+          "Dopamine or epinephrine infusion",
+          "Transvenous temporary pacing if unstable"
+        ]
+      },
+      {
+        "line": "Definitive",
+        "items": [
+          "Permanent pacemaker (class I for symptomatic third-degree block)",
+          "Treat reversible causes first if likely (drugs, Lyme, hyperkalaemia)"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ACC/AHA/HRS 2018 Bradycardia",
+        "year": 2018,
+        "ref": "Pacing indications"
+      }
+    ],
+    "related_drugs": [
+      "atropine",
+      "dopamine",
+      "epinephrine",
+      "metoprolol",
+      "diltiazem",
+      "digoxin"
+    ],
+    "prognosis_en": "Pacemaker-dependent patients have near-normal survival if structural disease is absent; mortality driven by underlying disease.",
+    "pearls": [
+      "Wide QRS escape + bradycardia = infranodal block → prepare pacing early.",
+      "Reversible causes first: drugs, K+, Lyme, MI."
+    ],
+    "symptom_keys": [
+      "syncope",
+      "presyncope",
+      "fatigue",
+      "dyspnoea",
+      "bradycardia"
+    ],
+    "key_symptom_keys": [
+      "syncope"
+    ]
+  },
+  {
+    "id": "d009",
+    "slug": "hcm",
+    "name_en": "Hypertrophic Cardiomyopathy",
+    "name_fa": "کاردیومیوپاتی هیپرتروفیک",
+    "category": "cardiomyopathy",
+    "icd10": "I42.1",
+    "summary_en": "Inherited myocardial disorder with left ventricular hypertrophy unexplained by loading conditions. Risk of dynamic outflow obstruction, AF, heart failure and sudden cardiac death.",
+    "summary_fa": "اختلال ارثی میوکارد با هیپرتروفی بطن چپ بدون علت افزایش بار. خطر انسداد دینامیک خروجی، فیبریلاسیون دهلیزی، نارسایی قلبی و مرگ ناگهانی.",
+    "pathophysiology_en": "Sarcomeric gene mutations (MYH7, MYBPC3) → myocyte disarray, fibrosis, hypercontractility. LVOT obstruction in ~70% with SAM of mitral valve. Autosomal dominant inheritance.",
+    "symptoms": [
+      {
+        "en": "Exertional dyspnoea",
+        "fa": "تنگی نفس با فعالیت",
+        "key": true
+      },
+      {
+        "en": "Angina (microvascular ischaemia)",
+        "fa": "آنژین (ایسکمی میکروواسکولار)"
+      },
+      {
+        "en": "Syncope, especially exertional",
+        "fa": "سنکوپ به‌ویژه با فعالیت",
+        "key": true
+      },
+      {
+        "en": "Palpitations from AF",
+        "fa": "تپش قلب ناشی از AF"
+      }
+    ],
+    "red_flags": [
+      "Syncope",
+      "Family history of sudden death",
+      "Massive hypertrophy (≥ 30 mm)",
+      "Apical aneurysm with VT"
+    ],
+    "diagnostics": [
+      {
+        "test": "Echocardiography",
+        "finding": "Asymmetric septal hypertrophy ≥ 15 mm, SAM, dynamic LVOT gradient",
+        "class": "I"
+      },
+      {
+        "test": "Cardiac MRI",
+        "finding": "LGE fibrosis, apical aneurysm, differentiation from mimics",
+        "class": "I"
+      },
+      {
+        "test": "Genetic testing",
+        "finding": "Cascade family screening",
+        "class": "I"
+      },
+      {
+        "test": "Ambulatory monitoring",
+        "finding": "NSVT, AF detection",
+        "class": "I"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Symptom control (obstructive)",
+        "items": [
+          "Beta-blocker first line",
+          "Verapamil or diltiazem if beta-blocker intolerant",
+          "Disopyramide with caution",
+          "Cardiac myosin inhibitor (mavacamten) for NYHA II-II with obstruction",
+          "Septal reduction therapy if refractory (surgical myectomy preferred)"
+        ]
+      },
+      {
+        "line": "SCD prevention",
+        "items": [
+          "ICD based on ESC HCM Risk-SCD calculator; shared decision"
+        ]
+      },
+      {
+        "line": "AF",
+        "items": [
+          "Anticoagulate regardless of CHA2DS2-VASc",
+          "Rate or rhythm control, ablation"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2023 Cardiomyopathies",
+        "year": 2023,
+        "ref": "HCM diagnosis and SCD risk"
+      },
+      {
+        "source": "AHA/ACC 2024 HCM",
+        "year": 2024,
+        "ref": "Mavacamten and septal reduction"
+      }
+    ],
+    "related_drugs": [
+      "metoprolol",
+      "verapamil",
+      "disopyramide",
+      "mavacamten",
+      "amiodarone",
+      "apixaban"
+    ],
+    "prognosis_en": "Annual SCD risk 0.5–1%; stroke risk 1–2%/year with AF. Most patients have normal lifespan with modern management.",
+    "pearls": [
+      "Avoid dehydration, vasodilators and diuretics in obstructive HCM.",
+      "Do not give nitrates for exertional chest pain in HCM."
+    ],
+    "symptom_keys": [
+      "dyspnoea",
+      "exertional",
+      "chest_pain",
+      "syncope",
+      "palpitations"
+    ],
+    "key_symptom_keys": [
+      "syncope",
+      "exertional"
+    ]
+  },
+  {
+    "id": "d010",
+    "slug": "severe-as",
+    "name_en": "Severe Aortic Stenosis",
+    "name_fa": "تنگی شدید دریچه آئورت",
+    "category": "valvular-heart-disease",
+    "icd10": "I35.0",
+    "summary_en": "Obstruction to left ventricular outflow from calcific, bicuspid or rheumatic valve disease. Symptom onset (angina, syncope, dyspnoea) marks a sharp rise in mortality and is the trigger for intervention.",
+    "summary_fa": "انسداد خروجی بطن چپ به علت کلسیمی شدن، دریچه دولختی یا بیماری روماتیسمی. شروع علائم (آنژین، سنکوپ، تنگی نفس) با افزایش شدید مرگ‌ومیر همراه است و اندیکاسیون مداخله.",
+    "pathophysiology_en": "Progressive leaflet calcification → pressure overload → concentric LV hypertrophy → subendocardial ischaemia, diastolic dysfunction and ultimately HF. Low-flow low-gradient variant in reduced LVEF.",
+    "symptoms": [
+      {
+        "en": "Exertional angina",
+        "fa": "آنژین با فعالیت",
+        "key": true
+      },
+      {
+        "en": "Syncope on exertion",
+        "fa": "سنکوپ با فعالیت",
+        "key": true
+      },
+      {
+        "en": "Dyspnoea and heart failure",
+        "fa": "تنگی نفس و نارسایی قلبی",
+        "key": true
+      },
+      {
+        "en": "Systolic ejection murmur radiating to carotids",
+        "fa": "سوفل سیستولیک اجکشن با انتشار به شریان کاروتید"
+      }
+    ],
+    "red_flags": [
+      "Symptomatic severe AS — urgent valve replacement",
+      "Cardiogenic shock",
+      "Concomitant severe CAD"
+    ],
+    "diagnostics": [
+      {
+        "test": "Echocardiography",
+        "finding": "Peak velocity ≥ 4 m/s, mean gradient ≥ 40 mmHg, AVA < 1.0 cm² (DVI < 0.25)",
+        "class": "I"
+      },
+      {
+        "test": "Low-dose dobutamine echo",
+        "finding": "Low-flow low-gradient with contractile reserve",
+        "class": "I"
+      },
+      {
+        "test": "Cardiac CT",
+        "finding": "Calcium score; annular sizing for TAVI",
+        "class": "I"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Intervention",
+        "items": [
+          "SAVR or TAVI for symptomatic severe AS (decision by heart team)",
+          "TAVI preferred in older patients and suitable anatomy"
+        ]
+      },
+      {
+        "line": "Medical",
+        "items": [
+          "Treat hypertension cautiously",
+          "Statin does not halt progression",
+          "Avoid routine vasodilators in severe AS with LV dysfunction"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC/EACTS 2025 Valvular Heart Disease (verify current)",
+        "year": 2025,
+        "ref": "AS intervention thresholds"
+      },
+      {
+        "source": "AHA/ACC 2020 VHD",
+        "year": 2020,
+        "ref": "AS staging and TAVI"
+      }
+    ],
+    "related_drugs": [
+      "metoprolol",
+      "furosemide",
+      "atorvastatin"
+    ],
+    "prognosis_en": "Symptomatic severe AS untreated: ~50% mortality at 2 years. Post-TAVI 5-year survival 50–60%.",
+    "pearls": [
+      "Once symptoms appear, medical therapy does not alter prognosis — refer for valve replacement.",
+      "Bicuspid valve disease needs aortic root assessment (aneurysm risk)."
+    ],
+    "symptom_keys": [
+      "chest_pain",
+      "exertional",
+      "syncope",
+      "dyspnoea",
+      "fatigue",
+      "murmur"
+    ],
+    "key_symptom_keys": [
+      "syncope",
+      "exertional"
+    ]
+  },
+  {
+    "id": "d011",
+    "slug": "infective-endocarditis",
+    "name_en": "Infective Endocarditis",
+    "name_fa": "اندوکاردیت عفونی",
+    "category": "infection",
+    "icd10": "I33.0",
+    "summary_en": "Microbial infection of native or prosthetic endocardium with vegetations, valve destruction, emboli and sepsis. Blood cultures before antibiotics are critical.",
+    "summary_fa": "عفونت میکروبی اندوکارد بومی یا مصنوعی با وژتاسیون، تخریب دریچه، آمبولی و سپسیس. کشت خون پیش از آنتی‌بیوتیک حیاتی است.",
+    "pathophysiology_en": "Bacteraemia seeds damaged endothelium → platelet-fibrin vegetation → valve destruction, abscess, systemic embolisation. Common organisms: staphylococci, streptococci, enterococci; prosthetic valve and PPMIE require special consideration.",
+    "symptoms": [
+      {
+        "en": "Fever and malaise",
+        "fa": "تب و بی‌حالی",
+        "key": true
+      },
+      {
+        "en": "New or changing murmur",
+        "fa": "سوفل جدید یا در حال تغییر",
+        "key": true
+      },
+      {
+        "en": "Embolic phenomena (stroke, splinter haemorrhages, Janeway lesions)",
+        "fa": "پدیده‌های آمبولیک (سکته، خونریزی زیر ناخن، ضایعات جین‌وی)"
+      }
+    ],
+    "red_flags": [
+      "Heart failure from valve destruction",
+      "Embolic stroke",
+      "Abscess / conduction block",
+      "Persistent bacteraemia on therapy"
+    ],
+    "diagnostics": [
+      {
+        "test": "Blood cultures (3 sets before antibiotics)",
+        "finding": "Identify organism and susceptibility",
+        "class": "I"
+      },
+      {
+        "test": "Transoesophageal echocardiography",
+        "finding": "Vegetation, abscess, pseudoaneurysm, prosthetic dehiscence",
+        "class": "I"
+      },
+      {
+        "test": "Modified Duke criteria (2023)",
+        "finding": "Diagnostic classification",
+        "class": "I"
+      },
+      {
+        "test": "Cardiac CT / PET-CT",
+        "finding": "Perivalvular complications, prosthetic valve infection",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Antimicrobial",
+        "items": [
+          "Empiric therapy after cultures (e.g. vancomycin + ceftriaxone)",
+          "Tailor to organism and MIC; 4–6 weeks IV",
+          "Prosthetic valve: rifampicin-containing regimens + gentamicin"
+        ]
+      },
+      {
+        "line": "Surgery",
+        "items": [
+          "Early surgery for HF, uncontrolled infection, large vegetation (> 10 mm) with embolic risk, abscess"
+        ]
+      },
+      {
+        "line": "Prophylaxis",
+        "items": [
+          "High-risk patients only (prosthetic valve, prior IE, certain CHD, cardiac implantable device) before dental procedures"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2023 Infective Endocarditis",
+        "year": 2023,
+        "ref": "Diagnosis, antimicrobial therapy, surgical indications"
+      },
+      {
+        "source": "AHA 2023 IE",
+        "year": 2023,
+        "ref": "Prophylaxis and management"
+      }
+    ],
+    "related_drugs": [
+      "vancomycin",
+      "ceftriaxone",
+      "gentamicin",
+      "rifampicin"
+    ],
+    "prognosis_en": "In-hospital mortality 15–25%; prosthetic valve and S. aureus IE worse. Early surgery improves outcomes in complicated cases.",
+    "pearls": [
+      "Do not delay antibiotics in septic shock — take 2–3 culture sets rapidly, then treat.",
+      "New AV block in aortic valve IE suggests perivalvular abscess — get TOE."
+    ],
+    "symptom_keys": [
+      "fever",
+      "malaise",
+      "new_murmur",
+      "iv_drug_use",
+      "prosthetic_valve"
+    ],
+    "key_symptom_keys": [
+      "fever",
+      "new_murmur"
+    ]
+  },
+  {
+    "id": "d012",
+    "slug": "acute-pericarditis",
+    "name_en": "Acute Pericarditis",
+    "name_fa": "پریکاردیت حاد",
+    "category": "pericardial-disease",
+    "icd10": "I30.9",
+    "summary_en": "Inflammation of the pericardium with pleuritic chest pain, pericardial rub and diffuse ST elevation. Most cases are viral/idiopathic.",
+    "summary_fa": "التهاب پریکارد با درد پلورتیک، سوفل پریکارد و بالا رفتن منتشر ST. بیشتر موارد ویروسی/ایدیوپاتیک هستند.",
+    "pathophysiology_en": "Pericardial inflammation causes pain and effusion. Autoimmune (post-MI Dressler, post-pericardiotomy), infectious, uraemic, malignant, drug-induced (checkpoint inhibitors).",
+    "symptoms": [
+      {
+        "en": "Sharp pleuritic chest pain, worse supine, relieved sitting forward",
+        "fa": "درد تیز پلورتیک، بدتر در حالت طاق‌باز، بهتر با نشستن و خم شدن به جلو",
+        "key": true
+      },
+      {
+        "en": "Pericardial friction rub",
+        "fa": "سوفل اصطکاکی پریکارد"
+      },
+      {
+        "en": "Fever, malaise",
+        "fa": "تب، بی‌حالی"
+      }
+    ],
+    "red_flags": [
+      "Large effusion with tamponade (hypotension, pulsus paradoxus, dilated IVC, RA collapse)",
+      "High-risk features: fever > 38°C, subacute course, immunosuppression, trauma, troponin rise, myopericarditis, large effusion (> 20 mm), cardiac tamponade"
+    ],
+    "diagnostics": [
+      {
+        "test": "ECG",
+        "finding": "Diffuse concave ST elevation, PR depression; spodick sign",
+        "class": "I"
+      },
+      {
+        "test": "Echocardiography",
+        "finding": "Effusion, tamponade physiology",
+        "class": "I"
+      },
+      {
+        "test": "Inflammatory markers and troponin",
+        "finding": "CRP/ESR elevated; troponin rise suggests myopericarditis",
+        "class": "I"
+      },
+      {
+        "test": "Cardiac MRI",
+        "finding": "Pericardial inflammation/oedema when diagnosis unclear",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Anti-inflammatory",
+        "items": [
+          "High-dose NSAID/aspirin with gastroprotection",
+          "Colchicine 0.5 mg BID (weight-adjusted) for 3 months",
+          "Avoid corticosteroids unless autoimmune/CTLA-4 indication — increases recurrence"
+        ]
+      },
+      {
+        "line": "Complicated",
+        "items": [
+          "Pericardiocentesis for tamponade",
+          "Pericardiectomy for constrictive disease"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2015 Pericardial Diseases",
+        "year": 2015,
+        "ref": "Diagnostic criteria and colchicine"
+      }
+    ],
+    "related_drugs": [
+      "ibuprofen",
+      "colchicine",
+      "aspirin"
+    ],
+    "prognosis_en": "Recurrence in 15–30%; higher with inadequate anti-inflammatory therapy or early steroid use.",
+    "pearls": [
+      "Do not mistake diffuse ST elevation for STEMI — check PR depression and pain character.",
+      "A normal CRP on days 2–3 of NSAID therapy helps confirm idiopathic pericarditis."
+    ],
+    "symptom_keys": [
+      "chest_pain",
+      "pleuritic",
+      "fever",
+      "malaise",
+      "positional_pain"
+    ],
+    "key_symptom_keys": [
+      "pleuritic",
+      "positional_pain"
+    ]
+  },
+  {
+    "id": "d013",
+    "slug": "pulmonary-embolism",
+    "name_en": "Pulmonary Embolism",
+    "name_fa": "آمبولی ریه",
+    "category": "vascular-disease",
+    "icd10": "I26.99",
+    "summary_en": "Occlusion of pulmonary arteries by thrombus (usually DVT), causing right ventricular strain and hypoxaemia. Risk-stratify with PESI/sPESI and RV function.",
+    "summary_fa": "انسداد شریان‌های ریوی با ترومب (معمولاً DVT) که سبب افزایش بار بطن راست و هیپوکسمی می‌شود. ارزیابی ریسک با PESI/sPESI و عملکرد بطن راست.",
+    "pathophysiology_en": "Thrombus embolises from deep veins; increased pulmonary vascular resistance → RV dilation, ischaemia and failure. Virchow triad: stasis, endothelial injury, hypercoagulability.",
+    "symptoms": [
+      {
+        "en": "Acute dyspnoea",
+        "fa": "تنگی نفس حاد",
+        "key": true
+      },
+      {
+        "en": "Pleuritic chest pain, haemoptysis",
+        "fa": "درد پلورتیک، هموپتیزی"
+      },
+      {
+        "en": "Syncope in high-risk PE",
+        "fa": "سنکوپ در PE پرخطر",
+        "key": true
+      },
+      {
+        "en": "Tachycardia, hypoxaemia",
+        "fa": "تاکی‌کاردی، هیپوکسمی"
+      }
+    ],
+    "red_flags": [
+      "Hypotension (high-risk PE) → systemic thrombolysis",
+      "RV dysfunction with borderline BP",
+      "Paradoxical bradycardia in massive PE",
+      "Cardiac arrest — consider thrombolysis during CPR"
+    ],
+    "diagnostics": [
+      {
+        "test": "Wells score / Geneva",
+        "finding": "Pre-test probability",
+        "class": "I"
+      },
+      {
+        "test": "PERC rule",
+        "finding": "Rule-out in low pretest probability",
+        "class": "I"
+      },
+      {
+        "test": "CT pulmonary angiography",
+        "finding": "Confirm PE; assess RV/LV ratio",
+        "class": "I"
+      },
+      {
+        "test": "D-dimer",
+        "finding": "Use with age-adjusted cut-off in low/intermediate probability",
+        "class": "I"
+      },
+      {
+        "test": "Bedside echo",
+        "finding": "RV dilation, McConnell sign, D-sign — useful when unstable",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Anticoagulation",
+        "items": [
+          "DOAC (apixaban/rivaroxaban) first line",
+          "LMWH + VKA if severe renal impairment or APS",
+          "≥ 3 months, longer if provoked or persistent risk"
+        ]
+      },
+      {
+        "line": "Reperfusion",
+        "items": [
+          "Systemic thrombolysis for high-risk (shock/hypotension)",
+          "Catheter-directed therapy or surgical embolectomy as alternative"
+        ]
+      },
+      {
+        "line": "Support",
+        "items": [
+          "Oxygen, cautious fluids (avoid over-filling RV)",
+          "Vasopressors if hypotensive",
+          "IVC filter only if anticoagulation contraindicated"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2019 Pulmonary Embolism",
+        "year": 2019,
+        "ref": "Risk stratification and treatment"
+      },
+      {
+        "source": "CHEST 2021 Antithrombotic",
+        "year": 2021,
+        "ref": "DOAC therapy"
+      }
+    ],
+    "related_drugs": [
+      "apixaban",
+      "rivaroxaban",
+      "enoxaparin",
+      "warfarin",
+      "alteplase"
+    ],
+    "prognosis_en": "30-day mortality 1–3% for low-risk, up to 30–50% in high-risk with shock. CTEPH within 2 years in 2–4%.",
+    "pearls": [
+      "D-dimer is a rule-out test, not a diagnostic test.",
+      "In massive PE with arrest, thrombolysis during CPR is reasonable."
+    ],
+    "symptom_keys": [
+      "dyspnoea",
+      "pleuritic",
+      "haemoptysis",
+      "syncope",
+      "leg_swelling",
+      "unilateral",
+      "recent_immobilisation",
+      "recent_surgery"
+    ],
+    "key_symptom_keys": [
+      "dyspnoea",
+      "leg_swelling"
+    ]
+  },
+  {
+    "id": "d014",
+    "slug": "aortic-dissection",
+    "name_en": "Aortic Dissection",
+    "name_fa": "دایسکشن آئورت",
+    "category": "vascular-disease",
+    "icd10": "I71.0",
+    "summary_en": "A tear in the aortic intima creates a false lumen propagating along the aorta. Type A (ascending) is a surgical emergency; type B is usually managed medically or with TEVAR.",
+    "summary_fa": "پارگی انتیما آئورت ایجاد لومن کاذب می‌کند که در طول آئورت پیشرفت می‌کند. نوع A (صعودی) اورژانس جراحی و نوع B معمولاً با درمان دارویی یا TEVAR مدیریت می‌شود.",
+    "pathophysiology_en": "Hypertension, connective tissue disease (Marfan, Loeys-Dietz), bicuspid valve, trauma, pregnancy. Medial degeneration + intimal tear → false lumen, malperfusion, tamponade, rupture.",
+    "symptoms": [
+      {
+        "en": "Sudden, severe, tearing chest/back pain",
+        "fa": "درد ناگهانی شدید و پارگی‌مانند قفسه سینه/پشت",
+        "key": true
+      },
+      {
+        "en": "Pulse deficit or BP differential between arms",
+        "fa": "کاهش نبض یا اختلاف فشار بین دو بازو",
+        "key": true
+      },
+      {
+        "en": "Syncope, stroke, spinal cord ischaemia",
+        "fa": "سنکوپ، سکته مغزی، ایسکمی نخاع"
+      }
+    ],
+    "red_flags": [
+      "Type A — immediate surgery",
+      "Tamponade",
+      "Malperfusion of limb/mesentery/renal",
+      "Rupture"
+    ],
+    "diagnostics": [
+      {
+        "test": "CTA aorta",
+        "finding": "Intimal flap, false lumen, extent; first-line if stable",
+        "class": "I"
+      },
+      {
+        "test": "TOE",
+        "finding": "Bedside diagnosis in unstable patients",
+        "class": "I"
+      },
+      {
+        "test": "CXR",
+        "finding": "Widened mediastinum (normal CXR does not exclude)",
+        "class": "IIb"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Acute stabilization",
+        "items": [
+          "IV beta-blocker (heart rate first), then add vasodilator — target HR 60 and SBP 100–120",
+          "Pain control (opioid)"
+        ]
+      },
+      {
+        "line": "Type A",
+        "items": [
+          "Emergency surgical repair"
+        ]
+      },
+      {
+        "line": "Type B",
+        "items": [
+          "Medical management if uncomplicated",
+          "TEVAR if complicated (malperfusion, rupture, rapid expansion)"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2014 Aortic Diseases / ACC-AHA 2022 Aortic",
+        "year": 2022,
+        "ref": "Diagnosis and management"
+      }
+    ],
+    "related_drugs": [
+      "metoprolol",
+      "labetalol",
+      "nitroprusside",
+      "nicardipine"
+    ],
+    "prognosis_en": "Type A untreated mortality ~1%/hour in the first 48 h. Operative mortality 10–30%; long-term surveillance essential.",
+    "pearls": [
+      "Achieve heart-rate control before vasodilation to avoid reflex tachycardia and shear stress increase.",
+      "Think of dissection when chest pain is abrupt maximal at onset, especially with pulse deficit."
+    ],
+    "symptom_keys": [
+      "back_or_tearing_pain",
+      "chest_pain",
+      "sudden_onset",
+      "severe_pain",
+      "syncope"
+    ],
+    "key_symptom_keys": [
+      "back_or_tearing_pain",
+      "sudden_onset"
+    ]
+  },
+  {
+    "id": "d015",
+    "slug": "long-qt",
+    "name_en": "Long QT Syndrome",
+    "name_fa": "سندرم QT طولانی",
+    "category": "channelopathy",
+    "icd10": "I45.81",
+    "summary_en": "Inherited or acquired repolarisation abnormality with QT prolongation and risk of torsades de pointes and sudden death. Avoid QT-prolonging drugs.",
+    "summary_fa": "اختلال ریپلاریزاسیون ارثی یا اکتسابی با طولانی شدن QT و خطر تورساد دو پوئنت و مرگ ناگهانی. از داروهای افزایش‌دهنده QT پرهیز شود.",
+    "pathophysiology_en": "Loss-of-function K+ channel (KCNQ1, KCNH2) or gain-of-function Na+ channel (SCN5A) mutations; acquired from hypokalaemia, hypomagnesaemia, bradycardia, and drugs.",
+    "symptoms": [
+      {
+        "en": "Syncope during exercise or emotion",
+        "fa": "سنکوپ در حین فعالیت یا هیجان",
+        "key": true
+      },
+      {
+        "en": "Palpitations, seizure-like episodes",
+        "fa": "تپش قلب، حملات شبه‌صرع"
+      },
+      {
+        "en": "Family history of sudden death",
+        "fa": "سابقه خانوادگی مرگ ناگهانی"
+      }
+    ],
+    "red_flags": [
+      "QTc > 500 ms",
+      "Torsades de pointes",
+      "Syncope with LQTS genotype",
+      "Drug-induced QT prolongation"
+    ],
+    "diagnostics": [
+      {
+        "test": "Resting ECG (QTc Bazett/Fridericia)",
+        "finding": "QTc > 440 ms (men), > 460 ms (women); QTc > 500 high risk",
+        "class": "I"
+      },
+      {
+        "test": "Genetic testing",
+        "finding": "Family cascade screening",
+        "class": "I"
+      },
+      {
+        "test": "Holter / exercise test",
+        "finding": "Paroxysmal arrhythmia and QTc behaviour with exercise",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Lifestyle",
+        "items": [
+          "Avoid QT-prolonging drugs (crediblemeds.org)",
+          "Electrolyte optimisation",
+          "Avoid competitive sports in high-risk patients"
+        ]
+      },
+      {
+        "line": "Medical",
+        "items": [
+          "Beta-blocker (nadolol/propranolol) first line",
+          "Mexiletine in LQT3"
+        ]
+      },
+      {
+        "line": "Device",
+        "items": [
+          "ICD for recurrent syncope despite beta-blocker or aborted SCD",
+          "Left cardiac sympathetic denervation in selected cases"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "AHA/ACC/HRS 2017 Syncope/LQTS; ESC 2022 VA/SCD",
+        "year": 2022,
+        "ref": "Risk stratification and therapy"
+      }
+    ],
+    "related_drugs": [
+      "metoprolol",
+      "nadolol",
+      "mexiletine",
+      "amiodarone",
+      "ondansetron"
+    ],
+    "prognosis_en": "Beta-blockers reduce events ~70% in LQT1; risk highest when QTc > 500 ms or prior syncope.",
+    "pearls": [
+      "Check QT manually in leads II or V5 when automated QTc is borderline.",
+      "Two QT-prolonging drugs together is often avoidable."
+    ],
+    "symptom_keys": [
+      "syncope",
+      "exertional",
+      "palpitations",
+      "family_history_scd"
+    ],
+    "key_symptom_keys": [
+      "syncope",
+      "family_history_scd"
+    ]
+  },
+  {
+    "id": "d016",
+    "slug": "takotsubo",
+    "name_en": "Takotsubo Cardiomyopathy (Stress Cardiomyopathy)",
+    "name_fa": "کاردیومیوپاتی تاکوتسوبو (استرسی)",
+    "category": "cardiomyopathy",
+    "icd10": "I51.81",
+    "summary_en": "Transient apical (or other regional) ventricular dysfunction triggered by emotional or physical stress, typically in postmenopausal women, mimicking ACS.",
+    "summary_fa": "اختلال عملکرد گذرای بطن (معمولاً آپیکال) به دنبال استرس احساسی یا جسمی، غالباً در زنان یائسه، با تظاهر شبیه سکته قلبی.",
+    "pathophysiology_en": "Catecholamine surge → microvascular spasm and direct myocyte toxicity. InterTAK diagnostic criteria. Complications: heart failure, LVOT obstruction, arrhythmia, thromboembolism.",
+    "symptoms": [
+      {
+        "en": "Acute chest pain after emotional/physical stress",
+        "fa": "درد قفسه سینه حاد پس از استرس احساسی یا جسمی",
+        "key": true
+      },
+      {
+        "en": "Dyspnoea",
+        "fa": "تنگی نفس"
+      },
+      {
+        "en": "Syncope",
+        "fa": "سنکوپ"
+      }
+    ],
+    "red_flags": [
+      "Cardiogenic shock",
+      "Dynamic LVOT obstruction (avoid inotropes)",
+      "LV thrombus with embolisation",
+      "Malignant arrhythmia"
+    ],
+    "diagnostics": [
+      {
+        "test": "Coronary angiography",
+        "finding": "No culprit stenosis (or non-obstructive CAD)",
+        "class": "I"
+      },
+      {
+        "test": "Ventriculography/echo",
+        "finding": "Apical ballooning, basal hyperkinesis; recovery within days-weeks",
+        "class": "I"
+      },
+      {
+        "test": "Cardiac MRI",
+        "finding": "Oedema, no significant LGE — distinguishes from myocarditis/MI",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Supportive",
+        "items": [
+          "Treat along HF pathway if congestion",
+          "Beta-blocker and ACEi/ARB long term (observational)",
+          "Anticoagulation if LV thrombus"
+        ]
+      },
+      {
+        "line": "Complications",
+        "items": [
+          "Shock: careful use of inotropes if LVOT obstruction — prefer phenylephrine/fluids",
+          "Mechanical support in refractory shock"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "ESC 2018 Takotsubo (expert consensus)",
+        "year": 2018,
+        "ref": "InterTAK criteria"
+      }
+    ],
+    "related_drugs": [
+      "metoprolol",
+      "enalapril",
+      "furosemide",
+      "norepinephrine"
+    ],
+    "prognosis_en": "In-hospital mortality ~4%; recurrence 1–5%/year. Recovery of LV function usually within 4–8 weeks.",
+    "pearls": [
+      "Do not miss LVOT obstruction — inotropes can worsen shock.",
+      "Repeat echo at 4–6 weeks to confirm recovery."
+    ],
+    "symptom_keys": [
+      "chest_pain",
+      "dyspnoea",
+      "syncope",
+      "emotional_stress"
+    ],
+    "key_symptom_keys": [
+      "emotional_stress"
+    ]
+  }
+]

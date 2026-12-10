@@ -1,0 +1,245 @@
+"use client";
+
+import { useState } from "react";
+import { api } from "@/lib/api";
+import { useLang } from "@/components/LangProvider";
+import type { ECGAnalysis } from "@/lib/types";
+import { PageHeader, Disclaimer, ErrorBox, Spinner, Severity, EmergencyBanner } from "@/components/ui";
+import { IconActivity, IconAlert, IconCheck } from "@/components/Icons";
+
+const RHYTHMS = [
+  { value: "sinus", en: "Sinus rhythm", fa: "ریتم سینوسی" },
+  { value: "irregular", en: "Irregular rhythm", fa: "ریتم نامنظم" },
+  { value: "tachycardia", en: "Tachycardia", fa: "تاکی‌کاردی" },
+  { value: "bradycardia", en: "Bradycardia", fa: "برادی‌کاردی" },
+];
+
+const AXES = [
+  { value: "normal", en: "Normal axis", fa: "محور طبیعی" },
+  { value: "left", en: "Left axis", fa: "محور چپ" },
+  { value: "right", en: "Right axis", fa: "محور راست" },
+];
+
+export default function ECGPage() {
+  const { lang } = useLang();
+  const fa = lang === "fa";
+  const [form, setForm] = useState({
+    heart_rate: "72",
+    pr_ms: "160",
+    qrs_ms: "90",
+    qt_ms: "400",
+    sex: "male" as "male" | "female",
+    rhythm: "sinus",
+    axis: "normal",
+    st_deviation_mm: "0",
+    t_inversion: false,
+    quality: "0.9",
+  });
+  const [result, setResult] = useState<ECGAnalysis | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+
+  const run = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(false);
+    try {
+      const payload: Record<string, unknown> = {
+        sex: form.sex,
+        rhythm: form.rhythm,
+        axis: form.axis,
+        t_inversion: form.t_inversion,
+      };
+      const numeric = ["heart_rate", "pr_ms", "qrs_ms", "qt_ms", "st_deviation_mm", "quality"] as const;
+      for (const k of numeric) {
+        const v = form[k];
+        if (v !== "") payload[k] = Number(v);
+      }
+      setResult(await api.ecg(payload));
+    } catch {
+      setError(true);
+      setResult(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="animate-fade-up">
+      <PageHeader
+        eyebrow={fa ? "ECG Engine" : "ECG engine"}
+        title={fa ? "تحلیل قاعده‌محور نوار قلب" : "ECG Rule Analysis"}
+        description={
+          fa
+            ? "فواصل اندازه‌گیری‌شده را وارد کنید تا قواعد شفاف و قابل ممیزی اعمال شود. تحلیل سیگنال خام نیازمند مدل اعتبارسنجی‌شده است و در این نسخه ارائه نمی‌شود."
+            : "Enter clinically measured intervals to apply transparent, auditable rules. Raw waveform analysis requires a validated model and is not offered in this build."
+        }
+      />
+
+      {result?.status === "emergency-flag" && (
+        <div className="mb-4">
+          <EmergencyBanner
+            text={fa ? result.next_steps_fa : result.next_steps_en}
+          />
+        </div>
+      )}
+
+      <div className="grid gap-4 lg:grid-cols-12">
+        <form onSubmit={run} className="card p-5 lg:col-span-5">
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              ["heart_rate", "Heart rate (bpm)", "ضربان (bpm)", "40", "220"],
+              ["pr_ms", "PR interval (ms)", "فاصله PR (ms)", "80", "320"],
+              ["qrs_ms", "QRS duration (ms)", "مدت QRS (ms)", "50", "220"],
+              ["qt_ms", "QT interval (ms)", "فاصله QT (ms)", "200", "680"],
+              ["st_deviation_mm", "ST deviation (mm)", "انحراف ST (mm)", "-5", "5"],
+              ["quality", "Signal quality (0–1)", "کیفیت سیگنال (۰ تا ۱)", "0", "1"],
+            ].map(([key, en, faLabel, min, max]) => (
+              <div key={key}>
+                <label className="label">{fa ? faLabel : en}</label>
+                <input
+                  className="field"
+                  type="number"
+                  min={min}
+                  max={max}
+                  step={key === "quality" ? "0.05" : "1"}
+                  value={form[key as keyof typeof form] as string}
+                  onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+                />
+              </div>
+            ))}
+            <div>
+              <label className="label">{fa ? "جنسیت" : "Sex"}</label>
+              <select className="field" value={form.sex} onChange={(e) => setForm({ ...form, sex: e.target.value as "male" | "female" })}>
+                <option value="male">{fa ? "مرد" : "Male"}</option>
+                <option value="female">{fa ? "زن" : "Female"}</option>
+              </select>
+            </div>
+            <div>
+              <label className="label">{fa ? "ریتم" : "Rhythm"}</label>
+              <select className="field" value={form.rhythm} onChange={(e) => setForm({ ...form, rhythm: e.target.value })}>
+                {RHYTHMS.map((r) => <option key={r.value} value={r.value}>{fa ? r.fa : r.en}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="label">{fa ? "محور" : "Axis"}</label>
+              <select className="field" value={form.axis} onChange={(e) => setForm({ ...form, axis: e.target.value })}>
+                {AXES.map((a) => <option key={a.value} value={a.value}>{fa ? a.fa : a.en}</option>)}
+              </select>
+            </div>
+            <label className="col-span-2 flex cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-ink-950/50 px-3.5 py-2.5">
+              <span className="text-[12.5px] text-slate-300">{fa ? "معکوس شدن موج T" : "T-wave inversion"}</span>
+              <input
+                type="checkbox"
+                className="h-4 w-4 accent-mint-500"
+                checked={form.t_inversion}
+                onChange={(e) => setForm({ ...form, t_inversion: e.target.checked })}
+              />
+            </label>
+          </div>
+          <button type="submit" className="btn-primary mt-4 w-full" disabled={loading}>
+            <IconActivity className="h-[18px] w-[18px]" />
+            {loading ? (fa ? "تحلیل…" : "Analysing…") : fa ? "تحلیل نوار" : "Analyse ECG"}
+          </button>
+          <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+            {fa
+              ? "این ابزار آموزشی است و جایگزین تفسیر پزشک یا مدل اعتبارسنجی‌شده نیست."
+              : "Educational tool only — not a substitute for clinician interpretation or a validated model."}
+          </p>
+        </form>
+
+        <div className="space-y-4 lg:col-span-7">
+          {loading && <Spinner />}
+          {error && <ErrorBox message={fa ? "تحلیل ناموفق بود" : "Analysis failed"} />}
+          {!result && !loading && (
+            <div className="card flex min-h-52 flex-col items-center justify-center p-8 text-center">
+              <IconActivity className="h-8 w-8 text-slate-700" />
+              <p className="mt-3 text-sm text-slate-500">
+                {fa ? "فواصل را وارد و تحلیل را اجرا کنید." : "Enter intervals and run the analysis."}
+              </p>
+            </div>
+          )}
+          {result && (
+            <div className="space-y-3">
+              <div className="card p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    {result.status === "emergency-flag" ? (
+                      <IconAlert className="h-5 w-5 text-coral-400" />
+                    ) : (
+                      <IconCheck className="h-5 w-5 text-mint-400" />
+                    )}
+                    <p className="text-sm font-semibold text-white">
+                      {result.status === "emergency-flag" ? (fa ? "هشدار اورژانسی" : "Emergency flag") : fa ? "تحلیل کامل شد" : "Analysis complete"}
+                    </p>
+                  </div>
+                  <span className="chip">
+                    {fa ? "اطمینان" : "Confidence"} {(result.confidence * 100).toFixed(0)}%
+                  </span>
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {[
+                    ["QTc (Bazett)", result.intervals.qtc_bazett_ms],
+                    ["QTc (Fridericia)", result.intervals.qtc_fridericia_ms],
+                    ["QRS", result.intervals.qrs_ms],
+                    ["PR", result.intervals.pr_ms],
+                  ].map(([k, v]) => (
+                    <div key={String(k)} className="rounded-lg bg-white/[0.03] p-2.5">
+                      <p className="text-[10px] uppercase tracking-wider text-slate-500">{k}</p>
+                      <p className="text-[13px] font-semibold tabular-nums text-white">{v ?? "—"}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {result.rhythms.length > 0 && (
+                <div className="card p-4">
+                  <h3 className="text-[13px] font-semibold text-white">{fa ? "ریتم" : "Rhythm"}</h3>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {result.rhythms.map((r) => (
+                      <span key={r.code} className="chip">{fa ? r.fa : r.en}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {result.findings.length > 0 && (
+                <div className="card p-4">
+                  <h3 className="text-[13px] font-semibold text-white">{fa ? "یافته‌ها" : "Findings"}</h3>
+                  <ul className="mt-2 space-y-2">
+                    {result.findings.map((f) => (
+                      <li key={f.code} className="flex items-start justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
+                        <span className="text-[12.5px] leading-relaxed text-slate-300">{fa ? f.fa : f.en}</span>
+                        {f.severity && <Severity severity={f.severity} />}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {result.flags.length > 0 && (
+                <div className="rounded-xl border border-amberish-500/20 bg-amberish-500/[0.05] p-3">
+                  {result.flags.map((f) => (
+                    <p key={f} className="text-[11.5px] leading-relaxed text-amberish-400/90">• {f}</p>
+                  ))}
+                </div>
+              )}
+
+              <div className="card p-4">
+                <h3 className="text-[13px] font-semibold text-white">{fa ? "گام‌های بعدی" : "Next steps"}</h3>
+                <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-300">
+                  {fa ? result.next_steps_fa : result.next_steps_en}
+                </p>
+                <p className="mt-2 text-[11px] text-slate-500">{fa ? result.disclaimer_fa : result.disclaimer_en}</p>
+                <p className="mt-1 text-[11px] text-slate-600">
+                  {fa ? "کیفیت سیگنال" : "Quality"}: {result.quality.grade} ({result.quality.score})
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+      <Disclaimer />
+    </div>
+  );
+}
