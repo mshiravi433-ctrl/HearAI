@@ -7,7 +7,8 @@ import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import type { DiseaseDetail } from "@/lib/types";
 import { Disclaimer, Spinner, ErrorBox } from "@/components/ui";
-import { IconAlert, IconArrow, IconBook, IconPill } from "@/components/Icons";
+import { IconAlert, IconArrow, IconBook, IconHeart, IconPill } from "@/components/Icons";
+import { atlasFor } from "@/lib/atlas";
 
 export default function DiseaseDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -25,6 +26,8 @@ export default function DiseaseDetailPage() {
 
   if (error) return <ErrorBox message={fa ? "بیماری پیدا نشد." : "Disease not found."} />;
   if (!data) return <Spinner />;
+
+  const binding = atlasFor(slug ?? "");
 
   return (
     <div className="animate-fade-up">
@@ -93,6 +96,31 @@ export default function DiseaseDetailPage() {
         </div>
 
         <aside className="space-y-4">
+          {binding && (
+            <Link
+              href={`/anatomy?disease=${slug}`}
+              className="card group block border-mint-400/20 bg-mint-400/[0.04] p-4 transition hover:border-mint-400/40 hover:bg-mint-400/[0.07]"
+            >
+              <div className="flex items-center gap-2">
+                <IconHeart className="h-4 w-4 text-mint-400" />
+                <h3 className="text-[13px] font-semibold text-mint-300">
+                  {fa ? "دیدن روی قلب سه‌بعدی" : "See it on the 3D heart"}
+                </h3>
+                <IconArrow className="ms-auto h-3.5 w-3.5 text-mint-400/60 transition group-hover:translate-x-0.5" />
+              </div>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-400">
+                {fa ? binding.rationale_fa : binding.rationale_en}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1">
+                {binding.focus.map((f) => (
+                  <span key={f} className="chip border-mint-400/20 text-[10px] text-mint-300/80">
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </Link>
+          )}
+
           <div className="card border-coral-500/20 bg-coral-500/[0.05] p-4">
             <div className="flex items-center gap-2">
               <IconAlert className="h-4 w-4 text-coral-400" />

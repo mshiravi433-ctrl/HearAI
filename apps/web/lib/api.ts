@@ -8,6 +8,11 @@
  */
 
 import type {
+  AiStatus,
+  BrainAnswer,
+  EcgUpload,
+  LabCatalogue,
+  LabResult,
   AgentResult,
   PrescriptionDraft,
   CalcResult,
@@ -32,6 +37,17 @@ export class ApiError extends Error {
     this.status = status;
     this.detail = detail;
   }
+}
+
+/** Build an ApiError from a failed fetch, sharing the logic in `request`. */
+async function toApiError(res: Response): Promise<ApiError> {
+  let detail: unknown = null;
+  try {
+    detail = await res.json();
+  } catch {
+    detail = await res.text().catch(() => null);
+  }
+  return new ApiError(`API ${res.status}`, res.status, detail);
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -237,6 +253,60 @@ export const api = {
     allergies?: string[];
     lang?: Lang;
   }) => request<PrescriptionDraft>("/prescription", { method: "POST", body: JSON.stringify(payload) }),
+
+  // --- medical brain -------------------------------------------------------
+  ask: (question: string, lang: Lang = "en") =>
+    request<BrainAnswer>("/ai/ask", {
+      method: "POST",
+      body: JSON.stringify({ question, lang }),
+    }),
+  aiStatus: () => request<AiStatus>("/ai/status"),
+  search: (query: string, lang: Lang = "en", topK = 8) =>
+    request<{ query: string; count: number; hits: unknown[]; abstained: boolean }>(
+      "/ai/search",
+      { method: "POST", body: JSON.stringify({ query, lang, top_k: topK }) },
+    ),
+
+  // --- labs ----------------------------------------------------------------
+  labCatalogue: () => request<LabCatalogue>("/labs/catalogue"),
+  labs: (payload: {
+    results: Record<string, number>;
+    units?: Record<string, string>;
+    age?: number;
+    sex?: "male" | "female";
+    drugs?: string[];
+    lang?: Lang;
+  }) =>
+    request<LabResult>("/labs/interpret", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  async labExtract(file: File): Promise<{
+    method: string;
+    needs_ocr: boolean;
+    extracted: Record<string, number>;
+    count: number;
+    note_en: string;
+    note_fa: string;
+    reason_en?: string;
+    reason_fa?: string;
+    privacy: string;
+  }> {
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch(`${API_BASE}/labs/extract`, { method: "POST", body: form });
+    if (!res.ok) throw await toApiError(res);
+    return res.json();
+  },
+
+  // --- ECG image -----------------------------------------------------------
+  async ecgUpload(file: File): Promise<EcgUpload> {
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch(`${API_BASE}/ecg/upload`, { method: "POST", body: form });
+    if (!res.ok) throw await toApiError(res);
+    return res.json();
+  },
 
   patients: () => request<Patient[]>("/patients"),
 

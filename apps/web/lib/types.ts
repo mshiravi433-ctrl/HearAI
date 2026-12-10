@@ -247,3 +247,154 @@ export type PrescriptionDraft = {
   limitations_fa?: string;
   disclaimer_global?: string;
 };
+
+// --- Medical brain -------------------------------------------------------
+
+export type BrainCitation = {
+  n: number;
+  doc_id: string;
+  kind: "disease" | "drug" | "interaction" | "procedure" | "monograph" | "calculator";
+  title: string;
+  route: string;
+  relevance: number;
+};
+
+export type BrainSafety = {
+  requires_clinician: boolean;
+  triage_level: "emergency" | "urgent" | "routine" | string;
+  emergency: boolean;
+  matched_signals: string[];
+  symptoms_recognised: string[];
+  advice_en: string;
+  advice_fa: string;
+  emergency_notice: string;
+  limitations_en: string;
+  limitations_fa: string;
+};
+
+export type BrainAnswer = {
+  agent: string;
+  task: string;
+  question: string;
+  language: "en" | "fa";
+  answer_markdown: string;
+  grounded: boolean;
+  sources_used: number;
+  citations: BrainCitation[];
+  safety: BrainSafety;
+  reliability: { confidence: number; confidence_type: string } | number;
+  confidence: number;
+  confidence_type: string;
+  missing_information: string[];
+  caveats: string[];
+  engine: "llm" | "deterministic" | string;
+  fallback_reason: string;
+  provider: { name: string; model: string } | null;
+  limitations: string[];
+  latency_ms: number;
+  disclaimer: string;
+};
+
+export type AiStatus = {
+  engine: string;
+  enabled: boolean;
+  providers: { name: string; base_url: string; model: string; has_key: boolean; configured: boolean }[];
+  vision_enabled: boolean;
+  note: string;
+  corpus: { passages: number; kinds: string[] };
+  capabilities: Record<string, boolean>;
+  disclaimer: string;
+};
+
+// --- Labs ----------------------------------------------------------------
+
+export type LabFlag = "normal" | "low" | "high" | "critical-low" | "critical-high";
+
+export type LabFinding = {
+  analyte: string;
+  name_en: string;
+  name_fa: string;
+  value: number;
+  unit: string;
+  reference_low: number | null;
+  reference_high: number | null;
+  reference_source: string;
+  flag: LabFlag;
+};
+
+export type LabPattern = {
+  id: string;
+  severity: "critical" | "major" | "info" | string;
+  title_en: string;
+  title_fa: string;
+  detail_en: string;
+  detail_fa: string;
+  actions_en: string[];
+  actions_fa: string[];
+  citations: string[];
+};
+
+export type LabResult = {
+  findings: LabFinding[];
+  critical: LabFinding[];
+  abnormal: LabFinding[];
+  derived: { name: string; name_fa: string; value: number | null; unit: string; note: string }[];
+  patterns: LabPattern[];
+  drug_correlations: { analyte: string; drug: string; effect_en: string; effect_fa: string; action: string }[];
+  unit_conversions: { analyte: string; supplied: string; used: string }[];
+  unknown_analytes: string[];
+  recommended_tests: string[];
+  summary_en: string;
+  summary_fa: string;
+  reference_note: string;
+  limitations: string[];
+  disclaimer: string;
+};
+
+export type LabCatalogue = {
+  count: number;
+  analytes: {
+    key: string;
+    name_en: string;
+    name_fa: string;
+    unit: string;
+    alt_units: string[];
+    reference_low: number | null;
+    reference_high: number | null;
+  }[];
+};
+
+// --- ECG image -----------------------------------------------------------
+
+export type EcgUpload = {
+  filename: string;
+  sha256: string;
+  bytes: number;
+  accepted: boolean;
+  quality: string;
+  interprets_signals: false;
+  method: string;
+  dimensions?: { width: number; height: number };
+  aspect_ratio?: number;
+  contrast?: number;
+  sharpness?: number;
+  pink_grid_ratio?: number;
+  grid_calibration: {
+    small_square_px: number;
+    paper_speed_mm_s: number;
+    ms_per_small_square: number;
+    mv_per_10mm: number;
+    note: string;
+  } | null;
+  layout_guess?: string;
+  leads_visible?: string[];
+  problems_en: string[];
+  problems_fa: string[];
+  reason_en: string;
+  reason_fa: string;
+  next_steps_en: string[];
+  next_steps_fa: string[];
+  not_assessed: string[];
+  why_not_assessed: string;
+  disclaimer: string;
+};

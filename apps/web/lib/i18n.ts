@@ -7,6 +7,8 @@ export const dict = {
     nav: {
       dashboard: "Dashboard",
       aiDoctor: "AI Doctor",
+      brain: "Medical Brain",
+      labs: "Lab reader",
       anatomy: "3D Anatomy",
       diseases: "Diseases",
       drugs: "Drugs",
@@ -45,6 +47,8 @@ export const dict = {
     nav: {
       dashboard: "داشبورد",
       aiDoctor: "دکتر هوشمند",
+      brain: "مغز پزشکی",
+      labs: "خوانش آزمایش",
       anatomy: "آناتومی سه‌بعدی",
       diseases: "بیماری‌ها",
       drugs: "داروها",

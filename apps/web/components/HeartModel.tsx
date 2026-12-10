@@ -154,7 +154,20 @@ export const SCENARIOS: {
   },
 ];
 
-export function HeartModel({ lang }: { lang: Lang }) {
+export function HeartModel({
+  lang,
+  initialScenario = null,
+  initialFocus = null,
+  initialLabel = null,
+}: {
+  lang: Lang;
+  /** Overlay scenario id to open on mount (from a disease page deep link). */
+  initialScenario?: string | null;
+  /** Structure ids to highlight when no scenario overlay exists. */
+  initialFocus?: string[] | null;
+  /** Human label of the referring disease, shown above the note card. */
+  initialLabel?: string | null;
+}) {
   const mountRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef<{
     renderer?: THREE.WebGLRenderer;
@@ -170,7 +183,11 @@ export function HeartModel({ lang }: { lang: Lang }) {
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [rotate, setRotate] = useState(true);
   const [section, setSection] = useState(false);
-  const [scenario, setScenario] = useState<string | null>(null);
+  const [scenario, setScenario] = useState<string | null>(initialScenario);
+  // A disease may target precise structures without having its own overlay
+  // (e.g. HFpEF -> LV + LA). That focus is applied when no scenario is set.
+  const [diseaseFocus, setDiseaseFocus] = useState<string[] | null>(initialFocus);
+  const [diseaseLabel, setDiseaseLabel] = useState<string | null>(initialLabel);
   const [error, setError] = useState(false);
 
   // Build scene once
@@ -624,7 +641,9 @@ export function HeartModel({ lang }: { lang: Lang }) {
   useEffect(() => {
     const { meshes } = stateRef.current;
     stateRef.current.rotate = rotate;
-    const focus = scenario ? (SCENARIOS.find((sc) => sc.id === scenario)?.focus ?? []) : null;
+    const focus = scenario
+      ? (SCENARIOS.find((sc) => sc.id === scenario)?.focus ?? [])
+      : diseaseFocus;
     const faded = new Set<string>();
 
     for (const [id, objects] of Object.entries(meshes)) {
@@ -654,7 +673,7 @@ export function HeartModel({ lang }: { lang: Lang }) {
         });
       }
     }
-  }, [active, hidden, section, rotate, scenario]);
+  }, [active, hidden, section, rotate, scenario, diseaseFocus]);
 
   const info = STRUCTURES.find((s) => s.id === active);
 
@@ -728,7 +747,12 @@ export function HeartModel({ lang }: { lang: Lang }) {
             {SCENARIOS.map((sc) => (
               <button
                 key={sc.id}
-                onClick={() => { setScenario(scenario === sc.id ? null : sc.id); setActive(null); }}
+                onClick={() => {
+                  setScenario(scenario === sc.id ? null : sc.id);
+                  setDiseaseFocus(null);
+                  setDiseaseLabel(null);
+                  setActive(null);
+                }}
                 className={`rounded-lg px-2 py-1 text-[10.5px] font-medium ring-1 transition ${
                   scenario === sc.id
                     ? "bg-coral-500/15 text-coral-300 ring-coral-400/30"
@@ -744,6 +768,17 @@ export function HeartModel({ lang }: { lang: Lang }) {
               {lang === "fa"
                 ? SCENARIOS.find((sc) => sc.id === scenario)?.note_fa
                 : SCENARIOS.find((sc) => sc.id === scenario)?.note_en}
+            </p>
+          )}
+          {!scenario && diseaseFocus && (
+            <p className="mt-2 rounded-lg border border-mint-400/20 bg-mint-400/[0.06] p-2.5 text-[11.5px] leading-relaxed text-slate-300">
+              <span className="font-semibold text-mint-300">
+                {diseaseLabel ?? (lang === "fa" ? "تمرکز بیماری" : "Disease focus")}
+              </span>
+              {" — "}
+              {lang === "fa"
+                ? "ساختارهای درگیر در مدل برجسته شده‌اند."
+                : "The affected structures are highlighted in the model."}
             </p>
           )}
         </div>

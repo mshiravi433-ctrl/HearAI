@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
-import type { ECGAnalysis } from "@/lib/types";
+import type { ECGAnalysis, EcgUpload } from "@/lib/types";
 import { PageHeader, Disclaimer, ErrorBox, Spinner, Severity, EmergencyBanner } from "@/components/ui";
-import { IconActivity, IconAlert, IconCheck } from "@/components/Icons";
+import { IconActivity, IconAlert, IconCheck, IconUpload, IconX } from "@/components/Icons";
 
 const RHYTHMS = [
   { value: "sinus", en: "Sinus rhythm", fa: "ریتم سینوسی" },
@@ -38,6 +38,23 @@ export default function ECGPage() {
   const [result, setResult] = useState<ECGAnalysis | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  const [upload, setUpload] = useState<EcgUpload | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadErr, setUploadErr] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  async function onFile(file: File) {
+    setUploading(true);
+    setUploadErr(null);
+    setUpload(null);
+    try {
+      setUpload(await api.ecgUpload(file));
+    } catch {
+      setUploadErr(fa ? "بارگذاری تصویر ناموفق بود." : "Image upload failed.");
+    } finally {
+      setUploading(false);
+    }
+  }
 
   const run = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,6 +92,114 @@ export default function ECGPage() {
             : "Enter clinically measured intervals to apply transparent, auditable rules. Raw waveform analysis requires a validated model and is not offered in this build."
         }
       />
+
+      {/* ---- image upload: quality & geometry only, never a rhythm claim ---- */}
+      <div className="mb-4 card p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-[13px] font-semibold text-white">
+              {fa ? "بارگذاری تصویر نوار قلب" : "Upload an ECG image"}
+            </h2>
+            <p className="mt-0.5 max-w-xl text-[11.5px] leading-relaxed text-slate-500">
+              {fa
+                ? "این بخش فقط کیفیت تصویر و مقیاس شبکه را می‌سنجد. تشخیص ریتم یا ایسکمی از پیکسل انجام نمی‌شود — برای تحلیل واقعی، فواصل را در فرم پایین وارد کنید."
+                : "This checks image quality and grid scale only. No rhythm or ischaemia is read from pixels — for real analysis, enter the intervals in the form below."}
+            </p>
+          </div>
+          <div className="flex gap-2">
+            {upload && (
+              <button onClick={() => setUpload(null)} className="chip" aria-label={fa ? "بستن" : "Clear"}>
+                <IconX className="h-3 w-3" />
+              </button>
+            )}
+            <button
+              onClick={() => fileRef.current?.click()}
+              disabled={uploading}
+              className="chip hover:border-mint-400/40 hover:text-mint-300 disabled:opacity-40"
+            >
+              <IconUpload className="me-1 h-3 w-3" />
+              {uploading
+                ? fa
+                  ? "در حال بررسی…"
+                  : "Checking…"
+                : fa
+                  ? "انتخاب تصویر"
+                  : "Choose image"}
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) onFile(f);
+                e.target.value = "";
+              }}
+            />
+          </div>
+        </div>
+
+        {uploadErr && <p className="mt-2 text-[11.5px] text-coral-400">{uploadErr}</p>}
+
+        {upload && (
+          <div className="mt-3 space-y-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span
+                className={`chip ${
+                  upload.accepted
+                    ? "border-mint-400/30 text-mint-300"
+                    : "border-coral-500/40 text-coral-400"
+                }`}
+              >
+                {upload.accepted
+                  ? fa
+                    ? `کیفیت: ${upload.quality}`
+                    : `Quality: ${upload.quality}`
+                  : fa
+                    ? "رد شد"
+                    : "Rejected"}
+              </span>
+              {upload.dimensions && (
+                <span className="chip font-mono text-[10px]">
+                  {upload.dimensions.width}×{upload.dimensions.height}
+                </span>
+              )}
+              {upload.grid_calibration && (
+                <span className="chip border-mint-400/25 text-[10px] text-mint-300">
+                  {fa ? "شبکه کالیبره شد" : "Grid calibrated"}:{" "}
+                  {upload.grid_calibration.ms_per_small_square} ms/mm
+                </span>
+              )}
+              <span className="chip border-amberish-500/25 text-[10px] text-amberish-400">
+                {fa ? "بدون تفسیر ریتم" : "No rhythm interpretation"}
+              </span>
+            </div>
+
+            {(fa ? upload.problems_fa : upload.problems_en).length > 0 && (
+              <ul className="space-y-0.5">
+                {(fa ? upload.problems_fa : upload.problems_en).map((pr) => (
+                  <li key={pr} className="flex gap-1.5 text-[11px] text-coral-300/90">
+                    <IconAlert className="mt-0.5 h-3 w-3 shrink-0" />
+                    {pr}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <ul className="space-y-0.5 border-t border-white/[0.06] pt-2">
+              {(fa ? upload.next_steps_fa : upload.next_steps_en).map((st) => (
+                <li key={st} className="flex gap-1.5 text-[11px] leading-relaxed text-slate-400">
+                  <span className="text-mint-400/70">→</span>
+                  {st}
+                </li>
+              ))}
+            </ul>
+            <p className="text-[10.5px] leading-relaxed text-slate-600">{upload.why_not_assessed}</p>
+            <p className="font-mono text-[9.5px] text-slate-700">SHA-256 {upload.sha256.slice(0, 16)}…</p>
+          </div>
+        )}
+      </div>
 
       {result?.status === "emergency-flag" && (
         <div className="mb-4">

@@ -21,12 +21,15 @@ import {
   IconX,
   IconGlobe,
   IconShield,
+  IconFlask,
 } from "./Icons";
 
 const items = [
   { href: "/", key: "dashboard" as const, Icon: IconPulse },
   { href: "/ai-doctor", key: "aiDoctor" as const, Icon: IconBrain },
+  { href: "/brain", key: "brain" as const, Icon: IconBrain },
   { href: "/analyser", key: "analyser" as const, Icon: IconActivity },
+  { href: "/labs", key: "labs" as const, Icon: IconFlask },
   { href: "/anatomy", key: "anatomy" as const, Icon: IconCube },
   { href: "/diseases", key: "diseases" as const, Icon: IconHeart },
   { href: "/drugs", key: "drugs" as const, Icon: IconPill },
