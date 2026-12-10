@@ -70,12 +70,16 @@ export default function MonographPage({ params }: { params: Promise<{ slug: stri
         eyebrow={`${data.topic.replace(/-/g, " ")} · ${data.level} · ${data.read_minutes}′`}
         title={data.title}
         description={data.summary}
+        breadcrumb={[
+          { label: fa ? "جزوه‌ها" : "Monographs", href: "/monographs" },
+          { label: data.title },
+        ]}
       />
 
       <div className="grid gap-4 lg:grid-cols-12">
         <article id="mono-body" className="space-y-4 lg:col-span-8">
           {data.objectives.length > 0 && (
-            <div className="card border-mint-400/20 bg-mint-500/[0.04] p-5">
+            <div className="glass border-mint-400/20 bg-mint-500/[0.04] p-5">
               <h2 className="text-[12px] font-semibold uppercase tracking-wider text-mint-300">
                 {fa ? "اهداف یادگیری" : "Learning objectives"}
               </h2>
@@ -91,7 +95,7 @@ export default function MonographPage({ params }: { params: Promise<{ slug: stri
           )}
 
           {data.sections.map((s, i) => (
-            <section key={i} className="card p-5">
+            <section key={i} className="glass p-5">
               <div className="flex items-start gap-3">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-[11px] font-semibold text-mint-300 tabular-nums">
                   {i + 1}
@@ -115,7 +119,7 @@ export default function MonographPage({ params }: { params: Promise<{ slug: stri
           ))}
 
           {data.exam_questions?.length ? (
-            <section className="card p-5">
+            <section className="glass p-5">
               <h2 className="text-[13px] font-semibold text-white">{fa ? "پرسش و پاسخ" : "Check yourself"}</h2>
               <div className="mt-3 space-y-2">
                 {data.exam_questions.map((q, i) => (
@@ -141,7 +145,7 @@ export default function MonographPage({ params }: { params: Promise<{ slug: stri
         </article>
 
         <aside className="space-y-3 lg:col-span-4">
-          <div className="card p-5 lg:sticky lg:top-4">
+          <div className="glass p-5 lg:sticky lg:top-4">
             <h3 className="flex items-center gap-1.5 text-[12px] font-semibold text-white">
               <IconShield className="h-4 w-4 text-mint-400" />
               {fa ? "نکات کلیدی" : "Key points"}

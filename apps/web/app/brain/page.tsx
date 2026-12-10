@@ -100,7 +100,7 @@ export default function BrainPage() {
       )}
 
       {/* input */}
-      <div className="card p-4">
+      <div className="glass p-4">
         <label className="mb-2 block text-[12px] font-medium text-slate-400">
           {fa ? "پرسش بالینی" : "Clinical question"}
         </label>
@@ -154,7 +154,7 @@ export default function BrainPage() {
         <div className="mt-4 space-y-4">
           {/* EMERGENCY FIRST — before any content. */}
           {emergency && (
-            <div className="card border-coral-500/50 bg-coral-500/[0.12] p-4">
+            <div className="glass border-coral-500/50 bg-coral-500/[0.12] p-4">
               <div className="flex items-start gap-3">
                 <IconAlert className="mt-0.5 h-5 w-5 shrink-0 text-coral-400" />
                 <div>
@@ -175,7 +175,7 @@ export default function BrainPage() {
           )}
 
           {answer.sources_used === 0 ? (
-            <div className="card border-amberish-500/25 bg-amberish-500/[0.05] p-5 text-center">
+            <div className="glass border-amberish-500/25 bg-amberish-500/[0.05] p-5 text-center">
               <p className="text-[13.5px] font-semibold text-amberish-400">
                 {fa ? "منبعی یافت نشد" : "No source found"}
               </p>
@@ -188,7 +188,7 @@ export default function BrainPage() {
           ) : (
             <>
               {/* answer body */}
-              <div className="card p-5">
+              <div className="glass p-5">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <span className="chip border-mint-400/25 text-mint-300">
                     {answer.engine === "llm"
@@ -220,7 +220,7 @@ export default function BrainPage() {
               </div>
 
               {/* citations */}
-              <div className="card p-5">
+              <div className="glass p-5">
                 <h2 className="mb-3 font-display text-base font-semibold text-white">
                   {fa ? "منابع" : "Sources"}
                 </h2>
@@ -235,7 +235,7 @@ export default function BrainPage() {
 
           {/* safety + limits */}
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="card p-4">
+            <div className="glass p-4">
               <div className="flex items-center gap-2">
                 <IconShield className="h-4 w-4 text-slate-400" />
                 <h2 className="text-[13px] font-semibold text-white">
@@ -257,7 +257,7 @@ export default function BrainPage() {
                 )}
               </ul>
             </div>
-            <div className="card p-4">
+            <div className="glass p-4">
               <h2 className="text-[13px] font-semibold text-white">
                 {fa ? "اطلاعات بالینی ناقص" : "Missing clinical information"}
               </h2>

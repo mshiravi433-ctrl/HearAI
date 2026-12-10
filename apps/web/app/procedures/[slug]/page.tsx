@@ -70,11 +70,15 @@ export default function ProcedureDetail({ params }: { params: Promise<{ slug: st
         eyebrow={data.category.replace(/-/g, " ")}
         title={data.name}
         description={data.summary}
+        breadcrumb={[
+          { label: fa ? "عمل‌ها" : "Procedures", href: "/procedures" },
+          { label: data.name },
+        ]}
       />
 
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-8">
-          <div className="card grid grid-cols-2 gap-3 p-4 sm:grid-cols-5">
+          <div className="glass grid grid-cols-2 gap-3 p-4 sm:grid-cols-5">
             {stats.map((s) => (
               <div key={s.label}>
                 <p className="text-[10px] uppercase tracking-wider text-slate-500">{s.label}</p>
@@ -86,24 +90,24 @@ export default function ProcedureDetail({ params }: { params: Promise<{ slug: st
           <Section title={fa ? "اندیکاسیون‌ها" : "Indications"} items={data.indications} tone="mint" />
           <Section title={fa ? "منع مصرف" : "Contraindications"} items={data.contraindications} tone="coral" />
 
-          <div className="card p-5">
+          <div className="glass p-5">
             <h2 className="text-[13px] font-semibold text-white">{fa ? "رویکرد" : "Approach"}</h2>
             <p className="mt-2 text-[12.5px] leading-relaxed text-slate-300">{data.approach}</p>
           </div>
 
-          <div className="card p-5">
+          <div className="glass p-5">
             <h2 className="text-[13px] font-semibold text-white">{fa ? "ریسک" : "Risk"}</h2>
             <p className="mt-2 text-[12.5px] leading-relaxed text-slate-300">{data.risk}</p>
           </div>
 
           <Section title={fa ? "عوارض" : "Complications"} items={data.complications} tone="amber" />
 
-          <div className="card p-5">
+          <div className="glass p-5">
             <h2 className="text-[13px] font-semibold text-white">{fa ? "پیگیری" : "Follow-up"}</h2>
             <p className="mt-2 text-[12.5px] leading-relaxed text-slate-300">{data.followup}</p>
           </div>
 
-          <div className="card p-5">
+          <div className="glass p-5">
             <h2 className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-white">
               <IconShield className="h-4 w-4 text-mint-400" />
               {fa ? "نکات کلیدی" : "Key pearls"}
@@ -120,7 +124,7 @@ export default function ProcedureDetail({ params }: { params: Promise<{ slug: st
         </div>
 
         <aside className="space-y-3 lg:col-span-4">
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[12px] font-semibold text-white">{fa ? "داروهای مرتبط" : "Related drugs"}</h3>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {data.related_drugs.map((d) => (
@@ -135,7 +139,7 @@ export default function ProcedureDetail({ params }: { params: Promise<{ slug: st
             </div>
           </div>
 
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[12px] font-semibold text-white">{fa ? "بیماری‌های مرتبط" : "Related diseases"}</h3>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {data.related_diseases.map((d) => (
@@ -150,7 +154,7 @@ export default function ProcedureDetail({ params }: { params: Promise<{ slug: st
             </div>
           </div>
 
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[12px] font-semibold text-white">{fa ? "منابع" : "Guidelines"}</h3>
             <ul className="mt-2 space-y-1.5 text-[11.5px] text-slate-400">
               {data.guidelines.map((g, i) => (
@@ -164,7 +168,7 @@ export default function ProcedureDetail({ params }: { params: Promise<{ slug: st
         </aside>
       </div>
 
-      <div className="card mt-4 flex items-start gap-3 p-4">
+      <div className="glass mt-4 flex items-start gap-3 p-4">
         <IconAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
         <p className="text-[11.5px] leading-relaxed text-slate-400">{data.disclaimer}</p>
       </div>
@@ -177,7 +181,7 @@ function Section({ title, items, tone }: { title: string; items: string[]; tone:
   if (!items?.length) return null;
   const dot = { mint: "bg-mint-400", coral: "bg-coral-400", amber: "bg-amber-400" }[tone];
   return (
-    <div className="card p-5">
+    <div className="glass p-5">
       <h2 className="text-[13px] font-semibold text-white">{title}</h2>
       <ul className="mt-2 space-y-2">
         {items.map((it, i) => (

@@ -11,6 +11,7 @@ import type {
   AiStatus,
   BrainAnswer,
   EcgUpload,
+  KnowledgeStats,
   LabCatalogue,
   LabResult,
   AgentResult,
@@ -253,6 +254,9 @@ export const api = {
     allergies?: string[];
     lang?: Lang;
   }) => request<PrescriptionDraft>("/prescription", { method: "POST", body: JSON.stringify(payload) }),
+
+  // --- statistics ----------------------------------------------------------
+  stats: () => request<KnowledgeStats>("/stats"),
 
   // --- medical brain -------------------------------------------------------
   ask: (question: string, lang: Lang = "en") =>

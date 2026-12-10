@@ -5,7 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import type { DrugSummary } from "@/lib/types";
-import { PageHeader, Spinner, ErrorBox, Disclaimer } from "@/components/ui";
+import { PageHeader, ErrorBox, Disclaimer } from "@/components/ui";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconAlert, IconArrow, IconSearch } from "@/components/Icons";
 
 export default function DrugsPage() {
@@ -93,13 +94,23 @@ export default function DrugsPage() {
         </div>
       </div>
 
-      {state === "loading" && <Spinner />}
-      {state === "error" && <ErrorBox message={fa ? "خطا در دریافت داده" : "Failed to load drugs"} onRetry={load} />}
+      {state === "loading" && <LoadingSkeleton rows={3} />}
+      {state === "error" && (
+        <EmptyState
+          title={fa ? "خطا در دریافت داده" : "Failed to load drugs"}
+          description={fa ? "اتصال به API برقرار نشد." : "The API could not be reached."}
+          action={
+            <button onClick={load} className="btn-ghost !py-1.5 !text-xs">
+              {fa ? "تلاش دوباره" : "Try again"}
+            </button>
+          }
+        />
+      )}
 
       {state === "ready" && (
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((d) => (
-            <Link key={d.slug} href={`/drugs/${d.slug}`} className="card card-hover group p-4">
+            <Link key={d.slug} href={`/drugs/${d.slug}`} className="glass card-hover group p-4">
               <div className="flex items-start justify-between gap-2">
                 <h2 className="text-[14px] font-semibold leading-snug text-white">{d.name}</h2>
                 {d.high_alert && (
@@ -130,7 +141,7 @@ export default function DrugsPage() {
         </div>
       )}
       {state === "ready" && filtered.length === 0 && (
-        <div className="card p-8 text-center text-sm text-slate-500">{fa ? "دارویی یافت نشد." : "No drugs found."}</div>
+        <div className="glass p-8 text-center text-sm text-slate-500">{fa ? "دارویی یافت نشد." : "No drugs found."}</div>
       )}
       <Disclaimer />
     </div>

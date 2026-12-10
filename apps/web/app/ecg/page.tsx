@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import type { ECGAnalysis, EcgUpload } from "@/lib/types";
 import { PageHeader, Disclaimer, ErrorBox, Spinner, Severity, EmergencyBanner } from "@/components/ui";
+import { EcgWaveform } from "@/components/charts";
+import { GlassCard } from "@/components/design";
 import { IconActivity, IconAlert, IconCheck, IconUpload, IconX } from "@/components/Icons";
 
 const RHYTHMS = [
@@ -42,6 +44,21 @@ export default function ECGPage() {
   const [uploading, setUploading] = useState(false);
   const [uploadErr, setUploadErr] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // Digitised samples the clinician pastes in. The API refuses raw waveforms
+  // (no validated signal model), so this is a *plotter*: it draws exactly the
+  // numbers supplied and makes no measurement or rhythm claim of its own.
+  const [traceText, setTraceText] = useState("");
+  const trace = useMemo(() => {
+    const nums = traceText
+      .split(/[\s,;]+/)
+      .filter(Boolean)
+      .map(Number);
+    if (!nums.length || nums.some((n) => !Number.isFinite(n))) return [];
+    return nums.slice(0, 6000);
+  }, [traceText]);
+  const traceInvalid =
+    traceText.trim().length > 0 && trace.length === 0;
 
   async function onFile(file: File) {
     setUploading(true);
@@ -210,7 +227,7 @@ export default function ECGPage() {
       )}
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <form onSubmit={run} className="card p-5 lg:col-span-5">
+        <form onSubmit={run} className="glass p-5 lg:col-span-5">
           <div className="grid grid-cols-2 gap-3">
             {[
               ["heart_rate", "Heart rate (bpm)", "ضربان (bpm)", "40", "220"],
@@ -277,7 +294,7 @@ export default function ECGPage() {
           {loading && <Spinner />}
           {error && <ErrorBox message={fa ? "تحلیل ناموفق بود" : "Analysis failed"} />}
           {!result && !loading && (
-            <div className="card flex min-h-52 flex-col items-center justify-center p-8 text-center">
+            <div className="glass flex min-h-52 flex-col items-center justify-center p-8 text-center">
               <IconActivity className="h-8 w-8 text-slate-700" />
               <p className="mt-3 text-sm text-slate-500">
                 {fa ? "فواصل را وارد و تحلیل را اجرا کنید." : "Enter intervals and run the analysis."}
@@ -286,7 +303,7 @@ export default function ECGPage() {
           )}
           {result && (
             <div className="space-y-3">
-              <div className="card p-4">
+              <div className="glass p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     {result.status === "emergency-flag" ? (
@@ -318,7 +335,7 @@ export default function ECGPage() {
               </div>
 
               {result.rhythms.length > 0 && (
-                <div className="card p-4">
+                <div className="glass p-4">
                   <h3 className="text-[13px] font-semibold text-white">{fa ? "ریتم" : "Rhythm"}</h3>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {result.rhythms.map((r) => (
@@ -329,7 +346,7 @@ export default function ECGPage() {
               )}
 
               {result.findings.length > 0 && (
-                <div className="card p-4">
+                <div className="glass p-4">
                   <h3 className="text-[13px] font-semibold text-white">{fa ? "یافته‌ها" : "Findings"}</h3>
                   <ul className="mt-2 space-y-2">
                     {result.findings.map((f) => (
@@ -350,7 +367,7 @@ export default function ECGPage() {
                 </div>
               )}
 
-              <div className="card p-4">
+              <div className="glass p-4">
                 <h3 className="text-[13px] font-semibold text-white">{fa ? "گام‌های بعدی" : "Next steps"}</h3>
                 <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-300">
                   {fa ? result.next_steps_fa : result.next_steps_en}
@@ -364,6 +381,65 @@ export default function ECGPage() {
           )}
         </div>
       </div>
+      {/* ---- trace plotter: user-supplied samples, plotted verbatim ---- */}
+      <section className="mt-5" aria-labelledby="trace-plotter">
+        <GlassCard className="p-4">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 id="trace-plotter" className="text-[13px] font-semibold text-fg-strong">
+                {fa ? "نمایش نوار دیجیتال‌شده" : "Plot a digitised trace"}
+              </h2>
+              <p className="mt-0.5 max-w-2xl text-[11.5px] leading-relaxed text-fg-muted">
+                {fa
+                  ? "نمونه‌های ولتاژ خود را (میلی‌ولت، با فاصله از هم جدا) جای‌گذاری کنید. این ابزار فقط رسم می‌کند؛ فاصله‌ها را اندازه نمی‌گیرد و ریتم را تشخیص نمی‌دهد."
+                  : "Paste your own voltage samples (in mV, space-separated). This is a plotter only — it measures no intervals and diagnoses no rhythm."}
+              </p>
+            </div>
+            {trace.length > 0 && (
+              <span className="chip border-mint-400/40 text-mint-300">
+                {trace.length} {fa ? "نمونه" : "samples"}
+              </span>
+            )}
+          </div>
+
+          <label htmlFor="trace-input" className="mt-3 block text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
+            {fa ? "نمونه‌ها (mV)" : "Samples (mV)"}
+          </label>
+          <textarea
+            id="trace-input"
+            value={traceText}
+            onChange={(e) => setTraceText(e.target.value)}
+            rows={3}
+            dir="ltr"
+            spellCheck={false}
+            placeholder="0.00 0.01 0.03 0.12 0.48 0.20 -0.22 …"
+            className="mt-1 w-full rounded-xl border border-white/10 bg-black/25 p-3 font-mono text-[11.5px] text-fg outline-none focus:border-accent/50"
+          />
+
+          {traceInvalid && (
+            <p role="alert" className="mt-1.5 text-[11px] text-critical">
+              {fa
+                ? "ورودی شامل مقدار غیرعددی است. فقط اعداد را وارد کنید."
+                : "Input contains a non-numeric value. Enter numbers only."}
+            </p>
+          )}
+
+          {trace.length > 0 ? (
+            <div className="mt-3">
+              <EcgWaveform samples={trace} label={fa ? "نمای نوار ورودی" : "Your trace"} />
+            </div>
+          ) : (
+            !traceInvalid && (
+              <p className="mt-3 rounded-xl border border-dashed p-4 text-center text-[11.5px] text-fg-muted" style={{ borderColor: "var(--glass-border-strong)" }}>
+                {fa
+                  ? "برای شروع، نمونه‌های ولتاژ را جای‌گذاری کنید."
+                  : "Paste voltage samples to start plotting."}
+              </p>
+            )
+          )}
+        </GlassCard>
+      </section>
+
       <Disclaimer />
     </div>
   );

@@ -31,14 +31,19 @@ export default function DiseaseDetailPage() {
 
   return (
     <div className="animate-fade-up">
-      <Link href="/diseases" className="mb-4 inline-flex items-center gap-1.5 text-[12px] text-slate-500 hover:text-slate-300">
-        <IconArrow className="h-3.5 w-3.5 rotate-180 flip-rtl" />
-        {fa ? "بازگشت به اطلس" : "Back to atlas"}
-      </Link>
+      <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-[11px]">
+        <Link href="/diseases" className="text-slate-500 transition hover:text-slate-300">
+          {fa ? "اطلس بیماری‌ها" : "Disease atlas"}
+        </Link>
+        <span className="text-slate-600">/</span>
+        <span className="text-slate-400">{data.name}</span>
+      </nav>
 
-      <header className="card p-5 sm:p-6">
+      <header className="glass p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="chip">{data.category.replaceAll("-", " ")}</span>
+          <span className="chip" style={{ borderColor: "rgba(34,211,238,.28)", color: "var(--accent-cyan)" }}>
+            {data.category.replaceAll("-", " ")}
+          </span>
           {data.icd10 && <span className="chip font-mono">{data.icd10}</span>}
         </div>
         <h1 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white">{data.name}</h1>
@@ -99,7 +104,7 @@ export default function DiseaseDetailPage() {
           {binding && (
             <Link
               href={`/anatomy?disease=${slug}`}
-              className="card group block border-mint-400/20 bg-mint-400/[0.04] p-4 transition hover:border-mint-400/40 hover:bg-mint-400/[0.07]"
+              className="glass group block border-mint-400/20 bg-mint-400/[0.04] p-4 transition hover:border-mint-400/40 hover:bg-mint-400/[0.07]"
             >
               <div className="flex items-center gap-2">
                 <IconHeart className="h-4 w-4 text-mint-400" />
@@ -121,7 +126,7 @@ export default function DiseaseDetailPage() {
             </Link>
           )}
 
-          <div className="card border-coral-500/20 bg-coral-500/[0.05] p-4">
+          <div className="glass border-coral-500/20 bg-coral-500/[0.05] p-4">
             <div className="flex items-center gap-2">
               <IconAlert className="h-4 w-4 text-coral-400" />
               <h3 className="text-[13px] font-semibold text-coral-400">{fa ? "علائم هشدار" : "Red flags"}</h3>
@@ -134,7 +139,7 @@ export default function DiseaseDetailPage() {
           </div>
 
           {data.pearls.length > 0 && (
-            <div className="card p-4">
+            <div className="glass p-4">
               <h3 className="text-[13px] font-semibold text-white">{fa ? "نکات بالینی" : "Clinical pearls"}</h3>
               <ul className="mt-2 space-y-1.5">
                 {data.pearls.map((p) => (
@@ -144,7 +149,7 @@ export default function DiseaseDetailPage() {
             </div>
           )}
 
-          <div className="card p-4">
+          <div className="glass p-4">
             <div className="flex items-center gap-2">
               <IconBook className="h-4 w-4 text-slate-400" />
               <h3 className="text-[13px] font-semibold text-white">{fa ? "گایدلاین‌ها" : "Guidelines"}</h3>
@@ -161,7 +166,7 @@ export default function DiseaseDetailPage() {
           </div>
 
           {data.related_drugs.length > 0 && (
-            <div className="card p-4">
+            <div className="glass p-4">
               <div className="flex items-center gap-2">
                 <IconPill className="h-4 w-4 text-slate-400" />
                 <h3 className="text-[13px] font-semibold text-white">{fa ? "داروهای مرتبط" : "Related drugs"}</h3>
@@ -181,7 +186,7 @@ export default function DiseaseDetailPage() {
           )}
 
           {data.prognosis && (
-            <div className="card p-4">
+            <div className="glass p-4">
               <h3 className="text-[13px] font-semibold text-white">{fa ? "پیش‌آگهی" : "Prognosis"}</h3>
               <p className="mt-1.5 text-[12px] leading-relaxed text-slate-400">{data.prognosis}</p>
             </div>
@@ -195,7 +200,7 @@ export default function DiseaseDetailPage() {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="card p-5">
+    <section className="glass p-5">
       <h2 className="mb-3 font-display text-base font-semibold text-white">{title}</h2>
       {children}
     </section>

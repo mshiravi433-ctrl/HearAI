@@ -398,3 +398,30 @@ export type EcgUpload = {
   why_not_assessed: string;
   disclaimer: string;
 };
+
+// --- knowledge statistics (dashboard charts) -------------------------------
+
+export type Dist = { label: string; count: number };
+
+export type KnowledgeStats = {
+  totals: {
+    diseases: number;
+    drugs: number;
+    interactions: number;
+    calculators: number;
+    procedures: number;
+    monographs: number;
+    herbal_drugs: number;
+  };
+  drug_classes: Dist[];
+  drug_classes_all: number;
+  interaction_severity: Dist[];
+  pregnancy_risk: Dist[];
+  herbal: number;
+  high_alert_drugs: number;
+  otc_drugs: number;
+  disease_categories: Dist[];
+  procedure_categories: Dist[];
+  monograph_topics: Dist[];
+  source_note: string;
+};

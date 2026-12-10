@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import type { DrugSummary } from "@/lib/types";
-import { PageHeader, Spinner, ErrorBox, Disclaimer, Severity } from "@/components/ui";
+import { PageHeader, Disclaimer, Severity } from "@/components/ui";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconAlert, IconCheck, IconSearch, IconX } from "@/components/Icons";
 
 type Result = Awaited<ReturnType<typeof api.checkInteractions>>;
@@ -54,7 +55,7 @@ export default function InteractionsPage() {
       />
 
       <div className="grid gap-4 lg:grid-cols-5">
-        <div className="card p-5 lg:col-span-2">
+        <div className="glass p-5 lg:col-span-2">
           <h2 className="font-display text-base font-semibold text-white">{fa ? "داروهای انتخاب‌شده" : "Selected medication list"}</h2>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {selected.length === 0 && <p className="text-[12px] text-slate-500">{fa ? "هنوز دارویی اضافه نشده." : "No drugs added yet."}</p>}
@@ -106,10 +107,15 @@ export default function InteractionsPage() {
         </div>
 
         <div className="lg:col-span-3">
-          {loading && <Spinner />}
-          {error && <ErrorBox message={fa ? "خطا در بررسی" : "Interaction check failed"} />}
+          {loading && <LoadingSkeleton rows={2} />}
+          {error && (
+            <EmptyState
+              title={fa ? "بررسی انجام نشد" : "Check failed"}
+              description={fa ? "اتصال به API برقرار نشد." : "The API could not be reached."}
+            />
+          )}
           {!result && !loading && (
-            <div className="card flex h-full min-h-52 flex-col items-center justify-center p-8 text-center">
+            <div className="glass flex h-full min-h-52 flex-col items-center justify-center p-8 text-center">
               <IconSearch className="h-8 w-8 text-slate-700" />
               <p className="mt-3 text-sm text-slate-500">
                 {fa ? "حداقل دو دارو انتخاب کنید تا بررسی انجام شود." : "Select at least two drugs to run a check."}
@@ -152,7 +158,7 @@ export default function InteractionsPage() {
               </div>
 
               {result.interactions.map((i) => (
-                <article key={i.id} className="card p-4">
+                <article key={i.id} className="glass p-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[13px] font-semibold text-white">{i.drug_a}</span>
                     <span className="text-slate-600">+</span>

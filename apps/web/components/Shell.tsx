@@ -29,11 +29,12 @@ import {
   IconSwap,
   IconUsers,
   IconX,
+  IconTrend,
 } from "./Icons";
 
 type NavItem = {
   href: string;
-  key: "dashboard" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs";
+  key: "dashboard" | "pharmacology" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs";
   Icon: (p: { className?: string }) => ReactElement;
 };
 
@@ -72,6 +73,7 @@ const NAV_GROUPS: { id: string; en: string; fa: string; items: NavItem[] }[] = [
       { href: "/procedures", key: "procedures", Icon: IconCube },
       { href: "/monographs", key: "monographs", Icon: IconBook },
       { href: "/calculators", key: "calculators", Icon: IconCalc },
+      { href: "/pharmacology", key: "pharmacology", Icon: IconTrend },
     ],
   },
   {

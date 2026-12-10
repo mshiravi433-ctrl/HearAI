@@ -11,6 +11,8 @@ import {
   MedicalMetricCard,
   RiskIndicator,
 } from "@/components/design";
+import { BarChart, DonutChart } from "@/components/charts";
+import type { KnowledgeStats } from "@/lib/types";
 import {
   IconActivity,
   IconArrow,
@@ -36,6 +38,26 @@ export type Stats = {
   monographs?: number;
   herbal_drugs?: number;
 };
+
+/** Shape of `GET /api/v1/stats` as the dashboard charts consume it. */
+export type Aggregates = KnowledgeStats;
+
+/**
+ * `/api/v1/stats` returns distributions as `{label, count}[]` (labels are raw
+ * data values such as "major" or "X"). Charts need display names, so map them
+ * through a bilingual dictionary and drop any label the API did not send.
+ */
+function dist(
+  rows: { label: string; count: number }[],
+  names: Record<string, string>,
+  order: string[],
+  tones: Record<string, "critical" | "warn" | "good" | "info" | "neutral">,
+) {
+  const byLabel = new Map(rows.map((r) => [r.label, r.count]));
+  return order
+    .filter((k) => byLabel.has(k))
+    .map((k) => ({ label: names[k] ?? k, count: byLabel.get(k) ?? 0, tone: tones[k] }));
+}
 
 type AiStatus = {
   enabled: boolean;
@@ -74,10 +96,17 @@ const ACCENT_FG: Record<string, string> = {
   amber: "#f5a524",
 };
 
-export function HomeClient({ initialStats }: { initialStats: Stats | null }) {
+export function HomeClient({
+  initialStats,
+  initialAggregates = null,
+}: {
+  initialStats: Stats | null;
+  initialAggregates?: Aggregates | null;
+}) {
   const { lang } = useLang();
   const fa = lang === "fa";
   const [stats, setStats] = useState<Stats | null>(initialStats);
+  const [aggregates, setAggregates] = useState<Aggregates | null>(initialAggregates);
   const [apiState, setApiState] = useState<"loading" | "up" | "down">(initialStats ? "up" : "loading");
   const [ai, setAi] = useState<AiStatus | null>(null);
 
@@ -90,7 +119,10 @@ export function HomeClient({ initialStats }: { initialStats: Stats | null }) {
       })
       .catch(() => setApiState("down"));
     api.aiStatus().then((s) => setAi(s as AiStatus)).catch(() => setAi(null));
-  }, []);
+    if (!initialAggregates) {
+      api.stats().then(setAggregates).catch(() => setAggregates(null));
+    }
+  }, [initialAggregates]);
 
   const kbTotal = useMemo(
     () =>
@@ -245,6 +277,119 @@ export function HomeClient({ initialStats }: { initialStats: Stats | null }) {
           icon={<IconCube className="h-4 w-4" />}
           hint={fa ? "با کد ICD-9/CPT" : "with ICD-9/CPT codes"}
         />
+      </section>
+
+      {/* ------------------------------------------------------ analytics */}
+      {/* Real aggregates from /api/v1/stats. Nothing here is extrapolated:
+          if the API is down the band renders an honest empty state. */}
+      <section className="mt-7" aria-labelledby="kb-analytics">
+        <div className="mb-3 flex items-end justify-between gap-3">
+          <div>
+            <h2 id="kb-analytics" className="section-title">
+              {fa ? "تحلیل پایگاه دانش" : "Knowledge-base analytics"}
+            </h2>
+            <p className="mt-0.5 text-[12px] text-slate-500">
+              {fa
+                ? "شمارش واقعی مدخل‌ها — بدون برون‌یابی"
+                : "Real entry counts — nothing extrapolated"}
+            </p>
+          </div>
+          <Link href="/pharmacology" className="btn-ghost !py-1.5 !text-xs">
+            {fa ? "تحلیل کامل دارویی" : "Full drug analytics"}
+            <IconArrow className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        {!aggregates ? (
+          <GlassCard className="p-5">
+            <EmptyState
+              title={fa ? "داده‌های تحلیلی در دسترس نیست" : "Analytics unavailable"}
+              description={
+                fa
+                  ? "شمارش‌های پایگاه دانش بارگذاری نشد. این بخش پس از اتصال به API پر می‌شود."
+                  : "Knowledge-base counts could not be loaded. This band fills in once the API responds."
+              }
+            />
+          </GlassCard>
+        ) : (
+          <div className="grid gap-3 lg:grid-cols-3">
+            <GlassCard className="p-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                {fa ? "شدت تداخل دارویی" : "Interaction severity"}
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-500">
+                {fa
+                  ? `${aggregates.totals.interactions} جفت مدون`
+                  : `${aggregates.totals.interactions} curated pairs`}
+              </p>
+              <div className="mt-2">
+                <DonutChart
+                  label={fa ? "شدت تداخل دارویی" : "Interaction severity"}
+                  centerLabel={fa ? "جفت" : "pairs"}
+                  centerValue={aggregates.totals.interactions}
+                  data={dist(
+                    aggregates.interaction_severity,
+                    {
+                      contraindicated: fa ? "ممنوع" : "Contraindicated",
+                      major: fa ? "شدید" : "Major",
+                      moderate: fa ? "متوسط" : "Moderate",
+                      minor: fa ? "خفیف" : "Minor",
+                    },
+                    ["contraindicated", "major", "moderate", "minor"],
+                    { contraindicated: "critical", major: "warn", moderate: "info", minor: "good" },
+                  )}
+                />
+              </div>
+            </GlassCard>
+
+            <GlassCard className="p-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                {fa ? "دسته‌های دارویی" : "Drug classes"}
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-500">
+                {fa
+                  ? `${aggregates.drug_classes.length} دسته، پرتکرارترین‌ها`
+                  : `${aggregates.drug_classes.length} classes, most common first`}
+              </p>
+              <div className="mt-2">
+                <BarChart
+                  label={fa ? "تعداد دارو در هر دسته" : "Drugs per class"}
+                  unit={fa ? "دارو" : "drugs"}
+                  tone="neutral"
+                  maxBars={6}
+                  data={aggregates.drug_classes.map((c) => ({ label: c.label, count: c.count }))}
+                />
+              </div>
+            </GlassCard>
+
+            <GlassCard className="p-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                {fa ? "ریسک بارداری" : "Pregnancy risk"}
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-500">
+                {fa ? "طبقه‌بندی FDA برای داروهای دارای برچسب" : "FDA category where labelled"}
+              </p>
+              <div className="mt-2">
+                <BarChart
+                  label={fa ? "تعداد دارو به تفکیک طبقهٔ بارداری" : "Drugs by pregnancy category"}
+                  unit={fa ? "دارو" : "drugs"}
+                  maxBars={4}
+                  data={dist(
+                    aggregates.pregnancy_risk,
+                    { B: "B", C: "C", D: "D", X: "X" },
+                    ["B", "C", "D", "X"],
+                    { B: "good", C: "info", D: "warn", X: "critical" },
+                  )}
+                />
+              </div>
+              <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
+                {fa
+                  ? "طبقه X منع مصرف در بارداری است؛ تجویز نباید صرفاً به این برچسب تکیه کند."
+                  : "Category X means contraindicated in pregnancy; prescribing must not rest on this label alone."}
+              </p>
+            </GlassCard>
+          </div>
+        )}
       </section>
 
       {/* -------------------------------------------------------- modules */}

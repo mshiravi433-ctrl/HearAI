@@ -139,3 +139,44 @@ def test_audit_log_records():
     r = client.get("/api/v1/admin/audit", params={"limit": 5})
     assert r.status_code == 200
     assert len(r.json()["entries"]) > 0
+
+
+# --- knowledge-base stats (dashboard + /pharmacology charts) ---------------
+def test_stats_shape():
+    """The chart endpoints must return arrays of {label, count}, not maps.
+
+    The dashboard and the pharmacology page both index this payload; a shape
+    change would silently blank out every chart, so the contract is pinned here.
+    """
+    r = client.get("/api/v1/stats")
+    assert r.status_code == 200
+    body = r.json()
+
+    totals = body["totals"]
+    for key in ("diseases", "drugs", "interactions", "calculators", "procedures", "monographs"):
+        assert isinstance(totals[key], int) and totals[key] > 0, key
+
+    for field in ("drug_classes", "interaction_severity", "pregnancy_risk",
+                  "disease_categories", "procedure_categories", "monograph_topics"):
+        rows = body[field]
+        assert isinstance(rows, list) and rows, field
+        for row in rows:
+            assert set(row) == {"label", "count"}, (field, row)
+            assert isinstance(row["count"], int) and row["count"] >= 0, (field, row)
+
+
+def test_stats_severity_matches_interaction_total():
+    """Every curated interaction carries exactly one severity, so the
+    distribution must sum to the interaction count — otherwise a chart drawn
+    from it would understate the corpus."""
+    body = client.get("/api/v1/stats").json()
+    total = sum(row["count"] for row in body["interaction_severity"])
+    assert total == body["totals"]["interactions"]
+
+
+def test_stats_otc_flags_are_real():
+    """OTC must be counted from drugs that actually carry the flag. This guards
+    the seed defect where the key existed but was false/absent everywhere."""
+    body = client.get("/api/v1/stats").json()
+    assert body["otc_drugs"] > 0
+    assert body["otc_drugs"] < body["totals"]["drugs"]

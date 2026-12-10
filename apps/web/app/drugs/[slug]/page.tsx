@@ -28,12 +28,15 @@ export default function DrugDetailPage() {
 
   return (
     <div className="animate-fade-up">
-      <Link href="/drugs" className="mb-4 inline-flex items-center gap-1.5 text-[12px] text-slate-500 hover:text-slate-300">
-        <IconArrow className="h-3.5 w-3.5 rotate-180 flip-rtl" />
-        {fa ? "بازگشت به بانک دارو" : "Back to drug library"}
-      </Link>
+      <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-[11px]">
+        <Link href="/drugs" className="text-slate-500 transition hover:text-slate-300">
+          {fa ? "بانک دارو" : "Drug library"}
+        </Link>
+        <span className="text-slate-600">/</span>
+        <span className="text-slate-400">{data.name}</span>
+      </nav>
 
-      <header className="card p-5 sm:p-6">
+      <header className="glass p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <span className="chip">{data.drug_class}</span>
           {(data.origin === "herbal" || data.origin === "supplement") && (
@@ -72,7 +75,7 @@ export default function DrugDetailPage() {
           <Card title={fa ? "اندیکاسیون‌ها" : "Indications"} items={data.indications} tone="mint" />
           <Card title={fa ? "موارد منع مصرف" : "Contraindications"} items={data.contraindications} tone="coral" />
 
-          <div className="card p-5">
+          <div className="glass p-5">
             <h2 className="mb-3 font-display text-base font-semibold text-white">{fa ? "دوزینگ" : "Dosing"}</h2>
             <dl className="space-y-2.5">
               {[
@@ -93,7 +96,7 @@ export default function DrugDetailPage() {
 
           <Card title={fa ? "عوارض جانبی" : "Adverse effects"} items={data.adverse_effects} />
 
-          <div className="card p-5">
+          <div className="glass p-5">
             <h2 className="mb-2 font-display text-base font-semibold text-white">
               {fa ? "تداخل‌های دارویی" : "Drug interactions"}
             </h2>
@@ -129,12 +132,12 @@ export default function DrugDetailPage() {
 
         <aside className="space-y-4">
           <Card title={fa ? "پایش" : "Monitoring"} items={data.monitoring} />
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[13px] font-semibold text-white">{fa ? "سمیت و مصرف بیش از حد" : "Toxicity & overdose"}</h3>
             <p className="mt-1.5 text-[12px] leading-relaxed text-slate-400">{data.toxicity}</p>
             <p className="mt-2 text-[12px] leading-relaxed text-slate-400">{data.overdose}</p>
           </div>
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[13px] font-semibold text-white">{fa ? "بارداری" : "Pregnancy"}</h3>
             <p className="mt-1.5 text-[12px] leading-relaxed text-slate-400">{data.pregnancy}</p>
           </div>
@@ -148,7 +151,7 @@ export default function DrugDetailPage() {
 function Card({ title, items, tone }: { title: string; items: string[]; tone?: "mint" | "coral" }) {
   if (!items?.length) return null;
   return (
-    <div className="card p-5">
+    <div className="glass p-5">
       <h2 className="mb-2.5 font-display text-base font-semibold text-white">{title}</h2>
       <ul className="space-y-1.5">
         {items.map((i) => (

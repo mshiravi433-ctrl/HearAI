@@ -107,7 +107,7 @@ export default function AIDoctorPage() {
 
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
-          <div className="card p-5">
+          <div className="glass p-5">
             <h2 className="text-[13px] font-semibold text-white">{fa ? "نوع درخواست" : "Consult type"}</h2>
             <div className="mt-2 grid grid-cols-3 gap-1.5">
               {TASKS.map((t) => (
@@ -221,7 +221,7 @@ export default function AIDoctorPage() {
           {loading && <Spinner label={fa ? "عوامل در حال پردازش…" : "Agents processing…"} />}
           {error && <ErrorBox message={fa ? "مشاوره ناموفق بود" : "Consult failed"} />}
           {!result && !loading && !error && (
-            <div className="card flex min-h-80 flex-col items-center justify-center p-8 text-center">
+            <div className="glass flex min-h-80 flex-col items-center justify-center p-8 text-center">
               <div className="grid h-14 w-14 place-items-center rounded-2xl bg-mint-500/10 ring-1 ring-mint-400/25">
                 <IconBrain className="h-7 w-7 text-mint-400" />
               </div>
@@ -246,7 +246,7 @@ export default function AIDoctorPage() {
                 />
               )}
 
-              <div className="card p-5">
+              <div className="glass p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{fa ? "خروجی مغز مرکزی" : "Central brain output"}</p>
@@ -259,8 +259,8 @@ export default function AIDoctorPage() {
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  <span className="chip">{result.engine}</span>
-                  <span className="chip">LLM: {result.llm_used ? "yes" : "no"}</span>
+                  <span className="chip border-accent/30 text-accent-soft">{result.engine}</span>
+                  <span className="chip">{result.llm_used ? (fa ? "مدل زبانی: بله" : "LLM: yes") : (fa ? "مدل زبانی: خیر" : "LLM: no")}</span>
                   <span className="chip">{result.confidence_type}</span>
                   {result.routed_agents.map((a) => (
                     <span key={a} className="chip border-mint-400/20 bg-mint-400/[0.06] text-mint-300/90">{a}</span>
@@ -269,7 +269,7 @@ export default function AIDoctorPage() {
               </div>
 
               {result.contradictions.length > 0 && (
-                <div className="card border-amberish-500/25 bg-amberish-500/[0.05] p-4">
+                <div className="glass border-amberish-500/30 bg-amberish-500/[0.06] p-4">
                   <div className="flex items-center gap-2">
                     <IconAlert className="h-4 w-4 text-amberish-400" />
                     <h3 className="text-[13px] font-semibold text-amberish-400">{fa ? "ناهم‌خوانی عوامل" : "Agent disagreement"}</h3>
@@ -283,7 +283,7 @@ export default function AIDoctorPage() {
               )}
 
               {result.agents.map((a) => (
-                <article key={a.agent} className="card p-4">
+                <article key={a.agent} className="glass p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       {a.safety?.emergency_notice ? (
@@ -291,24 +291,58 @@ export default function AIDoctorPage() {
                       ) : (
                         <IconCheck className="h-4 w-4 text-mint-400" />
                       )}
-                      <h3 className="text-[13px] font-semibold text-white">{a.agent}</h3>
-                      <Severity severity={a.confidence > 0.7 ? "info" : a.confidence > 0.4 ? "moderate" : "major"} />
+                      <h3 className="text-[13px] font-semibold text-fg-strong">{a.agent}</h3>
+                      {/* Engine is shown per agent so a deterministic answer can
+                          never be mistaken for an LLM one. */}
+                      <span className="chip !py-0.5 !text-[10px]">{a.engine}</span>
                     </div>
-                    <span className="text-[11px] tabular-nums text-slate-500">{a.latency_ms} ms</span>
+                    <span className="text-[11px] tabular-nums text-fg-muted">{a.latency_ms} ms</span>
                   </div>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-slate-300">
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-fg">
                     {fa ? a.content_fa : a.content_en}
                   </p>
+
                   <div className="mt-2 flex items-center justify-between gap-3">
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-fg-muted">
                       {fa ? "اطمینان" : "Confidence"} {(a.confidence * 100).toFixed(0)}% · {a.confidence_type}
                     </p>
                     <div className="w-24"><ConfidenceBar value={a.confidence} /></div>
                   </div>
+
+                  {a.evidence.length > 0 && (
+                    <details className="group mt-2.5 rounded-lg border border-white/10 bg-white/[0.03] p-2">
+                      <summary className="cursor-pointer list-none text-[11px] font-medium text-accent-soft marker:hidden">
+                        {fa
+                          ? `${a.evidence.length} منبع استنادی — نمایش`
+                          : `${a.evidence.length} cited source${a.evidence.length === 1 ? "" : "s"} — show`}
+                      </summary>
+                      <ul className="mt-1.5 space-y-1">
+                        {a.evidence.map((ev, i) => (
+                          <li key={`${ev.source}-${i}`} className="text-[11px] leading-relaxed text-fg-muted">
+                            <span className="font-medium text-fg">{ev.source}</span>
+                            {" — "}
+                            {ev.detail}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                 </article>
               ))}
 
-              <div className="card p-4">
+              {/* What actually ran. Listing agents that were *not* invoked is
+                  the honest inverse of a fake "thinking" animation. */}
+              <p className="px-1 text-[11px] leading-relaxed text-fg-muted">
+                {fa
+                  ? `اجرا شد: ${result.routed_agents.join("، ")}. موتور: ${result.engine}. ${
+                      result.llm_used ? "یک مدل زبانی در این پاسخ دخالت داشته است." : "بدون مدل زبانی — خروجی کاملاً قطعی و قاعده‌محور است."
+                    }`
+                  : `Ran: ${result.routed_agents.join(", ")}. Engine: ${result.engine}. ${
+                      result.llm_used ? "A language model contributed to this answer." : "No language model — the output is fully deterministic and rule-based."
+                    }`}
+              </p>
+
+              <div className="glass p-4">
                 <div className="flex items-center gap-2">
                   <IconShield className="h-4 w-4 text-slate-400" />
                   <h3 className="text-[13px] font-semibold text-white">{fa ? "محدودیت‌ها" : "Limitations"}</h3>

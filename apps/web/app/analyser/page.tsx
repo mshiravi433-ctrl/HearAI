@@ -152,7 +152,7 @@ export default function AnalyserPage() {
 
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 lg:col-span-5">
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[12px] font-semibold text-white">{fa ? "علائم" : "Symptoms"}</h3>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {SYMPTOMS.map((s) => (
@@ -186,7 +186,7 @@ export default function AnalyserPage() {
             </div>
           </div>
 
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[12px] font-semibold text-white">{fa ? "علائم حیاتی" : "Vitals"}</h3>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Field label="SBP" unit="mmHg" value={vitals.sbp} onChange={(v) => setVitals({ ...vitals, sbp: v })} />
@@ -197,7 +197,7 @@ export default function AnalyserPage() {
             </div>
           </div>
 
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[12px] font-semibold text-white">{fa ? "آزمایش‌ها" : "Labs"}</h3>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {LABS.map((l) => (
@@ -212,7 +212,7 @@ export default function AnalyserPage() {
             </div>
           </div>
 
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[12px] font-semibold text-white">{fa ? "اندازه‌گیری‌های ECG" : "ECG measurements"}</h3>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Field label="HR" unit="bpm" value={ecg.heart_rate} onChange={(v) => setEcg({ ...ecg, heart_rate: v })} />
@@ -222,7 +222,7 @@ export default function AnalyserPage() {
             </div>
           </div>
 
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[12px] font-semibold text-white">{fa ? "داروها" : "Medications"}</h3>
             {drugs.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -274,7 +274,7 @@ export default function AnalyserPage() {
           {error && <ErrorBox message={fa ? "تحلیل ناموفق بود." : "Analysis failed."} />}
 
           {!result && !error && (
-            <div className="card flex flex-col items-center justify-center p-10 text-center">
+            <div className="glass flex flex-col items-center justify-center p-10 text-center">
               <div className="grid h-14 w-14 place-items-center rounded-2xl bg-mint-500/10 ring-1 ring-mint-400/25">
                 <IconPulse className="h-7 w-7 text-mint-400" />
               </div>
@@ -320,7 +320,7 @@ export default function AnalyserPage() {
               </div>
 
               {result.findings && result.findings.length > 0 && (
-                <div className="card p-4">
+                <div className="glass p-4">
                   <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold text-white">
                     <IconAlert className="h-4 w-4 text-amber-400" />
                     {fa ? `یافته‌ها (${result.findings.length})` : `Findings (${result.findings.length})`}
@@ -342,7 +342,7 @@ export default function AnalyserPage() {
               )}
 
               {result.cross_signals && result.cross_signals.length > 0 && (
-                <div className="card border-coral-500/25 bg-coral-500/[0.04] p-4">
+                <div className="glass border-coral-500/25 bg-coral-500/[0.04] p-4">
                   <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold text-coral-200">
                     <IconShield className="h-4 w-4" />
                     {fa ? "هشدارهای متقاطع" : "Cross-domain signals"}
@@ -359,7 +359,7 @@ export default function AnalyserPage() {
               )}
 
               {result.medication_issues?.ddi && result.medication_issues.ddi.interactions.length > 0 && (
-                <div className="card p-4">
+                <div className="glass p-4">
                   <h3 className="mb-2 text-[12px] font-semibold text-white">{fa ? "تداخل دارویی" : "Drug interactions"}</h3>
                   <div className="space-y-2">
                     {result.medication_issues.ddi.interactions.map((i) => (
@@ -380,7 +380,7 @@ export default function AnalyserPage() {
               )}
 
               {result.differential?.differential?.length ? (
-                <div className="card p-4">
+                <div className="glass p-4">
                   <h3 className="mb-2 text-[12px] font-semibold text-white">
                     {fa ? "تشخیص‌های افتراقی (فرضیه)" : "Differential hypotheses"}
                   </h3>
@@ -405,7 +405,7 @@ export default function AnalyserPage() {
               ) : null}
 
               {result.data_gaps && result.data_gaps.length > 0 && (
-                <div className="card p-4">
+                <div className="glass p-4">
                   <h3 className="mb-1.5 text-[12px] font-semibold text-white">{fa ? "داده‌های غایب" : "Missing data"}</h3>
                   <ul className="space-y-1">
                     {result.data_gaps.map((g) => (
@@ -416,7 +416,7 @@ export default function AnalyserPage() {
               )}
 
               {result.next_steps_en && (
-                <div className="card p-4">
+                <div className="glass p-4">
                   <h3 className="mb-1.5 text-[12px] font-semibold text-white">{fa ? "قدم‌های بعدی" : "Next steps"}</h3>
                   <ul className="space-y-1">
                     {(fa ? result.next_steps_fa : result.next_steps_en)?.map((s, i) => (

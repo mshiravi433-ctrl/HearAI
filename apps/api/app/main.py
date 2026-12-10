@@ -88,6 +88,46 @@ def meta() -> dict:
     }
 
 
+@app.get(f"{settings.api_prefix}/stats", tags=["system"])
+def knowledge_stats() -> dict:
+    """Aggregate counts over the knowledge base.
+
+    Powers the dashboard charts. These are counts of curated content — never
+    patient data, and never a modelled or estimated figure.
+    """
+    from collections import Counter
+
+    kb = get_kb()
+
+    def dist(items, key, *, split: str | None = None):
+        out: Counter = Counter()
+        for it in items:
+            raw = it.get(key)
+            if raw is None:
+                out["unknown"] += 1
+                continue
+            val = str(raw)
+            if split:
+                val = val.split(split)[0].strip() or "unknown"
+            out[val] += 1
+        return [{"label": k, "count": v} for k, v in out.most_common()]
+
+    return {
+        "totals": kb.stats(),
+        "drug_classes": dist(kb.drugs, "drug_class", split="—")[:12],
+        "drug_classes_all": len({d.get("drug_class") for d in kb.drugs}),
+        "interaction_severity": dist(kb.interactions, "severity"),
+        "pregnancy_risk": dist(kb.drugs, "pregnancy_risk"),
+        "herbal": sum(1 for d in kb.drugs if d.get("herbal_name")),
+        "high_alert_drugs": sum(1 for d in kb.drugs if d.get("high_alert")),
+        "otc_drugs": sum(1 for d in kb.drugs if d.get("otc")),
+        "disease_categories": dist(kb.diseases, "category"),
+        "procedure_categories": dist(kb.procedures, "category"),
+        "monograph_topics": dist(kb.monographs, "topic"),
+        "source_note": "Counts over data/seed/*.json, the reviewed knowledge base.",
+    }
+
+
 @app.get(f"{settings.api_prefix}/admin/audit", tags=["system"])
 def audit_tail(limit: int = 100) -> dict:
     log = getattr(app.state, "audit", None)

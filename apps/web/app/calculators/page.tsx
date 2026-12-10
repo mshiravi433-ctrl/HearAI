@@ -5,7 +5,8 @@ import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import { CALCULATORS, defaultsFor, type CalculatorDef, type Field } from "@/lib/calculators";
 import type { CalcResult } from "@/lib/types";
-import { PageHeader, ErrorBox, Disclaimer, Spinner } from "@/components/ui";
+import { PageHeader, Disclaimer } from "@/components/ui";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconAlert, IconCalc, IconCheck } from "@/components/Icons";
 
 export default function CalculatorsPage() {
@@ -66,7 +67,7 @@ export default function CalculatorsPage() {
 
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <div className="card p-2">
+          <div className="glass p-2">
             {grouped.map((c) => (
               <button
                 key={c.key}
@@ -86,7 +87,7 @@ export default function CalculatorsPage() {
         </div>
 
         <div className="space-y-4 lg:col-span-8">
-          <div className="card p-5">
+          <div className="glass p-5">
             <h2 className="font-display text-lg font-semibold text-white">{fa ? active.name_fa : active.name_en}</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {active.fields.map((f) => (
@@ -135,11 +136,21 @@ export default function CalculatorsPage() {
             </button>
           </div>
 
-          {loading && <Spinner />}
-          {error && <ErrorBox message={error} onRetry={run} />}
+          {loading && <LoadingSkeleton rows={2} />}
+          {error && (
+            <EmptyState
+              title={fa ? "محاسبه انجام نشد" : "Calculation failed"}
+              description={error}
+              action={
+                <button onClick={run} className="btn-ghost !py-1.5 !text-xs">
+                  {fa ? "تلاش دوباره" : "Try again"}
+                </button>
+              }
+            />
+          )}
 
           {result && (
-            <div className="card p-5">
+            <div className="glass p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">

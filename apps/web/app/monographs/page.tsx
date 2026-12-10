@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLang } from "@/components/LangProvider";
 import { Disclaimer, ErrorBox, PageHeader, Spinner } from "@/components/ui";
+import { LoadingSkeleton } from "@/components/design";
 import { IconArrow, IconBook, IconGrad } from "@/components/Icons";
 import { api } from "@/lib/api";
 
@@ -98,7 +99,7 @@ export default function MonographsPage() {
         ))}
       </div>
 
-      {state === "loading" && <Spinner label={fa ? "در حال بارگذاری جزوه‌ها…" : "Loading monographs…"} />}
+      {state === "loading" && <LoadingSkeleton rows={3} />}
       {state === "error" && <ErrorBox message={fa ? "بارگذاری جزوه‌ها ناموفق بود." : "Could not load monographs."} />}
 
       {state === "ready" && (
@@ -107,7 +108,7 @@ export default function MonographsPage() {
             <Link
               key={m.slug}
               href={`/monographs/${m.slug}`}
-              className="card group flex flex-col p-5 transition hover:border-mint-400/30"
+              className="glass group flex flex-col p-5 transition hover:border-mint-400/30"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="rounded-md bg-indigo-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigo-300">
@@ -132,7 +133,7 @@ export default function MonographsPage() {
         </div>
       )}
 
-      <div className="card mt-4 flex items-start gap-3 p-4">
+      <div className="glass mt-4 flex items-start gap-3 p-4">
         <IconGrad className="mt-0.5 h-4 w-4 shrink-0 text-mint-400" />
         <p className="text-[11.5px] leading-relaxed text-slate-400">
           {fa
@@ -147,7 +148,7 @@ export default function MonographsPage() {
 
 function Kpi({ value, label }: { value: string | number; label: string }) {
   return (
-    <div className="card p-3.5">
+    <div className="glass p-3.5">
       <p className="font-display text-xl font-semibold text-mint-300 tabular-nums">{value}</p>
       <p className="mt-0.5 text-[10.5px] uppercase tracking-wider text-slate-500">{label}</p>
     </div>

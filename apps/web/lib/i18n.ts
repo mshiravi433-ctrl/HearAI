@@ -21,6 +21,7 @@ export const dict = {
       procedures: "Procedures",
       monographs: "Monographs",
       analyser: "Analyser",
+      pharmacology: "Pharmacology",
       docs: "API Docs",
     },
     disclaimer:
@@ -61,6 +62,7 @@ export const dict = {
       procedures: "عمل‌ها",
       monographs: "جزوه‌ها",
       analyser: "تحلیل‌گر",
+      pharmacology: "فارماکولوژی",
       docs: "مستندات API",
     },
     disclaimer:

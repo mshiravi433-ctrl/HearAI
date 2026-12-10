@@ -85,7 +85,7 @@ export default function PrescriptionPage() {
 
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-3 lg:col-span-5">
-          <div className="card p-4">
+          <div className="glass p-4">
             <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               {fa ? "اندیکاسیون (الزامی)" : "Indication (required)"}
             </label>
@@ -136,7 +136,7 @@ export default function PrescriptionPage() {
             </div>
           </div>
 
-          <div className="card p-4">
+          <div className="glass p-4">
             <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               {fa ? "بیمار" : "Patient"}
             </h3>
@@ -200,7 +200,7 @@ export default function PrescriptionPage() {
           )}
 
           {!result && !error && (
-            <div className="card flex flex-col items-center justify-center p-10 text-center">
+            <div className="glass flex flex-col items-center justify-center p-10 text-center">
               <div className="grid h-14 w-14 place-items-center rounded-2xl bg-mint-500/10 ring-1 ring-mint-400/25">
                 <IconShield className="h-7 w-7 text-mint-400" />
               </div>
@@ -215,7 +215,7 @@ export default function PrescriptionPage() {
           {result?.status === "draft" && p && (
             <>
               {hasBlocker && (
-                <div className="card border-coral-500/40 bg-coral-500/[0.07] p-4">
+                <div className="glass border-coral-500/40 bg-coral-500/[0.07] p-4">
                   <h3 className="flex items-center gap-1.5 text-[12px] font-semibold text-coral-200">
                     <IconAlert className="h-4 w-4" />
                     {fa ? "مسدودکننده — پیش از امضا حل کنید" : "Blocking — resolve before signing"}
@@ -230,7 +230,7 @@ export default function PrescriptionPage() {
                 </div>
               )}
 
-              <div className="card p-4">
+              <div className="glass p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-slate-500">{fa ? "اندیکاسیون" : "Indication"}</p>
@@ -251,7 +251,7 @@ export default function PrescriptionPage() {
 
               <div className="space-y-2.5">
                 {p.lines.map((line) => (
-                  <div key={line.slug} className="card p-4">
+                  <div key={line.slug} className="glass p-4">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0">
                         <h3 className="text-[13.5px] font-semibold text-white">
@@ -322,7 +322,7 @@ export default function PrescriptionPage() {
               </div>
 
               {p.duplication_and_safety_warnings.length > 0 && (
-                <div className="card p-4">
+                <div className="glass p-4">
                   <h3 className="text-[12px] font-semibold text-white">
                     {fa ? "هشدارهای ترکیب درمان" : "Combination safety warnings"}
                   </h3>
@@ -337,7 +337,7 @@ export default function PrescriptionPage() {
               )}
 
               {p.interaction_summary.all.length > 0 && (
-                <div className="card p-4">
+                <div className="glass p-4">
                   <h3 className="text-[12px] font-semibold text-white">
                     {fa ? `تداخل‌ها (${p.interaction_summary.all.length})` : `Interactions (${p.interaction_summary.all.length})`}
                   </h3>
@@ -356,7 +356,7 @@ export default function PrescriptionPage() {
               )}
 
               {result.safety_checklist_en && (
-                <div className="card p-4">
+                <div className="glass p-4">
                   <h3 className="mb-1.5 text-[12px] font-semibold text-white">{fa ? "چک‌لیست ایمنی" : "Safety checklist"}</h3>
                   <ul className="space-y-1">
                     {(fa ? result.safety_checklist_fa : result.safety_checklist_en)?.map((s, i) => (

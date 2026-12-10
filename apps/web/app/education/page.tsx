@@ -203,7 +203,7 @@ export default function EducationPage() {
 
       <div className="grid gap-4 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-8">
-          <div className="card p-5">
+          <div className="glass p-5">
             <div className="flex items-center justify-between text-[11px] text-slate-500">
               <span>{fa ? "پیشرفت" : "Progress"}</span>
               <span className="tabular-nums">{progress}%</span>
@@ -280,7 +280,7 @@ export default function EducationPage() {
         </div>
 
         <aside className="space-y-3 lg:col-span-4">
-          <div className="card p-5">
+          <div className="glass p-5">
             <h3 className="text-[13px] font-semibold text-white">{fa ? "مسیرهای یادگیری" : "Learning paths"}</h3>
             <div className="mt-2.5 space-y-2">
               {[
@@ -300,7 +300,7 @@ export default function EducationPage() {
               ))}
             </div>
           </div>
-          <div className="card p-5">
+          <div className="glass p-5">
             <h3 className="text-[13px] font-semibold text-white">{fa ? "چگونه یاد بگیریم" : "How to study"}</h3>
             <ul className="mt-2 space-y-1.5 text-[12px] leading-relaxed text-slate-400">
               <li>• {fa ? "هر بیماری را با علائم هشدار شروع کنید." : "Start each disease with its red flags."}</li>

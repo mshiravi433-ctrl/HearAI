@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLang } from "@/components/LangProvider";
 import { Disclaimer, ErrorBox, PageHeader, Spinner } from "@/components/ui";
+import { LoadingSkeleton } from "@/components/design";
 import { IconArrow, IconCube, IconSearch, IconShield } from "@/components/Icons";
 import { api } from "@/lib/api";
 
@@ -80,7 +81,7 @@ export default function ProceduresPage() {
         }
       />
 
-      <div className="card mb-4 p-4">
+      <div className="glass mb-4 p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <IconSearch className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
@@ -115,7 +116,7 @@ export default function ProceduresPage() {
         </div>
       </div>
 
-      {state === "loading" && <Spinner label={fa ? "در حال بارگذاری…" : "Loading…"} />}
+      {state === "loading" && <LoadingSkeleton rows={3} />}
       {state === "error" && (
         <ErrorBox
           message={fa ? "بارگذاری پروسیجرها ناموفق بود." : "Could not load procedures."}
@@ -133,7 +134,7 @@ export default function ProceduresPage() {
               <Link
                 key={p.slug}
                 href={`/procedures/${p.slug}`}
-                className="card group flex flex-col p-4 transition hover:border-mint-400/30"
+                className="glass group flex flex-col p-4 transition hover:border-mint-400/30"
               >
                 <div className="flex items-start justify-between gap-2">
                   <span className="rounded-md bg-mint-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-mint-300">
@@ -155,7 +156,7 @@ export default function ProceduresPage() {
             ))}
           </div>
 
-          <div className="card mt-4 flex items-start gap-3 p-4">
+          <div className="glass mt-4 flex items-start gap-3 p-4">
             <IconShield className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
             <p className="text-[11.5px] leading-relaxed text-slate-400">
               {fa

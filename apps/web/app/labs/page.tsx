@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
+import { GlassCard } from "@/components/design";
+import { TrendChart, type Series } from "@/components/charts";
 import { PageHeader, Disclaimer } from "@/components/ui";
 import { IconAlert, IconUpload } from "@/components/Icons";
 import type { LabCatalogue, LabResult } from "@/lib/types";
@@ -40,6 +42,23 @@ export default function LabsPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploadNote, setUploadNote] = useState<string | null>(null);
+
+  // Longitudinal trend: only values the clinician types here are plotted.
+  // The API stores no patient history, so nothing is prefilled or inferred.
+  const [trendKey, setTrendKey] = useState("troponin_t");
+  const [trendText, setTrendText] = useState("");
+  const trendSeries: Series[] = useMemo(() => {
+    const parts = trendText.split(/[\n,;]+/).map((x) => x.trim()).filter(Boolean);
+    const out: Series[] = [];
+    for (const part of parts) {
+      const [label, raw] = part.split(/[:=]/).map((x) => x.trim());
+      if (raw === undefined) continue;
+      const value = Number(raw);
+      if (!Number.isFinite(value)) continue;
+      out.push({ label, value });
+    }
+    return out;
+  }, [trendText]);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -142,7 +161,7 @@ export default function LabsPage() {
       <div className="grid gap-4 lg:grid-cols-5">
         {/* ------------------------------------------------ input */}
         <div className="space-y-3 lg:col-span-3">
-          <div className="card p-4">
+          <div className="glass p-4">
             <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="text-[13px] font-semibold text-white">
                 {fa ? "مقادیر" : "Values"}
@@ -231,7 +250,7 @@ export default function LabsPage() {
             </button>
           </div>
 
-          <div className="card p-4">
+          <div className="glass p-4">
             <h2 className="mb-2.5 text-[13px] font-semibold text-white">
               {fa ? "زمینه بالینی (اختیاری)" : "Clinical context (optional)"}
             </h2>
@@ -291,7 +310,7 @@ export default function LabsPage() {
         {/* ------------------------------------------------ results */}
         <div className="space-y-3 lg:col-span-2">
           {!result && (
-            <div className="card grid min-h-[240px] place-items-center p-6 text-center">
+            <div className="glass grid min-h-[240px] place-items-center p-6 text-center">
               <p className="max-w-xs text-[12px] leading-relaxed text-slate-500">
                 {fa
                   ? "نتایج اینجا ظاهر می‌شوند. محدوده مرجع استفاده‌شده برای هر مقدار نمایش داده می‌شود."
@@ -303,7 +322,7 @@ export default function LabsPage() {
           {result && (
             <>
               {result.critical.length > 0 && (
-                <div className="card border-coral-500/40 bg-coral-500/[0.1] p-3.5">
+                <div className="glass border-coral-500/40 bg-coral-500/[0.1] p-3.5">
                   <div className="flex items-center gap-2">
                     <IconAlert className="h-4 w-4 text-coral-400" />
                     <h3 className="text-[12.5px] font-bold text-coral-300">
@@ -348,7 +367,7 @@ export default function LabsPage() {
                 </div>
               ))}
 
-              <div className="card p-3.5">
+              <div className="glass p-3.5">
                 <h3 className="mb-2 text-[12.5px] font-semibold text-white">
                   {fa ? "همه مقادیر" : "All values"}
                 </h3>
@@ -373,7 +392,7 @@ export default function LabsPage() {
               </div>
 
               {result.derived.length > 0 && (
-                <div className="card p-3.5">
+                <div className="glass p-3.5">
                   <h3 className="mb-1.5 text-[12.5px] font-semibold text-white">
                     {fa ? "شاخص‌های محاسبه‌شده" : "Derived indices"}
                   </h3>
@@ -394,7 +413,7 @@ export default function LabsPage() {
               )}
 
               {result.drug_correlations.length > 0 && (
-                <div className="card p-3.5">
+                <div className="glass p-3.5">
                   <h3 className="mb-1.5 text-[12.5px] font-semibold text-white">
                     {fa ? "ارتباط با داروها" : "Drug correlations"}
                   </h3>
@@ -408,7 +427,7 @@ export default function LabsPage() {
               )}
 
               {result.recommended_tests.length > 0 && (
-                <div className="card p-3.5">
+                <div className="glass p-3.5">
                   <h3 className="mb-1.5 text-[12.5px] font-semibold text-white">
                     {fa ? "موارد ناقص" : "Not yet available"}
                   </h3>
@@ -426,6 +445,101 @@ export default function LabsPage() {
           )}
         </div>
       </div>
+
+      {/* ---- longitudinal trend: user-entered points, real reference band ---- */}
+      <section className="mt-5" aria-labelledby="lab-trend">
+        <GlassCard className="p-4">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 id="lab-trend" className="text-[13px] font-semibold text-fg-strong">
+                {fa ? "روند یک آنالیت" : "Trend an analyte"}
+              </h2>
+              <p className="mt-0.5 max-w-2xl text-[11.5px] leading-relaxed text-fg-muted">
+                {fa
+                  ? "هر خط = یک اندازه‌گیری، به شکل «برچسب: مقدار». نوار مرجع از کاتالوگ آزمایش گرفته می‌شود. این اپ سابقهٔ بیمار را ذخیره نمی‌کند؛ فقط همان چیزی را که وارد می‌کنید رسم می‌شود."
+                  : "One line per measurement, as \"label: value\". The reference band comes from the analyte catalogue. This app stores no patient history — only what you type is plotted."}
+              </p>
+            </div>
+            {trendSeries.length >= 2 && (
+              <span className="chip border-accent/40 text-accent-soft">
+                {trendSeries.length} {fa ? "نقطه" : "points"}
+              </span>
+            )}
+          </div>
+
+          <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div>
+              <label htmlFor="trend-analyte" className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
+                {fa ? "آنالیت" : "Analyte"}
+              </label>
+              <select
+                id="trend-analyte"
+                value={trendKey}
+                onChange={(e) => setTrendKey(e.target.value)}
+                className="mt-1 w-full rounded-xl border border-white/10 bg-black/25 px-3 py-2 text-[12px] text-fg outline-none focus:border-accent/50"
+              >
+                {(catalogue?.analytes ?? []).map((a) => (
+                  <option key={a.key} value={a.key} className="bg-slate-900">
+                    {fa ? a.name_fa : a.name_en} ({a.unit})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="trend-input" className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
+                {fa ? "اندازه‌گیری‌ها" : "Measurements"}
+              </label>
+              <textarea
+                id="trend-input"
+                value={trendText}
+                onChange={(e) => setTrendText(e.target.value)}
+                rows={3}
+                dir="ltr"
+                spellCheck={false}
+                placeholder={"0 h: 12\n3 h: 48\n6 h: 210"}
+                className="mt-1 w-full rounded-xl border border-white/10 bg-black/25 p-2.5 font-mono text-[11.5px] text-fg outline-none focus:border-accent/50"
+              />
+            </div>
+          </div>
+
+          {(() => {
+            const a = catalogue?.analytes.find((x) => x.key === trendKey);
+            if (!a) return null;
+            if (trendSeries.length < 2) {
+              return (
+                <p className="mt-3 rounded-xl border border-dashed p-4 text-center text-[11.5px] text-fg-muted" style={{ borderColor: "var(--glass-border-strong)" }}>
+                  {fa
+                    ? "برای رسم روند حداقل دو اندازه‌گیری لازم است."
+                    : "At least two measurements are needed to draw a trend."}
+                </p>
+              );
+            }
+            return (
+              <div className="mt-3">
+                <TrendChart
+                  label={`${fa ? a.name_fa : a.name_en} ${fa ? "در طول زمان" : "over time"}`}
+                  unit={a.unit}
+                  series={trendSeries}
+                  reference={
+                    a.reference_low !== null || a.reference_high !== null
+                      ? {
+                          low: a.reference_low ?? undefined,
+                          high: a.reference_high ?? undefined,
+                          label: fa ? "محدودهٔ مرجع" : "Reference",
+                        }
+                      : undefined
+                  }
+                />
+                <p className="mt-1 text-[10px] text-fg-muted">
+                  {fa
+                    ? "برچسب‌های محور افقی همان چیزی است که وارد کرده‌اید؛ زمان‌ها با فاصلهٔ واقعی مقیاس نشده‌اند."
+                    : "Horizontal labels are exactly what you typed; time points are not spaced by real elapsed time."}
+                </p>
+              </div>
+            );
+          })()}
+        </GlassCard>
+      </section>
 
       <Disclaimer />
     </div>

@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import type { Patient } from "@/lib/types";
-import { PageHeader, Disclaimer, ErrorBox, Spinner } from "@/components/ui";
+import { PageHeader, Disclaimer, ErrorBox } from "@/components/ui";
+import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconCheck, IconDownload, IconPulse, IconUsers, IconX } from "@/components/Icons";
 
 const empty = { name: "", age: 50, sex: "male" as "male" | "female", conditions: "", medications: "", allergies: "", notes: "" };
@@ -86,7 +87,7 @@ export default function PatientsPage() {
       />
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <form onSubmit={create} className="card h-fit p-5 lg:col-span-5">
+        <form onSubmit={create} className="glass h-fit p-5 lg:col-span-5">
           <h2 className="text-[13px] font-semibold text-white">{fa ? "بیمار جدید" : "New patient"}</h2>
           <div className="mt-3 space-y-3">
             <div>
@@ -126,16 +127,26 @@ export default function PatientsPage() {
         </form>
 
         <div className="space-y-3 lg:col-span-7">
-          {state === "loading" && <Spinner />}
-          {state === "error" && <ErrorBox message={fa ? "خطا در دریافت پرونده‌ها" : "Failed to load patients"} onRetry={load} />}
+          {state === "loading" && <LoadingSkeleton rows={3} />}
+          {state === "error" && (
+        <EmptyState
+          title={fa ? "خطا در دریافت پرونده‌ها" : "Failed to load patients"}
+          description={fa ? "اتصال به API برقرار نشد." : "The API could not be reached."}
+          action={
+            <button onClick={load} className="btn-ghost !py-1.5 !text-xs">
+              {fa ? "تلاش دوباره" : "Try again"}
+            </button>
+          }
+        />
+      )}
           {state === "ready" && patients.length === 0 && (
-            <div className="card flex min-h-52 flex-col items-center justify-center p-8 text-center">
+            <div className="glass flex min-h-52 flex-col items-center justify-center p-8 text-center">
               <IconUsers className="h-8 w-8 text-slate-700" />
               <p className="mt-3 text-sm text-slate-500">{fa ? "هنوز بیماری ثبت نشده است." : "No patients yet."}</p>
             </div>
           )}
           {patients.map((p) => (
-            <article key={p.id} className="card p-4">
+            <article key={p.id} className="glass p-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h3 className="text-[14px] font-semibold text-white">{p.name}</h3>

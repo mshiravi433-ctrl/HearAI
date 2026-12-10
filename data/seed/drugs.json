@@ -45,7 +45,8 @@
     "class_code": "antiplatelet",
     "high_alert": true,
     "cost_tier": "low",
-    "pregnancy_risk": "C"
+    "pregnancy_risk": "C",
+    "otc": true
   },
   {
     "id": "dr002",
@@ -984,7 +985,8 @@
     "class_code": "nitrate",
     "high_alert": false,
     "cost_tier": "low",
-    "pregnancy_risk": "C"
+    "pregnancy_risk": "C",
+    "otc": true
   },
   {
     "id": "dr023",
@@ -1243,7 +1245,8 @@
     "class_code": "nsaid",
     "high_alert": false,
     "cost_tier": "low",
-    "pregnancy_risk": "D"
+    "pregnancy_risk": "D",
+    "otc": true
   },
   {
     "id": "dr029",
@@ -1793,7 +1796,8 @@
     "class_code": "electrolyte",
     "high_alert": true,
     "cost_tier": "low",
-    "pregnancy_risk": "B"
+    "pregnancy_risk": "B",
+    "otc": true
   },
   {
     "id": "dr042",
@@ -2349,7 +2353,8 @@
     "class_code": "ppi",
     "high_alert": false,
     "cost_tier": "low",
-    "pregnancy_risk": "C"
+    "pregnancy_risk": "C",
+    "otc": true
   },
   {
     "id": "dr055",
