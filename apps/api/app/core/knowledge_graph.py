@@ -420,9 +420,14 @@ class KnowledgeGraph:
         result = []
         for position in self._in.get(node_id, ()):
             edge = self.edges[position]
-            if wanted is not None and edge.kind not in wanted:
-                continue
+            # The inverse of an edge reads in the opposite direction, so an
+            # edge stored as A --caused_by--> B comes back as B --causes--> A.
+            # Filtering on the stored kind would silently drop exactly the
+            # edges a caller asking for "causes" wants, so the filter has to
+            # be applied to the inverse, after it is computed.
             inverse = self.edge_kinds.get(edge.kind, {}).get("inverse", edge.kind)
+            if wanted is not None and inverse not in wanted:
+                continue
             result.append(
                 GraphEdge(
                     source=edge.target,

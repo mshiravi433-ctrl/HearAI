@@ -179,3 +179,20 @@ class ReportRequest(BaseModel):
     title: str = "CardioAI Clinical Report"
     sections: list[dict[str, Any]] = Field(default_factory=list)
     orchestrator_result: dict[str, Any] | None = None
+
+
+class ReasoningRequest(BaseModel):
+    """Input to the structured reasoning pipeline.
+
+    Every field except `symptoms` is optional, and the pipeline reports which of
+    them are absent rather than filling them in. A score computed from a
+    guessed age is more dangerous than no score.
+    """
+
+    symptoms: list[str] = Field(min_length=1, max_length=40)
+    age: int | None = Field(default=None, ge=0, le=120)
+    sex: Literal["male", "female"] | None = None
+    risk_factors: list[str] = Field(default_factory=list)
+    red_flags: list[str] = Field(default_factory=list)
+    duration_days: int | None = Field(default=None, ge=0, le=3650)
+    vitals: dict[str, float] | None = None
