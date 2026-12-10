@@ -249,3 +249,46 @@ disease end-to-end**, after which the graph can move its `review_status` off
 report a reviewer beside its checks. Until then, this is a well-built shell
 around content that has not been clinically reviewed — which is exactly what its
 own governance page says.
+
+---
+
+## 22. The atlas pass: structure plates, and shapes that read as anatomy
+
+The 3D model had nineteen structures and no explanation of any of them, and three
+of its primitives were the wrong kind of object: a vessel was a closed tube, a
+valve was a flat disc, an atrium was a smooth dome. Structure count is not
+anatomical fidelity, and the count was all the previous pass had checked.
+
+**Geometry.** Vessels are walls now — open-ended tubes with a two-sided intimal
+surface, so looking down one shows the far inner surface through its own lumen.
+That single change is what makes a tube read as a vessel rather than a sausage.
+Valves became parametric leaflets: scalloped free margins gathering at
+commissures, a belly that bulges toward the ventricle, and — the distinction the
+old shared primitive erased — semilunar cusps that scoop into a sinus, with
+chordae on the AV valves and none on the semilunar ones. Atria got their two
+textures: a smooth venous body, a lobulated pectinate appendage, the crista
+terminalis, the oval fossa with its limbus.
+
+**Plates.** `lib/atlas-detail.ts` gives each of the nineteen structures a full
+spread — both names, a summary, parts, continuity, a dimension table, three
+numbered sections, clinical points, and a mandatory statement of what the plate
+cannot show. `components/AtlasPanel.tsx` renders it; `/anatomy` lets a reader
+browse plates and focuses the 3D scene from them, or open a plate by selecting
+in the scene. Both directions work without the other.
+
+**One structural correction worth recording.** The structure list lived inside
+`HeartModel.tsx`, so importing it to build a text view pulled three.js into the
+page's initial bundle — 309 kB, and the text atlas was unusable without WebGL.
+Moving the list to `lib/structures.ts` brought the page back to 153 kB. The
+lesson is the one this project keeps relearning: data next to a renderer becomes
+a renderer dependency.
+
+**Tests 44 → 48.** Every rendered structure must have a plate; every plate must
+be complete in both languages with a real limitation; no two plates may share a
+summary or a section body; every continuation must name a real structure. The
+completeness test found four Persian section headings that were accurate but
+terse, and one genuine gap — the SA node's continuity list — and both were fixed
+rather than relaxed.
+
+Deployed: `5798cb2` → `dpl_Hqqe6dRVHvmQTd7hPwMmEDbrdfh6`, promoted, verified on
+`cardioai-omega.vercel.app/anatomy`.
