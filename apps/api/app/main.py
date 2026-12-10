@@ -13,7 +13,7 @@ from app.core.config import settings
 from app.core.i18n import DISCLAIMER
 from app.core.knowledge import get_kb
 from app.models.schemas import HealthResponse
-from app.routers import agents, clinical, knowledge, patients, reports
+from app.routers import agents, clinical, intelligence, knowledge, patients, reports
 
 
 @asynccontextmanager
@@ -58,6 +58,7 @@ app.include_router(clinical.router, prefix=settings.api_prefix)
 app.include_router(agents.router, prefix=settings.api_prefix)
 app.include_router(patients.router, prefix=settings.api_prefix)
 app.include_router(reports.router, prefix=settings.api_prefix)
+app.include_router(intelligence.router, prefix=settings.api_prefix)
 
 
 @app.get(f"{settings.api_prefix}/health", response_model=HealthResponse, tags=["system"])

@@ -149,30 +149,72 @@ def _answer_with_llm(
 def _safety_assessment(question: str, lang: str) -> dict[str, Any]:
     """Run the deterministic triage rules over the free-text question.
 
-    This exists so that emergency detection never depends on the LLM being up,
-    the network working, or the model behaving.
+    The triage engine works on *structured symptom keys*, not prose, so this
+    maps recognised phrases onto exactly those keys. It is a deliberately small
+    and auditable lexicon: when a phrase does not match, triage cannot fire —
+    which is why the response always tells the user that a normal triage result
+    is not reassurance, rather than implying the question was cleared.
     """
     lowered = question.lower()
-    known = [k for k in _SYMPTOM_VOCAB if k in lowered]
-    fa_known = [k for k in _SYMPTOM_VOCAB_FA if k in question]
-    result = triage(known + fa_known, None, None)
+    keys: set[str] = set()
+    for phrase, key in _PHRASE_TO_SYMPTOM:
+        if phrase in lowered or phrase in question:
+            keys.add(key)
+
+    result = triage(sorted(keys), None, None)
     return {
         "triage_level": result["level"],
         "emergency": result["level"] == "emergency",
         "matched_signals": result.get("fired_rules", []),
+        "symptoms_recognised": sorted(keys),
         "advice_en": result["advice_en"],
         "advice_fa": result["advice_fa"],
+        "limitations_en": result.get("limitations_en", ""),
+        "limitations_fa": result.get("limitations_fa", ""),
     }
 
 
-#: Minimal vocabulary so free-text questions can reach the triage engine.
-_SYMPTOM_VOCAB = [
-    "chest pain", "crushing", "shortness of breath", "syncope", "fainted",
-    "palpitations", "cold sweat", "radiating", "nausea", "collapse",
-]
-_SYMPTOM_VOCAB_FA = [
-    "درد قفسه سینه", "تنگی نفس", "غش", "سنکوپ", "تپش قلب", "عرق سرد",
-    "درد قفسه", "بی‌هوش",
+#: Phrase -> structured symptom key understood by `engines/triage.py`.
+#: Both languages, because users type in both.
+_PHRASE_TO_SYMPTOM: list[tuple[str, str]] = [
+    ("chest pain", "chest_pain"),
+    ("درد قفسه", "chest_pain"),
+    ("crushing", "chest_pain"),
+    ("radiat", "radiating_pain"),
+    ("انتشار", "radiating_pain"),
+    ("to the arm", "radiating_pain"),
+    ("to the jaw", "radiating_pain"),
+    ("sweat", "diaphoresis"),
+    ("تعریق", "diaphoresis"),
+    ("عرق", "diaphoresis"),
+    ("nausea", "nausea"),
+    ("تهوع", "nausea"),
+    ("shortness of breath", "dyspnoea"),
+    ("breathless", "dyspnoea"),
+    ("تنگی نفس", "dyspnoea"),
+    ("syncope", "syncope"),
+    ("fainted", "syncope"),
+    ("passed out", "syncope"),
+    ("غش", "syncope"),
+    ("بی‌هوش", "syncope"),
+    ("palpitation", "palpitations"),
+    ("تپش قلب", "palpitations"),
+    ("at rest", "rest_pain"),
+    ("severe", "severe_pain"),
+    ("شدید", "severe_pain"),
+    ("orthopnoea", "orthopnoea"),
+    ("orthopnea", "orthopnoea"),
+    ("ارتوپنه", "orthopnoea"),
+    ("at night", "pnd"),
+    ("شبانه", "pnd"),
+    ("swelling", "oedema"),
+    ("oedema", "oedema"),
+    ("edema", "oedema"),
+    ("ادم", "oedema"),
+    ("weight gain", "weight_gain"),
+    ("افزایش وزن", "weight_gain"),
+    ("exertion", "exertional"),
+    ("فعالیت", "exertional"),
 ]
 
 
@@ -244,12 +286,14 @@ def answer(question: str, lang: str = "en", top_k: int | None = None) -> dict[st
     engine = "llm" if used_llm else "deterministic"
     fallback_reason = ""
     if not used_llm:
-        if not provider.ai_enabled():
+        if not hits:
+            # Nothing was retrieved: that is the reason no answer exists, and it
+            # is more useful to the caller than "no provider configured".
+            fallback_reason = "no_retrieved_sources"
+        elif not provider.ai_enabled():
             fallback_reason = "no_provider_configured"
         elif llm_result is not None and not llm_result.ok:
             fallback_reason = llm_result.error or "provider_failed"
-        elif not hits:
-            fallback_reason = "no_retrieved_sources"
 
     agent = AgentResponse(
         agent="medical-brain",
@@ -288,6 +332,9 @@ def answer(question: str, lang: str = "en", top_k: int | None = None) -> dict[st
             "triage_level": safety["triage_level"],
             "emergency": safety["emergency"],
             "matched_signals": safety["matched_signals"],
+            "symptoms_recognised": safety["symptoms_recognised"],
+            "limitations_en": safety["limitations_en"],
+            "limitations_fa": safety["limitations_fa"],
             "advice_en": safety["advice_en"],
             "advice_fa": safety["advice_fa"],
             "emergency_notice": safety["advice_en"] if safety["emergency"] else "",
