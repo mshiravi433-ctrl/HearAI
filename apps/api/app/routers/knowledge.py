@@ -69,6 +69,10 @@ def get_disease(slug: str, request: Request, lang: str = Query("en", pattern="^(
     if d is None:
         raise HTTPException(status_code=404, detail={"error": "disease_not_found", "slug": slug})
     _audit(request, "diseases.get", {"slug": slug})
+    # Slug-to-name, the same shape /procedures already returns. The page used to
+    # print the raw slug with its dashes replaced by spaces, so "tacrolimus-topical"
+    # rendered as "tacrolimus topical" instead of the drug's actual name.
+    drug_names = {x["slug"]: x.get("generic_name") or x["slug"] for x in kb.drugs}
     return {
         "slug": d["slug"],
         "name": pick(d, "name", lang),
@@ -85,7 +89,9 @@ def get_disease(slug: str, request: Request, lang: str = Query("en", pattern="^(
         "diagnostics": d.get("diagnostics", []),
         "treatment": d.get("treatment", []),
         "guidelines": d.get("guidelines", []),
-        "related_drugs": d.get("related_drugs", []),
+        "related_drugs": [
+            {"slug": s, "name": drug_names.get(s, s)} for s in d.get("related_drugs", [])
+        ],
         "prognosis": pick(d, "prognosis", lang),
         "pearls": d.get("pearls", []),
         "disclaimer": "Educational content — verify against the current official guideline before clinical use.",

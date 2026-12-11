@@ -17,7 +17,7 @@ export type DiseaseDetail = Disease & {
   diagnostics: { test: string; finding: string; class: string }[];
   treatment: { line: string; items: string[] }[];
   guidelines: { source: string; year: number; ref: string }[];
-  related_drugs: string[];
+  related_drugs: { slug: string; name: string }[];
   prognosis: string;
   pearls: string[];
   disclaimer: string;

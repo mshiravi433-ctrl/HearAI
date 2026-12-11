@@ -212,11 +212,11 @@ export default function DiseaseDetailPage() {
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {data.related_drugs.map((d) => (
                   <Link
-                    key={d}
-                    href={`/drugs/${d}`}
+                    key={d.slug}
+                    href={`/drugs/${d.slug}`}
                     className="chip hover:border-mint-400/40 hover:text-mint-300"
                   >
-                    {d.replaceAll("-", " ")}
+                    {d.name}
                   </Link>
                 ))}
               </div>

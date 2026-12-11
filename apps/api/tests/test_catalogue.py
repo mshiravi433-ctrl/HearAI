@@ -9,10 +9,14 @@ marker tells the truth.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 
 from app.core.catalogue import get_drug_catalogue, get_icd_catalogue, who_code_for
+from app.core.config import settings
 from app.main import app
 
 
@@ -63,7 +67,10 @@ def test_summary_reports_breadth_and_the_curated_count_separately(
 ) -> None:
     body = client.get("/api/v1/catalogue").json()
     assert body["diseases"]["codes"] > 10_000
-    assert body["diseases"]["curated_records"] == 19
+    # Derived, not hardcoded: a literal made the count a tripwire every time the
+    # knowledge base grew, which is the opposite of what it was there to catch.
+    seed = json.loads((Path(settings.data_dir) / "diseases.json").read_text(encoding="utf-8"))
+    assert body["diseases"]["curated_records"] == len(seed)
     assert body["drugs"]["substances"] > 1_500
     # The note is the product decision, not decoration: it is what stops a
     # catalogue row from being read as a diagnosis.

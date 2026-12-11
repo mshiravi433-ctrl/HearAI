@@ -56,6 +56,54 @@ export type AtlasStructureId = (typeof ATLAS_STRUCTURE_IDS)[number];
  * made explicitly. The UI reads this to explain the gap instead of hiding it.
  */
 export const ATLAS_OUT_OF_SCOPE: Record<string, { reason_en: string; reason_fa: string }> = {
+  "atopic-dermatitis": {
+    reason_en:
+      "An inflammatory skin disease. Its pathology is in the epidermis and dermal infiltrate — barrier failure and a Th2 response — and this is a model of the heart, which has no skin to draw.",
+    reason_fa:
+      "یک بیماری التهابی پوست است. آسیب‌شناسی آن در اپیدرم و ارتشاح درم است — نقص سد دفاعی و پاسخ Th2 — و این مدل قلب است، که پوستی برای رسم ندارد.",
+  },
+  "allergic-contact-dermatitis": {
+    reason_en:
+      "A delayed-type hypersensitivity reaction confined to the skin at the site of contact. There is no cardiac structure involved at any stage.",
+    reason_fa:
+      "واکنش بیش‌حساسیتی تأخیری محدود به پوست در محل تماس است. هیچ ساختار قلبی در هیچ مرحله‌ای درگیر نیست.",
+  },
+  "irritant-contact-dermatitis": {
+    reason_en:
+      "A direct toxic injury to the epidermis from an irritant. It involves keratinocytes and the skin barrier only, not the heart.",
+    reason_fa:
+      "آسیب سمی مستقیم به اپیدرم از یک محرک است. تنها کراتینوسیت‌ها و سد پوستی را درگیر می‌کند، نه قلب.",
+  },
+  "seborrheic-dermatitis": {
+    reason_en:
+      "An inflammatory eruption of sebaceous-gland-bearing skin. The organ is the skin and its sebaceous glands, which this cardiac model does not contain.",
+    reason_fa:
+      "بثورات التهابی پوست نواحی دارای غدد سباسه است. اندام درگیر پوست و غدد سباسهٔ آن است که در این مدل قلبی وجود ندارند.",
+  },
+  "nummular-eczema": {
+    reason_en:
+      "A chronic eczematous eruption of dry skin on the limbs. It is a barrier and epidermal disease with no cardiac component.",
+    reason_fa:
+      "بثورات اگزمایی مزمن پوست خشک اندام‌ها است. بیماری سد دفاعی و اپیدرم است و مؤلفهٔ قلبی ندارد.",
+  },
+  "dyshidrotic-eczema": {
+    reason_en:
+      "Spongiotic vesicles in the thick epidermis of the palms and soles. It is confined to acral skin, which this model of the heart does not represent.",
+    reason_fa:
+      "وزیکول‌های اسپانژیوتیک در اپیدرم ضخیم کف دست و پا است. محدود به پوست آکرال است که این مدل قلب آن را نشان نمی‌دهد.",
+  },
+  "drug-induced-dermatitis": {
+    reason_en:
+      "A T-cell-mediated reaction to a drug, expressed in the skin. The heart appears only in the sense that a severe cutaneous reaction can cause haemodynamic instability — not as the site of the lesion.",
+    reason_fa:
+      "واکنش سلول T به یک دارو که در پوست بروز می‌کند. قلب تنها از این جهت مطرح است که واکنش شدید پوستی می‌تواند ناپایداری همودینامیک ایجاد کند — نه به‌عنوان محل ضایعه.",
+  },
+  "plaque-psoriasis": {
+    reason_en:
+      "An immune-mediated disease of skin and joints. It raises cardiovascular risk through systemic inflammation, but the plaques and the arthritis are not cardiac lesions this model can draw.",
+    reason_fa:
+      "بیماری ایمنی‌واسطهٔ پوست و مفاصل است. از راه التهاب سیستمیک خطر قلبی‌عروقی را بالا می‌برد، اما پلاک‌ها و آرتریت ضایعات قلبی نیستند که این مدل بتواند رسم کند.",
+  },
   preeclampsia: {
     reason_en:
       "A hypertensive disorder of pregnancy. Its lesions are in the placenta, the uterine spiral arteries and the maternal vasculature — none of which this cardiac model contains.",

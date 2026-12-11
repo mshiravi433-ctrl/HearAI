@@ -9,6 +9,7 @@ from fastapi import APIRouter
 from app.core.knowledge import get_kb
 from app.core.knowledge_graph import get_graph
 from app.core.validation import DECLARED_ABSENCES, build_report
+from app.scripts import clinical_eval
 
 router = APIRouter(prefix="/validation", tags=["validation"])
 
@@ -23,6 +24,18 @@ def validation_report() -> dict[str, Any]:
     prevent.
     """
     return build_report(get_kb(), get_graph())
+
+
+@router.get("/differential-eval")
+def differential_evaluation() -> dict[str, Any]:
+    """
+    The differential engine's own harness, with its limitations attached.
+
+    Served rather than kept in a script because the numbers are meaningless
+    without the `what_this_does_not_measure` block beside them, and a reader who
+    sees them rendered will not have to take a commit message's word for it.
+    """
+    return clinical_eval.run()
 
 
 @router.get("/claims")
