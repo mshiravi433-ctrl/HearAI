@@ -683,14 +683,64 @@ def respond(
     return result
 
 
+
+#: How a specialty's knowledge base is described to a reader. Thresholds are
+#: arbitrary but the labels are not: "no content" has to be distinguishable from
+#: "one disease", which has to be distinguishable from "a body of knowledge".
+def _coverage_label(diseases: int) -> str:
+    if diseases == 0:
+        return "registry-only"
+    if diseases <= 2:
+        return "thin"
+    if diseases <= 5:
+        return "partial"
+    return "substantial"
+
+
+def _specialty_coverage() -> list[dict[str, Any]]:
+    """Diseases and drugs behind each specialty, so a gap is visible before use.
+
+    A router that can name fifty specialties is not a system that can answer for
+    fifty. This is the number that decides whether an answer will be useful, and
+    it belongs where a clinician can see it rather than in a commit message.
+    """
+    from app.core.knowledge import get_kb
+    from app.orchestrator.specialties import SPECIALTIES
+
+    kb = get_kb()
+    out: list[dict[str, Any]] = []
+    for sid, spec in SPECIALTIES.items():
+        # Ownership is declared in the seed data (`specialties` on each disease),
+        # not inferred. A string comparison between category slugs and condition
+        # phrases cannot know that "channelopathy" is cardiology, and reported
+        # cardiology as having four diseases when it has sixteen.
+        n = sum(1 for d in kb.diseases if sid in (d.get("specialties") or []))
+        out.append({
+            "id": sid,
+            "name_en": spec.name_en,
+            "diseases": n,
+            "maturity": spec.maturity,
+            "coverage": _coverage_label(n),
+        })
+    out.sort(key=lambda r: (-r["diseases"], r["id"]))
+    return out
+
+
 def capabilities() -> dict[str, Any]:
     """What this chat endpoint can and cannot do, for the UI's honesty panel."""
     from app.orchestrator import models as model_registry
     from app.orchestrator import router as router_mod
 
     routing = router_mod.status()
+    coverage = _specialty_coverage()
     return {
         "intents": len(intent_mod.INTENTS),
+        # The number of specialties in the registry is not the number a clinician
+        # can use. Fifty are routable; the knowledge base behind them is not
+        # equally deep. Reporting only the first number flatters the product, so
+        # both are reported and the second one is per specialty.
+        "specialties_with_content": sum(1 for c in coverage if c["diseases"] > 0),
+        "specialty_coverage": coverage,
         "specialties": len(__import__("app.orchestrator.specialties", fromlist=["SPECIALTIES"]).SPECIALTIES),
         "tools_available": len(tools.available_tools()),
         "tools_registered": len(tools.TOOLS),

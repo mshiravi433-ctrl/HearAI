@@ -5,6 +5,10 @@
     "name_en": "Heart Failure with Reduced Ejection Fraction (HFrEF)",
     "name_fa": "نارسایی قلبی با کسر جهشی کاهش‌یافته",
     "category": "heart-failure",
+    "specialties": [
+      "cardiology",
+      "heart-failure"
+    ],
     "icd10": "I50.20",
     "summary_en": "A clinical syndrome of congestion and/or hypoperfusion caused by a left ventricular ejection fraction of 40% or less. Four-pillar guideline-directed medical therapy (GDMT) reduces mortality and hospitalisation.",
     "summary_fa": "سندرم بالینی احتقان و/یا کاهش خون‌رسانی بافتی ناشی از کسر جهشی بطن چپ ۴۰٪ یا کمتر. درمان چهار ستون اصلی GDMT مرگ‌ومیر و بستری را کاهش می‌دهد.",
@@ -140,6 +144,10 @@
     "name_en": "Heart Failure with Preserved Ejection Fraction (HFpEF)",
     "name_fa": "نارسایی قلبی با کسر جهشی حفظ‌شده",
     "category": "heart-failure",
+    "specialties": [
+      "cardiology",
+      "heart-failure"
+    ],
     "icd10": "I50.30",
     "summary_en": "Signs and symptoms of heart failure with LVEF ≥ 50% and evidence of elevated filling pressures, usually driven by diastolic dysfunction and systemic comorbidities.",
     "summary_fa": "علائم و نشانه‌های نارسایی قلبی با کسر جهشی ۵۰٪ یا بیشتر و شواهد افزایش فشار پرشدگی، معمولاً ناشی از اختلال عملکرد دیاستولیک و بیماری‌های همراه.",
@@ -253,6 +261,11 @@
     "name_en": "ST-Elevation Myocardial Infarction (STEMI)",
     "name_fa": "سکته قلبی با بالا رفتن قطعه ST",
     "category": "acute-coronary-syndrome",
+    "specialties": [
+      "cardiology",
+      "interventional-cardiology",
+      "emergency-medicine"
+    ],
     "icd10": "I21.0",
     "summary_en": "Acute transmural myocardial ischaemia due to complete coronary occlusion. Time-critical emergency: primary PCI within 120 minutes of first medical contact.",
     "summary_fa": "ایسکمی حاد و تمام‌ضخامت میوکارد به علت انسداد کامل شریان کرونر. اورژانس وابسته به زمان: PCI اولیه حداکثر ۱۲۰ دقیقه پس از اولین تماس پزشکی.",
@@ -373,6 +386,11 @@
     "name_en": "Non-ST-Elevation Myocardial Infarction (NSTEMI) / Unstable Angina",
     "name_fa": "سکته قلبی بدون بالا رفتن ST / آنژین ناپایدار",
     "category": "acute-coronary-syndrome",
+    "specialties": [
+      "cardiology",
+      "interventional-cardiology",
+      "emergency-medicine"
+    ],
     "icd10": "I21.4",
     "summary_en": "Acute coronary syndrome without persistent ST elevation; distinguished from unstable angina by troponin release. Risk-stratify with GRACE and treat invasively according to risk.",
     "summary_fa": "سندروم حاد کرونری بدون بالا رفتن پایدار ST؛ با آزادسازی تروپونین از آنژین ناپایدار افتراق می‌یابد. ارزیابی ریسک با GRACE و درمان تهاجمی بر اساس ریسک.",
@@ -476,6 +494,9 @@
     "name_en": "Chronic Coronary Syndrome (Stable Angina)",
     "name_fa": "سندرم کرونری مزمن (آنژین پایدار)",
     "category": "coronary-artery-disease",
+    "specialties": [
+      "cardiology"
+    ],
     "icd10": "I25.1",
     "summary_en": "Stable, exertion-related myocardial ischaemia usually due to obstructive coronary artery disease. Management combines lifestyle, anti-anginal drugs and selective revascularisation.",
     "summary_fa": "ایسکمی میوکارد پایدار و مرتبط با فعالیت که معمولاً ناشی از بیماری انسدادی عروق کرونر است. مدیریت شامل اصلاح سبک زندگی، داروهای ضدآنژین و بازسازی عروق در موارد انتخاب‌شده است.",
@@ -580,6 +601,10 @@
     "name_en": "Atrial Fibrillation",
     "name_fa": "فیبریلاسیون دهلیزی",
     "category": "arrhythmia",
+    "specialties": [
+      "cardiology",
+      "electrophysiology"
+    ],
     "icd10": "I48.91",
     "summary_en": "Supraventricular tachyarrhythmia with uncoordinated atrial activation and ineffective atrial contraction. The most common sustained arrhythmia; main complications are stroke, heart failure and dementia.",
     "summary_fa": "تاکی‌آریتمی فوق‌بطنی با فعالیت دهلیزی نامنظم و انقباض ناکارآمد دهلیز. شایع‌ترین آریتمی پایدار؛ عوارض اصلی سکته مغزی، نارسایی قلبی و زوال شناختی هستند.",
@@ -711,6 +736,11 @@
     "name_en": "Ventricular Tachycardia",
     "name_fa": "تاکی‌کاردی بطنی",
     "category": "arrhythmia",
+    "specialties": [
+      "cardiology",
+      "electrophysiology",
+      "emergency-medicine"
+    ],
     "icd10": "I47.2",
     "summary_en": "A wide-complex tachycardia arising below the bundle of His. Sustained VT with haemodynamic compromise is a cardiac emergency.",
     "summary_fa": "تاکی‌کاردی کمپلکس‌پهن با منشأ زیر بسته هیس. VT پایدار با اختلال همودینامیک یک اورژانس قلبی است.",
@@ -830,6 +860,10 @@
     "name_en": "Complete (Third-Degree) AV Block",
     "name_fa": "بلوک کامل دهلیزی-بطنی",
     "category": "bradyarrhythmia",
+    "specialties": [
+      "cardiology",
+      "electrophysiology"
+    ],
     "icd10": "I44.2",
     "summary_en": "Complete loss of AV conduction with independent atrial and ventricular rhythms. Symptomatic or high-grade block requires pacing.",
     "summary_fa": "از دست رفتن کامل هدایت دهلیزی-بطنی با ریتم مستقل دهلیز و بطن. بلوک علامت‌دار یا درجه بالا نیازمند پیس‌میکر است.",
@@ -927,6 +961,10 @@
     "name_en": "Hypertrophic Cardiomyopathy",
     "name_fa": "کاردیومیوپاتی هیپرتروفیک",
     "category": "cardiomyopathy",
+    "specialties": [
+      "cardiology",
+      "clinical-genetics"
+    ],
     "icd10": "I42.1",
     "summary_en": "Inherited myocardial disorder with left ventricular hypertrophy unexplained by loading conditions. Risk of dynamic outflow obstruction, AF, heart failure and sudden cardiac death.",
     "summary_fa": "اختلال ارثی میوکارد با هیپرتروفی بطن چپ بدون علت افزایش بار. خطر انسداد دینامیک خروجی، فیبریلاسیون دهلیزی، نارسایی قلبی و مرگ ناگهانی.",
@@ -1047,6 +1085,10 @@
     "name_en": "Severe Aortic Stenosis",
     "name_fa": "تنگی شدید دریچه آئورت",
     "category": "valvular-heart-disease",
+    "specialties": [
+      "cardiology",
+      "cardiovascular-surgery"
+    ],
     "icd10": "I35.0",
     "summary_en": "Obstruction to left ventricular outflow from calcific, bicuspid or rheumatic valve disease. Symptom onset (angina, syncope, dyspnoea) marks a sharp rise in mortality and is the trigger for intervention.",
     "summary_fa": "انسداد خروجی بطن چپ به علت کلسیمی شدن، دریچه دولختی یا بیماری روماتیسمی. شروع علائم (آنژین، سنکوپ، تنگی نفس) با افزایش شدید مرگ‌ومیر همراه است و اندیکاسیون مداخله.",
@@ -1152,6 +1194,10 @@
     "name_en": "Infective Endocarditis",
     "name_fa": "اندوکاردیت عفونی",
     "category": "infection",
+    "specialties": [
+      "cardiology",
+      "infectious-disease"
+    ],
     "icd10": "I33.0",
     "summary_en": "Microbial infection of native or prosthetic endocardium with vegetations, valve destruction, emboli and sepsis. Blood cultures before antibiotics are critical.",
     "summary_fa": "عفونت میکروبی اندوکارد بومی یا مصنوعی با وژتاسیون، تخریب دریچه، آمبولی و سپسیس. کشت خون پیش از آنتی‌بیوتیک حیاتی است.",
@@ -1263,6 +1309,9 @@
     "name_en": "Acute Pericarditis",
     "name_fa": "پریکاردیت حاد",
     "category": "pericardial-disease",
+    "specialties": [
+      "cardiology"
+    ],
     "icd10": "I30.9",
     "summary_en": "Inflammation of the pericardium with pleuritic chest pain, pericardial rub and diffuse ST elevation. Most cases are viral/idiopathic.",
     "summary_fa": "التهاب پریکارد با درد پلورتیک، سوفل پریکارد و بالا رفتن منتشر ST. بیشتر موارد ویروسی/ایدیوپاتیک هستند.",
@@ -1360,6 +1409,11 @@
     "name_en": "Pulmonary Embolism",
     "name_fa": "آمبولی ریه",
     "category": "vascular-disease",
+    "specialties": [
+      "pulmonology",
+      "cardiology",
+      "emergency-medicine"
+    ],
     "icd10": "I26.99",
     "summary_en": "Occlusion of pulmonary arteries by thrombus (usually DVT), causing right ventricular strain and hypoxaemia. Risk-stratify with PESI/sPESI and RV function.",
     "summary_fa": "انسداد شریان‌های ریوی با ترومب (معمولاً DVT) که سبب افزایش بار بطن راست و هیپوکسمی می‌شود. ارزیابی ریسک با PESI/sPESI و عملکرد بطن راست.",
@@ -1487,6 +1541,10 @@
     "name_en": "Aortic Dissection",
     "name_fa": "دایسکشن آئورت",
     "category": "vascular-disease",
+    "specialties": [
+      "cardiovascular-surgery",
+      "emergency-medicine"
+    ],
     "icd10": "I71.0",
     "summary_en": "A tear in the aortic intima creates a false lumen propagating along the aorta. Type A (ascending) is a surgical emergency; type B is usually managed medically or with TEVAR.",
     "summary_fa": "پارگی انتیما آئورت ایجاد لومن کاذب می‌کند که در طول آئورت پیشرفت می‌کند. نوع A (صعودی) اورژانس جراحی و نوع B معمولاً با درمان دارویی یا TEVAR مدیریت می‌شود.",
@@ -1588,6 +1646,11 @@
     "name_en": "Long QT Syndrome",
     "name_fa": "سندرم QT طولانی",
     "category": "channelopathy",
+    "specialties": [
+      "cardiology",
+      "clinical-genetics",
+      "electrophysiology"
+    ],
     "icd10": "I45.81",
     "summary_en": "Inherited or acquired repolarisation abnormality with QT prolongation and risk of torsades de pointes and sudden death. Avoid QT-prolonging drugs.",
     "summary_fa": "اختلال ریپلاریزاسیون ارثی یا اکتسابی با طولانی شدن QT و خطر تورساد دو پوئنت و مرگ ناگهانی. از داروهای افزایش‌دهنده QT پرهیز شود.",
@@ -1690,6 +1753,9 @@
     "name_en": "Takotsubo Cardiomyopathy (Stress Cardiomyopathy)",
     "name_fa": "کاردیومیوپاتی تاکوتسوبو (استرسی)",
     "category": "cardiomyopathy",
+    "specialties": [
+      "cardiology"
+    ],
     "icd10": "I51.81",
     "summary_en": "Transient apical (or other regional) ventricular dysfunction triggered by emotional or physical stress, typically in postmenopausal women, mimicking ACS.",
     "summary_fa": "اختلال عملکرد گذرای بطن (معمولاً آپیکال) به دنبال استرس احساسی یا جسمی، غالباً در زنان یائسه، با تظاهر شبیه سکته قلبی.",
@@ -1783,6 +1849,9 @@
     "name_en": "Pre-eclampsia and Eclampsia",
     "name_fa": "پره‌اکلامپسی و اکلامپسی",
     "category": "obstetric-emergency",
+    "specialties": [
+      "obstetrics"
+    ],
     "icd10": "O14.9",
     "summary_en": "New hypertension after 20 weeks' gestation with proteinuria or maternal organ dysfunction. Eclampsia is pre-eclampsia with a seizure. Delivery is the only definitive treatment.",
     "summary_fa": "فشار خون بالا پس از هفتهٔ ۲۰ بارداری همراه با پروتئینوری یا اختلال عملکرد ارگان مادری. اکلامپسی همان پره‌اکلامپسی با تشنج است. زایمان تنها درمان قطعی است.",
@@ -1946,6 +2015,10 @@
     "name_en": "The Child with Fever and a Limp (Septic Arthritis vs Transient Synovitis)",
     "name_fa": "کودک با تب و لنگش (آرتریت سپتیک در برابر سینوویت گذرا)",
     "category": "pediatric-orthopedic",
+    "specialties": [
+      "pediatrics",
+      "orthopedics"
+    ],
     "icd10": "M00.9",
     "summary_en": "The child who cannot weight-bear with a fever needs urgent exclusion of septic arthritis, which destroys the joint within days. Transient synovitis is far commoner, self-limited, and afebrile.",
     "summary_fa": "کودکی که با تب توان تحمل وزن ندارد، نیازمند رد فوری آرتریت سپتیک است که ظرف چند روز مفصل را تخریب می‌کند. سینوویت گذرا بسیار شایع‌تر، خودمحدودشونده و بدون تب است.",
@@ -2093,6 +2166,11 @@
     "name_en": "Neck Mass with Weight Loss (Suspected Head and Neck Malignancy)",
     "name_fa": "تودهٔ گردن همراه با کاهش وزن (بدخیمی سر و گردن مشکوک)",
     "category": "oncology",
+    "specialties": [
+      "medical-oncology",
+      "ent",
+      "surgical-oncology"
+    ],
     "icd10": "C76.0",
     "summary_en": "A persistent neck mass in an adult — especially with weight loss, hoarseness, dysphagia or a smoking history — is a head and neck cancer referral, not an infection to watch. Squamous cell carcinoma is the commonest, arising from mucosa of the upper aerodigestive tract, often HPV-related when oropharyngeal.",
     "summary_fa": "تودهٔ پایدار گردن در بزرگسال — به‌ویژه با کاهش وزن، خشونت صوت، دیسفاژی یا سابقهٔ مصرف دخانیات — ارجاع به سرطان سر و گردن است، نه عفونتی که باید تحت نظر بماند. کارسینوم سلول سنگفرشی شایع‌ترین است و از مخاط مسیر هوایی-گوارشی فوقانی منشأ می‌گیرد؛ در ناحیهٔ اوروفارنکس اغلب مرتبط با HPV است.",

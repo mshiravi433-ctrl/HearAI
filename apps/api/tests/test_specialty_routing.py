@@ -140,3 +140,65 @@ def test_persian_emergency_advice_is_persian() -> None:
     fa = r["advice_fa"]
     assert "آسپرین" in fa
     assert "منیزیم" in fa
+
+
+# --------------------------------------------------------------- coverage report
+
+def test_disease_ownership_is_declared_not_inferred() -> None:
+    """
+    Every disease names the specialties that own it.
+
+    This was a string comparison between category slugs and condition phrases,
+    which cannot know that "channelopathy" is cardiology and reported cardiology
+    as having four diseases when it had sixteen. A capability report that
+    undercounts is less harmful than one that overcounts, but it is still wrong,
+    and it hides the real gap: most specialties have no content at all.
+    """
+    from app.core.knowledge import get_kb
+    from app.orchestrator.specialties import SPECIALTIES
+
+    for d in get_kb().diseases:
+        owners = d.get("specialties")
+        assert owners, f"{d['slug']} names no owning specialty"
+        for owner in owners:
+            assert owner in SPECIALTIES, f"{d['slug']} names unknown specialty {owner!r}"
+
+
+def test_capability_report_admits_how_empty_the_product_is() -> None:
+    """
+    The registry has fifty specialties; the knowledge base does not.
+
+    Reporting only the registry size flatters the product. The coverage report
+    must count what is actually behind each specialty, and must not claim
+    coverage where there is none.
+    """
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    caps = TestClient(app).get("/api/v1/orchestrator/capabilities").json()
+    assert caps["specialties"] == 50
+    coverage = caps["specialty_coverage"]
+    assert len(coverage) == 50
+
+    cardiology = next(c for c in coverage if c["id"] == "cardiology")
+    assert cardiology["diseases"] >= 15, "cardiology owns every cardiac disease in the seed"
+
+    registry_only = [c for c in coverage if c["coverage"] == "registry-only"]
+    assert registry_only, "the report must show the specialties with no content behind them"
+    assert caps["specialties_with_content"] == 50 - len(registry_only)
+
+
+def test_coverage_labels_are_ordered_and_total() -> None:
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    caps = TestClient(app).get("/api/v1/orchestrator/capabilities").json()
+    order = {"registry-only": 0, "thin": 1, "partial": 2, "substantial": 3}
+    for c in caps["specialty_coverage"]:
+        assert c["coverage"] in order
+        if c["diseases"] == 0:
+            assert c["coverage"] == "registry-only"
+        elif c["diseases"] > 0:
+            assert order[c["coverage"]] > 0
