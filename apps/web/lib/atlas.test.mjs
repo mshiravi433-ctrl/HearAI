@@ -39,6 +39,18 @@ test("every disease has a valid 3D binding", async () => {
   assert.deepEqual(problems, [], problems.join("\n"));
 });
 
+test("out-of-scope diseases are declared with a reason, not just omitted", async () => {
+  const { ATLAS_OUT_OF_SCOPE } = await loadAtlas();
+  const entries = Object.entries(ATLAS_OUT_OF_SCOPE);
+  assert.ok(entries.length > 0, "the heart model cannot be expected to cover every medical disease");
+  for (const [slug, r] of entries) {
+    // A blank reason would be an omission wearing a declaration's clothes.
+    assert.ok(r.reason_en && r.reason_en.length > 40, `${slug}: English reason too short`);
+    assert.match(r.reason_fa, /[\u0600-\u06FF]/, `${slug}: Persian reason missing`);
+    assert.notEqual(r.reason_en, r.reason_fa, `${slug}: reason not translated`);
+  }
+});
+
 test("structure ids match the scene exactly", async () => {
   const { ATLAS_STRUCTURE_IDS } = await loadAtlas();
   // The list itself is in lib/structures.ts (dependency-free, so text views can

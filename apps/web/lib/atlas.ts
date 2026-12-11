@@ -13,7 +13,9 @@
  *                disease actually damages.
  *
  * `verifyAtlasCoverage` is exported so a test can assert that *every* disease
- * slug in the knowledge base maps to at least one existing structure id.
+ * slug in the knowledge base either maps to at least one existing structure id
+ * or is declared out of scope. An undeclared gap is the failure mode worth
+ * catching: it renders a blank panel that looks like a bug in the model.
  */
 
 export type AtlasBinding = {
@@ -39,6 +41,41 @@ export type AtlasStructureId = (typeof ATLAS_STRUCTURE_IDS)[number];
  * Every disease slug in `data/seed/diseases.json` must appear here.
  * Keyed by slug; the value states which structures the disease damages and why.
  */
+/**
+ * Diseases this model deliberately does not show.
+ *
+ * The 3D scene is a heart. A disease of the uterus, the hip or the cervical
+ * lymph nodes has no honest target inside it, and inventing one — lighting up
+ * the pericardium for pre-eclampsia because it is "the nearest thing" — would
+ * be a false anatomical claim, which is worse than an absent card. So each
+ * out-of-scope disease is named here with the model that would be needed.
+ *
+ * This is a declared absence, not a silent one: `verifyAtlasCoverage` fails on
+ * any disease in neither map, so adding a cardiac disease still cannot ship
+ * without a binding, and adding a non-cardiac one forces this decision to be
+ * made explicitly. The UI reads this to explain the gap instead of hiding it.
+ */
+export const ATLAS_OUT_OF_SCOPE: Record<string, { reason_en: string; reason_fa: string }> = {
+  preeclampsia: {
+    reason_en:
+      "A hypertensive disorder of pregnancy. Its lesions are in the placenta, the uterine spiral arteries and the maternal vasculature — none of which this cardiac model contains.",
+    reason_fa:
+      "یک اختلال فشارخونی بارداری است. ضایعات آن در جفت، شریان‌های مارپیچی رحم و عروق مادر است — هیچ‌یک از این‌ها در این مدل قلبی وجود ندارد.",
+  },
+  "paediatric-fever-limp": {
+    reason_en:
+      "A child presenting with a limp points to the hip, the growth plate or the marrow (septic arthritis, Perthes, osteomyelitis). The heart is not the organ in question.",
+    reason_fa:
+      "لنگش در کودک به لگن، صفحهٔ رشد یا مغز استخوان اشاره می‌کند (آرتریت سپتیک، پرتس، استئومیلیت). قلب اندام مورد پرسش نیست.",
+  },
+  "neck-mass-weight-loss": {
+    reason_en:
+      "Cervical lymphadenopathy with weight loss is staged in the neck and the lymphatic chains, not in the heart; a head-and-neck model would be required.",
+    reason_fa:
+      "لنفادنوپاتی گردنی همراه با کاهش وزن در گردن و زنجیره‌های لنفاوی بررسی می‌شود، نه در قلب؛ برای نمایش آن به مدلی از سر و گردن نیاز است.",
+  },
+};
+
 export const DISEASE_ATLAS: Record<string, AtlasBinding> = {
   // --- heart failure -------------------------------------------------------
   hfref: {
@@ -193,7 +230,11 @@ export function verifyAtlasCoverage(
   for (const slug of diseaseSlugs) {
     const binding = DISEASE_ATLAS[slug];
     if (!binding) {
-      problems.push(`disease "${slug}" has no atlas binding`);
+      // Out of scope is acceptable when it is declared and explained; a gap in
+      // neither map is not, because it looks like a broken model.
+      if (!ATLAS_OUT_OF_SCOPE[slug]) {
+        problems.push(`disease "${slug}" has no atlas binding`);
+      }
       continue;
     }
     for (const id of binding.focus) {
@@ -215,6 +256,14 @@ export function verifyAtlasCoverage(
   for (const slug of Object.keys(DISEASE_ATLAS)) {
     if (!diseaseSlugs.includes(slug)) {
       problems.push(`atlas binding "${slug}" has no matching disease`);
+    }
+  }
+  for (const slug of Object.keys(ATLAS_OUT_OF_SCOPE)) {
+    if (!diseaseSlugs.includes(slug)) {
+      problems.push(`out-of-scope declaration "${slug}" has no matching disease`);
+    }
+    if (DISEASE_ATLAS[slug]) {
+      problems.push(`disease "${slug}" is both bound and declared out of scope`);
     }
   }
   return problems;

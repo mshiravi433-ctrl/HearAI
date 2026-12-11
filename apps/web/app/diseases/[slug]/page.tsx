@@ -9,7 +9,7 @@ import type { DiseaseDetail } from "@/lib/types";
 import { Disclaimer, ErrorBox } from "@/components/ui";
 import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconAlert, IconArrow, IconBook, IconHeart, IconPill } from "@/components/Icons";
-import { atlasFor } from "@/lib/atlas";
+import { ATLAS_OUT_OF_SCOPE, atlasFor } from "@/lib/atlas";
 
 export default function DiseaseDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -50,6 +50,7 @@ export default function DiseaseDetailPage() {
     );
 
   const binding = atlasFor(slug ?? "");
+  const outOfScope = slug ? ATLAS_OUT_OF_SCOPE[slug] : undefined;
 
   return (
     <div className="animate-fade-up">
@@ -146,6 +147,21 @@ export default function DiseaseDetailPage() {
                 ))}
               </div>
             </Link>
+          )}
+
+          {outOfScope && (
+            // Silence here reads as a bug. Say which model would be required.
+            <div className="glass border-white/10 p-4">
+              <div className="flex items-center gap-2">
+                <IconHeart className="h-4 w-4 text-slate-500" />
+                <h3 className="text-[13px] font-semibold text-slate-300">
+                  {fa ? "خارج از محدودهٔ مدل قلب" : "Outside the heart model"}
+                </h3>
+              </div>
+              <p className="mt-2 text-[12px] leading-relaxed text-slate-400">
+                {fa ? outOfScope.reason_fa : outOfScope.reason_en}
+              </p>
+            </div>
           )}
 
           <div className="glass border-coral-500/20 bg-coral-500/[0.05] p-4">
