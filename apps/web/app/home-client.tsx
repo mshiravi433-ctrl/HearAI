@@ -13,6 +13,7 @@ import {
 } from "@/components/design";
 import { BarChart, DonutChart } from "@/components/charts";
 import { CALCULATORS } from "@/lib/calculators";
+import { ATLAS_OUT_OF_SCOPE, ATLAS_STRUCTURE_IDS, DISEASE_ATLAS } from "@/lib/atlas";
 import type { KnowledgeStats } from "@/lib/types";
 import {
   IconActivity,
@@ -86,14 +87,16 @@ type AiStatus = {
 
 const MODULES = [
   { href: "/brain", Icon: IconBrain, en: "Medical Brain", fa: "مغز پزشکی", dEn: "Cited answers from the curated corpus", dFa: "پاسخ مستند از پایگاه دانش", accent: "cyan" },
-  { href: "/diseases", Icon: IconHeart, en: "Disease Atlas", fa: "اطلس بیماری‌ها", dEn: "16 conditions, each linked to the 3D heart", dFa: "۱۶ بیماری، هر یک متصل به قلب سه‌بعدی", accent: "coral" },
+  { href: "/diseases", Icon: IconHeart, en: "Disease Atlas", fa: "اطلس بیماری‌ها", dEn: `Every condition; ${Object.keys(DISEASE_ATLAS).length} have a 3D view`,
+    dFa: `${Object.keys(DISEASE_ATLAS).length} مورد روی قلب سه‌بعدی`, accent: "coral" },
   { href: "/drugs", Icon: IconPill, en: "Drug Library", fa: "بانک دارو", dEn: "81 drugs incl. 10 herbal, pregnancy risk", dFa: "۸۱ دارو شامل ۱۰ گیاهی، ریسک بارداری", accent: "teal" },
   { href: "/interactions", Icon: IconSwap, en: "Interactions", fa: "تداخل دارویی", dEn: "111 curated pairs, 4 severities", dFa: "۱۱۱ جفت مدون، ۴ سطح شدت", accent: "amber" },
   { href: "/ecg", Icon: IconActivity, en: "ECG Reader", fa: "خوانش نوار قلب", dEn: "Rule engine + image quality gate", dFa: "موتور قواعد + بررسی کیفیت تصویر", accent: "violet" },
   { href: "/labs", Icon: IconFlask, en: "Lab Reader", fa: "خوانش آزمایش", dEn: "29 analytes, units, patterns", dFa: "۲۹ آنالیت، واحد، الگو", accent: "cyan" },
   { href: "/analyser", Icon: IconPulse, en: "Unified Analyser", fa: "تحلیل‌گر یکپارچه", dEn: "Symptoms, vitals, labs, ECG together", dFa: "علائم، حیاتی، آزمایش، ECG با هم", accent: "teal" },
   { href: "/prescription", Icon: IconShield, en: "Prescription", fa: "نسخه دقیق", dEn: "Renal, pregnancy and allergy checked", dFa: "بررسی کلیه، بارداری و حساسیت", accent: "amber" },
-  { href: "/anatomy", Icon: IconCube, en: "3D Heart", fa: "قلب سه‌بعدی", dEn: "16 structures, 8 pathology overlays", dFa: "۱۶ ساختار، ۸ پوشش بیماری", accent: "violet" },
+  { href: "/anatomy", Icon: IconCube, en: "3D Heart", fa: "قلب سه‌بعدی", dEn: `${ATLAS_STRUCTURE_IDS.length} structures, 8 pathology overlays`,
+    dFa: `${ATLAS_STRUCTURE_IDS.length} ساختار، ۸ پوشش بیماری`, accent: "violet" },
   { href: "/procedures", Icon: IconCube, en: "Procedures", fa: "عمل‌ها", dEn: "16 interventions with ICD-9/CPT", dFa: "۱۶ اقدام با کد ICD-9/CPT", accent: "cyan" },
   {
     href: "/calculators",
@@ -365,7 +368,14 @@ export function HomeClient({
           value={apiState === "loading" ? "—" : (stats?.diseases ?? 0)}
           tone="default"
           icon={<IconHeart className="h-4 w-4" />}
-          hint={fa ? "همه با اطلس سه‌بعدی" : "all linked to the 3D atlas"}
+          hint={
+            // The other count is the honest one: the model is a heart, so a
+            // condition of the uterus or the hip has no view, and says so on
+            // its own page rather than quietly missing a button.
+            fa
+              ? `${Object.keys(DISEASE_ATLAS).length} با اطلس سه‌بعدی، ${Object.keys(ATLAS_OUT_OF_SCOPE).length} بدون`
+              : `${Object.keys(DISEASE_ATLAS).length} with a 3D view, ${Object.keys(ATLAS_OUT_OF_SCOPE).length} without`
+          }
         />
         <MedicalMetricCard
           label={fa ? "دارو" : "Drugs"}
