@@ -12,6 +12,7 @@ import {
   RiskIndicator,
 } from "@/components/design";
 import { BarChart, DonutChart } from "@/components/charts";
+import { CALCULATORS } from "@/lib/calculators";
 import type { KnowledgeStats } from "@/lib/types";
 import {
   IconActivity,
@@ -94,7 +95,17 @@ const MODULES = [
   { href: "/prescription", Icon: IconShield, en: "Prescription", fa: "نسخه دقیق", dEn: "Renal, pregnancy and allergy checked", dFa: "بررسی کلیه، بارداری و حساسیت", accent: "amber" },
   { href: "/anatomy", Icon: IconCube, en: "3D Heart", fa: "قلب سه‌بعدی", dEn: "16 structures, 8 pathology overlays", dFa: "۱۶ ساختار، ۸ پوشش بیماری", accent: "violet" },
   { href: "/procedures", Icon: IconCube, en: "Procedures", fa: "عمل‌ها", dEn: "16 interventions with ICD-9/CPT", dFa: "۱۶ اقدام با کد ICD-9/CPT", accent: "cyan" },
-  { href: "/calculators", Icon: IconCalc, en: "Calculators", fa: "محاسبه‌گرها", dEn: "11 validated, deterministic scores", dFa: "۱۱ امتیاز معتبر و قطعی", accent: "teal" },
+  {
+    href: "/calculators",
+    Icon: IconCalc,
+    en: "Calculators",
+    fa: "محاسبه‌گرها",
+    // Derived, not typed. This said "11" for as long as the catalogue said 24 —
+    // three numbers that disagreed with each other.
+    dEn: `${CALCULATORS.length} deterministic scores, general medicine included`,
+    dFa: `${CALCULATORS.length} امتیاز قطعی، شامل پزشکی عمومی`,
+    accent: "teal",
+  },
   { href: "/monographs", Icon: IconBook, en: "Monographs", fa: "جزوه‌ها", dEn: "11 study guides with exam Q&A", dFa: "۱۱ جزوه با پرسش آزمون", accent: "amber" },
 ];
 

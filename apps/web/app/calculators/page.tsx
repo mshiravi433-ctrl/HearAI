@@ -25,6 +25,13 @@ export default function CalculatorsPage() {
     setError(null);
   };
 
+  /**
+   * Fields documented as "leave at 0 to omit" are sent only when non-zero.
+   * Passing the sentinel through would compute a gap against a measured
+   * osmolality of zero, which is not a measurement — it is an absent one.
+   */
+  const OMIT_WHEN_ZERO = new Set(["ethanol_mg_dl", "measured_osmolality", "sodium_mmol_l_opt"]);
+
   const coerce = (f: Field, raw: unknown): unknown => {
     if (f.type === "boolean") return Boolean(raw);
     if (f.type === "number") return raw === "" ? 0 : Number(raw);
@@ -41,7 +48,11 @@ export default function CalculatorsPage() {
     setError(null);
     try {
       const payload: Record<string, unknown> = {};
-      for (const f of active.fields) payload[f.key] = coerce(f, values[f.key]);
+      for (const f of active.fields) {
+        const v = coerce(f, values[f.key]);
+        if (OMIT_WHEN_ZERO.has(f.key) && (v === 0 || v === "" || v === 0)) continue;
+        payload[f.key] = v;
+      }
       setResult(await api.calculator(active.key, payload));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed");
@@ -61,11 +72,11 @@ export default function CalculatorsPage() {
           { label: fa ? "محاسبه‌گرها" : "Calculators" },
         ]}
         eyebrow={fa ? "موتور قواعد" : "Rules engine"}
-        title={fa ? "محاسبه‌گرهای ریسک قلبی" : "Cardiac Risk Calculators"}
+        title={fa ? "محاسبه‌گرهای بالینی" : "Clinical Calculators"}
         description={
           fa
-            ? "همه امتیازها با فرمول‌های قطعی و قابل ممیزی محاسبه می‌شوند؛ هیچ مدل زبانی در محاسبه دخالت ندارد."
-            : "Every score is computed by deterministic, auditable formulas — no language model is involved."
+            ? "همهٔ امتیازها با فرمول‌های قطعی و قابل ممیزی محاسبه می‌شوند؛ هیچ مدل زبانی در محاسبه دخالت ندارد. هر ابزار جمعیت، موارد استثنا و منبع خود را همراه دارد."
+            : "Every score is computed by deterministic, auditable formulas — no language model is involved. Each instrument carries its population, exclusions and source."
         }
       />
 

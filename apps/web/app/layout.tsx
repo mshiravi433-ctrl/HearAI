@@ -6,11 +6,11 @@ import { Shell } from "@/components/Shell";
 
 export const metadata: Metadata = {
   title: {
-    default: "CardioAI — Cardiovascular Intelligence Platform",
+    default: "CardioAI — Medical Decision Support",
     template: "%s · CardioAI",
   },
   description:
-    "CardioAI combines a cardiology knowledge base, deterministic clinical calculators, drug-interaction checking, ECG rule analysis and a multi-agent orchestrator in one bilingual (English/Persian) platform.",
+    "CardioAI answers clinical questions in one chat: intent routing, 50 specialties, 24 deterministic calculators, cited evidence and red-flag escalation, in English and Persian. Every answer is assembled from cited sources — no model writes one on this deployment.",
   applicationName: "CardioAI",
   robots: { index: false, follow: false }, // demo build
 };
