@@ -120,17 +120,22 @@ harness's own response says so in `what_this_does_not_measure_en/_fa`.
 
 ---
 
-## 9. The solver knows eight conditions
+## 9. The solver knows eight conditions (partly addressed)
 
 `case_solver.VERTICAL` is eight slugs. A case describing something outside them
-will still return the closest of the eight, with a low score.
+still returns the closest of the eight.
 
-**Consequence:** the differential is bounded by the knowledge base, not by
-dermatology. A returning `score: 2` for every candidate should be read as "none
-of these fit", but the UI does not currently state a threshold below which no
-answer should be read.
+**Addressed:** the solver now returns `fits_knowledge_base` with one of three
+assessments — `plausible_fit`, `poor_fit`, or `no_candidates` — based on the
+score and on how many distinct feature channels actually fired. A presentation
+outside the knowledge base is flagged as `poor_fit` and the UI renders the
+warning **above** the differential, because a weak ranking that is read after the
+list looks identical to a confident one.
 
-**This is a known weakness.** The solver has no "none of the above" output.
+**Still a limitation:** the threshold is a heuristic (score ≥ 3 and at least two
+distinct features), not a calibrated cut-off. It was not derived from outcomes.
+The engine still cannot propose a condition outside its eight; it can only say
+that this case does not fit them.
 
 ---
 
@@ -189,10 +194,13 @@ the clinical content. Every output carries `human_approval_required`.
 
 ---
 
-## 15. The "none of the above" gap (restated)
+## 15. The fit threshold is uncalibrated (restated)
 
-Item 9 is the one most likely to cause harm in use, so it is repeated: a case
-outside the eight known conditions produces a ranked list of eight with low
-scores, and there is no output that says "this differential does not fit". Until
-that exists, the solver should be read as a comparison among eight conditions
-rather than as a diagnostic suggestion.
+The `fits_knowledge_base` assessment added for item 9 closes the "no output says
+this does not fit" gap, but its cut-off — score ≥ 3 with at least two distinct
+feature channels — was chosen by inspection, not fitted to outcomes. A case that
+scores 4 on two loosely-related features will be reported as a plausible fit even
+if a dermatologist would not call it one.
+
+It is an improvement over silence and it is not a validated classifier. The
+ranking should still be read as a comparison among eight conditions.

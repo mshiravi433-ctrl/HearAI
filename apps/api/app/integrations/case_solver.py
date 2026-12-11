@@ -501,6 +501,8 @@ def solve(payload: dict[str, Any]) -> dict[str, Any]:
         except Exception as exc:  # noqa: BLE001 - the scorer must not fail on this
             interaction_block = {"checked": False, "error": str(exc)[:160]}
 
+    fit = _assess_fit(differential, case)
+
     return {
         "case": {
             "morphology": sorted(case["morphology"]),
@@ -512,6 +514,7 @@ def solve(payload: dict[str, Any]) -> dict[str, Any]:
             "age_years": case["age_years"],
         },
         "differential": differential,
+        "fits_knowledge_base": fit,
         "missing_information": missing,
         "red_flags": flags,
         "interactions": interaction_block,
@@ -584,3 +587,103 @@ def _next_steps(case: dict[str, Any], differential: list[dict[str, Any]], flags:
             "because_fa": "شواهد تشخیص افتراقی ضعیف است، همان‌طور که امتیازها نشان می‌دهند.",
         })
     return steps
+
+
+def _assess_fit(
+    differential: list[dict[str, Any]],
+    case: dict[str, Any],
+) -> dict[str, Any]:
+    """Say whether this case fits any condition the engine actually knows.
+
+    The engine holds eight conditions. Before this existed, a presentation
+    outside those eight still returned a ranked list of eight, and a clinician
+    reading the top row had no signal that the whole list was a poor fit. That
+    is the most dangerous output the solver could produce, because it looks
+    identical to a confident one.
+
+    The test is deliberately blunt: a real fit is supported by several distinct
+    features AND by more than one independent input channel (morphology,
+    distribution, history/onset). A case whose best score comes from a single
+    channel is a weak fit even when the raw number looks respectable.
+    """
+    if not differential:
+        return {
+            "assessment": "no_candidates",
+            "en": "No candidate scored at all. Nothing in the knowledge base explains this presentation.",
+            "fa": "هیچ گزینه‌ای امتیاز نگرفت. هیچ‌چیز در پایگاه دانش این نمای بالینی را توضیح نمی‌دهد.",
+            "best_score": 0,
+            "best_slug": None,
+        }
+
+    best = differential[0]
+    score = int(best.get("score") or 0)
+    support = best.get("support") or []
+    channels = {
+        "morphology": bool(case.get("morphology")),
+        "distribution": bool(case.get("distribution")),
+        "history": bool(case.get("history")) or case.get("onset") not in (None, "unspecified"),
+    }
+    channels_present = sum(1 for v in channels.values() if v)
+    channels_fired = len({
+        s.get("feature") for s in support
+        if isinstance(s, dict) and s.get("feature")
+    })
+
+    # Two thresholds, reported separately so the reader can see the reasoning:
+    # a score floor, and a requirement that the fit not rest on one channel.
+    single_channel = channels_present >= 2 and channels_fired <= 1
+    weak = score < 3 or single_channel
+
+    if score == 0:
+        return {
+            "assessment": "no_candidates",
+            "en": "Nothing in the knowledge base scored for this presentation. "
+                  "The ranked list is an arbitrary ordering of conditions that were "
+                  "not supported by any recorded feature.",
+            "fa": "هیچ‌چیز در پایگاه دانش برای این نمای بالینی امتیاز نگرفت. فهرست "
+                  "رتبه‌بندی‌شده ترتیبی دلبخواه از بیماری‌هایی است که هیچ ویژگی "
+                  "ثبت‌شده‌ای آن‌ها را پشتیبانی نکرد.",
+            "best_score": 0,
+            "best_slug": None,
+            "channels_fired": channels_fired,
+            "channels_present": channels_present,
+        }
+
+    if weak:
+        return {
+            "assessment": "poor_fit",
+            "en": (
+                f"The best-supported condition ({best.get('slug')}) scored only {score} "
+                f"across {channels_fired} feature channel(s). This case does not fit any of "
+                f"the eight conditions in the knowledge base well. Read the ranking as "
+                f"'which of these eight is least wrong', not as a differential for this patient."
+            ),
+            "fa": (
+                f"بهترین گزینه ({best.get('slug')}) تنها {score} امتیاز در "
+                f"{channels_fired} محور ویژگی گرفت. این مورد با هیچ‌یک از هشت بیماری "
+                f"پایگاه دانش خوب تطبیق نمی‌یابد. رتبه‌بندی را «کدام یک از این هشت کم‌خطاتر "
+                f"است» بخوانید، نه تشخیص افتراقی این بیمار."
+            ),
+            "best_score": score,
+            "best_slug": best.get("slug"),
+            "channels_fired": channels_fired,
+            "channels_present": channels_present,
+        }
+
+    return {
+        "assessment": "plausible_fit",
+        "en": (
+            f"{best.get('slug')} scored {score} across {channels_fired} feature channel(s). "
+            f"That is a plausible fit within the eight conditions this engine knows — not a "
+            f"diagnosis, and not a statement that the condition is outside them."
+        ),
+        "fa": (
+            f"{best.get('slug')} با {score} امتیاز در {channels_fired} محور ویژگی "
+            f"تطبیق قابل‌قبولی دارد. این یک تشخیص نیست و به معنای آن هم نیست که "
+            f"بیماری خارج از این هشت نیست."
+        ),
+        "best_score": score,
+        "best_slug": best.get("slug"),
+        "channels_fired": channels_fired,
+        "channels_present": channels_present,
+    }

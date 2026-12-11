@@ -83,6 +83,7 @@ four of those would have made the solver worse.
 | **Histology refusal** | `is_final_diagnosis` is always `False` | Asserted |
 | **Compounding gate** | Non-dispensable formula withholds preparation | 2 of 5 |
 | **Report draft state** | Banner present inside exported Markdown | Asserted in both languages |
+| **Knowledge-base fit** | Cases outside the eight conditions flagged rather than ranked | 3 states; 7 tests |
 
 ---
 
@@ -133,12 +134,12 @@ about clinical performance:
 
 | Suite | Tests |
 |---|---|
-| API (full) | 844 passed, 4 skipped |
+| API (full) | 851 passed, 4 skipped |
 | Benchmark harness | 153 cases |
 | Web (`node --test lib/*.test.mjs`) | 96 passed |
 | TypeScript | compiles clean |
 
-The 117 dermatology contract tests assert refusals rather than values. They exist
+The 124 dermatology contract tests assert refusals rather than values. They exist
 so that a future change which makes the system more confident without more
 evidence fails CI.
 

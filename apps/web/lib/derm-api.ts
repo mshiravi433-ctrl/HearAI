@@ -146,9 +146,21 @@ export type CaseDifferential = {
   confidence: string;
 };
 
+export type FitAssessment = {
+  assessment: "no_candidates" | "poor_fit" | "plausible_fit";
+  en: string;
+  fa: string;
+  best_score: number;
+  best_slug: string | null;
+  channels_fired?: number;
+  channels_present?: number;
+};
+
 export type CaseResult = {
   case: Record<string, unknown>;
   differential: CaseDifferential[];
+  /** Whether this case fits any of the eight conditions the engine knows. */
+  fits_knowledge_base: FitAssessment;
   missing_information: { en: string; fa: string; why_en: string; why_fa: string }[];
   red_flags: { flag: string; message_en: string; message_fa: string; action_en: string; action_fa: string }[];
   interactions: {

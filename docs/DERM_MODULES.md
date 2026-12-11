@@ -65,6 +65,10 @@ differentials and red flags out.
   ties; the slug breaks the rest. **There is no static preference ordering** —
   one was tried and it inverted two correct answers.
 - `calibration: "none"` is in every response.
+- `fits_knowledge_base` reports `plausible_fit` / `poor_fit` / `no_candidates`,
+  so a case outside the eight known conditions is flagged rather than silently
+  ranked. A zero-score tie returns `no_candidates` with `best_slug: null`, since
+  naming a "best" candidate at score 0 invites it to be read as an answer.
 
 **Refuses:** to return a probability. Weights are integer evidence counts, and
 the field is named `score`, not `probability` or `likelihood`.
@@ -303,5 +307,5 @@ carries an `absences` array. No accuracy figure appears anywhere in the response
 | Modules | 17 Python files, ~6,240 lines |
 | API endpoints | 53 under `/api/v1/dermatology` |
 | Web pages | 18 under `/dermatology` |
-| Tests | 844 passed, 4 skipped |
+| Tests | 851 passed, 4 skipped |
 | Benchmark | 153 cases, 153 passing |

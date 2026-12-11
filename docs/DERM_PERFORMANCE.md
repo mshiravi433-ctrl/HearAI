@@ -109,7 +109,7 @@ interaction table that looks complete and is not.
 
 ```bash
 cd apps/api
-python3 -m pytest -p no:warnings            # ~58 s, 844 passed / 4 skipped
+python3 -m pytest -p no:warnings            # ~62 s, 851 passed / 4 skipped
 
 python3 -c "
 from app.integrations import derm_benchmark as bm

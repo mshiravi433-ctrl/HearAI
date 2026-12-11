@@ -243,6 +243,25 @@ export default function CaseSolverPage() {
                 </div>
               )}
 
+              {/* Fit warning sits ABOVE the differential. A ranking whose whole
+                  basis is weak looks identical to a confident one unless this is
+                  read first, so it goes before the list, not after it. */}
+              {result.fits_knowledge_base.assessment !== "plausible_fit" && (
+                <div className="rounded-lg border border-amber-500/35 bg-amber-500/[0.08] p-3">
+                  <div className="mb-1 flex items-center gap-1.5">
+                    <span className="rounded bg-amber-500/20 px-1.5 py-0.5 font-mono text-[9px] text-amber-300">
+                      {result.fits_knowledge_base.assessment}
+                    </span>
+                    <span className="text-[10.5px] font-medium text-amber-200">
+                      {fa ? "این مورد با پایگاه دانش تطبیق نمی‌یابد" : "This case does not fit the knowledge base"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] leading-relaxed text-amber-200/85">
+                    {fa ? result.fits_knowledge_base.fa : result.fits_knowledge_base.en}
+                  </p>
+                </div>
+              )}
+
               <div className="glass p-4">
                 <div className="mb-2 flex flex-wrap items-baseline justify-between gap-1">
                   <h3 className="font-display text-[13px] font-semibold text-white">

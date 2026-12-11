@@ -24,7 +24,7 @@ before commit; the check is reproducible with the snippet in
 | API endpoints | 53 under `/api/v1/dermatology` |
 | Web pages | 18 under `/dermatology` |
 | Modules | 17, ~6,240 lines |
-| Tests | 844 passed, 4 skipped |
+| Tests | 851 passed, 4 skipped |
 | Web tests | 96 passed |
 | Benchmark | 153/153, 16 categories |
 | Sources | 25: 1 integrated, 6 api-reachable, 9 search-only, 6 blocked, 3 licensed |
