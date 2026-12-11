@@ -46,6 +46,14 @@ class Settings(BaseSettings):
     llm_timeout_seconds: int = 45
     llm_max_tokens: int = 1200
     llm_temperature: float = 0.2
+    # Routing policy for the orchestrator. Defaults are the conservative ones:
+    # zero-budget keeps a hobby deployment from ever incurring a charge, and
+    # cloud access for identifiable data is off until an operator turns it on
+    # deliberately.
+    ai_zero_budget: bool = True
+    ai_local_only: bool = False
+    ai_allow_cloud_for_sensitive: bool = False
+
     # Ordered fallback providers, JSON list of {name,base_url,api_key,model}.
     # Used when the primary provider errors or times out.
     llm_fallbacks: list[dict] = []

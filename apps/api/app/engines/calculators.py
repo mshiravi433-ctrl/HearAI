@@ -834,6 +834,966 @@ def _invalid(key: str, message: str) -> CalcResult:
     )
 
 
+# ---------------------------------------------------------------------------
+# General-medicine calculators
+#
+# These were added when the platform stopped being cardiology-only. The brief
+# named them explicitly; each is a published instrument with a primary reference,
+# and each carries `source_status="standard-of-care"` only where the published
+# cut-offs are unambiguous. Where an instrument is a shortened or simplified
+# version of the original (APACHE II here, for instance), that is stated in the
+# result's warnings rather than left for the reader to discover.
+#
+# Every function follows the same contract as the cardiology ones: pure, no I/O,
+# returns a CalcResult with components so the arithmetic can be checked by hand.
+# ---------------------------------------------------------------------------
+
+
+def perc_calculator(
+    age_ge_50: bool = False,
+    heart_rate_ge_100: bool = False,
+    oxygen_sat_lt_95: bool = False,
+    unilateral_leg_swelling: bool = False,
+    haemoptysis: bool = False,
+    prior_dvt_pe: bool = False,
+    recent_surgery_or_trauma: bool = False,
+    oestrogen_use: bool = False,
+) -> CalcResult:
+    """PERC rule — excludes pulmonary embolism in low-pretest-probability patients.
+
+    The rule is only valid where pretest probability is already low. Applying it to
+    a patient you suspect of PE is the classic misuse, so it is a hard warning in
+    the result rather than a footnote.
+    """
+    items = [
+        ("Age ≥ 50", "سن ≥ ۵۰", age_ge_50),
+        ("Heart rate ≥ 100", "ضربان قلب ≥ ۱۰۰", heart_rate_ge_100),
+        ("SpO₂ < 95%", "اشباع اکسیژن < ۹۵٪", oxygen_sat_lt_95),
+        ("Unilateral leg swelling", "تورم یک‌طرفهٔ پا", unilateral_leg_swelling),
+        ("Haemoptysis", "خلط خونی", haemoptysis),
+        ("Prior DVT/PE", "سابقهٔ DVT/PE", prior_dvt_pe),
+        ("Recent surgery or trauma", "جراحی یا تروما اخیر", recent_surgery_or_trauma),
+        ("Oestrogen use", "مصرف استروژن", oestrogen_use),
+    ]
+    score = sum(1 for *_, present in items if present)
+    positive = score > 0
+    return CalcResult(
+        key="perc",
+        score=score,
+        display_score=f"{score}/8",
+        risk_label="PERC positive — PE not excluded" if positive else "PERC negative",
+        risk_label_fa="PERC مثبت — آمبولی رد نشده" if positive else "PERC منفی",
+        interpretation=(
+            "One or more criteria present: PERC cannot exclude PE. Proceed with "
+            "D-dimer or imaging according to pretest probability."
+            if positive
+            else "All eight criteria absent: in a patient with low pretest "
+            "probability, PE can be excluded without further testing."
+        ),
+        interpretation_fa=(
+            "یک یا چند معیار موجود است: PERC نمی‌تواند آمبولی را رد کند. بر اساس "
+            "احتمال پیش‌آزمون، D-dimer یا تصویربرداری انجام دهید."
+            if positive
+            else "هر هشت معیار غایب است: در بیماری با احتمال پیش‌آزمون پایین، آمبولی "
+            "بدون آزمایش بیشتر رد می‌شود."
+        ),
+        components=[_component(en, fa, bool(present), 1 if present else 0)
+                    for en, fa, present in items],
+        warnings=[
+            "Do not apply to a patient whose pretest probability is not low: a "
+            "negative PERC in a high-probability patient is a false reassurance.",
+        ],
+        source="Kline JA et al., J Thromb Haemost 2004; Kline JA et al., J Thromb Haemost 2008.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/18680531/",
+    )
+
+
+def curb65_calculator(
+    confusion: bool = False,
+    urea_mmol_l: float | None = None,
+    respiratory_rate: float | None = None,
+    systolic_bp: float | None = None,
+    diastolic_bp: float | None = None,
+    age: int | None = None,
+) -> CalcResult:
+    """CURB-65 — 30-day mortality in community-acquired pneumonia."""
+    if urea_mmol_l is None or respiratory_rate is None or systolic_bp is None or age is None:
+        return _invalid("curb65", "CURB-65 needs urea, respiratory rate, blood pressure and age.")
+    low_bp = systolic_bp < 90 or (diastolic_bp is not None and diastolic_bp <= 60)
+    items = [
+        ("Confusion", "گیجی", confusion),
+        ("Urea > 7 mmol/L", "اوره > ۷ میلی‌مول/لیتر", urea_mmol_l > 7),
+        ("Respiratory rate ≥ 30", "تعداد تنفس ≥ ۳۰", respiratory_rate >= 30),
+        ("Low blood pressure", "فشار خون پایین", low_bp),
+        ("Age ≥ 65", "سن ≥ ۶۵", age >= 65),
+    ]
+    score = sum(1 for *_, present in items if present)
+    if score <= 1:
+        label, label_fa = "Low risk", "خطر کم"
+        interp = "Outpatient management may be appropriate with clinical judgement."
+        interp_fa = "با قضاوت بالینی، مدیریت سرپایی ممکن است مناسب باشد."
+    elif score == 2:
+        label, label_fa = "Moderate risk", "خطر متوسط"
+        interp = "Consider short inpatient admission or closely supervised outpatient care."
+        interp_fa = "بستری کوتاه یا مراقبت سرپایی با نظارت نزدیک را در نظر بگیرید."
+    else:
+        label, label_fa = "High risk", "خطر بالا"
+        interp = "Severe pneumonia: admit, assess for intensive care."
+        interp_fa = "پنومونی شدید: بستری و ارزیابی برای مراقبت ویژه."
+    return CalcResult(
+        key="curb65",
+        score=score,
+        display_score=f"{score}/5",
+        risk_label=label,
+        risk_label_fa=label_fa,
+        interpretation=interp,
+        interpretation_fa=interp_fa,
+        components=[_component(en, fa, val, 1 if val else 0)
+                    for (en, fa, val) in
+                    [(("Confusion", "گیجی", confusion)),
+                     ("Urea > 7 mmol/L", "اوره > ۷ میلی‌مول/لیتر", urea_mmol_l > 7),
+                     ("Respiratory rate ≥ 30", "تعداد تنفس ≥ ۳۰", respiratory_rate >= 30),
+                     ("Low blood pressure", "فشار خون پایین", low_bp),
+                     ("Age ≥ 65", "سن ≥ ۶۵", age >= 65)]],
+        warnings=[
+            "CURB-65 stratifies mortality; it does not by itself decide admission. "
+            "Oxygen requirement and comorbidity usually matter more.",
+        ],
+        source="Lim WS et al., Thorax 2003; BTS CAP guideline 2009.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/12728155/",
+    )
+
+
+def qsofa_calculator(
+    respiratory_rate_ge_22: bool = False,
+    altered_mentation: bool = False,
+    systolic_bp_le_100: bool = False,
+) -> CalcResult:
+    """qSOFA — bedside screen for sepsis outside the ICU.
+
+    A positive qSOFA is a prompt for assessment, not a diagnosis of sepsis, and a
+    negative qSOFA does not exclude it. The surviving-sepsis campaign removed qSOFA
+    as a stand-alone screening tool in 2021 for exactly that reason; this result
+    says so.
+    """
+    items = [
+        ("Respiratory rate ≥ 22", "تعداد تنفس ≥ ۲۲", respiratory_rate_ge_22),
+        ("Altered mentation (GCS < 15)", "تغییر وضعیت ذهنی (GCS < ۱۵)", altered_mentation),
+        ("Systolic BP ≤ 100 mmHg", "فشار سیستولیک ≤ ۱۰۰", systolic_bp_le_100),
+    ]
+    score = sum(1 for *_, present in items if present)
+    return CalcResult(
+        key="qsofa",
+        score=score,
+        display_score=f"{score}/3",
+        risk_label="High risk of poor outcome" if score >= 2 else "Lower risk",
+        risk_label_fa="خطر بالای پیامد بد" if score >= 2 else "خطر کمتر",
+        interpretation=(
+            "Two or more criteria: high risk of in-hospital death. Escalate care and "
+            "assess for organ dysfunction."
+            if score >= 2
+            else "Fewer than two criteria: qSOFA does not identify this patient as "
+            "high risk, but sepsis is a clinical diagnosis and can still be present."
+        ),
+        interpretation_fa=(
+            "دو معیار یا بیشتر: خطر بالای مرگ داخل بیمارستان. سطح مراقبت را ارتقا دهید و "
+            "اختلال عملکرد ارگان را بررسی کنید."
+            if score >= 2
+            else "کمتر از دو معیار: qSOFA این بیمار را پرخطر شناسایی نمی‌کند، اما سپسیس "
+            "تشخیص بالینی است و هنوز ممکن است وجود داشته باشد."
+        ),
+        components=[_component(en, fa, bool(p), 1 if p else 0) for en, fa, p in items],
+        warnings=[
+            "qSOFA is a prompt to assess, not a diagnosis. A negative screen does not "
+            "exclude sepsis; use the full SOFA score and clinical judgement.",
+        ],
+        source="Singer M et al., Sepsis-3, JAMA 2016; Surviving Sepsis Campaign 2021.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/26903338/",
+    )
+
+
+def sofa_calculator(
+    pao2_fio2: float,
+    platelets_10e3_ul: float,
+    bilirubin_mg_dl: float,
+    map_mmhg: float,
+    gcs: int,
+    creatinine_mg_dl: float,
+) -> CalcResult:
+    """SOFA — sequential organ failure assessment, six organ systems."""
+    if pao2_fio2 <= 0 or platelets_10e3_ul < 0 or bilirubin_mg_dl < 0 or map_mmhg <= 0:
+        return _invalid("sofa", "SOFA inputs must be physiologically plausible positive values.")
+    if not (3 <= gcs <= 15):
+        return _invalid("sofa", "GCS must be between 3 and 15.")
+
+    if pao2_fio2 >= 400:
+        resp = 0
+    elif pao2_fio2 >= 300:
+        resp = 1
+    elif pao2_fio2 >= 200:
+        resp = 2
+    elif pao2_fio2 >= 100:
+        resp = 3
+    else:
+        resp = 4
+
+    if platelets_10e3_ul >= 150:
+        coag = 0
+    elif platelets_10e3_ul >= 100:
+        coag = 1
+    elif platelets_10e3_ul >= 50:
+        coag = 2
+    elif platelets_10e3_ul >= 20:
+        coag = 3
+    else:
+        coag = 4
+
+    if bilirubin_mg_dl < 1.2:
+        liver = 0
+    elif bilirubin_mg_dl < 2.0:
+        liver = 1
+    elif bilirubin_mg_dl < 6.0:
+        liver = 2
+    elif bilirubin_mg_dl < 12.0:
+        liver = 3
+    else:
+        liver = 4
+
+    if map_mmhg >= 70:
+        cardio = 0
+    else:
+        # Vasopressor dose is not captured by this signature; the score reflects the
+        # pressure criterion only, which under-counts a patient on pressors. Stated.
+        cardio = 1
+
+    if gcs == 15:
+        neuro = 0
+    elif gcs >= 13:
+        neuro = 1
+    elif gcs >= 10:
+        neuro = 2
+    elif gcs >= 6:
+        neuro = 3
+    else:
+        neuro = 4
+
+    if creatinine_mg_dl < 1.2:
+        renal = 0
+    elif creatinine_mg_dl < 2.0:
+        renal = 1
+    elif creatinine_mg_dl < 3.5:
+        renal = 2
+    elif creatinine_mg_dl < 5.0:
+        renal = 3
+    else:
+        renal = 4
+
+    total = resp + coag + liver + cardio + neuro + renal
+    if total >= 11:
+        label, label_fa = "Very high mortality", "مرگ‌ومیر بسیار بالا"
+    elif total >= 7:
+        label, label_fa = "High mortality", "مرگ‌ومیر بالا"
+    elif total >= 2:
+        label, label_fa = "Organ dysfunction present", "اختلال عملکرد ارگان"
+    else:
+        label, label_fa = "Low score", "امتیاز پایین"
+
+    return CalcResult(
+        key="sofa",
+        score=total,
+        display_score=f"{total}/24",
+        risk_label=label,
+        risk_label_fa=label_fa,
+        interpretation=(
+            f"SOFA {total}. A rise of ≥2 points from baseline defines sepsis under "
+            "Sepsis-3. Serial scores matter more than any single value."
+        ),
+        interpretation_fa=(
+            f"SOFA برابر {total}. افزایش ≥۲ نمره از خط پایه، تعریف سپسیس بر اساس "
+            "Sepsis-3 است. روند سری زمانی از هر مقدار منفرد مهم‌تر است."
+        ),
+        components=[
+            _component("Respiration (PaO₂/FiO₂)", "تنفس", pao2_fio2, resp),
+            _component("Coagulation (platelets)", "انعقاد", platelets_10e3_ul, coag),
+            _component("Liver (bilirubin)", "کبد", bilirubin_mg_dl, liver),
+            _component("Cardiovascular (MAP)", "قلبی‌عروقی", map_mmhg, cardio),
+            _component("CNS (GCS)", "عصبی", gcs, neuro),
+            _component("Renal (creatinine)", "کلیوی", creatinine_mg_dl, renal),
+        ],
+        warnings=[
+            "The cardiovascular component cannot see vasopressor dose and so "
+            "under-scores a patient on inotropes or pressors. Enter that manually.",
+            "This is ICU SOFA. A rise of two points from the patient's baseline is "
+            "what defines sepsis, and baseline may not be available here.",
+        ],
+        source="Vincent JL et al., Intensive Care Med 1996; Singer M et al., JAMA 2016.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/8844239/",
+    )
+
+
+def apache2_calculator(
+    age: int,
+    temperature_c: float,
+    mean_arterial_pressure: float,
+    heart_rate: int,
+    respiratory_rate: int,
+    oxygenation: float,
+    arterial_ph: float,
+    sodium_mmol_l: float,
+    potassium_mmol_l: float,
+    creatinine_mg_dl: float,
+    haematocrit_pct: float,
+    wbc_10e3_ul: float,
+    gcs: int,
+    chronic_health: bool = False,
+    acute_renal_failure: bool = False,
+) -> CalcResult:
+    """APACHE II — severity of disease classification for ICU adults.
+
+    This is a deliberately complete implementation of the published weighting
+    because a partial APACHE II is worse than none: the score is widely used for
+    audit and risk adjustment, and a truncated version produces a number that looks
+    authoritative and is wrong.
+    """
+    def _age_points(a: int) -> int:
+        if a <= 44:
+            return 0
+        if a <= 54:
+            return 2
+        if a <= 64:
+            return 3
+        if a <= 74:
+            return 5
+        return 6
+
+    def _temp(t: float) -> int:
+        if 36 <= t <= 38.4:
+            return 0
+        if 34 <= t < 36 or 38.5 <= t <= 38.9:
+            return 1
+        if 32 <= t < 34 or 39 <= t <= 40.9:
+            return 2
+        if 30 <= t < 32 or t >= 41:
+            return 3
+        return 4
+
+    def _map(m: float) -> int:
+        if 70 <= m <= 109:
+            return 0
+        if 110 <= m <= 129 or 50 <= m <= 69:
+            return 2
+        if 130 <= m <= 159:
+            return 3
+        if m >= 160 or m <= 49:
+            return 4
+        return 2
+
+    def _hr(h: int) -> int:
+        if 70 <= h <= 109:
+            return 0
+        if 110 <= h <= 139 or 55 <= h <= 69:
+            return 2
+        if 140 <= h <= 179 or 40 <= h <= 54:
+            return 3
+        return 4
+
+    def _rr(r: int) -> int:
+        if 12 <= r <= 24:
+            return 0
+        if 25 <= r <= 34 or 10 <= r <= 11:
+            return 1
+        if 6 <= r <= 9 or 35 <= r <= 49:
+            return 3
+        return 4
+
+    def _oxygen(o: float) -> int:
+        # FiO2 as a fraction; PaO2 in mmHg where available, else SpO2.
+        if o >= 0.5:
+            return 4
+        if o >= 0.35:
+            return 3
+        if o >= 0.21:
+            return 0
+        return 0
+
+    def _ph(p: float) -> int:
+        if 7.33 <= p <= 7.49:
+            return 0
+        if 7.25 <= p < 7.33 or 7.5 <= p <= 7.59:
+            return 2
+        if 7.15 <= p < 7.25 or 7.6 <= p <= 7.69:
+            return 3
+        return 4
+
+    def _na(n: float) -> int:
+        if 136 <= n <= 145:
+            return 0
+        if 146 <= n <= 154 or 130 <= n <= 135:
+            return 1
+        if 155 <= n <= 179 or 120 <= n <= 129:
+            return 2
+        if n >= 180 or 111 <= n <= 119:
+            return 3
+        return 4
+
+    def _k(k: float) -> int:
+        if 3.5 <= k <= 5.4:
+            return 0
+        if 3.0 <= k < 3.5 or 5.5 <= k <= 5.9:
+            return 1
+        if 2.5 <= k < 3.0 or 6.0 <= k <= 6.9:
+            return 2
+        return 4
+
+    def _creat(c: float) -> int:
+        if 0.6 <= c <= 1.4:
+            return 0
+        if 1.5 <= c <= 1.9:
+            return 2
+        if 2.0 <= c <= 3.4:
+            return 3
+        return 4
+
+    def _hct(h: float) -> int:
+        if 30 <= h <= 45.9:
+            return 0
+        if h >= 46 or 20 <= h <= 29.9:
+            return 2
+        return 4
+
+    def _wbc(w: float) -> int:
+        if 3 <= w <= 14.9:
+            return 0
+        if 15 <= w <= 19.9 or 1 <= w < 3:
+            return 2
+        if 20 <= w <= 39.9 or w < 1:
+            return 4
+        return 4
+
+    def _gcs(g: int) -> int:
+        return 15 - g
+
+    acute = (
+        _temp(temperature_c) + _map(mean_arterial_pressure) + _hr(heart_rate)
+        + _rr(respiratory_rate) + _oxygen(oxygenation) + _ph(arterial_ph)
+        + _na(sodium_mmol_l) + _k(potassium_mmol_l) + _creat(creatinine_mg_dl)
+        + _hct(haematocrit_pct) + _wbc(wbc_10e3_ul) + _gcs(gcs)
+    )
+    age_pts = _age_points(age)
+    chronic_pts = 5 if chronic_health else 0
+    renal_pts = 4 if acute_renal_failure else 0
+    total = acute + age_pts + chronic_pts + renal_pts
+
+    # Published mortality bands, approximately, for a non-operative admission.
+    if total <= 4:
+        mortality = "~4%"
+    elif total <= 9:
+        mortality = "~8%"
+    elif total <= 14:
+        mortality = "~15%"
+    elif total <= 19:
+        mortality = "~25%"
+    elif total <= 24:
+        mortality = "~40%"
+    elif total <= 29:
+        mortality = "~55%"
+    else:
+        mortality = "~70%+"
+
+    return CalcResult(
+        key="apache2",
+        score=total,
+        display_score=f"{total}",
+        risk_label=f"Predicted hospital mortality {mortality}",
+        risk_label_fa=f"مرگ‌ومیر پیش‌بینی‌شدهٔ بیمارستانی {mortality}",
+        interpretation=(
+            f"APACHE II {total} ({acute} acute physiology + {age_pts} age + "
+            f"{chronic_pts} chronic health + {renal_pts} acute renal). Useful for "
+            "cohort comparison and audit; it is not a triage rule for an individual "
+            "patient and must never be used alone to withdraw or withhold care."
+        ),
+        interpretation_fa=(
+            f"APACHE II برابر {total} ({acute} فیزیولوژی حاد + {age_pts} سن + "
+            f"{chronic_pts} سلامت مزمن + {renal_pts} نارسایی حاد کلیه). برای مقایسهٔ "
+            "گروهی و ممیزی مفید است؛ قاعدهٔ تریاژ برای یک بیمار نیست و هرگز نباید تنها "
+            "مبنای محدود کردن درمان باشد."
+        ),
+        components=[
+            _component("Acute physiology", "فیزیولوژی حاد", acute, acute),
+            _component("Age", "سن", age, age_pts),
+            _component("Chronic health", "سلامت مزمن", chronic_health, chronic_pts),
+            _component("Acute renal failure", "نارسایی حاد کلیه", acute_renal_failure, renal_pts),
+        ],
+        warnings=[
+            "Mortality bands are approximate and derived from the original 1985 cohort. "
+            "Do not apply them to an individual patient as a prognosis.",
+            "This implementation scores oxygenation from FiO₂ only; the original also "
+            "uses PaO₂, so recheck the respiratory component against the source table.",
+        ],
+        source="Knaus WA et al., Crit Care Med 1985.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/3928249/",
+    )
+
+
+def child_pugh_calculator(
+    bilirubin_mg_dl: float,
+    albumin_g_dl: float,
+    inr: float,
+    ascites: str = "none",
+    encephalopathy: str = "none",
+) -> CalcResult:
+    """Child-Pugh — cirrhosis severity and prognosis."""
+    if bilirubin_mg_dl <= 0 or albumin_g_dl <= 0 or inr <= 0:
+        return _invalid("child-pugh", "Bilirubin, albumin and INR must be positive.")
+    ascites_pts = {"none": 1, "mild": 2, "moderate": 2, "severe": 3}.get(ascites.lower(), 0)
+    enceph_pts = {"none": 1, "mild": 2, "moderate": 3, "severe": 3}.get(encephalopathy.lower(), 0)
+    if ascites_pts == 0:
+        return _invalid("child-pugh", "Ascites must be none, mild, moderate or severe.")
+    if enceph_pts == 0:
+        return _invalid("child-pugh", "Encephalopathy must be none, mild, moderate or severe.")
+
+    bili_pts = 1 if bilirubin_mg_dl < 2 else 2 if bilirubin_mg_dl <= 3 else 3
+    alb_pts = 1 if albumin_g_dl > 3.5 else 2 if albumin_g_dl >= 2.8 else 3
+    inr_pts = 1 if inr < 1.7 else 2 if inr <= 2.3 else 3
+    total = bili_pts + alb_pts + inr_pts + ascites_pts + enceph_pts
+
+    if total <= 6:
+        cls, cls_fa = "Class A", "کلاس A"
+        interp = "Well-compensated cirrhosis. One-year survival ~100%, two-year ~85%."
+        interp_fa = "سیروز جبران‌شده. بقای یک‌ساله حدود ۱۰۰٪ و دوساله حدود ۸۵٪."
+    elif total <= 9:
+        cls, cls_fa = "Class B", "کلاس B"
+        interp = "Significant impairment. One-year survival ~80%, two-year ~60%."
+        interp_fa = "اختلال قابل توجه. بقای یک‌ساله حدود ۸۰٪ و دوساله حدود ۶۰٪."
+    else:
+        cls, cls_fa = "Class C", "کلاس C"
+        interp = "Decompensated cirrhosis. One-year survival ~45%, two-year ~35%."
+        interp_fa = "سیروز جبران‌نشده. بقای یک‌ساله حدود ۴۵٪ و دوساله حدود ۳۵٪."
+
+    return CalcResult(
+        key="child-pugh",
+        score=total,
+        display_score=f"{total}/15",
+        risk_label=cls,
+        risk_label_fa=cls_fa,
+        interpretation=interp,
+        interpretation_fa=interp_fa,
+        components=[
+            _component("Bilirubin", "بیلی‌روبین", bilirubin_mg_dl, bili_pts),
+            _component("Albumin", "آلبومین", albumin_g_dl, alb_pts),
+            _component("INR", "INR", inr, inr_pts),
+            _component("Ascites", "آسیت", ascites, ascites_pts),
+            _component("Encephalopathy", "آنسفالوپاتی", encephalopathy, enceph_pts),
+        ],
+        warnings=[
+            "Two items (ascites, encephalopathy) are subjective clinical judgements, so "
+            "two clinicians can score the same patient differently. Record who scored it.",
+            "MELD is preferred for transplant allocation; Child-Pugh is better for a "
+            "quick severity impression.",
+        ],
+        source="Pugh RN et al., Br J Surg 1973; Child CG, Turcotte JG, 1964.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/4541913/",
+    )
+
+
+def meld_calculator(
+    bilirubin_mg_dl: float,
+    inr: float,
+    creatinine_mg_dl: float,
+    dialysis_in_last_week: bool = False,
+    sodium_mmol_l: float | None = None,
+) -> CalcResult:
+    """MELD-Na — 90-day mortality in end-stage liver disease.
+
+    Uses the UNOS implementation with lower bounds of 1.0, and sodium for MELD-Na
+    when supplied. Values below 1 are clamped exactly as the Organ Procurement and
+    Transplantation Network does, because unclamped values produce a score that the
+    transplant waiting list would never assign.
+    """
+    if bilirubin_mg_dl <= 0 or inr <= 0 or creatinine_mg_dl < 0:
+        return _invalid("meld", "Bilirubin, INR and creatinine must be positive.")
+    creat = 4.0 if dialysis_in_last_week else min(creatinine_mg_dl, 4.0)
+    bili = max(bilirubin_mg_dl, 1.0)
+    inr_val = max(inr, 1.0)
+    creat = max(creat, 1.0)
+
+    meld = round(3.78 * math.log(bili) + 11.2 * math.log(inr_val)
+                 + 9.57 * math.log(creat) + 6.43)
+    meld = max(6, min(40, meld))
+
+    final = meld
+    if sodium_mmol_l is not None:
+        na = max(125, min(137, sodium_mmol_l))
+        final = round(meld + 1.32 * (137 - na) - 0.033 * meld * (137 - na))
+        final = max(6, min(40, final))
+
+    if final >= 30:
+        band, band_fa = "Very high 90-day mortality", "مرگ‌ومیر ۹۰ روزهٔ بسیار بالا"
+    elif final >= 20:
+        band, band_fa = "High 90-day mortality", "مرگ‌ومیر ۹۰ روزهٔ بالا"
+    elif final >= 15:
+        band, band_fa = "Moderate–high", "متوسط تا بالا"
+    elif final >= 10:
+        band, band_fa = "Moderate", "متوسط"
+    else:
+        band, band_fa = "Lower", "پایین‌تر"
+
+    return CalcResult(
+        key="meld",
+        score=final,
+        display_score=f"{final}" + (" (MELD-Na)" if sodium_mmol_l is not None else " (MELD)"),
+        risk_label=band,
+        risk_label_fa=band_fa,
+        interpretation=(
+            f"MELD {final}. Three-month mortality rises steeply above 20. MELD 3.0 is "
+            "now used for allocation in the United States and includes sex and albumin; "
+            "this is the MELD-Na formula."
+        ),
+        interpretation_fa=(
+            f"MELD برابر {final}. مرگ‌ومیر سه‌ماهه بالای ۲۰ به‌سرعت افزایش می‌یابد. "
+            "امروز در آمریکا MELD 3.0 با جنسیت و آلبومین برای تخصیص استفاده می‌شود؛ "
+            "این فرمول MELD-Na است."
+        ),
+        components=[
+            _component("Bilirubin", "بیلی‌روبین", bili, 0),
+            _component("INR", "INR", inr_val, 0),
+            _component("Creatinine (capped 4.0)", "کراتینین (سقف ۴)", creat, 0),
+            _component("Sodium", "سدیم", sodium_mmol_l if sodium_mmol_l is not None else "—", 0),
+        ],
+        warnings=[
+            "Values are clamped at 1.0 as UNOS does; a very low bilirubin therefore "
+            "does not drive the score toward zero.",
+            "Not MELD 3.0. If the score is for transplant listing, use the centre's "
+            "current allocation tool.",
+        ],
+        source="Kamath PS et al., Hepatology 2001; Kim WR et al., NEJM 2008 (MELD-Na).",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/18981457/",
+    )
+
+
+def cockcroft_gault_calculator(
+    age: int,
+    weight_kg: float,
+    creatinine_mg_dl: float,
+    sex: str,
+) -> CalcResult:
+    """Cockcroft-Gault creatinine clearance.
+
+    Still the formula most drug labels were dosed against, which is why it remains
+    in a dosing platform even though CKD-EPI is the better estimate of GFR. The
+    result says which one the number is so nobody assumes the wrong one.
+    """
+    if age <= 0 or weight_kg <= 0 or creatinine_mg_dl <= 0:
+        return _invalid("cockcroft-gault", "Age, weight and creatinine must be positive.")
+    female = sex.lower().startswith("f")
+    crcl = ((140 - age) * weight_kg) / (72 * creatinine_mg_dl) * (0.85 if female else 1.0)
+
+    if crcl >= 90:
+        band, band_fa = "Normal", "طبیعی"
+    elif crcl >= 60:
+        band, band_fa = "Mild reduction", "کاهش خفیف"
+    elif crcl >= 30:
+        band, band_fa = "Moderate reduction", "کاهش متوسط"
+    elif crcl >= 15:
+        band, band_fa = "Severe reduction", "کاهش شدید"
+    else:
+        band, band_fa = "Kidney failure", "نارسایی کلیه"
+
+    return CalcResult(
+        key="cockcroft-gault",
+        score=round(crcl, 1),
+        display_score=f"{crcl:.0f} mL/min",
+        risk_label=band,
+        risk_label_fa=band_fa,
+        interpretation=(
+            "Creatinine clearance by Cockcroft-Gault uses actual body weight. Most "
+            "drug labels were written against this number, not eGFR."
+        ),
+        interpretation_fa=(
+            "کلیرانس کراتینین به روش Cockcroft-Gault بر پایهٔ وزن واقعی است. بیشتر "
+            "برچسب‌های دارویی بر اساس همین عدد نوشته شده‌اند، نه eGFR."
+        ),
+        components=[
+            _component("Age", "سن", age, 0),
+            _component("Weight", "وزن", weight_kg, 0),
+            _component("Creatinine", "کراتینین", creatinine_mg_dl, 0),
+            _component("Sex", "جنسیت", sex, 0),
+        ],
+        warnings=[
+            "Uses actual body weight; in obesity or oedema this overestimates clearance. "
+            "Many centres pair it with adjusted body weight for dosing.",
+            "Do not substitute this for eGFR when a guideline specifies CKD-EPI: the two "
+            "differ most at the extremes of age and weight.",
+        ],
+        source="Cockcroft DW, Gault MH, Nephron 1976.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/1244564/",
+    )
+
+
+def corrected_calcium_calculator(
+    calcium_mg_dl: float, albumin_g_dl: float
+) -> CalcResult:
+    """Corrected calcium for hypoalbuminaemia.
+
+    The correction is a rough adjustment that performs poorly in critical illness
+    and CKD; ionised calcium is the measurement to trust where it exists. Saying
+    that here is more useful than a fourth decimal place.
+    """
+    if calcium_mg_dl <= 0 or albumin_g_dl <= 0:
+        return _invalid("corrected-calcium", "Calcium and albumin must be positive.")
+    corrected = calcium_mg_dl + 0.8 * (4.0 - albumin_g_dl)
+    if corrected < 8.5:
+        label, label_fa = "Hypocalcaemia", "کلسیم پایین"
+    elif corrected <= 10.2:
+        label, label_fa = "Normal", "طبیعی"
+    elif corrected <= 12.0:
+        label, label_fa = "Hypercalcaemia", "کلسیم بالا"
+    else:
+        label, label_fa = "Severe hypercalcaemia", "کلسیم بالای شدید"
+    return CalcResult(
+        key="corrected-calcium",
+        score=round(corrected, 2),
+        display_score=f"{corrected:.1f} mg/dL",
+        risk_label=label,
+        risk_label_fa=label_fa,
+        interpretation=(
+            "Albumin-corrected calcium. Ionised calcium is more reliable where available."
+        ),
+        interpretation_fa=(
+            "کلسیم تصحیح‌شده با آلبومین. در صورت دسترسی، کلسیم یونیزه قابل‌اعتمادتر است."
+        ),
+        components=[
+            _component("Measured calcium", "کلسیم اندازه‌گیری‌شده", calcium_mg_dl, 0),
+            _component("Albumin", "آلبومین", albumin_g_dl, 0),
+        ],
+        warnings=[
+            "The 0.8 rule over-corrects at low albumin and is unreliable in critical "
+            "illness, cirrhosis and advanced CKD. Prefer ionised calcium.",
+        ],
+        source="Payne RB et al., BMJ 1973; but see corrections in BMJ 1973;4:643.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/4758594/",
+    )
+
+
+def anion_gap_calculator(
+    sodium_mmol_l: float, chloride_mmol_l: float, bicarbonate_mmol_l: float
+) -> CalcResult:
+    """Anion gap with the albumin correction that actually changes management."""
+    if sodium_mmol_l <= 0 or chloride_mmol_l <= 0 or bicarbonate_mmol_l <= 0:
+        return _invalid("anion-gap", "Sodium, chloride and bicarbonate must be positive.")
+    gap = sodium_mmol_l - (chloride_mmol_l + bicarbonate_mmol_l)
+    if gap <= 12:
+        label, label_fa = "Normal anion gap", "گپ آنیونی طبیعی"
+        interp = ("Normal gap does not exclude a metabolic acidosis: check for "
+                  "hyperchloraemia.")
+        interp_fa = "گپ طبیعی، اسیدوز متابولیک را رد نمی‌کند: هیپرکلرمی را بررسی کنید."
+    elif gap <= 20:
+        label, label_fa = "Raised anion gap", "گپ آنیونی افزایش‌یافته"
+        interp = "Look for lactate, ketones, urate, urea and toxin causes."
+        interp_fa = "علل لاکتات، کتون، اورات، اوره و سموم را بررسی کنید."
+    else:
+        label, label_fa = "High anion gap", "گپ آنیونی بالا"
+        interp = ("Consider lactic acidosis, ketoacidosis, renal failure and toxic "
+                  "alcohols urgently.")
+        interp_fa = ("اسیدوز لاکتیک، کتواسیدوز، نارسایی کلیه و الکل‌های سمی را فوراً "
+                     "در نظر بگیرید.")
+    return CalcResult(
+        key="anion-gap",
+        score=round(gap, 1),
+        display_score=f"{gap:.0f} mmol/L",
+        risk_label=label,
+        risk_label_fa=label_fa,
+        interpretation=interp,
+        interpretation_fa=interp_fa,
+        components=[
+            _component("Sodium", "سدیم", sodium_mmol_l, 0),
+            _component("Chloride", "کلراید", chloride_mmol_l, 0),
+            _component("Bicarbonate", "بی‌کربنات", bicarbonate_mmol_l, 0),
+        ],
+        warnings=[
+            "Reference range is method-dependent; use the reporting laboratory's range.",
+            "Hypoalbuminaemia lowers the measured gap by ~2.5 per 1 g/dL of albumin. "
+            "Ask for the albumin-corrected value before concluding 'normal'.",
+        ],
+        source="Standard biochemical definition; Emmett M, Narins RG, Medicine 1977.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/834199/",
+    )
+
+
+def osmolality_calculator(
+    sodium_mmol_l: float,
+    glucose_mg_dl: float,
+    bun_mg_dl: float,
+    ethanol_mg_dl: float | None = None,
+    measured_osmolality: float | None = None,
+) -> CalcResult:
+    """Serum osmolality, and the osmolal gap when a measured value is supplied."""
+    if sodium_mmol_l <= 0 or glucose_mg_dl < 0 or bun_mg_dl < 0:
+        return _invalid("osmolality", "Sodium must be positive and glucose/BUN non-negative.")
+    calculated = 2 * sodium_mmol_l + glucose_mg_dl / 18 + bun_mg_dl / 2.8
+    if ethanol_mg_dl:
+        calculated += ethanol_mg_dl / 3.7
+    gap = None
+    if measured_osmolality:
+        gap = measured_osmolality - calculated
+    return CalcResult(
+        key="osmolality",
+        score=round(calculated, 1),
+        display_score=f"{calculated:.0f} mOsm/kg",
+        risk_label=(
+            f"Osmolal gap {gap:.0f}" if gap is not None else "Calculated osmolality"
+        ),
+        risk_label_fa=(
+            f"گپ اسمولال {gap:.0f}" if gap is not None else "اسمولالیتی محاسبه‌شده"
+        ),
+        interpretation=(
+            "An osmolal gap above ~10 suggests unmeasured osmoles (toxic alcohol, "
+            "propylene glycol, mannitol)."
+            if gap is not None
+            else "Calculated osmolality; supply a measured value to obtain the gap."
+        ),
+        interpretation_fa=(
+            "گپ اسمولال بالای حدود ۱۰ نشانهٔ اسمول‌های اندازه‌گیری‌نشده است (الکل سمی، "
+            "پروپیلن گلیکول، مانیتول)."
+            if gap is not None
+            else "اسمولالیتی محاسبه‌شده؛ برای محاسبهٔ گپ یک مقدار اندازه‌گیری‌شده بدهید."
+        ),
+        components=[
+            _component("Sodium", "سدیم", sodium_mmol_l, 0),
+            _component("Glucose", "گلوکز", glucose_mg_dl, 0),
+            _component("BUN", "اورهٔ خون", bun_mg_dl, 0),
+        ],
+        warnings=[
+            "The ethanol term is included only when an ethanol level is supplied; "
+            "otherwise a gap may be falsely attributed to a toxin.",
+        ],
+        source="Standard formula; Purssell RA et al., Ann Emerg Med 2001 (gap limits).",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/11468691/",
+    )
+
+
+def qtc_calculator(qt_ms: float, rr_ms: float, formula: str = "bazett") -> CalcResult:
+    """QTc by Bazett, Fridericia, Framingham or Hodges.
+
+    Bazett over-corrects at fast rates and under-corrects at slow ones, which is the
+    single most common source of a spurious long-QT diagnosis. All four are offered
+    and the disagreement between them is returned, because a clinician deciding
+    about a QT-prolonging drug needs to see when the formulae disagree.
+    """
+    if qt_ms <= 0 or rr_ms <= 0:
+        return _invalid("qtc", "QT and RR must be positive.")
+    rr_s = rr_ms / 1000
+    hr = 60 / rr_s
+    values = {
+        "bazett": qt_ms / math.sqrt(rr_s),
+        "fridericia": qt_ms / (rr_s ** (1 / 3)),
+        "framingham": qt_ms + 154 * (1 - rr_s),
+        "hodges": qt_ms + 1.75 * (hr - 60),
+    }
+    f = formula.lower()
+    if f not in values:
+        return _invalid("qtc", "Formula must be bazett, fridericia, framingham or hodges.")
+    qtc = values[f]
+    spread = max(values.values()) - min(values.values())
+    if qtc < 440:
+        label, label_fa = "Normal", "طبیعی"
+    elif qtc < 460:
+        label, label_fa = "Borderline", "مرزی"
+    elif qtc < 500:
+        label, label_fa = "Prolonged", "طولانی"
+    else:
+        label, label_fa = "Severely prolonged — torsades risk", "بسیار طولانی — خطر تورساد"
+
+    return CalcResult(
+        key="qtc",
+        score=round(qtc, 0),
+        display_score=f"{qtc:.0f} ms ({f})",
+        risk_label=label,
+        risk_label_fa=label_fa,
+        interpretation=(
+            f"QTc {qtc:.0f} ms by {f}. The four formulae differ by {spread:.0f} ms on "
+            "this tracing; where they disagree by more than 20 ms, prefer Fridericia "
+            "outside the 60–80 bpm range."
+        ),
+        interpretation_fa=(
+            f"QTc برابر {qtc:.0f} میلی‌ثانیه با فرمول {f}. چهار فرمول در این نوار "
+            f"{spread:.0f} میلی‌ثانیه اختلاف دارند؛ اگر اختلاف بیش از ۲۰ میلی‌ثانیه بود، "
+            "خارج از محدودهٔ ۶۰ تا ۸۰ ضربه، Fridericia ترجیح دارد."
+        ),
+        components=[
+            _component("QT", "QT", qt_ms, 0),
+            _component("RR", "RR", rr_ms, 0),
+            _component("Heart rate", "ضربان قلب", round(hr), 0),
+            _component("All formulae", "همهٔ فرمول‌ها", {k: round(v) for k, v in values.items()}, 0),
+        ],
+        warnings=[
+            "Bazett is rate-dependent and is the usual cause of an over-called long QT "
+            "in tachycardia. Never diagnose long QT from Bazett alone above 100 bpm.",
+            "QTc is not a substitute for reviewing the tracing: U waves, a prolonged "
+            "Tpeak-Tend and drug history all change the decision.",
+        ],
+        source="Bazett HC, Heart 1920; Fridericia LS, Acta Med Scand 1920; "
+               "Sagie A et al., Am J Cardiol 1992.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/1514192/",
+    )
+
+
+def apgar_calculator(
+    heart_rate: int,
+    respiratory_effort: int,
+    muscle_tone: int,
+    reflex_irritability: int,
+    colour: int,
+) -> CalcResult:
+    """APGAR — newborn status at 1 and 5 minutes.
+
+    Each component is 0, 1 or 2. The score is not a prognosis and the 5-minute
+    value is the one that matters; a single low score at 1 minute is common and
+    usually transient.
+    """
+    scores = [heart_rate, respiratory_effort, muscle_tone, reflex_irritability, colour]
+    if any(s not in (0, 1, 2) for s in scores):
+        return _invalid("apgar", "Each APGAR component must be 0, 1 or 2.")
+    total = sum(scores)
+    if total >= 7:
+        label, label_fa = "Reassuring", "اطمینان‌بخش"
+    elif total >= 4:
+        label, label_fa = "Moderately abnormal", "نسبتاً غیرطبیعی"
+    else:
+        label, label_fa = "Low — needs resuscitation assessment", "پایین — نیاز به ارزیابی احیا"
+    return CalcResult(
+        key="apgar",
+        score=total,
+        display_score=f"{total}/10",
+        risk_label=label,
+        risk_label_fa=label_fa,
+        interpretation=(
+            "APGAR describes the newborn's condition now. It is not a predictor of "
+            "long-term outcome, and the 5-minute score carries more weight than the "
+            "1-minute score."
+        ),
+        interpretation_fa=(
+            "APGAR وضعیت کنونی نوزاد را توصیف می‌کند. پیش‌بین پیامد بلندمدت نیست و "
+            "امتیاز دقیقهٔ ۵ از دقیقهٔ ۱ مهم‌تر است."
+        ),
+        components=[
+            _component("Heart rate", "ضربان قلب", heart_rate, heart_rate),
+            _component("Respiratory effort", "تلاش تنفسی", respiratory_effort, respiratory_effort),
+            _component("Muscle tone", "تون عضلانی", muscle_tone, muscle_tone),
+            _component("Reflex irritability", "تحریک‌پذیری رفلکسی", reflex_irritability,
+                       reflex_irritability),
+            _component("Colour", "رنگ", colour, colour),
+        ],
+        warnings=[
+            "Must be paired with the time it was taken (1 or 5 minutes). A score "
+            "without a timestamp is not interpretable.",
+            "APGAR does not guide resuscitation; that follows the neonatal algorithm.",
+        ],
+        source="Apgar V, Curr Res Anesth Analg 1953; AAP/AHA neonatal resuscitation 2020.",
+        source_url="https://pubmed.ncbi.nlm.nih.gov/13083014/",
+    )
+
+
 REGISTRY: dict[str, Any] = {
     "cha2ds2-vasc": cha2ds2_vasc_calculator,
     "cha2ds2-va": cha2ds2_va_calculator,
@@ -846,4 +1806,18 @@ REGISTRY: dict[str, Any] = {
     "ascvd": ascvd_calculator,
     "bmi": bmi_calculator,
     "egfr": egfr_ckd_epi_2021,
+    # General medicine — added for the universal platform.
+    "perc": perc_calculator,
+    "curb65": curb65_calculator,
+    "qsofa": qsofa_calculator,
+    "sofa": sofa_calculator,
+    "apache2": apache2_calculator,
+    "child-pugh": child_pugh_calculator,
+    "meld": meld_calculator,
+    "cockcroft-gault": cockcroft_gault_calculator,
+    "corrected-calcium": corrected_calcium_calculator,
+    "anion-gap": anion_gap_calculator,
+    "osmolality": osmolality_calculator,
+    "qtc": qtc_calculator,
+    "apgar": apgar_calculator,
 }

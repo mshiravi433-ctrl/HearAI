@@ -88,6 +88,101 @@ RED_FLAG_RULES = [
         "en": "Fever with a new murmur or risk factors suggests infective endocarditis — blood cultures are needed.",
         "fa": "تب همراه با سوفل جدید یا عوامل خطر مطرح‌کننده اندوکاردیت عفونی است — کشت خون لازم است.",
     },
+    # ---------------------------------------------------------------------
+    # The rules below were added when this project stopped being cardiology-only.
+    # A universal medical tool whose red-flag lexicon only knows chest pain would
+    # be actively dangerous: a stroke or a suicidal patient would get an ordinary
+    # answer. Each rule uses only symptoms the lexicons above already produce,
+    # plus the new keys registered beside them.
+    # ---------------------------------------------------------------------
+    {
+        "id": "rf-stroke-focal-deficit",
+        "requires": {"focal_neurology"},
+        "modifiers": set(),
+        "min_modifiers": 0,
+        "severity": "emergency",
+        "en": "Sudden focal neurological deficit is a stroke until proven otherwise — "
+        "activate the local stroke pathway and record the time of onset.",
+        "fa": "نقص عصبی کانونی ناگهانی تا خلاف آن ثابت نشود سکته است — مسیر سکتهٔ محلی "
+        "را فعال کنید و زمان شروع را ثبت کنید.",
+    },
+    {
+        "id": "rf-thunderclap-headache",
+        "requires": {"thunderclap_headache"},
+        "modifiers": set(),
+        "min_modifiers": 0,
+        "severity": "emergency",
+        "en": "A thunderclap headache suggests subarachnoid haemorrhage and needs urgent "
+        "imaging, not analgesia and discharge.",
+        "fa": "سردرد رعدآسا مطرح‌کنندهٔ خونریزی زیر عنکبوتیه است و تصویربرداری فوری "
+        "می‌خواهد، نه مسکن و ترخیص.",
+    },
+    {
+        "id": "rf-self-harm",
+        "requires": {"self_harm"},
+        "modifiers": set(),
+        "min_modifiers": 0,
+        "severity": "emergency",
+        "en": "Suicidal ideation is a clinical emergency. Ask directly about intent, "
+        "means and plan, and follow the local mental-health escalation pathway. This "
+        "system does not assess suicide risk.",
+        "fa": "فکر خودکشی یک اورژانس بالینی است. مستقیماً دربارهٔ قصد، وسیله و برنامه "
+        "بپرسید و مسیر ارجاع سلامت روان محلی را دنبال کنید. این سامانه خطر خودکشی را "
+        "ارزیابی نمی‌کند.",
+    },
+    {
+        "id": "rf-anaphylaxis",
+        "requires": {"anaphylaxis"},
+        "modifiers": set(),
+        "min_modifiers": 0,
+        "severity": "emergency",
+        "en": "Airway swelling or anaphylaxis needs intramuscular adrenaline now; this "
+        "is not a case for oral antihistamines.",
+        "fa": "ادم راه هوایی یا آنافیلاکسی همین حالا آدرنالین عضلانی می‌خواهد؛ این مورد "
+        "جای آنتی‌هیستامین خوراکی نیست.",
+    },
+    {
+        "id": "rf-haemorrhage",
+        "requires": {"haemorrhage"},
+        "modifiers": set(),
+        "min_modifiers": 0,
+        "severity": "emergency",
+        "en": "Major or ongoing bleeding needs immediate resuscitation and source control.",
+        "fa": "خونریزی عمده یا ادامه‌دار نیاز به احیای فوری و کنترل منبع دارد.",
+    },
+    {
+        "id": "rf-haemoptysis",
+        "requires": {"haemoptysis"},
+        "modifiers": {"dyspnoea"},
+        "min_modifiers": 0,
+        "severity": "urgent",
+        "en": "Haemoptysis needs assessment for pulmonary embolism, tuberculosis, "
+        "malignancy and bleeding risk; massive haemoptysis is an emergency.",
+        "fa": "خلط خونی ارزیابی برای آمبولی ریوی، سل، بدخیمی و خطر خونریزی می‌خواهد؛ "
+        "خلط خونی حجیم اورژانس است.",
+    },
+    {
+        "id": "rf-altered-consciousness",
+        "requires": {"altered_consciousness"},
+        "modifiers": set(),
+        "min_modifiers": 0,
+        "severity": "emergency",
+        "en": "Altered consciousness or delirium needs immediate glucose, oxygenation and "
+        "neurological assessment before any other diagnosis is entertained.",
+        "fa": "تغییر سطح هوشیاری یا دلیریوم پیش از هر تشخیص دیگری نیاز به بررسی فوری "
+        "قند، اکسیژناسیون و وضعیت عصبی دارد.",
+    },
+    {
+        "id": "rf-seizure",
+        "requires": {"seizure"},
+        "modifiers": set(),
+        "min_modifiers": 0,
+        "severity": "urgent",
+        "en": "A first or prolonged seizure needs assessment of glucose, electrolytes and "
+        "an underlying cause; status epilepticus is an emergency.",
+        "fa": "تشنج نخستین یا طولانی نیاز به بررسی قند، الکترولیت‌ها و علت زمینه‌ای دارد؛ "
+        "صرع مداوم اورژانس است.",
+    },
 ]
 
 # Symptom → candidate diseases used by the differential engine.
