@@ -767,6 +767,24 @@ export interface ChatNotAvailable {
   reason_fa: string;
 }
 
+export interface ExternalEvidenceRecord {
+  source: string;
+  identifier: string;
+  title: string;
+  date: string;
+  journal: string;
+  authors: string;
+  abstract: string;
+  doi: string;
+  pub_type: string;
+  evidence_grade: number;
+  evidence_grade_en: string;
+  evidence_grade_fa: string;
+  full_text_available: boolean;
+  full_text_kind: "abstract_only" | "open_access" | "publisher";
+  url: string;
+}
+
 export interface ChatResponse {
   answer_markdown: string;
   engine: "deterministic" | "llm";
@@ -788,6 +806,12 @@ export interface ChatResponse {
   route: ChatRoute;
   computed: Record<string, ChatComputedEntry>;
   citations: ChatCitation[];
+  external_evidence: ExternalEvidenceRecord[];
+  external_status: {
+    failures?: { source: string; reason: string }[];
+    note_en?: string;
+    note_fa?: string;
+  };
   abstained: boolean;
   safety: ChatSafety;
   missing: string[];

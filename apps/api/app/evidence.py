@@ -506,6 +506,31 @@ def search(
     }
 
 
+_reachability: dict[str, Any] = {"checked_at": 0.0, "any_reachable": None}
+_REACHABILITY_TTL = 300.0  # re-probe every five minutes
+
+
+def any_reachable(cache_seconds: float = _REACHABILITY_TTL) -> bool:
+    """Whether any source answered recently, cached.
+
+    Called by the chat pipeline before attempting a search. Without this, a
+    deployment with no egress pays three connect timeouts on every single turn —
+    twelve seconds of latency for a result that is known to be empty.
+    """
+    now = time.monotonic()
+    cached = _reachability["any_reachable"]
+    if cached is not None and now - _reachability["checked_at"] < cache_seconds:
+        return bool(cached)
+    try:
+        result = health()
+        reachable = bool(result["any_reachable"])
+    except Exception:  # noqa: BLE001 - availability check must never raise
+        reachable = False
+    _reachability["any_reachable"] = reachable
+    _reachability["checked_at"] = now
+    return reachable
+
+
 def health() -> dict[str, Any]:
     """Report which sources are reachable right now.
 

@@ -548,6 +548,41 @@ function AssistantTurn({
           </div>
         )}
 
+        {r.external_evidence?.length > 0 && (
+          <div className="mt-3 border-t border-black/10 pt-2 dark:border-white/10">
+            <p className="mb-1 text-[11px] font-semibold tracking-wider uppercase opacity-50">
+              {rtl ? "متون بیرونی" : "External literature"}
+            </p>
+            <ol className="space-y-1.5">
+              {r.external_evidence.map((e, i) => (
+                <li key={`${e.identifier}-${i}`} className="text-[11px] leading-snug">
+                  <a
+                    href={e.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium underline decoration-dotted underline-offset-2 hover:opacity-80"
+                  >
+                    {e.title}
+                  </a>
+                  <span className="block opacity-50">
+                    {e.journal} {e.date} · {e.identifier} ·{" "}
+                    {rtl ? e.evidence_grade_fa : e.evidence_grade_en} ·{" "}
+                    {e.full_text_available
+                      ? rtl ? "متن کامل" : "full text"
+                      : rtl ? "فقط چکیده" : "abstract only"}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {r.external_status?.failures?.length ? (
+          <p className="mt-2 text-[10px] leading-snug opacity-45">
+            {rtl ? r.external_status.note_fa : r.external_status.note_en}
+          </p>
+        ) : null}
+
         {r.missing.length > 0 && (
           <p className="mt-3 rounded-md bg-amber-500/10 p-2 text-[11px] text-amber-800 dark:text-amber-300">
             {rtl ? r.clarify_fa : r.clarify_en}

@@ -309,6 +309,40 @@ def respond(
             hits = retriever.search(question, top_k=6)
         abstained = not hits
 
+    # External evidence, when the answer would benefit and the sources answer.
+    # This is additive: the local corpus is curated and always available, and an
+    # external failure must never remove it from the answer.
+    external: list[dict[str, Any]] = []
+    external_status: dict[str, Any] = {}
+    if question and not plan.safety.emergency:
+        try:
+            from app import evidence as evidence_mod
+
+            # Fast-fail when the deployment has no egress, so an unreachable source
+            # costs a cached boolean rather than three connect timeouts per turn.
+            if not evidence_mod.any_reachable():
+                raise evidence_mod.EvidenceUnavailable(
+                    "no external source is reachable from this deployment"
+                )
+            ext = evidence_mod.search(
+                question, limit=4, sources=("europepmc", "pubmed")
+            )
+            external = ext.get("records", [])
+            if ext.get("failures"):
+                external_status = {
+                    "failures": ext["failures"],
+                    "note_en": "Some literature sources were unreachable; the answer "
+                               "does not draw on them.",
+                    "note_fa": "برخی منابع متون در دسترس نبودند؛ پاسخ بر آن‌ها تکیه ندارد.",
+                }
+        except Exception as exc:  # noqa: BLE001 - evidence is additive, never fatal
+            external_status = {
+                "failures": [{"source": "external", "reason": str(exc)[:200]}],
+                "note_en": "External literature was not searched; the answer draws on "
+                           "the local curated corpus only.",
+                "note_fa": "متون بیرونی جستجو نشد؛ پاسخ فقط بر پیکرهٔ مدون محلی تکیه دارد.",
+            }
+
     # Synthesis.
     engine = "deterministic"
     model_provenance: dict[str, Any] = {}
@@ -377,6 +411,8 @@ def respond(
             }
             for n, h in enumerate(hits, 1)
         ],
+        "external_evidence": external,
+        "external_status": external_status,
         "abstained": abstained,
         "safety": plan.safety.to_dict(),
         "missing": intent.missing,
