@@ -103,6 +103,11 @@ async function renderDiseasePage(slug, lang) {
     "@/components/design": { EmptyState: () => null, LoadingSkeleton: () => null },
     "@/components/Icons": icons,
     "@/lib/atlas": atlas,
+    // The dermatology deep-dive is a separate module pair; the 3D-binding
+    // assertions below are unaffected by it, so it is stubbed to render nothing.
+    "@/components/Section": { Section: (p) => h("section", null, p.children) },
+    "@/components/DermDeep": { ConditionImages: () => null, ConditionDeepDive: () => null },
+    "@/lib/derm-deep": { deepFor: () => undefined },
   };
   const js = transpile(readFileSync(web + "app/diseases/[slug]/page.tsx", "utf8"), {
     module: 1, target: 99, jsx: 4, esModuleInterop: true,

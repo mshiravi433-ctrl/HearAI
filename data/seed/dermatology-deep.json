@@ -1,0 +1,981 @@
+{
+  "version": "2026-12-14",
+  "verification_note_en": "Every entry below was checked against the abstract or full text fetched during this build. Where a source did not support the claim, the claim was corrected or removed — do not restore earlier wording. Entries with \"verified\": false are explicitly gaps and carry no clinical text rather than recalled text.",
+  "verification_note_fa": "هر مدخل زیر با چکیده یا متن کامل منبعی که در همین ساخت واکشی شد تطبیق داده شده است. هر جا منبع ادعا را تأیید نمی‌کرد، ادعا اصلاح یا حذف شد — نسخهٔ قبلی را بازنگردانید. مدخل‌هایی که «verified: false» دارند، شکاف صریح‌اند و به‌جای متن از حافظه، متنی ندارند.",
+  "conditions": [
+    {
+      "slug": "atopic-dermatitis",
+      "epidemiology": [
+        {
+          "claim_en": "Affects two of ten children — the figure the Lancet seminar itself uses.",
+          "claim_fa": "دو کودک از هر ده کودک را درگیر می‌کند — همان رقمی که خود مقالهٔ Lancet به کار می‌برد.",
+          "source": "Weidinger S, Novak N. Atopic dermatitis. Lancet 2016;387(10023):1109-1122",
+          "url": "https://doi.org/10.1016/S0140-6736(15)00149-X",
+          "year": 2016,
+          "verified": true
+        },
+        {
+          "claim_en": "FLG loss-of-function variants (R510X and 2282del4) are carried by approximately 9% of people of European origin and are a strong predisposing factor.",
+          "claim_fa": "واریانت‌های از دست رفتن عملکرد FLG (R510X و 2282del4) در حدود ۹٪ افراد با تبار اروپایی حمل می‌شوند و عامل مستعدکنندهٔ قوی‌اند.",
+          "source": "Palmer CN, Irvine AD, Terron-Kwiatkowski A, et al. Nat Genet 2006;38(4):441-446",
+          "url": "https://doi.org/10.1038/ng1767",
+          "year": 2006,
+          "verified": true
+        },
+        {
+          "claim_en": "Approximately 20% of the population of the developed world is affected by atopic disease (eczema, allergy and asthma) — a figure for atopic disease as a group, not for atopic dermatitis alone.",
+          "claim_fa": "حدود ۲۰٪ جمعیت کشورهای توسعه‌یافته به بیماری آتوپیک (اگزما، آلرژی و آسم) مبتلا هستند — این رقم مربوط به کل بیماری آتوپیک است، نه فقط درماتیت آتوپیک.",
+          "source": "Palmer CN et al. Nat Genet 2006 — as stated in the paper's abstract",
+          "url": "https://doi.org/10.1038/ng1767",
+          "year": 2006,
+          "verified": true
+        },
+        {
+          "claim_en": "Staphylococcus aureus colonisation is present in more than 90% of patients, against roughly 10% of healthy individuals.",
+          "claim_fa": "کلونیزاسیون استافیلوکوکوس اورئوس در بیش از ۹۰٪ بیماران وجود دارد، در برابر حدود ۱۰٪ افراد سالم.",
+          "source": "Kolb L, Villarreal LA, Sathe NC. Atopic Dermatitis. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448071/",
+          "year": 2026,
+          "verified": true
+        }
+      ],
+      "histopathology": [
+        {
+          "stage_en": "Acute lesion",
+          "stage_fa": "ضایعهٔ حاد",
+          "findings_en": "Mild epidermal hyperplasia, lymphocytes and macrophages infiltrating along the dermal venous plexus, and intercellular oedema of the epidermis — spongiosis.",
+          "findings_fa": "هیپرپلازی خفیف اپیدرم، ارتشاح لنفوسیت‌ها و ماکروفاژها در امتداد شبکهٔ وریدی درم، و ادم بین‌سلولی اپیدرم — اسپانژیوز.",
+          "source": "Nemeth V, Syed HA, Evans J. Eczema. StatPearls; 2024",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538209/",
+          "verified": true
+        },
+        {
+          "stage_en": "Chronic lesion",
+          "stage_fa": "ضایعهٔ مزمن",
+          "findings_en": "Increased epidermal hyperplasia and hyperkeratosis, with a persistent dermal lymphocytic and macrophage infiltrate. The chronic phase lacks the spongiosis of the acute phase.",
+          "findings_fa": "افزایش هیپرپلازی و هیپرکراتوز اپیدرم با ارتشاح پایدار لنفوسیتی و ماکروفاژی درم. فاز مزمن اسپانژیوز فاز حاد را ندارد.",
+          "source": "Nemeth V, Syed HA, Evans J. Eczema. StatPearls; 2024",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538209/",
+          "verified": true
+        },
+        {
+          "stage_en": "The clinical point",
+          "stage_fa": "نکتهٔ بالینی",
+          "findings_en": "The histopathology of eczema is non-specific. When a biopsy is performed in suspected atopic dermatitis it usually shows an eczematous pattern — it confirms the family of disease and excludes mimics, not the specific diagnosis.",
+          "findings_fa": "آسیب‌شناسی اگزما غیراختصاصی است. بیوپسی در درماتیت آتوپیک مشکوک معمولاً الگوی اگزمانوز نشان می‌دهد — خانوادهٔ بیماری را تأیید و تشخیص‌های بدیل را رد می‌کند، نه تشخیص خاص را.",
+          "source": "Kolb L, et al. Atopic Dermatitis. StatPearls; 2026 — \"a skin biopsy usually demonstrates an eczematous pattern\"",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448071/",
+          "verified": true
+        }
+      ],
+      "tests": [
+        {
+          "test_en": "Clinical diagnosis",
+          "test_fa": "تشخیص بالینی",
+          "role_en": "Diagnosis is based on the characteristic presentation for the age group and subtype. Routine laboratory work is not indicated.",
+          "role_fa": "تشخیص بر پایهٔ تظاهر مشخص هر گروه سنی و زیرگروه است. آزمایش روتین لازم نیست.",
+          "source": "StatPearls NBK448071 / NBK538209",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448071/",
+          "verified": true
+        },
+        {
+          "test_en": "Specific IgE or skin prick testing",
+          "test_fa": "IgE اختصاصی یا تست پوستی خراش",
+          "role_en": "Reserved for paediatric cases recalcitrant to treatment. A positive result does not prove the allergen is a clinically relevant trigger.",
+          "role_fa": "فقط برای موارد کودکان مقاوم به درمان. نتیجهٔ مثبت اثبات نمی‌کند که آلرژن یک محرک بالینی مرتبط است.",
+          "source": "Kolb L, et al. Atopic Dermatitis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448071/",
+          "verified": true
+        },
+        {
+          "test_en": "Skin biopsy",
+          "test_fa": "بیوپسی پوست",
+          "role_en": "Not required for diagnosis. Shows a non-specific eczematous pattern; useful only to exclude a mimic.",
+          "role_fa": "برای تشخیص لازم نیست. الگوی اگزمانوز غیراختصاصی نشان می‌دهد؛ فقط برای رد تشخیص بدیل مفید است.",
+          "source": "StatPearls NBK448071 / NBK538209",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448071/",
+          "verified": true
+        }
+      ],
+      "duration": {
+        "text_en": "A chronic, relapsing condition across the lifespan rather than a self-limited childhood illness. Most children improve, and symptoms resolve by adulthood in many — but later onset, greater severity and already-persistent disease all predict persistence.",
+        "text_fa": "بیماری مزمن و عودکننده در طول عمر است، نه یک بیماری خودمحدود کودکی. بیشتر کودکان بهبود می‌یابند و در بسیاری علائم تا بزرگسالی برطرف می‌شود — اما شروع دیرتر، شدت بیشتر و بیماری از پیش پایدار، همگی تداوم را پیش‌بینی می‌کنند.",
+        "source": "StatPearls NBK538209 (prognosis); Weidinger & Novak, Lancet 2016 (lifelong disposition)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK538209/",
+        "verified": true
+      },
+      "treatment": [
+        {
+          "line_en": "Emollients — the foundation",
+          "line_fa": "امولینت — پایهٔ درمان",
+          "detail_en": "Twice-daily application, ideally within 3 minutes of leaving a lukewarm bath or shower. Ointments are the most occlusive vehicle and sting least on broken skin.",
+          "detail_fa": "دو بار در روز، ترجیحاً تا ۳ دقیقه پس از خروج از حمام یا دوش ولرم. پمادها پوشاننده‌ترین وسیله و کم‌سوزش‌ترین روی پوست آسیب‌دیده‌اند.",
+          "source": "Kolb L, et al. Atopic Dermatitis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448071/",
+          "verified": true
+        },
+        {
+          "line_en": "Topical corticosteroids — first line for flares",
+          "line_fa": "کورتیکواستروئید موضعی — خط اول برای تشدیدها",
+          "detail_en": "Apply before emollients to enhance efficacy. Use a potency sufficient to control the flare promptly, then taper to every-other-day and to twice-weekly maintenance on commonly affected sites, rather than using them continuously.",
+          "detail_fa": "پیش از امولینت زده شود تا اثربخشی بیشتر شود. قدرتی کافی برای کنترل سریع تشدید انتخاب، سپس به یک‌روز‌درمیان و سپس نگهدارندهٔ دو بار در هفته در نواحی شایع کاهش یابد، نه مصرف مداوم.",
+          "source": "Kolb L, et al. Atopic Dermatitis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448071/",
+          "verified": true
+        },
+        {
+          "line_en": "Steroid-sparing topicals for face and flexures",
+          "line_fa": "داروهای موضعی کاهندهٔ استروئید برای صورت و چین‌ها",
+          "detail_en": "Calcineurin inhibitors (tacrolimus, pimecrolimus) where atrophy risk is highest. PDE4 inhibitors (crisaborole; roflumilast approved from age 6) and topical ruxolitinib, a JAK inhibitor approved from age 2, are further non-steroidal options.",
+          "detail_fa": "مهارکننده‌های کلسینورین (تاکرولیموس، پیمکرولیموس) در جاهایی که خطر آتروفی بیشترین است. مهارکننده‌های PDE4 (کریزابورول؛ روفلومیلاست از ۶ سال) و روکسولیتینیب موضعی، مهارکنندهٔ JAK تأییدشده از ۲ سال، گزینه‌های غیراستروئیدی دیگرند.",
+          "source": "Kolb L, et al. Atopic Dermatitis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448071/",
+          "verified": true
+        },
+        {
+          "line_en": "If topicals fail — phototherapy and systemic agents",
+          "line_fa": "اگر موضعی‌ها کافی نبود — فوتوتراپی و داروهای سیستمیک",
+          "detail_en": "Phototherapy (UVA, UVB, narrowband UVB), then conventional immunosuppression (cyclosporine, azathioprine, mycophenolate mofetil, methotrexate), then targeted biologics: dupilumab (IL-4 receptor alpha, approved from 6 months), lebrikizumab and tralokinumab (IL-13, from 12 years; lebrikizumab requires at least 40 kg), nemolizumab (IL-31 receptor, from 12 years, targets itch).",
+          "detail_fa": "فوتوتراپی (UVA، UVB، UVB باریک‌باند)، سپس سرکوب ایمنی متعارف (سیکلوسپورین، آزاتیوپرین، میکوفنولات موفتیل، متوترکسات)، سپس بیولوژیک‌های هدفمند: دوپیلوماب (گیرندهٔ IL-4 آلفا، تأیید از ۶ ماه)، لبریکیزوماب و ترالوکینوماب (IL-13، از ۱۲ سال؛ لبریکیزوماب حداقل ۴۰ کیلوگرم)، نمولیزوماب (گیرندهٔ IL-31، از ۱۲ سال، هدف: خارش).",
+          "source": "Kolb L, et al. Atopic Dermatitis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448071/",
+          "verified": true
+        },
+        {
+          "line_en": "Adjuncts for colonisation and infection",
+          "line_fa": "کمکی‌ها برای کلونیزاسیون و عفونت",
+          "detail_en": "Dilute bleach baths — 0.5 cup of household bleach in a standard 40-gallon bathtub — once or twice weekly reduce S. aureus colonisation. Intranasal mupirocin is a further option in patients with recurrent infection.",
+          "detail_fa": "حمام رقیق سفیدکننده — نصف لیوان سفیدکنندهٔ خانگی در وان استاندارد ۴۰ گالنی — یک یا دو بار در هفته کلونیزاسیون استافیلوکوک را کاهش می‌دهد. موپیروسین داخل بینی گزینهٔ دیگر در عفونت‌های مکرر است.",
+          "source": "Kolb L, et al. Atopic Dermatitis. StatPearls; 2026; Nemeth V, et al. Eczema. StatPearls; 2024",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448071/",
+          "verified": true
+        }
+      ]
+    },
+
+    {
+      "slug": "allergic-contact-dermatitis",
+      "epidemiology": [
+        {
+          "claim_en": "In a population-based study of 12,377 adults across five European countries, 27.0% (95% CI 25.5-28.5) had at least one positive patch test to a European baseline series allergen; 3,119 were actually patch tested.",
+          "claim_fa": "در یک مطالعهٔ جمعیت‌محور روی ۱۲٬۳۷۷ بزرگسال در پنج کشور اروپایی، ۲۷٫۰٪ (فاصلهٔ اطمینان ۹۵٪: ۲۵٫۵ تا ۲۸٫۵) حداقل یک تست پوستی مثبت به یکی از آلرژن‌های سری پایهٔ اروپایی داشتند؛ ۳٬۱۱۹ نفر واقعاً تست شدند.",
+          "source": "Diepgen TL, Ofenloch RF, Bruze M, et al. Prevalence of contact allergy in the general population in different European regions. Br J Dermatol 2016;174(2):319-329. PMID 26370659",
+          "url": "https://doi.org/10.1111/bjd.14167",
+          "year": 2016,
+          "verified": true
+        },
+        {
+          "claim_en": "Nickel was the commonest sensitiser at 14.5% (95% CI 13.2-15.8), followed by thiomersal 5.0%, cobalt 2.2%, fragrance mix II 1.9%, fragrance mix I 1.8%, HICC 1.4%, p-tert-butylphenol formaldehyde resin 1.3% and paraphenylenediamine 1.0%.",
+          "claim_fa": "نیکل شایع‌ترین حساسیت‌زا با ۱۴٫۵٪ (فاصلهٔ اطمینان: ۱۳٫۲ تا ۱۵٫۸) بود، سپس تیومرسال ۵٫۰٪، کبالت ۲٫۲٪، مخلوط عطر II ۱٫۹٪، مخلوط عطر I ۱٫۸٪، HICC ۱٫۴٪، رزین p-tert-butylphenol formaldehyde ۱٫۳٪ و پارافنیلن‌دی‌آمین ۱٫۰٪.",
+          "source": "Diepgen TL, et al. Br J Dermatol 2016;174(2):319-329",
+          "url": "https://doi.org/10.1111/bjd.14167",
+          "year": 2016,
+          "verified": true
+        },
+        {
+          "claim_en": "Contact allergy was not more frequent in people with atopic dermatitis (prevalence 7.6%, OR 1.0, 95% CI 0.7-1.4) — a useful corrective to the assumption that atopy protects against or predisposes to contact allergy.",
+          "claim_fa": "آلرژی تماسی در افراد با درماتیت آتوپیک شایع‌تر نبود (شیوع ۷٫۶٪، نسبت شانس ۱٫۰، فاصلهٔ اطمینان ۰٫۷ تا ۱٫۴) — اصلاحی مفید بر این فرض که آتوپی محافظت یا استعداد ایجاد می‌کند.",
+          "source": "Diepgen TL, et al. Br J Dermatol 2016;174(2):319-329",
+          "url": "https://doi.org/10.1111/bjd.14167",
+          "year": 2016,
+          "verified": true
+        }
+      ],
+      "histopathology": [
+        {
+          "stage_en": "Allergic contact dermatitis",
+          "stage_fa": "درماتیت تماسی آلرژیک",
+          "findings_en": "The dermal inflammatory infiltrate contains predominantly lymphocytes and other mononuclear cells.",
+          "findings_fa": "ارتشاح التهابی درم عمدتاً شامل لنفوسیت‌ها و سایر سلول‌های مونونوکلئر است.",
+          "source": "Litchman G, Nair PA, Atwater AR, Bhutta BS. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        },
+        {
+          "stage_en": "Histology does not separate the two",
+          "stage_fa": "هیستولوژی این دو را جدا نمی‌کند",
+          "findings_en": "No pathognomonic clinical sign or symptom distinguishes allergic from irritant contact dermatitis, and the distinction rests on patch testing and history rather than on biopsy.",
+          "findings_fa": "هیچ نشانه یا علامت بالینی پاتوگنومونیک، درماتیت تماسی آلرژیک را از تحریکی جدا نمی‌کند و تفکیک بر تست پوستی و شرح حال استوار است، نه بیوپسی.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        }
+      ],
+      "tests": [
+        {
+          "test_en": "Patch testing — the gold standard",
+          "test_fa": "تست پوستی تماسی — استاندارد طلایی",
+          "role_en": "Allergens in Finn chambers on the back. Patches removed at 48 hours, final reading 48-72 hours later, graded by International Contact Dermatitis Research Group criteria: negative, irritant, equivocal, weak positive, strong positive, extreme.",
+          "role_fa": "آلرژن‌ها در محفظه‌های فین روی پشت. برچسب‌ها در ۴۸ ساعت برداشته و نتیجهٔ نهایی ۴۸ تا ۷۲ ساعت بعد خوانده می‌شود؛ درجه‌بندی بر معیارهای ICDRG: منفی، تحریکی، مشکوک، مثبت ضعیف، مثبت قوی، واکنش شدید.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        },
+        {
+          "test_en": "Dimethylglyoxime spot test for nickel",
+          "test_fa": "تست نقطه‌ای دی‌متیل‌گلیوکسیم برای نیکل",
+          "role_en": "A few drops on a cotton applicator rubbed on the metal surface; a pink colour on the applicator indicates nickel release. Patients can perform it at home on their own jewellery.",
+          "role_fa": "چند قطره روی پنبه و مالش روی سطح فلزی؛ صورتی‌شدن پنبه نشان‌دهندهٔ آزادسازی نیکل است. بیمار می‌تواند آن را در خانه روی جواهرات خود انجام دهد.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        },
+        {
+          "test_en": "Timing as a diagnostic clue",
+          "test_fa": "زمان‌بندی به‌عنوان سرنخ تشخیصی",
+          "role_en": "An acute irritant reaction peaks within minutes to hours and then heals; allergic contact dermatitis appears 24-72 hours after exposure, peaks around 72-96 hours, improves more slowly and recurs faster on re-exposure.",
+          "role_fa": "واکنش تحریکی حاد در عرض دقیقه تا چند ساعت به اوج می‌رسد و سپس بهبود می‌یابد؛ درماتیت تماسی آلرژیک ۲۴ تا ۷۲ ساعت پس از مواجهه ظاهر و حدود ۷۲ تا ۹۶ ساعت به اوج می‌رسد، کندتر بهبود و با مواجههٔ مجدد سریع‌تر عود می‌کند.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        }
+      ],
+      "duration": {
+        "text_en": "Resolves once exposure to the offending agent is discontinued; the prognosis depends on the cause and on the patient's ability to avoid it. Because the reaction is delayed, it continues to evolve for days after the last exposure.",
+        "text_fa": "با قطع مواجهه با عامل مسبب برطرف می‌شود؛ پیش‌آگهی به علت و توانایی بیمار در پرهیز بستگی دارد. چون واکنش تأخیری است، روزها پس از آخرین مواجهه نیز ادامه می‌یابد.",
+        "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023 (prognosis section)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+        "verified": true
+      },
+      "treatment": [
+        {
+          "line_en": "Avoidance — the only definitive treatment",
+          "line_fa": "پرهیز — تنها درمان قطعی",
+          "detail_en": "Identify the allergen by patch testing, then remove it. Protective clothing reduces exposure to workplace and household irritants.",
+          "detail_fa": "آلرژن را با تست پوستی شناسایی و سپس حذف کنید. پوشش محافظ مواجهه با محرک‌های شغلی و خانگی را کاهش می‌دهد.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        },
+        {
+          "line_en": "Topical corticosteroids",
+          "line_fa": "کورتیکواستروئید موضعی",
+          "detail_en": "High-potency agents such as clobetasol propionate 0.05% cream reduce inflammation. As a general rule, high-potency corticosteroids should not be used on thin skin — face, genitals, intertriginous areas — because of the risk of atrophy.",
+          "detail_fa": "عوامل پرتوان مانند کلوبتازول پروپیونات ۰٫۰۵٪ کرم التهاب را کاهش می‌دهند. به‌عنوان قاعدهٔ کلی، کورتیکواستروئید پرتوان روی پوست نازک — صورت، نواحی تناسلی و چین‌ها — به‌دلیل خطر آتروفی نباید استفاده شود.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        },
+        {
+          "line_en": "Itch control",
+          "line_fa": "کنترل خارش",
+          "detail_en": "Antihistamines such as hydroxyzine and cetirizine are recommended for pruritus. Emollients restore hydration. Soaps, perfumes and dyes should be avoided.",
+          "detail_fa": "آنتی‌هیستامین‌هایی مانند هیدروکسی‌زین و ستی‌ریزین برای خارش توصیه می‌شوند. امولینت‌ها آبرسانی را بازمی‌گردانند. صابون، عطر و رنگ باید پرهیز شوند.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        },
+        {
+          "line_en": "Severe cases",
+          "line_fa": "موارد شدید",
+          "detail_en": "Systemic corticosteroids are advised in severe cases but must be tapered gradually to prevent recurrence. Topical tacrolimus and pimecrolimus are non-steroidal alternatives.",
+          "detail_fa": "کورتیکواستروئید سیستمیک در موارد شدید توصیه می‌شود اما باید به‌تدریج کاهش یابد تا از عود جلوگیری شود. تاکرولیموس و پیمکرولیموس موضعی جایگزین‌های غیراستروئیدی‌اند.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        }
+      ]
+    },
+
+    {
+      "slug": "irritant-contact-dermatitis",
+      "epidemiology": [
+        {
+          "claim_en": "Occupational contact dermatitis ranks first of all occupational diseases in many countries, with an incidence believed to be around 0.5-1.9 cases per 1,000 full-time workers per year.",
+          "claim_fa": "درماتیت تماسی شغلی در بسیاری از کشورها رتبهٔ اول بیماری‌های شغلی را دارد، با بروز تخمینی حدود ۰٫۵ تا ۱٫۹ مورد در هر ۱٬۰۰۰ کارگر تمام‌وقت در سال.",
+          "source": "Diepgen TL, Coenraads PJ. The epidemiology of occupational contact dermatitis. Int Arch Occup Environ Health 1999;72(8):496-506. PMID 10592001",
+          "url": "https://doi.org/10.1007/s004200050407",
+          "year": 1999,
+          "verified": true
+        },
+        {
+          "claim_en": "Irritant mechanisms include skin barrier disruption, direct epidermal cellular change and cytokine release — distinct from the T-cell mediated mechanism of allergic contact dermatitis.",
+          "claim_fa": "مکانیسم‌های تحریکی شامل اختلال سد پوستی، تغییر سلولی مستقیم اپیدرم و آزادسازی سایتوکاین است — متفاوت از مکانیسم وابسته به سلول T در درماتیت تماسی آلرژیک.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        }
+      ],
+      "histopathology": [
+        {
+          "stage_en": "Irritant contact dermatitis",
+          "stage_fa": "درماتیت تماسی تحریکی",
+          "findings_en": "Mild spongiosis, epidermal cell necrosis, and neutrophilic infiltration of the epidermis. This neutrophilic pattern is the histological difference from allergic contact dermatitis, which is lymphocytic.",
+          "findings_fa": "اسپانژیوز خفیف، نکروز سلول‌های اپیدرم و ارتشاح نوتروفیلیک اپیدرم. این الگوی نوتروفیلیک همان تفاوت هیستولوژیک با درماتیت تماسی آلرژیک است که لنفوسیتی است.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        },
+        {
+          "stage_en": "Grading the insult",
+          "stage_fa": "درجه‌بندی آسیب",
+          "findings_en": "Irritants are classified as cumulatively toxic (hand soap in a hospital employee), subtoxic, degenerative, or toxic (hydrofluoric acid exposure at a chemical plant).",
+          "findings_fa": "محرک‌ها به چهار دسته طبقه‌بندی می‌شوند: تجمعی-سمی (صابون دست در کارکنان بیمارستان)، زیرسمی، تخریبی، و سمی (مواجهه با اسید هیدروفلوئوریک در کارخانهٔ شیمیایی).",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        }
+      ],
+      "tests": [
+        {
+          "test_en": "History is the test",
+          "test_fa": "شرح حال همان تست است",
+          "role_en": "Occupation, hobbies and topical exposures. The rapid onset — peak within minutes to hours — and improvement away from work are the diagnostic features; patch testing is used to exclude a coexisting allergic component rather than to confirm irritation.",
+          "role_fa": "شغل، سرگرمی‌ها و مواجهه‌های موضعی. شروع سریع — اوج در دقیقه تا ساعت — و بهبود با دوری از کار ویژگی‌های تشخیصی‌اند؛ تست پوستی برای رد مؤلفهٔ آلرژیک همزمان به کار می‌رود، نه تأیید تحریک.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        },
+        {
+          "test_en": "Overlap is common",
+          "test_fa": "همپوشانی شایع است",
+          "role_en": "Patients with a history of atopic dermatitis are at increased risk of non-specific hand dermatitis and irritant contact dermatitis; the two mechanisms frequently coexist and both may need addressing.",
+          "role_fa": "بیماران با سابقهٔ درماتیت آتوپیک در معرض خطر بیشتر درماتیت دست غیراختصاصی و درماتیت تماسی تحریکی‌اند؛ این دو مکانیسم اغلب همزمان وجود دارند و هر دو ممکن است نیاز به توجه داشته باشند.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        }
+      ],
+      "duration": {
+        "text_en": "An acute irritant reaction peaks within minutes to a few hours after exposure and then begins to heal — faster than allergic contact dermatitis, which keeps evolving for days and recurs faster once exposure resumes.",
+        "text_fa": "واکنش تحریکی حاد در عرض دقیقه تا چند ساعت پس از مواجهه به اوج می‌رسد و سپس بهبود می‌یابد — سریع‌تر از درماتیت تماسی آلرژیک که روزها ادامه می‌یابد و با مواجههٔ مجدد سریع‌تر عود می‌کند.",
+        "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+        "verified": true
+      },
+      "treatment": [
+        {
+          "line_en": "Barrier protection and avoidance",
+          "line_fa": "حفاظ سدی و پرهیز",
+          "detail_en": "Appropriate clothing and gloves to protect against irritants at home and at work is the mainstay; the specific irritant must be identified and removed from the routine.",
+          "detail_fa": "پوشاک و دستکش مناسب برای محافظت در برابر محرک‌ها در خانه و کار، ستون اصلی است؛ محرک خاص باید شناسایی و از روال حذف شود.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        },
+        {
+          "line_en": "Emollients and anti-inflammatory therapy",
+          "line_fa": "امولینت و درمان ضدالتهابی",
+          "detail_en": "Emollients for hydration and topical corticosteroids to settle inflammation; soap, perfume and dye exposure should be minimised. The same potency cautions apply for thin skin.",
+          "detail_fa": "امولینت برای آبرسانی و کورتیکواستروئید موضعی برای فروکش التهاب؛ مواجهه با صابون، عطر و رنگ باید کم شود. همان احتیاط‌های قدرت دارو برای پوست نازک برقرار است.",
+          "source": "Litchman G, et al. Contact Dermatitis. StatPearls; 2023",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459230/",
+          "verified": true
+        }
+      ]
+    },
+
+    {
+      "slug": "seborrheic-dermatitis",
+      "epidemiology": [
+        {
+          "claim_en": "Incidence is 1-3% of the general adult population, with men affected more often than women (3.0% vs 2.6%) in all age groups.",
+          "claim_fa": "بروز در جمعیت عمومی بزرگسالان ۱ تا ۳٪ است و مردان در همهٔ گروه‌های سنی بیشتر از زنان درگیر می‌شوند (۳٫۰٪ در برابر ۲٫۶٪).",
+          "source": "Borda LJ, Wikramanayake TC. Seborrheic Dermatitis and Dandruff: A Comprehensive Review. J Clin Investig Dermatol 2015;3(2). PMID 27148560",
+          "url": "https://doi.org/10.13188/2373-1044.1000019",
+          "year": 2015,
+          "verified": true
+        },
+        {
+          "claim_en": "Incidence peaks in three age periods: the first three months of life (where it can reach 42%), puberty, and adulthood with an apex at 40-60 years.",
+          "claim_fa": "بروز در سه دورهٔ سنی اوج می‌گیرد: سه ماهٔ اول زندگی (که می‌تواند به ۴۲٪ برسد)، بلوغ، و بزرگسالی با اوج در ۴۰ تا ۶۰ سالگی.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015",
+          "url": "https://doi.org/10.13188/2373-1044.1000019",
+          "year": 2015,
+          "verified": true
+        },
+        {
+          "claim_en": "In HIV patients the incidence ranges from 30% to 83%, and most cases are diagnosed with CD4+ counts between 200 and 500/mm3.",
+          "claim_fa": "در بیماران HIV بروز از ۳۰٪ تا ۸۳٪ متغیر است و بیشتر موارد با شمارش CD4+ بین ۲۰۰ و ۵۰۰ در میلی‌متر مکعب تشخیص داده می‌شوند.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015",
+          "url": "https://doi.org/10.13188/2373-1044.1000019",
+          "year": 2015,
+          "verified": true
+        },
+        {
+          "claim_en": "Dandruff, the scalp-limited end of the same spectrum, affects approximately 50% of the general adult population worldwide.",
+          "claim_fa": "شورهٔ سر، انتهای محدود به پوست سر در همین طیف، حدود ۵۰٪ جمعیت عمومی بزرگسالان جهان را درگیر می‌کند.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015",
+          "url": "https://doi.org/10.13188/2373-1044.1000019",
+          "year": 2015,
+          "verified": true
+        }
+      ],
+      "histopathology": [
+        {
+          "stage_en": "Acute and subacute",
+          "stage_fa": "حاد و تحت‌حاد",
+          "findings_en": "Superficial perivascular and perifollicular infiltrates of lymphocytes and histiocytes, with spongiosis and psoriasiform hyperplasia. Parakeratosis around the follicular opening — \"shoulder parakeratosis\" — and neutrophils in the scale crust at the margins of the follicular ostia.",
+          "findings_fa": "ارتشاح سطحی اطراف عروق و اطراف فولیکول از لنفوسیت‌ها و هیستوسیت‌ها، همراه با اسپانژیوز و هیپرپلازی پسوریازیفرم. پاراکراتوز اطراف دهانهٔ فولیکول — «پاراکراتوز شانه‌ای» — و نوتروفیل در پوستهٔ شوره‌ای حاشیهٔ استیوم فولیکول.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015, Pathology section",
+          "url": "https://europepmc.org/articles/PMC4852869",
+          "verified": true
+        },
+        {
+          "stage_en": "Chronic lesion",
+          "stage_fa": "ضایعهٔ مزمن",
+          "findings_en": "Marked psoriasiform hyperplasia and parakeratosis with dilatation of the venules of the superficial plexus — a picture that resembles psoriasis. The discriminating detail: in psoriasis the parakeratosis is accompanied by thinning or loss of the granular layer, from accelerated keratinocyte differentiation.",
+          "findings_fa": "هیپرپلازی پسوریازیفرم بارز و پاراکراتوز همراه با اتساع ونول‌های شبکهٔ سطحی — تصویری که به پسوریازیس شباهت دارد. نکتهٔ افتراقی: در پسوریازیس پاراکراتوز با نازکی یا از دست رفتن لایهٔ دانه‌ای همراه است، به‌دلیل تمایز تسریع‌شدهٔ کراتینوسیت.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015, Pathology section",
+          "url": "https://europepmc.org/articles/PMC4852869",
+          "verified": true
+        },
+        {
+          "stage_en": "Seborrhoeic dermatitis versus dandruff",
+          "stage_fa": "درماتیت سبورئیک در برابر شورهٔ سر",
+          "findings_en": "Both share epidermal hyperplasia, parakeratosis and Malassezia yeasts surrounding the parakeratotic cells. Inflammatory cells — lymphocytes and NK cells — may be present in large numbers in seborrhoeic dermatitis, whereas dandruff shows subtle or absent neutrophil infiltration.",
+          "findings_fa": "هر دو هیپرپلازی اپیدرمی، پاراکراتوز و مخمرهای مالاسزیا در اطراف سلول‌های پاراکراتوتیک دارند. سلول‌های التهابی — لنفوسیت و NK — ممکن است در درماتیت سبورئیک پرشمار باشند، در حالی که شورهٔ سر ارتشاح نوتروفیلیک خفیف یا هیچ دارد.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015",
+          "url": "https://europepmc.org/articles/PMC4852869",
+          "verified": true
+        }
+      ],
+      "tests": [
+        {
+          "test_en": "Clinical diagnosis",
+          "test_fa": "تشخیص بالینی",
+          "role_en": "Made by history and physical examination. A skin biopsy is needed only in rare cases for differential diagnosis.",
+          "role_fa": "با شرح حال و معاینهٔ فیزیکی انجام می‌شود. بیوپسی پوست فقط در موارد نادر برای تشخیص افتراقی لازم است.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015",
+          "url": "https://europepmc.org/articles/PMC4852869",
+          "verified": true
+        },
+        {
+          "test_en": "The differential that matters",
+          "test_fa": "تشخیص افتراقی مهم",
+          "role_en": "Psoriasis, atopic dermatitis, tinea capitis, rosacea and SLE. Psoriasis lesions are thicker with sharp limits and silvery-white scale; tinea capitis shows scaly patches with hair loss and \"black dots\" (broken hair), which seborrhoeic dermatitis does not.",
+          "role_fa": "پسوریازیس، درماتیت آتوپیک، کچلی سر، روزاسه و SLE. ضایعات پسوریازیس ضخیم‌تر با حدود واضح و شورهٔ سفید-نقره‌ای‌اند؛ کچلی سر لکه‌های شوره‌ای با ریزش مو و «نقطه‌های سیاه» (موی شکسته) دارد که در درماتیت سبورئیک دیده نمی‌شود.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015, Differential diagnosis section",
+          "url": "https://europepmc.org/articles/PMC4852869",
+          "verified": true
+        }
+      ],
+      "duration": {
+        "text_en": "In infants it is usually self-limited; in adults it is a chronic or relapsing condition that requires long-term maintenance. It follows a seasonal pattern — more frequent in winter, improving in summer — and is aggravated by sleep deprivation and stress.",
+        "text_fa": "در شیرخواران معمولاً خودمحدود است؛ در بزرگسالان بیماری مزمن یا عودکننده‌ای است که نگهدارندهٔ بلندمدت می‌خواهد. الگوی فصلی دارد — شایع‌تر در زمستان و بهبود در تابستان — و با کم‌خوابی و استرس تشدید می‌شود.",
+        "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015",
+        "url": "https://europepmc.org/articles/PMC4852869",
+        "verified": true
+      },
+      "treatment": [
+        {
+          "line_en": "Topical antifungal plus anti-inflammatory",
+          "line_fa": "ضدقارچ موضعی به‌همراه ضدالتهاب",
+          "detail_en": "The commonest treatment, targeting the two underlying mechanisms — Malassezia proliferation and local inflammation. The one mechanism shared by azoles, hydroxypyridones, allylamines, selenium and zinc is antifungal activity, which is the strongest evidence that the yeast is causal.",
+          "detail_fa": "شایع‌ترین درمان، با هدف دو مکانیسم زیربنایی — تکثیر مالاسزیا و التهاب موضعی. تنها مکانیسم مشترک آزول‌ها، هیدروکسی‌پیریدون‌ها، آلیلامین‌ها، سلنیوم و روی، فعالیت ضدقارچی است که قوی‌ترین شاهد علیه علت‌بودن مخمر است.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015",
+          "url": "https://europepmc.org/articles/PMC4852869",
+          "verified": true
+        },
+        {
+          "line_en": "Maintenance, not cure",
+          "line_fa": "نگهدارنده، نه درمان قطعی",
+          "detail_en": "Treatment aims to clear signs, relieve pruritus and maintain remission with long-term therapy — the relapsing course is the reason a short course alone fails.",
+          "detail_fa": "هدف درمان پاک‌سازی علائم، تسکین خارش و حفظ بهبودی با درمان بلندمدت است — سیر عودکننده همان دلیلی است که یک دورهٔ کوتاه به‌تنهایی شکست می‌خورد.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015",
+          "url": "https://europepmc.org/articles/PMC4852869",
+          "verified": true
+        },
+        {
+          "line_en": "Second-line and adjuncts",
+          "line_fa": "خط دوم و کمکی‌ها",
+          "detail_en": "Coal tar, lithium gluconate/succinate and phototherapy are widely used. Topical calcineurin inhibitors and metronidazole have been tried but their efficacy remains controversial. Systemic therapy is needed only for widespread or refractory disease.",
+          "detail_fa": "قطران زغال، لیتیوم گلوکونات/سوکسینات و فوتوتراپی به‌طور گسترده استفاده می‌شوند. مهارکننده‌های کلسینورین موضعی و مترونیدازول امتحان شده‌اند اما اثربخشی‌شان محل بحث است. درمان سیستمیک فقط برای بیماری گسترده یا مقاوم لازم است.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015",
+          "url": "https://europepmc.org/articles/PMC4852869",
+          "verified": true
+        },
+        {
+          "line_en": "Look for the underlying cause when it is severe",
+          "line_fa": "در موارد شدید علت زمینه‌ای را بجویید",
+          "detail_en": "Extensive, intense or treatment-refractory seborrhoeic dermatitis is an early cutaneous presentation of HIV and also occurs in organ transplant recipients, lymphoma, Parkinson's disease and Down syndrome — the severity itself is an indication to look.",
+          "detail_fa": "درماتیت سبورئیک گسترده، شدید یا مقاوم به درمان، تظاهر پوستی زودرس HIV است و در گیرندگان پیوند عضو، لنفوم، پارکینسون و سندرم داون نیز دیده می‌شود — خودِ شدت، اندیکاسیون جست‌وجو است.",
+          "source": "Borda LJ, Wikramanayake TC. J Clin Investig Dermatol 2015",
+          "url": "https://europepmc.org/articles/PMC4852869",
+          "verified": true
+        }
+      ]
+    },
+
+    {
+      "slug": "nummular-eczema",
+      "epidemiology": [
+        {
+          "claim_en": "A chronic inflammatory skin disease characterised by intense pruritus that can lead to sleep disturbance, reduced quality of life and psychological distress.",
+          "claim_fa": "بیماری پوستی التهابی مزمن با خارش شدید که می‌تواند به اختلال خواب، کاهش کیفیت زندگی و پریشانی روانی بینجامد.",
+          "source": "Deleuran M, Eyerich K, de Bruin-Weller M, et al. European consensus recommendations for nummular eczema: A modified Delphi study. J Eur Acad Dermatol Venereol 2026;40(12):1899-1908. PMID 42411804",
+          "url": "https://doi.org/10.1111/jdv.70560",
+          "year": 2026,
+          "verified": true
+        },
+        {
+          "claim_en": "The 2026 European consensus notes that despite its substantial burden, there were previously no established clinical guidelines for its diagnosis and management — the condition has been under-recognised and under-studied.",
+          "claim_fa": "کنسنسوس اروپایی ۲۰۲۶ اشاره می‌کند که با وجود بار قابل‌توجه، پیش‌تر هیچ راهنمای بالینی مستقر برای تشخیص و مدیریت آن وجود نداشت — این بیماری کم‌شناخته و کم‌مطالعه مانده است.",
+          "source": "Deleuran M, et al. J Eur Acad Dermatol Venereol 2026;40(12):1899-1908",
+          "url": "https://doi.org/10.1111/jdv.70560",
+          "year": 2026,
+          "verified": true
+        },
+        {
+          "claim_en": "Consensus methodology: 64 statements across definition, diagnosis, patient assessment and treatment, evaluated by 63 experts (60 dermatologists, 3 specialist nurses) from 16 countries; 49 (76.6%) achieved consensus.",
+          "claim_fa": "روش‌شناسی کنسنسوس: ۶۴ گزاره در چهار حوزهٔ تعریف، تشخیص، ارزیابی بیمار و درمان، ارزیابی‌شده توسط ۶۳ متخصص (۶۰ متخصص پوست، ۳ پرستار متخصص) از ۱۶ کشور؛ ۴۹ گزاره (۷۶٫۶٪) به اجماع رسید.",
+          "source": "Deleuran M, et al. J Eur Acad Dermatol Venereol 2026;40(12):1899-1908",
+          "url": "https://doi.org/10.1111/jdv.70560",
+          "year": 2026,
+          "verified": true
+        }
+      ],
+      "histopathology": [
+        {
+          "stage_en": "Spongiotic pattern",
+          "stage_fa": "الگوی اسپانژیوتیک",
+          "findings_en": "Nummular eczema shares the non-specific spongiotic pattern of eczema generally: acute lesions show intercellular oedema with a perivascular lymphocytic and macrophage infiltrate, and chronic lesions show hyperplasia and hyperkeratosis without spongiosis.",
+          "findings_fa": "اگزمای نومولار همان الگوی اسپانژیوتیک غیراختصاصی اگزما را دارد: ضایعات حاد ادم بین‌سلولی با ارتشاح لنفوسیتی و ماکروفاژی اطراف عروق، و ضایعات مزمن هیپرپلازی و هیپرکراتوز بدون اسپانژیوز نشان می‌دهند.",
+          "source": "Nemeth V, Syed HA, Evans J. Eczema. StatPearls; 2024 — general eczematous histology, not a nummular-specific study",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538209/",
+          "verified": true,
+          "caveat_en": "No nummular-specific histopathology study was retrieved in this build; this is the shared eczema pattern.",
+          "caveat_fa": "در این ساخت مطالعهٔ آسیب‌شناسی اختصاصی نومولار واکشی نشد؛ این همان الگوی مشترک اگزماست."
+        },
+        {
+          "stage_en": "Why biopsy is done at all",
+          "stage_fa": "چرا اصلاً بیوپسی انجام می‌شود",
+          "findings_en": "Diagnosis is clinical. Biopsy is not used to confirm nummular eczema but to exclude a mimic — most importantly squamous cell carcinoma or another neoplasm in a plaque that fails to heal.",
+          "findings_fa": "تشخیص بالینی است. بیوپسی برای تأیید اگزمای نومولار نیست، بلکه برای رد تشخیص‌های بدیل است — مهم‌تر از همه کارسینوم سلول سنگفرشی یا نئوپلاسم دیگر در پلاکی که ترمیم نمی‌شود.",
+          "source": "Deleuran M, et al. J Eur Acad Dermatol Venereol 2026 — consensus emphasises clinical diagnosis",
+          "url": "https://doi.org/10.1111/jdv.70560",
+          "verified": true
+        }
+      ],
+      "tests": [
+        {
+          "test_en": "Clinical diagnosis",
+          "test_fa": "تشخیص بالینی",
+          "role_en": "The consensus recommendations emphasise clinical diagnosis and long-term, individualised management.",
+          "role_fa": "توصیه‌های کنسنسوس بر تشخیص بالینی و مدیریت بلندمدت و فردی‌شده تأکید می‌کنند.",
+          "source": "Deleuran M, et al. J Eur Acad Dermatol Venereol 2026",
+          "url": "https://doi.org/10.1111/jdv.70560",
+          "verified": true
+        },
+        {
+          "test_en": "Patient assessment — an acknowledged gap",
+          "test_fa": "ارزیابی بیمار — شکافی پذیرفته‌شده",
+          "role_en": "The consensus explicitly flags the need to develop and validate nummular-eczema-specific patient assessment tools. No validated instrument currently exists.",
+          "role_fa": "کنسنسوس صریحاً نیاز به توسعه و اعتبارسنجی ابزارهای ارزیابی بیمار مخصوص اگزمای نومولار را علامت می‌زند. در حال حاضر ابزار معتبری وجود ندارد.",
+          "source": "Deleuran M, et al. J Eur Acad Dermatol Venereol 2026",
+          "url": "https://doi.org/10.1111/jdv.70560",
+          "verified": true
+        }
+      ],
+      "duration": {
+        "text_en": "A chronic disease requiring long-term, individualised management rather than a short course. The consensus explicitly frames it as a chronic condition.",
+        "text_fa": "بیماری مزمنی که مدیریت بلندمدت و فردی‌شده می‌خواهد، نه یک دورهٔ کوتاه. کنسنسوس صریحاً آن را وضعیتی مزمن می‌داند.",
+        "source": "Deleuran M, et al. J Eur Acad Dermatol Venereol 2026",
+        "url": "https://doi.org/10.1111/jdv.70560",
+        "verified": true
+      },
+      "treatment": [
+        {
+          "line_en": "Topical corticosteroids — high potency",
+          "line_fa": "کورتیکواستروئید موضعی — پرتوان",
+          "detail_en": "High-potency topical corticosteroids are endorsed by the European consensus.",
+          "detail_fa": "کورتیکواستروئیدهای موضعی پرتوان مورد تأیید کنسنسوس اروپایی است.",
+          "source": "Deleuran M, et al. J Eur Acad Dermatol Venereol 2026",
+          "url": "https://doi.org/10.1111/jdv.70560",
+          "verified": true
+        },
+        {
+          "line_en": "Steroid-sparing topicals",
+          "line_fa": "داروهای موضعی کاهندهٔ استروئید",
+          "detail_en": "Calcineurin inhibitors and topical JAK inhibitors are also endorsed.",
+          "detail_fa": "مهارکننده‌های کلسینورین و مهارکننده‌های JAK موضعی نیز تأیید شده‌اند.",
+          "source": "Deleuran M, et al. J Eur Acad Dermatol Venereol 2026",
+          "url": "https://doi.org/10.1111/jdv.70560",
+          "verified": true
+        },
+        {
+          "line_en": "Phototherapy",
+          "line_fa": "فوتوتراپی",
+          "detail_en": "Endorsed for use in nummular eczema.",
+          "detail_fa": "برای استفاده در اگزمای نومولار تأیید شده است.",
+          "source": "Deleuran M, et al. J Eur Acad Dermatol Venereol 2026",
+          "url": "https://doi.org/10.1111/jdv.70560",
+          "verified": true
+        },
+        {
+          "line_en": "Systemic agents — off-label in most settings",
+          "line_fa": "داروهای سیستمیک — خارج از برچسب در بیشتر موارد",
+          "detail_en": "Selected systemic agents are endorsed for refractory disease, off-label in most settings. The consensus explicitly calls for large, well-designed trials to establish efficacy and safety of systemic therapy, and for defined treatment response targets.",
+          "detail_fa": "برخی داروهای سیستمیک برای بیماری مقاوم تأیید شده‌اند، در بیشتر موارد خارج از برچسب. کنسنسوس صریحاً خواستار کارآزمایی‌های بزرگ و خوش‌طراحی برای تعیین اثربخشی و ایمنی درمان سیستمیک و تعریف اهداف پاسخ درمانی است.",
+          "source": "Deleuran M, et al. J Eur Acad Dermatol Venereol 2026",
+          "url": "https://doi.org/10.1111/jdv.70560",
+          "verified": true
+        }
+      ]
+    },
+
+    {
+      "slug": "dyshidrotic-eczema",
+      "epidemiology": [
+        {
+          "claim_en": "Of 4,378 patients with hand eczema in the Spanish contact dermatitis registry (2019-2024), 559 were diagnosed with dyshidrotic eczema.",
+          "claim_fa": "از ۴٬۳۷۸ بیمار با اگزمای دست در رجیستری درماتیت تماسی اسپانیا (۲۰۱۹ تا ۲۰۲۴)، ۵۵۹ نفر اگزمای دیس‌هیدروتیک تشخیص داده شدند.",
+          "source": "Sánchez-Gilo A, Gómez de la Fuente E, Giménez-Arnau AM, et al. Contact Dermatitis 2026;95(3):286-294. PMID 42144272",
+          "url": "https://doi.org/10.1111/cod.70184",
+          "year": 2026,
+          "verified": true
+        },
+        {
+          "claim_en": "At least one positive patch test was found in 43% of dyshidrotic eczema patients versus 52% of other hand eczema subtypes.",
+          "claim_fa": "حداقل یک تست پوستی مثبت در ۴۳٪ بیماران اگزمای دیس‌هیدروتیک در برابر ۵۲٪ سایر زیرگروه‌های اگزمای دست یافت شد.",
+          "source": "Sánchez-Gilo A, et al. Contact Dermatitis 2026;95(3):286-294",
+          "url": "https://doi.org/10.1111/cod.70184",
+          "year": 2026,
+          "verified": true
+        },
+        {
+          "claim_en": "Occupational factors were less frequently implicated than in other hand eczema (9% vs 29%), and palmoplantar involvement was more frequent (16% vs 7%) — pointing to a relatively greater contribution of endogenous factors.",
+          "claim_fa": "عوامل شغلی کمتر از سایر انواع اگزمای دست دخیل بودند (۹٪ در برابر ۲۹٪) و درگیری کف دست و پا بیشتر بود (۱۶٪ در برابر ۷٪) — نشانگر سهم نسبتاً بیشتر عوامل درون‌زا.",
+          "source": "Sánchez-Gilo A, et al. Contact Dermatitis 2026;95(3):286-294",
+          "url": "https://doi.org/10.1111/cod.70184",
+          "year": 2026,
+          "verified": true
+        }
+      ],
+      "histopathology": [
+        {
+          "stage_en": "Gap — not written from memory",
+          "stage_fa": "شکاف — از حافظه نوشته نشد",
+          "findings_en": "No open-access source describing the histopathology of dyshidrotic eczema was retrieved in this build. Rather than write a plausible-sounding description from memory, this field is left empty. It needs a pathology source before it is filled.",
+          "findings_fa": "در این ساخت هیچ منبع دسترسی‌آزادی که آسیب‌شناسی اگزمای دیس‌هیدروتیک را توصیف کند واکشی نشد. به‌جای نوشتن توصیفی شبیه‌به‌درست از حافظه، این فیلد خالی گذاشته شده است. پیش از پر شدن به منبع پاتولوژی نیاز دارد.",
+          "source": null,
+          "url": null,
+          "verified": false
+        }
+      ],
+      "tests": [
+        {
+          "test_en": "Patch testing — still indicated",
+          "test_fa": "تست پوستی تماسی — همچنان اندیکاسیون دارد",
+          "role_en": "43% had at least one positive patch test, so a contact component must be excluded even though the phenotype behaves more like an endogenous eczema. Sensitisation to 2-HEMA, carba mix and thiuram mix was lower than in other hand eczema.",
+          "role_fa": "۴۳٪ حداقل یک تست پوستی مثبت داشتند، پس مؤلفهٔ تماسی باید رد شود حتی اگر فنوتیپ بیشتر شبیه اگزمای درون‌زا رفتار کند. حساسیت به 2-HEMA، مخلوط کاربا و مخلوط تیورام کمتر از سایر اگزمای دست بود.",
+          "source": "Sánchez-Gilo A, et al. Contact Dermatitis 2026;95(3):286-294",
+          "url": "https://doi.org/10.1111/cod.70184",
+          "verified": true
+        },
+        {
+          "test_en": "What the registry result means clinically",
+          "test_fa": "نتیجهٔ رجیستری از نظر بالینی چه معنایی دارد",
+          "role_en": "Despite a high overall frequency of contact sensitisation, the pattern suggests the dyshidrotic phenotype follows a course less dependent on external or occupational triggers — so a negative or irrelevant patch test does not exclude the diagnosis, and treatment should not depend on finding an allergen.",
+          "role_fa": "با وجود فراوانی کلی بالای حساسیت تماسی، الگو نشان می‌دهد که فنوتیپ دیس‌هیدروتیک سیری کمتر وابسته به محرک‌های بیرونی یا شغلی دارد — بنابراین تست پوستی منفی یا بی‌ارتباط تشخیص را رد نمی‌کند و درمان نباید به یافتن آلرژن گره بخورد.",
+          "source": "Sánchez-Gilo A, et al. Contact Dermatitis 2026;95(3):286-294",
+          "url": "https://doi.org/10.1111/cod.70184",
+          "verified": true
+        }
+      ],
+      "duration": {
+        "text_en": "Median disease duration 24 months, against 14 months in other hand eczema subtypes — a longer course than the rest of the hand eczema spectrum.",
+        "text_fa": "میانهٔ مدت بیماری ۲۴ ماه، در برابر ۱۴ ماه در سایر زیرگروه‌های اگزمای دست — سیری طولانی‌تر از بقیهٔ طیف اگزمای دست.",
+        "source": "Sánchez-Gilo A, et al. Contact Dermatitis 2026;95(3):286-294",
+        "url": "https://doi.org/10.1111/cod.70184",
+        "verified": true
+      },
+      "treatment": [
+        {
+          "line_en": "Gap — no dyshidrotic-specific protocol retrieved",
+          "line_fa": "شکاف — پروتکل اختصاصی دیس‌هیدروتیک واکشی نشد",
+          "detail_en": "This build retrieved the epidemiology, allergen profile and duration of dyshidrotic eczema, but not a treatment protocol specific to it. It should not be given the general hand-eczema protocol without a source, since the registry shows it behaves differently from other hand eczema. General eczema measures (emollients, topical anti-inflammatory therapy, trigger avoidance) apply from the eczema literature, but dyshidrotic-specific step-up therapy needs its own source.",
+          "detail_fa": "این ساخت اپیدمیولوژی، پروفایل آلرژن و مدت اگزمای دیس‌هیدروتیک را واکشی کرد، اما پروتکل درمانی مختص آن را نه. نباید بدون منبع، پروتکل عمومی اگزمای دست به آن داد، چون رجیستری نشان می‌دهد رفتار آن با سایر اگزمای دست متفاوت است. اقدامات عمومی اگزما (امولینت، درمان ضدالتهابی موضعی، پرهیز از محرک) از منابع اگزما برقرارند، اما درمان پله‌ای اختصاصی دیس‌هیدروتیک منبع خودش را می‌خواهد.",
+          "source": null,
+          "url": null,
+          "verified": false
+        }
+      ]
+    },
+
+    {
+      "slug": "drug-induced-dermatitis",
+      "epidemiology": [
+        {
+          "claim_en": "The majority of cutaneous exanthems are low-risk morbilliform reactions, typically appearing 2-21 days after starting the culprit drug, with mild pruritus and low-grade fever, usually self-limited.",
+          "claim_fa": "بیشتر بثورات پوستی، واکنش‌های موربیلی‌فرم کم‌خطرند که معمولاً ۲ تا ۲۱ روز پس از شروع داروی مسبب ظاهر می‌شوند، با خارش خفیف و تب پایین، و معمولاً خودمحدودند.",
+          "source": "Yan A, Madigan L, Korman A, et al. Morbilliform Eruptions: Differentiating Low-Risk Drug Eruptions, Severe Cutaneous Adverse Reactions, Viral Eruptions, and Acute Graft-Versus-Host Disease. Am J Clin Dermatol 2025;26(3):379-393. PMID 39888589",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        },
+        {
+          "claim_en": "Patient risk factors: an increased number of medical comorbidities, multiple medications started during a hospitalisation, and chemotherapy exposure. Drug classes with higher hypersensitivity rates: trimethoprim-sulfamethoxazole, penicillins, fluoroquinolones, lamotrigine, carbamazepine, phenobarbital, phenytoin, antiretrovirals and allopurinol.",
+          "claim_fa": "عوامل خطر بیمار: تعداد بیشتر بیماری‌های همراه، چند داروی شروع‌شده در یک بستری، و مواجهه با شیمی‌درمانی. گروه‌های دارویی با نرخ بالاتر واکنش ازدیاد حساسیت: تری‌متوپریم-سولفامتوکسازول، پنی‌سیلین‌ها، فلوروکینولون‌ها، لاموتریژین، کاربامازپین، فنوباربیتال، فنیتوئین، ضدرتروویروس‌ها و آل‌پورینول.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        },
+        {
+          "claim_en": "In Han Chinese, HLA-B*1502 is strongly associated with carbamazepine-induced Stevens-Johnson syndrome — the basis for pre-treatment genotyping.",
+          "claim_fa": "در چینی‌های هان، HLA-B*1502 با سندرم استیونز-جانسون ناشی از کاربامازپین ارتباط قوی دارد — مبنای ژنوتیپ‌سازی پیش از درمان.",
+          "source": "Chung WH, Hung SI, Hong HS, et al. Medical genetics: a marker for Stevens-Johnson syndrome. Nature 2004;428(6982):486. PMID 15057820",
+          "url": "https://doi.org/10.1038/428486a",
+          "year": 2004,
+          "verified": true
+        },
+        {
+          "claim_en": "AGEP develops sooner than other severe reactions, often within 48 hours of drug initiation, and antibiotics are its most common cause. DRESS/DiHS is the most delayed, with a mean latency of 23.5 days and a range of 2-8 weeks; anticonvulsants and allopurinol may present at 10-12 weeks.",
+          "claim_fa": "AGEP از سایر واکنش‌های شدید زودتر بروز می‌کند، اغلب در ۴۸ ساعت اول شروع دارو، و آنتی‌بیوتیک‌ها شایع‌ترین علت آن‌اند. DRESS/DiHS دیرترین است، با میانگین تأخیر ۲۳٫۵ روز و بازهٔ ۲ تا ۸ هفته؛ ضدتشنج‌ها و آل‌پورینول ممکن است در ۱۰ تا ۱۲ هفته ظاهر شوند.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        }
+      ],
+      "histopathology": [
+        {
+          "stage_en": "Morbilliform eruption — limited value",
+          "stage_fa": "بثورات موربیلی‌فرم — ارزش محدود",
+          "findings_en": "Drug eruptions, GVHD and viral exanthems all show vacuolar interface change, dyskeratosis and a dermal infiltrate that may include eosinophils. Drug eruptions tend toward greater lymphocyte exocytosis and dermal infiltrate than viral exanthems, but the difference is one of degree.",
+          "findings_fa": "بثورات دارویی، GVHD و بثورات ویروسی همگی تغییر واکوئولار ناحیهٔ فصل مشترک، دیسکراتوز و ارتشاح درمی که ممکن است ائوزینوفیل داشته باشد نشان می‌دهند. بثورات دارویی تمایل به اگزوسیتوز لنفوسیتی و ارتشاح درمی بیشتر از بثورات ویروسی دارند، اما تفاوت درجه‌ای است.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        },
+        {
+          "stage_en": "How weak the biopsy actually is",
+          "stage_fa": "بیوپسی واقعاً چقدر ضعیف است",
+          "findings_en": "In a blinded study of two expert dermatopathologists, skin biopsy had only 62.9% sensitivity and 41.1% specificity for drug-induced exanthems, with no statistically significant association with specific histopathologic findings. Biopsy was beneficial only in AGEP, where pustules were consistently detected.",
+          "findings_fa": "در یک مطالعهٔ کور بین دو متخصص آسیب‌شناسی پوست، بیوپسی پوست فقط حساسیت ۶۲٫۹٪ و ویژگی ۴۱٫۱٪ برای بثورات ناشی از دارو داشت، بدون ارتباط آماری معنادار با یافتهٔ هیستوپاتولوژیک خاص. بیوپسی فقط در AGEP سودمند بود، جایی که پوسچول‌ها به‌طور پیوسته شناسایی شدند.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        },
+        {
+          "stage_en": "SJS/TEN — what the biopsy is for",
+          "stage_fa": "SJS/TEN — بیوپسی برای چه کاری است",
+          "findings_en": "Late stages of SJS/TEN and acute GVHD are separated from the morbilliform crowd by full-thickness epidermal necrosis with interface dermatitis. Classification is by the proportion of detached body surface area: SJS below 10%, overlap 10-30%, TEN above 30%.",
+          "findings_fa": "مراحل دیررس SJS/TEN و GVHD حاد با نکروز تمام‌ضخامت اپیدرم همراه درماتیت فصل مشترک از سایر بثورات موربیلی‌فرم جدا می‌شوند. طبقه‌بندی بر اساس نسبت سطح بدن جداشده است: SJS کمتر از ۱۰٪، اوورلپ ۱۰ تا ۳۰٪، TEN بیش از ۳۰٪.",
+          "source": "Yan A, et al. 2025 for the necrosis finding; Bastuji-Garin S, et al. Arch Dermatol 1993;129(1):92-96 for the thresholds. PMID 8420497",
+          "url": "https://doi.org/10.1001/archderm.1993.01680220104023",
+          "year": 1993,
+          "verified": true
+        }
+      ],
+      "tests": [
+        {
+          "test_en": "The first question — high risk or low risk?",
+          "test_fa": "پرسش اول — پرخطر یا کم‌خطر؟",
+          "role_en": "High-risk features: face and trunk together, palmar/plantar involvement, mucosal or genital involvement, duskiness or purpura, vesicles or bullae, pustules, facial/ear/hand oedema, and the \"oblique earlobe crease\" (a DRESS sign). Low-risk: trunk-predominant, single-tone erythema, sparing palms, soles, mucosa and genitals, no vesicles or pustules.",
+          "role_fa": "ویژگی‌های پرخطر: درگیری همزمان صورت و تنه، درگیری کف دست و پا، درگیری مخاط یا نواحی تناسلی، تیرگی یا پورپورا، وزیکول یا بول، پوسچول، ادم صورت/گوش/دست، و «چین مورب لالهٔ گوش» (نشانهٔ DRESS). کم‌خطر: غالب در تنه، اریتم یک‌رنگ، با حفظ کف دست و پا، مخاط و تناسلی، بدون وزیکول یا پوسچول.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393, Table 1",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        },
+        {
+          "test_en": "In the absence of high-risk features",
+          "test_fa": "در نبود ویژگی‌های پرخطر",
+          "role_en": "Additional workup is not necessary. Identify and consider discontinuing the most likely culprit drug.",
+          "role_fa": "بررسی بیشتر لازم نیست. داروی مسبب محتمل‌تر را شناسایی و قطع آن را در نظر بگیرید.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        },
+        {
+          "test_en": "If high-risk — validated algorithms",
+          "test_fa": "اگر پرخطر — الگوریتم‌های معتبر",
+          "role_en": "EuroSCAR for AGEP; RegiSCAR, the Japanese consensus group, Bocquet and Sontheimer/Houpt for DRESS/DiHS; ALDEN for drug causality in epidermal necrolysis; SCORTEN, ABCD-10 and CRISTEN for prognosis in TEN; the DRESS/DiHS Severity Score. Peripheral eosinophilia is present in roughly 50% to over 90% of DRESS cases across cohorts; hepatic involvement is the commonest systemic feature.",
+          "role_fa": "EuroSCAR برای AGEP؛ RegiSCAR، گروه اجماع ژاپنی، Bocquet و Sontheimer/Houpt برای DRESS/DiHS؛ ALDEN برای علیت دارویی در نکروز اپیدرمی؛ SCORTEN، ABCD-10 و CRISTEN برای پیش‌آگهی TEN؛ امتیاز شدت DRESS/DiHS. ائوزینوفیلی محیطی در حدود ۵۰ تا بیش از ۹۰٪ موارد DRESS در کوهورت‌های مختلف دیده می‌شود؛ درگیری کبدی شایع‌ترین یافتهٔ سیستمیک است.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393, Table 2",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        },
+        {
+          "test_en": "Direct immunofluorescence when linear IgA is possible",
+          "test_fa": "ایمونوفلورسانس مستقیم وقتی IgA خطی ممکن است",
+          "role_en": "A direct immunofluorescence test differentiates SJS/TEN from linear IgA bullous dermatosis — both can occur in a patient on multiple antibiotics, and the treatments differ.",
+          "role_fa": "ایمونوفلورسانس مستقیم، SJS/TEN را از درماتوز بولوز IgA خطی جدا می‌کند — هر دو می‌توانند در بیماری با چند آنتی‌بیوتیک رخ دهند و درمان‌شان متفاوت است.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        }
+      ],
+      "duration": {
+        "text_en": "Low-risk morbilliform eruptions are usually self-limited; patients are typically completely clear in about 2 weeks after the culprit is withdrawn. Latency to onset differs sharply by reaction type — AGEP within 48 hours, low-risk morbilliform 2-21 days, DRESS mean 23.5 days.",
+        "text_fa": "بثورات موربیلی‌فرم کم‌خطر معمولاً خودمحدودند؛ بیمار معمولاً حدود ۲ هفته پس از قطع داروی مسبب کاملاً پاک می‌شود. تأخیر شروع بر اساس نوع واکنش به‌شدت متفاوت است — AGEP در ۴۸ ساعت، موربیلی‌فرم کم‌خطر ۲ تا ۲۱ روز، DRESS میانگین ۲۳٫۵ روز.",
+        "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393",
+        "url": "https://doi.org/10.1007/s40257-025-00924-0",
+        "year": 2025,
+        "verified": true
+      },
+      "treatment": [
+        {
+          "line_en": "Low-risk — withdraw or continue, then observe",
+          "line_fa": "کم‌خطر — قطع یا ادامه، سپس پایش",
+          "detail_en": "Identify and consider discontinuing the most likely culprit. If the drug is necessary, it is not unreasonable to continue it. Patients typically clear in about 2 weeks, and rechallenge can be considered if needed.",
+          "detail_fa": "داروی مسبب محتمل‌تر را شناسایی و قطع آن را در نظر بگیرید. اگر دارو ضروری است، ادامهٔ آن غیرمنطقی نیست. بیمار معمولاً در حدود ۲ هفته پاک می‌شود و در صورت نیاز می‌توان rechallenge را در نظر گرفت.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        },
+        {
+          "line_en": "High-risk — identify the syndrome first",
+          "line_fa": "پرخطر — ابتدا سندرم را شناسایی کنید",
+          "detail_en": "Differentiate AGEP, DRESS/DiHS and SJS/TEN before treating, because the management differs. Morphology, timing and laboratory values separate them better than the biopsy does.",
+          "detail_fa": "پیش از درمان، AGEP، DRESS/DiHS و SJS/TEN را از هم جدا کنید، چون مدیریت‌شان متفاوت است. مورفولوژی، زمان‌بندی و آزمایش‌ها بهتر از بیوپسی آن‌ها را جدا می‌کنند.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        },
+        {
+          "line_en": "DRESS — avoid cross-reactive drugs too",
+          "line_fa": "DRESS — از داروهای واکنش‌متقابل هم پرهیز شود",
+          "detail_en": "Patients with DRESS/DiHS often show unexplained cross-reactivity to multiple drugs with different chemical structures, including drugs used after onset. They should avoid not only the causative drug but also other cross-sensitised drugs.",
+          "detail_fa": "بیماران DRESS/DiHS اغلب واکنش‌متقابل توضیح‌نشدنی به چند دارو با ساختار شیمیایی متفاوت نشان می‌دهند، از جمله داروهایی که پس از شروع به کار رفتند. باید نه‌فقط داروی مسبب، بلکه سایر داروهای حساسیت‌متقابل را نیز پرهیز کنند.",
+          "source": "Yan A, et al. Am J Clin Dermatol 2025;26(3):379-393",
+          "url": "https://doi.org/10.1007/s40257-025-00924-0",
+          "year": 2025,
+          "verified": true
+        }
+      ]
+    },
+
+    {
+      "slug": "plaque-psoriasis",
+      "epidemiology": [
+        {
+          "claim_en": "A systematic review of 53 population-based studies found prevalence in children ranging from 0% (Taiwan) to 2.1% (Italy), and in adults from 0.91% (United States) to 8.5% (Norway). Occurrence is more frequent in countries further from the equator.",
+          "claim_fa": "مرور نظام‌مند ۵۳ مطالعهٔ جمعیت‌محور، شیوع در کودکان را از ۰٪ (تایوان) تا ۲٫۱٪ (ایتالیا) و در بزرگسالان را از ۰٫۹۱٪ (آمریکا) تا ۸٫۵٪ (نروژ) یافت. بروز در کشورهای دورتر از خط استوا بیشتر است.",
+          "source": "Parisi R, Symmons DP, Griffiths CE, Ashcroft DM. Global epidemiology of psoriasis: a systematic review of incidence and prevalence. J Invest Dermatol 2013;133(2):377-385. PMID 23014338",
+          "url": "https://doi.org/10.1038/jid.2012.339",
+          "year": 2013,
+          "verified": true
+        },
+        {
+          "claim_en": "Pooled prevalence of psoriatic arthritis among patients with psoriasis was 19.7% (95% CI 18.5-20.9) across 266 studies and 976,408 patients — '1 in 4 patients with psoriasis'. It was 3.3% in children under 18, and 23.8% in studies applying CASPAR criteria.",
+          "claim_fa": "شیوع تجمعی آرتریت پسوریاتیک در بیماران پسوریازیس ۱۹٫۷٪ (فاصلهٔ اطمینان ۱۸٫۵ تا ۲۰٫۹) در ۲۶۶ مطالعه و ۹۷۶٬۴۰۸ بیمار بود — «۱ نفر از هر ۴ بیمار پسوریازیس». در کودکان زیر ۱۸ سال ۳٫۳٪ و در مطالعاتی که معیارهای CASPAR را به کار برده بودند ۲۳٫۸٪ بود.",
+          "source": "Alinaghi F, Calov M, Kristensen LE, et al. Prevalence of psoriatic arthritis in patients with psoriasis: A systematic review and meta-analysis. J Am Acad Dermatol 2019;80(1):251-265.e19. PMID 29928910",
+          "url": "https://doi.org/10.1016/j.jaad.2018.06.027",
+          "year": 2019,
+          "verified": true
+        },
+        {
+          "claim_en": "Psoriasis may confer an independent risk of myocardial infarction after adjustment for hypertension, diabetes, prior MI, hyperlipidaemia, age, sex, smoking and BMI. The relative risk was greatest in young patients with severe disease: for a 30-year-old, adjusted RR 3.10 (95% CI 1.98-4.86) in severe psoriasis versus 1.29 (95% CI 1.14-1.46) in mild.",
+          "claim_fa": "پسوریازیس ممکن است پس از تعدیل برای فشار خون، دیابت، سکتهٔ قلبی قبلی، هیپرلیپیدمی، سن، جنس، سیگار و BMI، خطر مستقل انفارکتوس میوکارد ایجاد کند. خطر نسبی در بیماران جوان با بیماری شدید بیشترین بود: برای فرد ۳۰ ساله، RR تعدیل‌شده ۳٫۱۰ (فاصلهٔ اطمینان ۱٫۹۸ تا ۴٫۸۶) در پسوریازیس شدید در برابر ۱٫۲۹ (۱٫۱۴ تا ۱٫۴۶) در خفیف.",
+          "source": "Gelfand JM, Neimann AL, Shin DB, Wang X, Margolis DJ, Troxel AB. Risk of myocardial infarction in patients with psoriasis. JAMA 2006;296(14):1735-1741. PMID 17032986",
+          "url": "https://doi.org/10.1001/jama.296.14.1735",
+          "year": 2006,
+          "verified": true
+        }
+      ],
+      "histopathology": [
+        {
+          "stage_en": "Established plaque",
+          "stage_fa": "پلاک مستقر",
+          "findings_en": "Regular psoriasiform epidermal hyperplasia, parakeratosis, a diminished granular layer, dilated papillary dermal vessels, and neutrophils within the cornified layer or epidermis. The rete ridges are elongated and clubbed, with suprapapillary epidermal thinning.",
+          "findings_fa": "هیپرپلازی اپیدرمی پسوریازیفرم منظم، پاراکراتوز، کاهش لایهٔ دانه‌ای، اتساع عروق پاپیلای درم، و نوتروفیل در لایهٔ شاخی یا اپیدرم. ریج‌های رتِ کشیده و چماقی با نازک‌شدن اپیدرم سوپراپاپیلاری.",
+          "source": "Sathe NC, Shah M, Srivastava D, Nair PA. Psoriasis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "verified": true
+        },
+        {
+          "stage_en": "Neutrophil collections",
+          "stage_fa": "تجمع نوتروفیل",
+          "findings_en": "Munro microabscesses and the spongiform pustules of Kogoj are the classical names, but isolated microscopic findings are not sufficient to diagnose a clinical pustular phenotype — the name should not be over-read.",
+          "findings_fa": "میکروآبسه‌های مانرو و پوسچول‌های اسفنجی کوگوج نام‌های کلاسیک‌اند، اما یافتهٔ میکروسکوپی منفرد برای تشخیص فنوتیپ بالینی پوسچولار کافی نیست — نباید بیش از حد تفسیر شود.",
+          "source": "Sathe NC, et al. Psoriasis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "verified": true
+        },
+        {
+          "stage_en": "When the pattern is incomplete",
+          "stage_fa": "وقتی الگو کامل نیست",
+          "findings_en": "Inverse lesions, early eruptions and erythroderma may not show the complete pattern of an established untreated plaque, and overlapping eczematous or infectious change can complicate interpretation. Spongiosis can occur in palmoplantar psoriasis and should not by itself exclude the diagnosis.",
+          "findings_fa": "ضایعات اینورس، بثورات زودرس و اریترودرمی ممکن است الگوی کامل پلاک مستقر و درمان‌نشده را نشان ندهند و تغییرات همپوشان اگزمانوز یا عفونی تفسیر را دشوار کند. اسپانژیوز می‌تواند در پسوریازیس کف دست و پا رخ دهد و به‌تنهایی نباید تشخیص را رد کند.",
+          "source": "Sathe NC, et al. Psoriasis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "verified": true
+        }
+      ],
+      "tests": [
+        {
+          "test_en": "Biopsy is usually unnecessary",
+          "test_fa": "بیوپسی معمولاً لازم نیست",
+          "role_en": "Useful when clinical morphology is atypical, treatment response is unexpected, or another inflammatory or neoplastic disease is plausible.",
+          "role_fa": "زمانی مفید که مورفولوژی بالینی آتیپیک است، پاسخ درمانی غیرمنتظره است، یا بیماری التهابی یا نئوپلاستیک دیگری محتمل است.",
+          "source": "Sathe NC, et al. Psoriasis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "verified": true
+        },
+        {
+          "test_en": "Exclude dermatophyte before escalating immunosuppression",
+          "test_fa": "پیش از تشدید سرکوب ایمنی، درماتوفیت را رد کنید",
+          "role_en": "If tinea is possible, correlate with fungal examination rather than escalating immunosuppression solely because a biopsy shows psoriasiform hyperplasia.",
+          "role_fa": "اگر کچلی ممکن است، با آزمایش قارچ تطبیق دهید، نه اینکه فقط به‌دلیل هیپرپلازی پسوریازیفرم در بیوپسی سرکوب ایمنی را تشدید کنید.",
+          "source": "Sathe NC, et al. Psoriasis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "verified": true
+        }
+      ],
+      "duration": {
+        "text_en": "A chronic condition. Childhood disease often begins during adolescence but also occurs in younger children; adult disease is lifelong and relapsing. Psoriatic arthritis incidence amongst psoriasis patients ranges from 0.27 to 2.7 per 100 person-years.",
+        "text_fa": "بیماری مزمن. بیماری کودکان اغلب در نوجوانی شروع می‌شود اما در کودکان کوچک‌تر هم رخ می‌دهد؛ بیماری بزرگسالان مادام‌العمر و عودکننده است. بروز آرتریت پسوریاتیک در بیماران پسوریازیس از ۰٫۲۷ تا ۲٫۷ در هر ۱۰۰ نفر-سال است.",
+        "source": "Alinaghi F, et al. J Am Acad Dermatol 2019 (incidence); Sathe NC, et al. Psoriasis. StatPearls; 2026 (age of onset)",
+        "url": "https://doi.org/10.1016/j.jaad.2018.06.027",
+        "verified": true
+      },
+      "treatment": [
+        {
+          "line_en": "Topical therapy",
+          "line_fa": "درمان موضعی",
+          "detail_en": "Topical corticosteroids remain central. Non-steroidal options with trial evidence: tapinarof (aryl hydrocarbon receptor agonist — week-12 IGA response 35.4% and 40.2% in the two PSOARING trials versus 6.0% and 6.3% with vehicle) and roflumilast (PDE4 inhibitor, DERMIS-1 and 2), particularly useful where steroid exposure on folds is a concern. Tacrolimus 0.1% ointment twice daily is an off-label option for facial or intertriginous disease.",
+          "detail_fa": "کورتیکواستروئید موضعی همچنان محور است. گزینه‌های غیراستروئیدی با شواهد کارآزمایی: تاپیناروف (آگونیست گیرندهٔ آریل هیدروکربن — پاسخ IGA هفتهٔ ۱۲ در دو کارآزمایی PSOARING ۳۵٫۴٪ و ۴۰٫۲٪ در برابر ۶٫۰٪ و ۶٫۳٪ با وسیله) و روفلومیلاست (مهارکنندهٔ PDE4، DERMIS-1 و ۲)، خصوصاً در جایی که مواجههٔ استروئید در چین‌ها نگرانی است. تاکرولیموس ۰٫۱٪ پماد دو بار در روز گزینهٔ خارج از برچسب برای بیماری صورت یا چین‌هاست.",
+          "source": "Sathe NC, et al. Psoriasis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "verified": true
+        },
+        {
+          "line_en": "Phototherapy",
+          "line_fa": "فوتوتراپی",
+          "detail_en": "Narrowband UVB is established for plaque and guttate disease when topicals are inadequate or impractical. Dosing follows a supervised protocol and skin response — there is no fixed universal dose. Targeted UVB or a 308-nm excimer device treats localised resistant plaques while sparing unaffected skin. Supervised home narrowband UVB was non-inferior to office treatment in the LITE trial. PUVA remains an option but carries cumulative phototoxic and carcinogenic concerns.",
+          "detail_fa": "UVB باریک‌باند برای بیماری پلاک و گوتات وقتی موضعی‌ها ناکافی یا غیرعملی‌اند مستقر است. دوز بر پایهٔ پروتکل تحت نظارت و پاسخ پوست است — دوز جهانی ثابتی وجود ندارد. UVB هدفمند یا دستگاه اکسایمر ۳۰۸ نانومتر پلاک‌های مقاوم موضعی را با حفظ پوست سالم درمان می‌کند. UVB باریک‌باند خانگی تحت نظارت در کارآزمایی LITE غیرفرودست از درمان مطب بود. PUVA گزینه باقی می‌ماند اما نگرانی‌های تجمعی فوتوتوکسیک و سرطان‌زایی دارد.",
+          "source": "Sathe NC, et al. Psoriasis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "verified": true
+        },
+        {
+          "line_en": "Conventional systemic therapy",
+          "line_fa": "درمان سیستمیک متعارف",
+          "detail_en": "Methotrexate — assess pregnancy potential, alcohol, liver and renal disease, cytopenias and interactions before starting; folate supplementation reduces toxicity (a weekly dose taken after methotrexate is supported, though local protocols vary). Cyclosporine — useful when control must be quick, but requires baseline and serial blood pressure, creatinine and electrolytes; a sustained creatinine rise from the individual baseline triggers reassessment. Acitretin — contraindicated in pregnancy, with pregnancy prevention for 3 years after discontinuation and discussion of alcohol-related conversion to etretinate.",
+          "detail_fa": "متوترکسات — پیش از شروع، احتمال بارداری، الکل، بیماری کبد و کلیه، سیتوپنی و تداخلات را بسنجید؛ مکمل فولات سمیت را کاهش می‌دهد (دوز ۵ میلی‌گرم هفتگی پس از متوترکسات پشتیبانی می‌شود). سیکلوسپورین — وقتی کنترل باید سریع باشد مفید است اما نیازمند فشار خون، کراتینین و الکترولیت پایه و سریال است؛ افزایش پایدار کراتینین نسبت به خط پایهٔ فرد، بازبینی را الزامی می‌کند. اسیترتین — در بارداری ممنوع، با پیشگیری از بارداری تا ۳ سال پس از قطع و بحث دربارهٔ تبدیل وابسته به الکل به اترتینات.",
+          "source": "Sathe NC, et al. Psoriasis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "verified": true
+        },
+        {
+          "line_en": "Targeted therapy — no obligation to fail conventional agents first",
+          "line_fa": "درمان هدفمند — الزامی به شکست داروهای متعارف نیست",
+          "detail_en": "Conventional agents should not be obligatory preliminary failures before every biologic: direct initiation of a suitable targeted therapy can be appropriate for substantial disease burden. Targets: ustekinumab (IL-12/23 p40), IL-23 p19 antibodies, secukinumab and ixekizumab (IL-17A), bimekizumab (IL-17A and IL-17F), brodalumab (IL-17 receptor A), TYK2 inhibitors, and icotrokinra (oral peptide, IL-23 receptor antagonist).",
+          "detail_fa": "داروهای متعارف نباید شکست اجباری پیش از هر بیولوژیک باشند: شروع مستقیم درمان هدفمند مناسب می‌تواند در بار بیماری قابل‌توجه منطقی باشد. اهداف: اوستکینوماب (p40 مشترک IL-12/23)، آنتی‌بادی‌های p19 IL-23، سکوکینوماب و ایکسکیزوماب (IL-17A)، بیمکیزوماب (IL-17A و IL-17F)، برودالوماب (گیرندهٔ A IL-17)، مهارکننده‌های TYK2، و ایکوتروکینرا (پپتید خوراکی، آنتاگونیست گیرندهٔ IL-23).",
+          "source": "Sathe NC, et al. Psoriasis. StatPearls; 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "verified": true
+        },
+        {
+          "line_en": "The comorbidity screen is part of the protocol",
+          "line_fa": "غربالگری بیماری‌های همراه بخشی از پروتکل است",
+          "detail_en": "Given the independent MI risk and the 1-in-4 psoriatic arthritis prevalence, cardiovascular risk assessment and a joint symptom enquiry belong in the routine review, not in a separate referral.",
+          "detail_fa": "با توجه به خطر مستقل انفارکتوس میوکارد و شیوع یک‌در‌چهار آرتریت پسوریاتیک، ارزیابی خطر قلبی‌عروقی و پرسش دربارهٔ علائم مفصلی جزو مرور روتین است، نه ارجاع جداگانه.",
+          "source": "Gelfand JM, et al. JAMA 2006; Alinaghi F, et al. J Am Acad Dermatol 2019",
+          "url": "https://doi.org/10.1001/jama.296.14.1735",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

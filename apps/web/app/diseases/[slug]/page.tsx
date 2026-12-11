@@ -10,6 +10,9 @@ import { Disclaimer, ErrorBox } from "@/components/ui";
 import { EmptyState, LoadingSkeleton } from "@/components/design";
 import { IconAlert, IconArrow, IconBook, IconHeart, IconPill } from "@/components/Icons";
 import { ATLAS_OUT_OF_SCOPE, atlasFor } from "@/lib/atlas";
+import { Section } from "@/components/Section";
+import { ConditionImages, ConditionDeepDive } from "@/components/DermDeep";
+import { deepFor } from "@/lib/derm-deep";
 
 export default function DiseaseDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -51,6 +54,7 @@ export default function DiseaseDetailPage() {
 
   const binding = atlasFor(slug ?? "");
   const outOfScope = slug ? ATLAS_OUT_OF_SCOPE[slug] : undefined;
+  const deep = slug ? deepFor(slug) : undefined;
 
   return (
     <div className="animate-fade-up">
@@ -121,6 +125,15 @@ export default function DiseaseDetailPage() {
               ))}
             </div>
           </Section>
+
+          {/* Dermatology deep dive — rendered only for the eight conditions that
+              carry sourced content, so every other page is untouched. */}
+          {deep && (
+            <>
+              <ConditionImages slug={slug ?? ""} />
+              <ConditionDeepDive slug={slug ?? ""} />
+            </>
+          )}
         </div>
 
         <aside className="space-y-4">
@@ -233,14 +246,5 @@ export default function DiseaseDetailPage() {
       </div>
       <Disclaimer />
     </div>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="glass p-5">
-      <h2 className="mb-3 font-display text-base font-semibold text-white">{title}</h2>
-      {children}
-    </section>
   );
 }
