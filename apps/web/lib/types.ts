@@ -863,3 +863,93 @@ export interface OrchestratorCapabilities {
   note_en: string;
   note_fa: string;
 }
+
+// --------------------------------------------------------------- the catalogue
+// `depth` is the load-bearing field: "catalogue" means a code and a title and
+// nothing else, and the UI must say so rather than imply advice.
+
+export type IcdChapter = {
+  num: number;
+  roman: string;
+  title: string;
+  letter: string | null;
+  blocks: number;
+  codes: number;
+  block_list: { code: string; title: string; chapter: string }[];
+};
+
+export type IcdCode = {
+  code: string;
+  title: string;
+  /** Persian title from Wikidata, or absent. Never machine-translated. */
+  title_fa?: string | null;
+  chapter: string;
+  block: string | null;
+  depth: "curated" | "catalogue";
+  curated_slug: string | null;
+  curated_name_en: string | null;
+  curated_name_fa: string | null;
+};
+
+export type IcdCodeDetail = {
+  code: string;
+  title: string;
+  title_fa: string | null;
+  chapter: IcdChapter | null;
+  block: { code: string; title: string; chapter: string } | null;
+  depth: "curated" | "catalogue";
+  curated: { slug: string; name_en: string; name_fa: string; href: string } | null;
+  note_en: string;
+  note_fa: string;
+};
+
+export type AtcGroup = {
+  atc4: string;
+  name: string;
+  letter: string;
+  substances: number;
+};
+
+export type AtcDrug = {
+  atc5: string;
+  atc4: string;
+  atc4_name: string;
+  names: string[];
+  ddd: string | null;
+  ddd_unit: string | null;
+  route: string | null;
+  products: number;
+  depth: "curated" | "catalogue";
+  curated_slug: string | null;
+  curated_name_fa: string | null;
+};
+
+export type AtcDrugDetail = AtcDrug & {
+  curated: { slug: string; name_fa: string; href: string } | null;
+  ddd_note_en: string;
+  ddd_note_fa: string;
+  note_en: string;
+  note_fa: string;
+};
+
+export type CatalogueSummary = {
+  diseases: {
+    chapters: number;
+    blocks: number;
+    codes: number;
+    persian_titles: number;
+    persian_coverage: { catalogue_codes: number; with_persian_title: number; fraction: number };
+    curated_records: number;
+    curated_linked_to_catalogue: number;
+    source: { title: string; licence: string; via: string };
+  };
+  drugs: {
+    substances: number;
+    groups: number;
+    with_ddd: number;
+    curated_records: number;
+    source: { title: string; version: string; licence: string; via: string };
+  };
+  depth_note_en: string;
+  depth_note_fa: string;
+};

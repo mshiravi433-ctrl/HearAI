@@ -36,7 +36,7 @@ import {
 
 type NavItem = {
   href: string;
-  key: "chat" | "dashboard" | "pharmacology" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs" | "graph" | "evidence" | "reasoning" | "validation" | "models" | "interop" | "simulation" | "cases" | "governance" | "research";
+  key: "chat" | "dashboard" | "catalogue" | "pharmacology" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs" | "graph" | "evidence" | "reasoning" | "validation" | "models" | "interop" | "simulation" | "cases" | "governance" | "research";
   Icon: (p: { className?: string }) => ReactElement;
 };
 
@@ -74,6 +74,9 @@ const NAV_GROUPS: {
     en: "Knowledge",
     fa: "دانش",
     items: [
+      // First, because it is the widest door: 12,246 codes and 1,896 substances
+      // against the nineteen written records below it.
+      { href: "/catalogue", key: "catalogue", Icon: IconSearch },
       { href: "/diseases", key: "diseases", Icon: IconHeart },
       { href: "/drugs", key: "drugs", Icon: IconPill },
       { href: "/interactions", key: "interactions", Icon: IconSwap },

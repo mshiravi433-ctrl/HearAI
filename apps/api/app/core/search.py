@@ -209,8 +209,22 @@ def _score_text(needle: str, haystack: str) -> tuple[int, str] | None:
     return best
 
 
+def _is_persian(text: str) -> bool:
+    """True when the text is written in Arabic script."""
+    return any("\u0600" <= ch <= "\u06ff" for ch in text)
+
+
 def _score_one(needle: str, haystack: str) -> tuple[int, str] | None:
-    """Rank one field against the query. Returns (score, match kind)."""
+    """
+    Rank one field against the query. Returns (score, match kind).
+
+    Persian gets no bare-substring match. Arabic script runs words together —
+    «وبا» (cholera) is a substring of «جینکوبیلوبا» (ginkgo biloba), and searching
+    for cholera returned a herbal extract. A substring match is only meaningful in
+    a language that writes separators between its words, so Persian is held to
+    exact/prefix/word-start, and the last of those already covers a compound where
+    the term is joined on one side.
+    """
     if not haystack:
         return None
     hay = _norm(haystack)
@@ -220,7 +234,7 @@ def _score_one(needle: str, haystack: str) -> tuple[int, str] | None:
         return FIELD_WEIGHTS["prefix"], "prefix"
     if f" {needle}" in f" {hay}":
         return FIELD_WEIGHTS["word_start"], "word_start"
-    if needle in hay:
+    if needle in hay and not _is_persian(needle):
         return FIELD_WEIGHTS["substring"], "substring"
     return None
 
@@ -317,7 +331,14 @@ class UnifiedSearch:
         icd = get_icd_catalogue()
         matched = 0
         for code in icd.codes:
-            scored = _score_text(needle, code["title"])
+            title_fa = icd.name_fa(code["code"])
+            # A Persian query is scored against the Persian title; an English one
+            # against the English. Scoring both on one query would match the
+            # Persian title of a code whose English title is unrelated, which
+            # reads as a wrong result even when the code is right.
+            scored = _score_text(needle, title_fa) if title_fa and _is_persian(needle) else None
+            if not scored:
+                scored = _score_text(needle, code["title"])
             if not scored:
                 continue
             hits.append(
@@ -326,7 +347,7 @@ class UnifiedSearch:
                     id=code["code"],
                     slug=code["code"],
                     title_en=code["title"],
-                    title_fa=code["title"],
+                    title_fa=title_fa or code["title"],
                     subtitle_en=f"ICD-10 {code['code']} · index only",
                     subtitle_fa=f"ICD-10 {code['code']} · فقط نمایه",
                     score=scored[0] - 30,

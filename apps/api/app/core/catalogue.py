@@ -46,6 +46,7 @@ from pathlib import Path
 from typing import Any
 
 ICD_FILE = "icd10-catalog.json"
+NAMES_FA_FILE = "icd10-names-fa.json"
 DRUG_FILE = "drug-catalog.json"
 
 ICD_SOURCE = {
@@ -78,12 +79,19 @@ def _data_dir() -> Path:
 class IcdCatalogue:
     """The complete ICD-10 index, with a code → row map built once."""
 
-    def __init__(self, data: dict[str, Any]):
+    def __init__(self, data: dict[str, Any], names_fa: dict[str, Any] | None = None):
         self.chapters: list[dict[str, Any]] = data.get("chapters", [])
         self.blocks: list[dict[str, Any]] = data.get("blocks", [])
         self.codes: list[dict[str, Any]] = data.get("codes", [])
         self._by_code = {c["code"]: c for c in self.codes}
         self._chapter_by_roman = {c["roman"]: c for c in self.chapters}
+
+        # Persian titles are a partial overlay, never a translation of the whole
+        # index — see import_wikidata_names_fa for why 9% is the ceiling here.
+        # Kept separate from `codes` so that "does this code have a Persian name"
+        # stays answerable, and so a missing name is visibly missing.
+        self.names_fa: dict[str, str] = (names_fa or {}).get("names", {})
+        self.names_fa_coverage: dict[str, Any] = (names_fa or {}).get("coverage", {})
 
     # ------------------------------------------------------------------ read
 
@@ -99,6 +107,10 @@ class IcdCatalogue:
     def codes_in_block(self, block: str) -> list[dict[str, Any]]:
         return [c for c in self.codes if c.get("block") == block]
 
+    def name_fa(self, icd: str) -> str | None:
+        """The Persian title for a code, or None. Never a guess, never a fallback."""
+        return self.names_fa.get(icd.strip().upper())
+
     def block_for(self, icd: str) -> dict[str, Any] | None:
         row = self.code(icd)
         if not row or not row.get("block"):
@@ -111,6 +123,7 @@ class IcdCatalogue:
             "chapters": len(self.chapters),
             "blocks": len(self.blocks),
             "codes": len(self.codes),
+            "codes_with_persian_title": len(self.names_fa),
         }
 
 
@@ -171,7 +184,9 @@ def _load_icd() -> IcdCatalogue:
     path = _data_dir() / ICD_FILE
     if not path.exists():
         return IcdCatalogue({})
-    return IcdCatalogue(json.loads(path.read_text(encoding="utf-8")))
+    names_path = _data_dir() / NAMES_FA_FILE
+    names = json.loads(names_path.read_text(encoding="utf-8")) if names_path.exists() else None
+    return IcdCatalogue(json.loads(path.read_text(encoding="utf-8")), names)
 
 
 @lru_cache(maxsize=1)

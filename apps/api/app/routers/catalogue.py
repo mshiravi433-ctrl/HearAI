@@ -86,6 +86,8 @@ def catalogue_summary() -> dict[str, Any]:
             **icd.counts,
             "curated_records": len(kb.diseases),
             "curated_linked_to_catalogue": linked,
+            "persian_titles": len(icd.names_fa),
+            "persian_coverage": icd.names_fa_coverage,
             "source": ICD_SOURCE,
         },
         "drugs": {
@@ -201,6 +203,9 @@ def icd10_code(code: str) -> dict[str, Any]:
     return {
         "code": row["code"],
         "title": row["title"],
+        # Null when Wikidata has no Persian label for this code. The UI falls
+        # back to the English title rather than inventing a translation.
+        "title_fa": icd.name_fa(row["code"]),
         "chapter": chapter,
         "block": block,
         "depth": "curated" if record else "catalogue",

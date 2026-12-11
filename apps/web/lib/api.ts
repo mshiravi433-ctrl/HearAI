@@ -39,6 +39,13 @@ import type {
   ConversationList,
   ConversationSummary,
   OrchestratorCapabilities,
+  CatalogueSummary,
+  IcdChapter,
+  IcdCode,
+  IcdCodeDetail,
+  AtcGroup,
+  AtcDrug,
+  AtcDrugDetail,
 } from "./types";
 
 export const API_BASE = "/api/v1";
@@ -105,6 +112,46 @@ export const api = {
   },
 
   drug: (slug: string, lang: Lang = "en") => request<DrugDetail>(`/drugs/${slug}?lang=${lang}`),
+
+  // ---------------------------------------------------------------- catalogue
+  // The index that answers "does medicine contain X", across all of ICD-10 and
+  // ATC. Separate from the curated endpoints because the answers are different
+  // in kind: these carry `depth`, and depth is the whole point.
+  catalogue: () => request<CatalogueSummary>("/catalogue"),
+
+  icd10Chapters: () =>
+    request<{ chapters: IcdChapter[]; total_codes: number }>("/catalogue/icd10/chapters"),
+
+  icd10Codes: (opts: { q?: string; chapter?: string; block?: string; limit?: number; offset?: number } = {}) => {
+    const params = new URLSearchParams();
+    if (opts.q) params.set("q", opts.q);
+    if (opts.chapter) params.set("chapter", opts.chapter);
+    if (opts.block) params.set("block", opts.block);
+    params.set("limit", String(opts.limit ?? 50));
+    params.set("offset", String(opts.offset ?? 0));
+    return request<{ items: IcdCode[]; total: number; returned: number; offset: number }>(
+      `/catalogue/icd10/codes?${params}`,
+    );
+  },
+
+  icd10Code: (code: string) => request<IcdCodeDetail>(`/catalogue/icd10/codes/${encodeURIComponent(code)}`),
+
+  atcGroups: () =>
+    request<{ groups: AtcGroup[]; total: number }>("/catalogue/atc/groups"),
+
+  atcDrugs: (opts: { q?: string; group?: string; letter?: string; limit?: number; offset?: number } = {}) => {
+    const params = new URLSearchParams();
+    if (opts.q) params.set("q", opts.q);
+    if (opts.group) params.set("group", opts.group);
+    if (opts.letter) params.set("letter", opts.letter);
+    params.set("limit", String(opts.limit ?? 50));
+    params.set("offset", String(opts.offset ?? 0));
+    return request<{ items: AtcDrug[]; total: number; returned: number; offset: number }>(
+      `/catalogue/atc/drugs?${params}`,
+    );
+  },
+
+  atcDrug: (code: string) => request<AtcDrugDetail>(`/catalogue/atc/drugs/${encodeURIComponent(code)}`),
 
   checkInteractions: (drugs: string[]) =>
     request<{
