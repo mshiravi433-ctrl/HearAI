@@ -1,6 +1,6 @@
 # Dermatology Intelligence — Data-Source Documentation
 
-**Version:** 2026-12 | **Registry:** `data/seed/source-registry.json` v2026-12-14
+**Version:** 2026-12 | **Registry:** `data/seed/source-registry.json` v2026-12-11
 
 The registry is the authority for every integration claim in this codebase. This
 document records what was retrieved, from where, and what could not be.
@@ -12,12 +12,24 @@ document records what was retrieved, from where, and what could not be.
 | Status | Count | Meaning |
 |---|---|---|
 `integrated` | 1 | Retrieved and bundled as curated seed content |
-`api_reachable` | 6 | Callable; exercised against recorded payloads in tests |
+`api_reachable` | 9 | Callable; exercised against recorded payloads in tests |
+`page_reachable` | 2 | HTML answers and parses, but no documented API; best-effort |
 `search_only` | 9 | No usable API or terms forbid automated retrieval; linked only |
-`blocked_egress` | 6 | Host unreachable from this environment |
+`blocked_egress` | 7 | Host unreachable from this environment |
 `requires_licence` | 3 | Contract required; no key present, refused before any call |
 
-Total: **25 sources**.
+Total: **31 sources**.
+
+Eight sources were added when the seven-section dossier was built
+(2026-12-11): MedlinePlus Connect, NCBI E-utilities, DermNet NZ, Merck Manual,
+WHO GHO, Pathology Outlines, ARUP Consult, and a correction to ISIC. Each carries
+the exact query that was run and what came back. `page_reachable` is a new status
+for a source that answers HTML and parses but publishes no API — weaker than
+`api_reachable` and stated as such. `ISIC Archive` moved from `blocked_egress`
+(the recorded finding was wrong — the API is reachable) to `search_only` with the
+caveat that its filters are ignored server-side.
+
+See [DERM_DOSSIER.md](DERM_DOSSIER.md) for the section→source map.
 
 ---
 

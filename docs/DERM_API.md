@@ -1,6 +1,6 @@
 # Dermatology Intelligence — API Integration
 
-**Version:** 2026-12 | **Base:** `/api/v1/dermatology` | **Endpoints:** 53 (the full route list is reproduced at the end of this document)
+**Version:** 2026-12 | **Base:** `/api/v1/dermatology` | **Endpoints:** 56 (the full route list is reproduced at the end of this document)
 
 All endpoints are registered on `app/routers/dermatology.py`, mounted in
 `app/main.py`. The web client calls them through Next.js rewrites so the browser
@@ -104,6 +104,22 @@ never addresses the API host directly.
 | GET | `/research/all-domains` | All eight, per-domain failure visible |
 | GET | `/research/trials` | Registry entries (not results) |
 | GET | `/research` | The research router's own PICO/design helpers |
+
+### The seven-section disease dossier
+
+The answer to «برای هر بیماری … هفت بخش». Fixed keys, fixed order, one status per
+section. See `docs/DERM_DOSSIER.md` for the source map and the reachability audit.
+
+| Method | Path | Returns |
+|---|---|---|
+| GET | `/dossier/sections` | The seven-section contract, order, and every reason code |
+| GET | `/dossier/{identifier}` | All seven sections for a slug, ICD-10 code, or name. `?live=false` for curated only |
+| GET | `/dossier/{identifier}?section=` | A single section |
+| GET | `/dossier/search/{query}` | Catalogue search in English and Persian, with coverage |
+
+`{identifier}` resolves authored profiles first, then any of the 12,246 ICD-10
+catalogue codes. A catalogue-only dossier sets `catalogue_only: true` because its
+sections come from live sources only. No match returns **404**, never a guess.
 
 ### Compare, reports, benchmark
 
@@ -216,7 +232,9 @@ GET  /case/schema                     GET  /compare/conditions
 GET  /compare/medications             GET  /compounding
 POST /compounding/compatibility       GET  /compounding/{slug}
 POST /decide                          GET  /diseases
-GET  /diseases/{slug}                 GET  /drugs
+GET  /diseases/{slug}                 GET  /dossier/sections
+GET  /dossier/search/{query}          GET  /dossier/{identifier}
+GET  /drugs
 GET  /drugs/{slug}                    GET  /drugs/{slug}/administration
 GET  /drugs/{slug}/dosing-matrix      GET  /images
 POST /images/analyse                  POST /images/compare

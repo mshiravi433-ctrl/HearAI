@@ -34,6 +34,7 @@ const ROUTES: { href: string; en: string; fa: string; group: string }[] = [
   { href: "/drugs", en: "Drug Library", fa: "بانک دارو", group: "knowledge" },
   { href: "/interactions", en: "Drug Interactions", fa: "تداخل دارویی", group: "knowledge" },
   { href: "/dermatology", en: "Dermatology", fa: "پوست", group: "knowledge" },
+  { href: "/dermatology/dossier", en: "Disease dossier (7 sections)", fa: "پروندهٔ هفت‌بخشی بیماری", group: "knowledge" },
   { href: "/dermatology/case-solver", en: "Dermatology Case Solver", fa: "حل‌کنندهٔ مورد پوست", group: "knowledge" },
   { href: "/dermatology/sources", en: "Dermatology Data Sources", fa: "منابع داده پوست", group: "knowledge" },
   { href: "/procedures", en: "Procedures", fa: "عمل‌ها", group: "knowledge" },

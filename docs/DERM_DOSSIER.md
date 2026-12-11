@@ -1,0 +1,237 @@
+# The seven-section disease dossier
+
+**Route:** `GET /api/v1/dermatology/dossier/{identifier}`  
+**Module:** `apps/api/app/integrations/disease_dossier.py`  
+**Page:** `/dermatology/dossier`  
+**Verified on:** 2026-12-11 (live-source reachability audit)
+
+The request was: *for every disease, when the user asks, seven classified and
+up-to-date sections must come back.* The seven are fixed, the order is fixed, and
+the answer is the same shape whether the disease is one of the eight authored
+dermatology profiles or any of the 12,246 ICD-10 codes in the catalogue.
+
+---
+
+## The contract
+
+| # | key | فارسی | English |
+|---|---|---|---|
+| 1 | `summary` | خلاصه بیماری | Disease summary |
+| 2 | `epidemiology` | اپیدمیولوژی | Epidemiology |
+| 3 | `treatment` | پروتکل درمانی | Treatment protocol |
+| 4 | `histopathology` | بافت‌شناسی | Histopathology |
+| 5 | `laboratory` | آزمایشات بیماری | Laboratory investigations |
+| 6 | `special_populations` | گسترش در جمعیت خاص | Spread in special populations |
+| 7 | `images` | عکس | Images |
+
+`GET /dossier/sections` returns this contract on its own, so a client can render
+the shell — headings and order — before a disease is chosen.
+
+**Two readings drove the design.** «طبقه‌بندی‌شده» means the sections are
+categories, not paragraphs: the same seven keys every time, so two diseases are
+comparable and a missing section is visible. «به‌روز» means every section carries
+a retrieval timestamp and prefers live sources over bundled seeds.
+
+---
+
+## Three statuses, and no fourth
+
+Every section resolves to exactly one:
+
+| status | meaning | what the UI shows |
+|---|---|---|
+| `sourced` | Content is present from the section's primary source | Rows, with citations |
+| `partial` | Some groups answered; others produced nothing | Rows **plus** a note naming what is missing |
+| `not_available` | Nothing was sourced | A reason code and a bilingual sentence |
+
+`not_available` is never a bare null. It carries one of these codes:
+
+| code | when |
+|---|---|
+| `no_curated_content` | No authored content exists for this section and disease |
+| `source_unreachable` | The live source did not answer |
+| `not_indexed` | The disease name resolved to no chapter in the reference index |
+| `no_matching_literature` | The index answered but returned nothing |
+| `no_images_licensed` | No image with a verified licence is held |
+| `live_only` | The section is built from live sources only and was asked offline |
+
+A live failure is reported as a failure. It is **not** silently backfilled with
+seeded text, because a 2016 prevalence figure rendered today reads as current and
+is not.
+
+---
+
+## Where each section comes from
+
+The registry (`data/seed/source-registry.json`) now carries a `dossier_sections`
+block that fixes this mapping, so it is data rather than scattered code.
+
+| Section | Curated (seed) | Live | Notes |
+|---|---|---|---|
+| **خلاصه** | Profile summary + typical course | **MedlinePlus Connect** (ICD-10 keyed) | MedlinePlus is English-only; requesting `fa` returns `lang: "en"` |
+| **اپیدمیولوژی** | Authored claims with DOI | **Europe PMC** (general + Iran-restricted) | Iranian studies come from a separate query, tagged as such |
+| **پروتکل درمانی** | Lines of therapy, lowest to highest | **Europe PMC** guidelines query | Live papers are *evidence*, not a protocol — labelled so |
+| **بافت‌شناسی** | Staged findings | **Europe PMC** pathology query | Pathology Outlines unreachable; StatPearls `Histopathology` is the reference fallback |
+| **آزمایشات** | Indicated and *not* indicated tests | **Europe PMC** + StatPearls `Evaluation` | Names over-testing explicitly |
+| **جمعیت خاص** | — (none) | **Europe PMC** × 4 populations | Pregnancy, lactation, children, older adults as separate groups |
+| **عکس** | Licensed images with caption | **StatPearls figures** | Attributed. ISIC is **not** used — see below |
+
+### Verified reachability
+
+Each of these was called live on 2026-12-11. The result is recorded in the
+registry with the exact query, so a claim of integration can be re-tested rather
+than believed.
+
+| Source | Result |
+|---|---|
+| NCBI E-utilities (`esearch`/`esummary`, db=books) | **Works.** `atopic dermatitis` → UID 4439720 → `NBK448071`, pubdate 2026 |
+| StatPearls chapter HTML | **Works.** Sections parse by `## Heading`; figures carry "Contributed by" |
+| MedlinePlus Connect | **Works.** ICD-10 keyed; `L20.9` → Eczema, Atopic Dermatitis (NIAMS) |
+| Europe PMC | **Works.** 70 papers on AD + pregnancy; 18 with an Iran restriction |
+| DermNet NZ | **Works.** ICD-10 + ICD-11 header, captioned images |
+| Merck Manual Professional | **Works.** "Last updated Sept 2025" + named reviewers |
+| ClinicalTrials.gov v2 | **Works** |
+| WHO GHO | **Reachable but dermatology-empty.** No indicator matches `psoriasis`, `eczema`, or `skin` |
+| ISIC Archive | **Reachable, filters ignored.** 581,002 images, but `diagnosis_1=` and `query=` return identical unfiltered results |
+| Pathology Outlines | **Unreachable** |
+| ARUP Consult | **Unreachable** (JS-rendered search, topic URLs 404) |
+
+**WHO GHO is recorded as reachable-but-useless**, not as "integrated". That
+distinction matters: a source that answers HTTP 200 and contains no relevant data
+is worse than an absent one, because it looks like coverage.
+
+**ISIC is deliberately not used to illustrate a diagnosis.** Its filter
+parameters are silently ignored server-side, so an ISIC image next to "atopic
+dermatitis" would be an arbitrary photograph. This is pinned by a test
+(`test_isic_is_never_used_to_illustrate_a_diagnosis`).
+
+---
+
+## Any disease, not only the eight
+
+The eight authored profiles return the richest dossiers. But «برای هر بیماری»
+means *every* disease, so the resolver also accepts any of the 12,246 ICD-10
+codes:
+
+```
+GET /dossier/L40.0          → authored profile (plaque psoriasis)
+GET /dossier/J45            → catalogue profile (asthma), live-only
+GET /dossier/E11.9          → catalogue profile (type 2 diabetes)
+GET /dossier/search/دیابت    → catalogue search in Persian
+```
+
+A catalogue profile returns `catalogue_only: true`. Its sections are live-only,
+so offline it legitimately reports 0% — and the UI labels it rather than letting a
+live-only dossier look authored.
+
+### Persian coverage is stated, not assumed
+
+`data/seed/icd10-names-fa.json` holds Persian titles for **1,497 of 12,246
+codes (12.2%)**. A Persian query that matches nothing says so and gives that
+figure. It never falls back to English results presented as the Persian answer.
+
+---
+
+## Two mistakes this feature fixed
+
+Both were caught by tests, and both are worth recording because the failure modes
+were silent.
+
+**1. The resolver guessed.** An early version tested every profile's alias list
+against the query with `any(a in names)`. Because the query itself was in each
+profile's candidate list, every profile matched equally and the *first* one won —
+so `psoriasis` resolved to **atopic dermatitis**. The fix scores candidates by
+match length, requires at least three characters, and returns `None` rather than
+a first match.
+
+**2. Whitespace matched everything.** `"   "` strips to `""`, and `"" in x` is
+`True` for every `x`, so a blank query scored every alias. There is now an
+explicit guard, and a test (`test_unmatched_identifiers_return_none_not_a_guess`)
+that puts whitespace in the junk list.
+
+---
+
+## Response shape
+
+```jsonc
+{
+  "slug": "atopic-dermatitis",
+  "name_en": "Atopic Dermatitis",
+  "name_fa": "درماتیت آتوپیک",
+  "icd10": "L20.9",
+  "catalogue_only": false,
+  "live": true,
+  "sections": [
+    {
+      "key": "epidemiology",
+      "order": 2,
+      "title_fa": "اپیدمیولوژی",
+      "title_en": "Epidemiology",
+      "status": "sourced",
+      "sources": ["curated_dossier", "europepmc", "europepmc_iran"],
+      "retrieved_at": "2026-12-11T09:14:02Z",
+      "curated": [ { "claim_en": "…", "source": "…", "url": "…", "_verified": true } ],
+      "live":    [ { "title": "…", "year": "2026", "kind": "iran", "url": "…" } ],
+      "item_count": 7
+    }
+  ],
+  "completeness": { "sourced": 5, "partial": 1, "not_available": 1,
+                    "sections_total": 7, "percent": 86 },
+  "gaps": [ { "section": "special_populations", "reason": { "code": "…", "fa": "…" } } ],
+  "generated_at": "2026-12-11T09:14:03Z",
+  "policy_fa": "هر بخش یا با منبع و زمان بازیابی آمده، یا با ذکر دلیل «ناموجود» اعلام شده است. …"
+}
+```
+
+`curated` and `live` are separate arrays in every section and are never merged
+server-side. A reader can always tell which content was verified when the seed was
+written and which was fetched seconds ago.
+
+---
+
+## Routes
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/dossier/sections` | The seven-section contract + every reason code |
+| GET | `/dossier/{identifier}` | The dossier. `?live=false` for curated-only |
+| GET | `/dossier/{identifier}?section=` | One section only |
+| GET | `/dossier/search/{query}` | Catalogue search, EN + FA, with coverage |
+
+`{identifier}` accepts: a slug, an ICD-10 code (`L40.0`, `l400`, `l40`), an
+English name, or a Persian name. No match → **404**, never a guessed disease.
+
+---
+
+## Tests
+
+`apps/api/tests/test_disease_dossier.py` — 74 tests. They cover the contract
+(seven keys, order, Persian wording), the invariant that *every* section is either
+filled or reasoned, resolution correctness and refusal, the catalogue path, the
+two resolver bugs above, parser fixtures for MedlinePlus / Europe PMC /
+StatPearls, the one-broken-builder-does-not-sink-six rule, image licensing, and
+the registry's section map.
+
+Parsers are tested against trimmed real payloads, not invented ones, because the
+shape is the part that breaks when a third party changes its mind.
+
+---
+
+## Limiting facts
+
+Stated here because they are properties of the sources, not bugs:
+
+- **No source in the audited set returns Persian.** Every Persian string in a
+  dossier is authored by us — section headings, notes, reason sentences. Clinical
+  content from MedlinePlus, Europe PMC and StatPearls is English. The UI says so
+  rather than machine-translating and implying otherwise.
+- **`special_populations` is live-only.** It has no seed content by design, since
+  a hand-written "pregnancy" paragraph is exactly the kind of unsourced claim this
+  build refuses to make.
+- **The live sources are unreachable from the build sandbox** (no Python egress);
+  only the document fetcher reaches them. In production they are called per
+  request, and each failure degrades that one section to `source_unreachable`.
+- **WHO GHO cannot supply epidemiology** despite being live. No dermatology
+  indicator exists.
+- **Registry `version` and `verified_on` are separate fields.** Correcting one
+  does not correct the other — a mistake made and fixed during this build.

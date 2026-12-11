@@ -203,6 +203,90 @@ export type ResearchPayload = {
 // Calls
 // --------------------------------------------------------------------------- //
 
+
+// --------------------------------------------------------------------------- //
+// The seven-section disease dossier
+// --------------------------------------------------------------------------- //
+
+/** A section that is empty always carries one of these. Never a bare null. */
+export type DossierReason = { code: string; en: string; fa: string };
+
+export type DossierSectionStatus = "sourced" | "partial" | "not_available";
+
+export type DossierSection = {
+  key:
+    | "summary"
+    | "epidemiology"
+    | "treatment"
+    | "histopathology"
+    | "laboratory"
+    | "special_populations"
+    | "images";
+  order: number;
+  title_fa: string;
+  title_en: string;
+  icon: string;
+  status: DossierSectionStatus;
+  sources: string[];
+  retrieved_at: string;
+  /** Authored, verified rows from the seed files. */
+  curated: Record<string, unknown>[];
+  /** Rows fetched during this request. Always carries a live timestamp. */
+  live: Record<string, unknown>[];
+  rows: Record<string, unknown>[];
+  images?: Record<string, unknown>[];
+  reason?: DossierReason;
+  note_en?: string;
+  note_fa?: string;
+  item_count: number;
+};
+
+export type DossierGap = {
+  section: string;
+  title_fa: string;
+  reason: DossierReason | null;
+};
+
+export type Dossier = {
+  slug: string;
+  name_en: string;
+  name_fa: string | null;
+  icd10: string | null;
+  /** True when this disease has no authored profile; its sections are live-only. */
+  catalogue_only: boolean;
+  live: boolean;
+  sections: DossierSection[];
+  completeness: {
+    sourced: number;
+    partial: number;
+    not_available: number;
+    sections_total: number;
+    percent: number;
+  };
+  gaps: DossierGap[];
+  generated_at: string;
+  policy_en: string;
+  policy_fa: string;
+  disclaimer_en: string;
+  disclaimer_fa: string;
+};
+
+export type DossierContract = {
+  count: number;
+  sections: { key: string; order: number; title_fa: string; title_en: string; icon: string }[];
+  reasons: DossierReason[];
+  note_en: string;
+  note_fa: string;
+};
+
+export type DossierSearchHit = {
+  code: string;
+  title: string;
+  title_fa: string | null;
+  chapter: string | null;
+  has_authored_profile: boolean;
+};
+
 export const dermApi = {
   conditions: () => get<{ count: number; items: DermConditionSummary[] }>("/diseases"),
 
@@ -253,4 +337,21 @@ export const dermApi = {
     get<CaseResult>("/case", { method: "POST", body: JSON.stringify(payload) }),
 
   caseSchema: () => get<Record<string, unknown>>("/case/schema"),
+  // --- the seven-section dossier ------------------------------------------ //
+
+  dossierSections: () => get<DossierContract>("/dossier/sections"),
+
+  diseaseDossier: (identifier: string, live = true) =>
+    get<Dossier>(`/dossier/${encodeURIComponent(identifier)}?live=${live}`),
+
+  dossierSearch: (query: string, limit = 12) =>
+    get<{
+      query: string;
+      count: number;
+      items: DossierSearchHit[];
+      persian_coverage: { codes: number; with_persian_title: number; fraction: number };
+      note_en: string;
+      note_fa: string;
+    }>(`/dossier/search/${encodeURIComponent(query)}?limit=${limit}`),
+
 };

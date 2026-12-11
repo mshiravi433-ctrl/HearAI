@@ -122,6 +122,9 @@ const SUBJECTS: Subject[] = [
     Icon: IconHeart,
     members: [
       { href: "/dermatology", fa: "نمای کلی", en: "Overview" },
+      // The seven-section answer, first in the list because it is the one a
+      // clinician opens with a disease name already in mind.
+      { href: "/dermatology/dossier", fa: "پروندهٔ هفت‌بخشی", en: "Seven-section dossier" },
       { href: "/dermatology/search", fa: "جست‌وجوی همگانی", en: "Universal search" },
       { href: "/dermatology/diseases", fa: "بیماری‌ها", en: "Diseases" },
       { href: "/dermatology/treatment", fa: "درمان", en: "Treatment" },

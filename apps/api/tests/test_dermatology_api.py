@@ -80,10 +80,25 @@ def test_every_treatment_row_keeps_its_own_source():
 # --------------------------------------------------------------------------- #
 
 def test_source_endpoint_counts_match_the_registry():
+    """Counts are derived from the registry file, not pinned to a literal.
+
+    This test used to assert 25 and the date 2026-12-14. Both are facts about the
+    registry, not about the endpoint, so every audit that added a source broke a
+    test that was not actually checking anything. It now reads the same file the
+    endpoint reads and checks the arithmetic, which is the real invariant.
+    """
+    import json
+    from pathlib import Path
+
+    registry = json.loads(
+        (Path(__file__).resolve().parents[3] / "data" / "seed" / "source-registry.json")
+        .read_text(encoding="utf-8")
+    )
+    expected = len(registry["sources"])
     body = client.get(f"{BASE}/sources").json()
-    assert body["version"] == "2026-12-14"
-    assert len(body["sources"]) == 25
-    assert sum(body["counts"].values()) == 25
+    assert body["version"] == registry["verified_on"]
+    assert len(body["sources"]) == expected
+    assert sum(body["counts"].values()) == expected
     for status, ids in body["by_status"].items():
         assert body["counts"][status] == len(ids)
 

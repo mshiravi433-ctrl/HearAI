@@ -84,6 +84,10 @@ export function ValueOrGap({
 
 const STATUS_TONE: Record<string, string> = {
   api_reachable: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+  // Reachable HTML with parsable sections but no documented API. Distinct from
+  // `api_reachable` on purpose: the parser can break on a layout change, so the
+  // reader is told the guarantee is weaker.
+  page_reachable: "border-teal-500/30 bg-teal-500/10 text-teal-300",
   integrated: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
   search_only: "border-slate-500/30 bg-slate-500/10 text-slate-300",
   blocked_egress: "border-rose-500/30 bg-rose-500/10 text-rose-300",

@@ -959,3 +959,104 @@ def compare_medications(ids: str = Query(..., description="comma-separated drug 
         return comparison.compare_medications(requested)
     except ValueError as exc:
         raise HTTPException(422, str(exc))
+
+
+# --------------------------------------------------------------------------- #
+# The seven-section disease dossier
+#
+# One disease in, the same seven sections out, always in the same order.
+# `{identifier}` accepts a slug (`plaque-psoriasis`), an ICD-10 code (`L40.0`),
+# a name in either language, or any code in the 12,246-code catalogue. A code
+# with no authored profile still answers — its sections are live-only and are
+# labelled `catalogue_only: true` so the caller can say so.
+# --------------------------------------------------------------------------- #
+
+@router.get("/dossier/sections")
+def dossier_sections() -> dict[str, Any]:
+    """The fixed seven-section contract, its order, and every 'why empty' reason.
+
+    Served separately so a client can render the shell — headings, order, counts
+    — before any disease is chosen, and so the contract is testable on its own.
+    """
+    from app.integrations import disease_dossier as dossier
+
+    return dossier.section_index()
+
+
+@router.get("/dossier/{identifier:path}")
+def dossier_for_disease(
+    request: Request,
+    identifier: str,
+    live: bool = Query(True, description="fetch current sources; false returns curated content only"),
+    section: str | None = Query(None, description="return only one section key"),
+) -> dict[str, Any]:
+    """Build the classified, up-to-date dossier for one disease."""
+    from app.integrations import disease_dossier as dossier
+
+    result = dossier.build_dossier(identifier, live=live)
+    if result is None:
+        raise HTTPException(
+            404,
+            {
+                "error": "no such disease",
+                "identifier": identifier,
+                "hint": ("Try a slug, an ICD-10 code such as L40.0, or a name. "
+                         "Use /dermatology/dossier/search to find a code."),
+                "error_fa": "چنین بیماری‌ای یافت نشد.",
+                "hint_fa": "اسلاگ، کد ICD-10 مانند L40.0 یا نام بیماری را امتحان کنید.",
+            },
+        )
+
+    _audit(request, "derm.dossier", {
+        "slug": result["slug"], "live": live,
+        "statuses": {s["key"]: s["status"] for s in result["sections"]},
+    })
+
+    if section:
+        wanted = next((s for s in result["sections"] if s["key"] == section), None)
+        if wanted is None:
+            raise HTTPException(
+                404,
+                {"error": "unknown section", "section": section,
+                 "valid": [s["key"] for s in result["sections"]]},
+            )
+        return {
+            "slug": result["slug"],
+            "name_en": result["name_en"],
+            "name_fa": result["name_fa"],
+            "icd10": result["icd10"],
+            "section": wanted,
+            "generated_at": result["generated_at"],
+            "disclaimer_fa": result["disclaimer_fa"],
+            "disclaimer_en": result["disclaimer_en"],
+        }
+
+    return result
+
+
+@router.get("/dossier/search/{query:path}")
+def dossier_search(query: str, limit: int = Query(12, ge=1, le=50)) -> dict[str, Any]:
+    """Find a disease in the ICD-10 catalogue, in English or Persian.
+
+    The Persian index covers 1,497 of 12,246 codes. A Persian query that matches
+    nothing says so, with the coverage figure — it does not quietly return
+    English results as if they were the Persian answer.
+    """
+    from app.integrations import disease_dossier as dossier
+
+    hits = dossier.catalogue_search(query, limit=limit)
+    return {
+        "query": query,
+        "count": len(hits),
+        "items": hits,
+        "persian_coverage": {
+            "codes": 12246,
+            "with_persian_title": len(dossier._icd_fa()),
+            "fraction": round(len(dossier._icd_fa()) / 12246, 4),
+        },
+        "note_en": ("A Persian query only matches codes that have a Persian title in this "
+                    "repository. A miss means the title is missing here, not that the "
+                    "disease does not exist."),
+        "note_fa": ("جست‌وجوی فارسی فقط کدهایی را می‌یابد که عنوان فارسی در این مخزن دارند. "
+                    "نبودِ نتیجه یعنی عنوان فارسی اینجا موجود نیست، نه اینکه بیماری وجود ندارد."),
+    }

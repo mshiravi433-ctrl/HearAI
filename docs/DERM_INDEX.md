@@ -8,12 +8,16 @@ before commit; the check is reproducible with the snippet in
 |---|---|---|
 | 1 | Modules | [DERM_MODULES.md](DERM_MODULES.md) — 17 modules, what each does and refuses to do |
 | 2 | Database architecture | [DERM_DATABASE.md](DERM_DATABASE.md) — seeds, schema, evidence tiers, gap accounting |
-| 3 | API integrations | [DERM_API.md](DERM_API.md) — 53 endpoints, error semantics, upstream sources |
+| 3 | API integrations | [DERM_API.md](DERM_API.md) — 56 endpoints, error semantics, upstream sources |
 | 4 | AI provider architecture | [DERM_AI_ARCHITECTURE.md](DERM_AI_ARCHITECTURE.md) — why there is no generation in the clinical path |
-| 5 | Data sources | [DERM_DATA_SOURCES.md](DERM_DATA_SOURCES.md) — 25 sources, 5 statuses, the literature anchors |
+| 5 | Data sources | [DERM_DATA_SOURCES.md](DERM_DATA_SOURCES.md) — 31 sources, 6 statuses, the literature anchors |
 | 6 | Clinical validation | [DERM_VALIDATION.md](DERM_VALIDATION.md) — 153 cases, 8 defects found, what is not measured |
 | 7 | Remaining limitations | [DERM_LIMITATIONS.md](DERM_LIMITATIONS.md) — 15 gaps, ordered by clinical risk |
 | 8 | Performance and cost | [DERM_PERFORMANCE.md](DERM_PERFORMANCE.md) — timings, memory, zero marginal cost |
+
+**The seven-section dossier:** [DERM_DOSSIER.md](DERM_DOSSIER.md) — the
+خلاصه/اپیدمیولوژی/درمان/بافت‌شناسی/آزمایشات/جمعیت خاص/عکس contract, the section→source
+map, and the live reachability audit behind it.
 
 **Persian:** [DERM_OVERVIEW_FA.md](DERM_OVERVIEW_FA.md) — خلاصهٔ فارسی هر هشت سند
 
