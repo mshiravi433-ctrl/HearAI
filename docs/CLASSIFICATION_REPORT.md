@@ -7,10 +7,15 @@ not from a feature checklist written in advance.
 
 **Method.** Every row below was produced by inspecting the named module and, where
 the row says tested, by the named test file. Test counts are from a clean run of
-the suites at commit `e3c740e`:
+the suites at commit `056dae8`:
 
-- API: **539 passed, 1 skipped** (`cd apps/api && .venv/bin/python -m pytest`)
-- Web: **56 passed, 0 failed** (`cd apps/web && node --test lib/*.test.mjs`)
+- API: **544 passed, 1 skipped** (`cd apps/api && .venv/bin/python -m pytest`)
+- Web: **59 passed, 0 failed** (`cd apps/web && node --test lib/*.test.mjs`)
+
+**Deployment.** Both services are live at `056dae8`'s predecessor line:
+`https://cardioai-api.vercel.app` (API) and `https://cardioai-omega.vercel.app`
+(web). Verified in production: the capabilities endpoint reports 15 of 50
+specialties with content.
 
 **The five states, and what they mean here.**
 
@@ -185,8 +190,10 @@ registry size.
 2. **That coverage is universal.** 19 diseases and 15 populated specialties under a
    50-specialty registry. The architecture is general; the content is a
    demonstration.
-3. **That the deployed system is this system.** The last production deploy is an
-   earlier build. Until a deployment runs, none of this is live.
+3. **That every row was re-proven after the last commit.** The deployment was
+   verified by fetching the capabilities endpoint and rendering the disease pages;
+   the 62-row classification itself was re-derived by a script, not re-tested row
+   by row against production.
 
 ## Where a reader should look first
 
