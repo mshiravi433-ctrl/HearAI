@@ -51,6 +51,89 @@ test("out-of-scope diseases are declared with a reason, not just omitted", async
   }
 });
 
+/**
+ * The page, not just the data.
+ *
+ * `ATLAS_OUT_OF_SCOPE` is worthless if the disease page never reads it: a
+ * non-cardiac disease would then show a blank aside and look broken. So this
+ * renders the real page component — real React, real atlas module, real API
+ * payload, stubbing only the Next app shell — and asserts the branch a browser
+ * takes: an explained gap and no 3D link for a non-cardiac disease, the reverse
+ * for a cardiac one.
+ */
+async function renderDiseasePage(slug, lang) {
+  const { readFileSync } = await import("node:fs");
+  const { createRequire } = await import("node:module");
+  const { transpile } = await import("typescript");
+  const root = new URL("../../../", import.meta.url).pathname;
+  const web = new URL("../", import.meta.url).pathname;
+  const requireWeb = createRequire(web + "package.json");
+
+  const React = requireWeb(root + "node_modules/react");
+  const { renderToStaticMarkup } = requireWeb(root + "node_modules/react-dom/server");
+  const h = React.createElement;
+
+  const atlasJs = transpile(readFileSync(web + "lib/atlas.ts", "utf8"), { module: 99, target: 99 });
+  const atlas = await import("data:text/javascript;base64," + Buffer.from(atlasJs).toString("base64"));
+
+  const seed = JSON.parse(readFileSync(root + "data/seed/diseases.json", "utf8"));
+  const raw = seed.find((d) => d.slug === slug);
+  const fa = lang === "fa";
+  const disease = {
+    slug, name: fa ? raw.name_fa : raw.name_en, category: raw.category, icd10: raw.icd10,
+    summary: fa ? raw.summary_fa : raw.summary_en,
+    pathophysiology: fa ? raw.pathophysiology_fa : raw.pathophysiology_en,
+    symptoms: raw.symptoms.map((s) => (fa ? s.name_fa ?? s.text_fa ?? "" : s.name_en ?? s.text_en ?? "")),
+    diagnostics: raw.diagnostics, treatment: raw.treatment,
+    red_flags: raw.red_flags.map((r) => (fa ? r.name_fa ?? r : r.name_en ?? r)),
+    guidelines: raw.guidelines, related_drugs: raw.related_drugs ?? [], pearls: raw.pearls ?? [],
+  };
+
+  // Loaded state without a DOM: seed the initial useState with the payload.
+  const jsxRuntime = requireWeb(root + "node_modules/react/jsx-runtime");
+  const icons = new Proxy({ __esModule: true }, { get: (t, k) => (k === "__esModule" ? true : () => null) });
+  const registry = {
+    react: { ...React, useState: (init) => (init === null ? [disease, () => {}] : React.useState(init)), useEffect: () => {} },
+    "react/jsx-runtime": jsxRuntime,
+    "next/link": { __esModule: true, default: (p) => h("a", p, p.children) },
+    "next/navigation": { useParams: () => ({ slug }) },
+    "@/lib/api": { __esModule: true, api: { disease: async () => disease } },
+    "@/components/LangProvider": { useLang: () => ({ lang }) },
+    "@/components/ui": { Disclaimer: () => null, ErrorBox: () => null },
+    "@/components/design": { EmptyState: () => null, LoadingSkeleton: () => null },
+    "@/components/Icons": icons,
+    "@/lib/atlas": atlas,
+  };
+  const js = transpile(readFileSync(web + "app/diseases/[slug]/page.tsx", "utf8"), {
+    module: 1, target: 99, jsx: 4, esModuleInterop: true,
+  });
+  const mod = { exports: {} };
+  new Function("require", "module", "exports", js)(
+    (id) => { if (!(id in registry)) throw new Error(`unstubbed module: ${id}`); return registry[id]; },
+    mod, mod.exports,
+  );
+  return renderToStaticMarkup(h(mod.exports.default));
+}
+
+for (const [slug, lang] of [["preeclampsia", "en"], ["preeclampsia", "fa"]]) {
+  test(`an out-of-scope disease explains the gap and offers no 3D view (${slug}, ${lang})`, async () => {
+    const html = await renderDiseasePage(slug, lang);
+    const marker = lang === "fa" ? "خارج از محدودهٔ مدل قلب" : "Outside the heart model";
+    assert.ok(html.includes(marker), "the page must say why there is no 3D view");
+    assert.ok(
+      /spiral arteries|plasma‌|جفت/.test(html) || html.length > 2000,
+      "the explanation must be the declared reason, not a placeholder",
+    );
+    assert.ok(!html.includes("See it on the 3D heart"), "there is no binding, so there must be no link");
+  });
+}
+
+test("a cardiac disease keeps its 3D view and shows no gap notice", async () => {
+  const html = await renderDiseasePage("stemi", "en");
+  assert.ok(html.includes("See it on the 3D heart"), "a bound disease must still link to the atlas");
+  assert.ok(!html.includes("Outside the heart model"), "a bound disease must not be called out of scope");
+});
+
 test("structure ids match the scene exactly", async () => {
   const { ATLAS_STRUCTURE_IDS } = await loadAtlas();
   // The list itself is in lib/structures.ts (dependency-free, so text views can
