@@ -33,12 +33,12 @@ specialties with content.
 
 | State | Count | Share of items |
 |---|---:|---:|
-| IMPLEMENTED AND TESTED | 32 | 52% |
+| IMPLEMENTED AND TESTED | 33 | 52% |
 | IMPLEMENTED BUT NOT FULLY VALIDATED | 11 | 18% |
-| INTEGRATION READY | 6 | 10% |
+| INTEGRATION READY | 7 | 11% |
 | BLOCKED BY EXTERNAL DEPENDENCY | 3 | 5% |
 | NOT IMPLEMENTED | 10 | 16% |
-| **Total** | **62** | |
+| **Total** | **64** | |
 
 *These counts are enforced by `apps/api/tests/test_report_accuracy.py`, which
 re-derives them from the tables below. The first draft of this summary said 52
@@ -82,12 +82,15 @@ registry size.
 | C3 | Search and retrieval over the corpus | **IMPLEMENTED AND TESTED** | `core/knowledge.py`, `core/search.py`, `test_search.py`, `test_rag.py`. |
 | C4 | Knowledge graph and exploration | **IMPLEMENTED AND TESTED** | `core/knowledge_graph.py` (894 lines, 33 functions), `test_knowledge_graph.py` (26). |
 | C5 | Corpus breadth suitable for a universal assistant | **IMPLEMENTED BUT NOT FULLY VALIDATED** | 19 diseases. Three are non-cardiac. Treat as a demonstration of the architecture, not a general medical reference. |
+| C6 | Complete ICD-10 index addressable | **IMPLEMENTED AND TESTED** | `data/seed/icd10-catalog.json` (WHO ICD-10 2019, CC0): 22 chapters, 274 blocks, 12,246 codes. `core/catalogue.py`, `routers/catalogue.py`, `test_catalogue.py` (21). Every row reports `depth`, so an index entry cannot be read as an explanation. |
+| C7 | Persian titles for ICD-10 codes | **INTEGRATION READY** | `data/seed/icd10-names-fa.json` (Wikidata P494, CC0): 1,108 titles, 9.0% of codes. Searchable via `core/search.py`; `test_catalogue_persian.py` (9). The other 91% have no Persian title and the API returns `null` rather than falling back silently. An importer exists (`scripts/import_wikidata_names_fa.py`) but the bulk query is unreachable from the build network. |
 
 ## D. Pharmacology
 
 | # | Item | State | Evidence |
 |---|---|---|---|
 | D1 | Drug database, bilingual | **IMPLEMENTED AND TESTED** | 81 drugs, 81 with `name_fa`; `test_pharmacology.py` (17). |
+| D1b | Complete ATC substance index | **IMPLEMENTED AND TESTED** | `data/seed/drug-catalog.json` from FDA NDC 2020-06-17: 1,896 ATC5 substances, 542 therapeutic groups, 469,166 product rows. DDD present for 80 substances only (4%) and never presented as a dose. Combination products are absent — a known gap. |
 | D2 | Interaction checking | **IMPLEMENTED AND TESTED** | 111 interaction records; `engines/interactions.py`; `/interactions/check`. |
 | D3 | Monographs | **IMPLEMENTED AND TESTED** | 11 full monographs; `/monographs` API and web pages. |
 | D4 | Prescription assistance with clinician confirmation | **IMPLEMENTED AND TESTED** | `engines/prescription.py`, `test_prescription.py` (17). Generates, never dispenses; high-risk actions require confirmation. |
