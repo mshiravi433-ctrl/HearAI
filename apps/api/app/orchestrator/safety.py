@@ -30,6 +30,11 @@ PHRASE_TO_SYMPTOM: tuple[tuple[str, str], ...] = (
     ("chest tightness", "chest_pain"),
     ("crushing", "chest_pain"),
     ("radiating to the arm", "radiating_pain"),
+    ("radiating to arm", "radiating_pain"),
+    ("arm pain", "radiating_pain"),
+    ("jaw pain", "radiating_pain"),
+    ("درد بازو", "radiating_pain"),
+    ("درد فک", "radiating_pain"),
     ("radiating to the jaw", "radiating_pain"),
     ("radiates to", "radiating_pain"),
     ("radiation to", "radiating_pain"),
@@ -65,9 +70,28 @@ PHRASE_TO_SYMPTOM: tuple[tuple[str, str], ...] = (
     ("anaphylaxis", "anaphylaxis"),
     ("throat swelling", "anaphylaxis"),
     ("severe bleeding", "haemorrhage"),
+    # Obstetric emergencies. Added after a real query — "pregnant ... severe
+    # headache and BP 165/110" — routed to neurology and fired no rule. Severe
+    # hypertension with headache after 20 weeks is pre-eclampsia until excluded,
+    # and the eclamptic seizure is what the rule exists to pre-empt.
+    ("preeclampsia", "obstetric_hypertension"),
+    ("pre-eclampsia", "obstetric_hypertension"),
+    ("eclampsia", "obstetric_hypertension"),
+    ("پره\u200cاکلامپسی", "obstetric_hypertension"),
+    ("پره اکلامپسی", "obstetric_hypertension"),
+    ("اکلامپسی", "obstetric_hypertension"),
+    ("severe headache in pregnancy", "obstetric_hypertension"),
+    ("headache in pregnancy", "obstetric_hypertension"),
+    ("سردرد در بارداری", "obstetric_hypertension"),
+    ("vaginal bleeding in pregnancy", "obstetric_haemorrhage"),
+    ("خونریزی در بارداری", "obstetric_haemorrhage"),
+    ("placental abruption", "obstetric_haemorrhage"),
+    ("جفت سرراهی", "obstetric_haemorrhage"),
+    ("no fetal movement", "reduced_fetal_movement"),
+    ("reduced fetal movement", "reduced_fetal_movement"),
+    ("حرکت جنین", "reduced_fetal_movement"),
     ("vomiting blood", "haemorrhage"),
     ("coughing blood", "haemoptysis"),
-    ("dرد قفسه سینه", "chest_pain"),
     ("درد قفسه سینه", "chest_pain"),
     ("تنگی نفس", "dyspnoea"),
     ("سنکوپ", "syncope"),
@@ -127,12 +151,125 @@ class SafetyAssessment:
         }
 
 
+#: Symptom keys that require two facts to be present but never adjacent.
+#:
+#: A clinician writes "pregnant at 34 weeks with severe headache and BP 165/110".
+#: The dangerous combination is pregnancy *and* a severe headache *and* high
+#: blood pressure, written in three separate clauses. Phrase matching cannot see
+#: that: it looks for the literal string "headache in pregnancy", which nobody
+#: types. Each entry below fires when every group has at least one hit anywhere
+#: in the message.
+CONJUNCTION_RULES: tuple[tuple[str, tuple[tuple[str, ...], ...]], ...] = (
+    (
+        "obstetric_hypertension",
+        (
+            ("pregnan", "باردار", "gestation", "antenatal", "postpartum", "weeks gestation"),
+            ("headache", "سردرد", "blurred vision", "visual disturbance", "دوبینی"),
+        ),
+    ),
+    (
+        "obstetric_hypertension",
+        (
+            ("pregnan", "باردار", "gestation", "antenatal", "postpartum", "weeks gestation"),
+            ("bp 1", "blood pressure", "فشار خون", "/110", "/100", "/105", "/120"),
+        ),
+    ),
+    (
+        "obstetric_haemorrhage",
+        (
+            ("pregnan", "باردار", "gestation", "antenatal", "postpartum"),
+            ("bleeding", "blood loss", "خونریزی", "hemorrhage", "haemorrhage"),
+        ),
+    ),
+    (
+        "reduced_fetal_movement",
+        (
+            ("pregnan", "باردار", "gestation", "antenatal"),
+            ("no movement", "reduced movement", "حرکت نمی", "کم شده", "not moving"),
+        ),
+    ),
+)
+
+
+#: Negations that invert a clinical finding when they sit right before it.
+#:
+#: "headache for 3 days, no pregnancy" fired a pre-eclampsia emergency, because
+#: the substring "pregnan" is inside "no pregnancy". A false emergency is not a
+#: safe error: it teaches the reader that the banner means nothing, and the next
+#: real one gets ignored. Only a short window is checked — "no chest pain but
+#: crushing arm pain" must still fire on the arm pain.
+_NEGATIONS = (
+    "no ", "not ", "non-", "without ", "denies ", "negative for ", "ruled out ",
+    "بدون ", "ندارد", "نفی ", "خیر",
+)
+
+
+#: Clause separators. A negation must not reach across one of these, or
+#: "not pregnant, sudden chest pain radiating to arm" loses the cardiac
+#: emergency because the "not" is borrowed from the previous clause.
+_CLAUSE_BREAKS = (",", ".", ";", " but ", " however ", "،", "؛")
+
+
+def _clause_before(lowered: str, pos: int) -> str:
+    """The text between the previous clause boundary and `pos`."""
+    start = 0
+    for sep in _CLAUSE_BREAKS:
+        idx = lowered.rfind(sep, 0, pos)
+        # rfind returns -1 when absent, and -1 + len(sep) is a *valid* index for
+        # any separator longer than one character: the absent ' but ' moved
+        # `start` to 4 and swallowed the "no " that negated the next term. The
+        # sentinel has to be checked, not arithmetic'd.
+        if idx >= 0:
+            start = max(start, idx + len(sep))
+    return lowered[start:pos]
+
+
+def _negated(lowered: str, term: str) -> bool:
+    """True when every occurrence of `term` is negated within its own clause."""
+    start = 0
+    positions: list[int] = []
+    while True:
+        i = lowered.find(term, start)
+        if i < 0:
+            break
+        positions.append(i)
+        start = i + 1
+    if not positions:
+        return False
+    for pos in positions:
+        window = _clause_before(lowered, pos)[-24:]
+        if not any(neg in window for neg in _NEGATIONS):
+            return False  # at least one un-negated occurrence
+    return True
+
+
+def _present(lowered: str, term: str) -> bool:
+    return term in lowered and not _negated(lowered, term)
+
+
 def _extract_symptoms(text: str) -> list[str]:
     lowered = text.lower()
     keys: set[str] = set()
+    # A symptom asserted anywhere outranks the same symptom denied elsewhere.
+    # "no chest pain but crushing arm pain" denies chest pain and asserts it in
+    # the same breath; the assertion is the clinically relevant half.
+    asserted: set[str] = set()
+    denied: set[str] = set()
     for phrase, key in PHRASE_TO_SYMPTOM:
         if phrase in lowered or phrase in text:
+            if _negated(lowered, phrase):
+                denied.add(key)
+            else:
+                asserted.add(key)
+    keys.update(asserted)
+    keys.update(denied - asserted)
+
+    # Co-occurrence. See CONJUNCTION_RULES: the facts are real and present, just
+    # not adjacent, and a rule that only reads adjacency misses them.
+    for key, groups in CONJUNCTION_RULES:
+        if all(any(_present(lowered, term) for term in group) for group in groups):
             keys.add(key)
+
     return sorted(keys)
 
 

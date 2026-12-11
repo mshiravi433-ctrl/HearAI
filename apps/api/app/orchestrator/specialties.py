@@ -279,7 +279,14 @@ _SPECIALTIES: list[Specialty] = [
                     "substance use disorder"),
         keywords=("depression", "suicidal", "bipolar", "psychosis", "schizophrenia",
                   "anxiety", "panic", "ssri", "antipsychotic", "lithium", "delirium",
-                  "self harm"),
+                  "self harm",
+                  # The presentations that arrive disguised as physical illness.
+                  # "panic attacks and palpitations, TSH normal" is the classic
+                  # panic-disorder workup and routed to cardiology on the
+                  # palpitations alone.
+                  "panic attack", "panic attacks", "panic disorder", "somatoform",
+                  "generalised anxiety", "generalized anxiety", "ptsd", "ocd",
+                  "حمله وحشت", "اختلال اضطراب"),
         keywords_fa=("افسردگی", "خودکشی", "دوقطبی", "روان‌پریشی", "اضطراب", "پانیک",
                      "اس‌اس‌آر‌آی", "لیتیوم"),
         tools=("egfr",),
@@ -312,7 +319,14 @@ _SPECIALTIES: list[Specialty] = [
         conditions=("breast cancer", "lung cancer", "colorectal cancer", "lymphoma"),
         keywords=("cancer", "carcinoma", "chemotherapy", "tumour", "tumor", "metastasis",
                   "staging", "tnm", "immunotherapy", "checkpoint", "pembrolizumab",
-                  "ecog", "performance status"),
+                  "ecog", "performance status",
+                  # Presentations that are malignancy until excluded. "Neck mass
+                  # with weight loss" is the classic head-and-neck cancer
+                  # presentation and routed to general medicine without these.
+                  "weight loss", "unintentional weight loss", "neck mass",
+                  "lymphadenopathy", "night sweats", "haematuria", "hematuria",
+                  "breast lump", "rectal bleeding", "postmenopausal bleeding",
+                  "کاهش وزن", "توده گردن", "تعریق شبانه"),
         keywords_fa=("سرطان", "شیمی‌درمانی", "تومور", "متاستاز", "مرحله‌بندی", "ایمونوتراپی"),
         tools=("egfr", "bmi"),
         not_for=("diagnosis from imaging alone",),

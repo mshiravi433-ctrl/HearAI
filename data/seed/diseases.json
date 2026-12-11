@@ -1776,5 +1776,477 @@
     "key_symptom_keys": [
       "emotional_stress"
     ]
+  },
+  {
+    "id": "d101",
+    "slug": "preeclampsia",
+    "name_en": "Pre-eclampsia and Eclampsia",
+    "name_fa": "پره‌اکلامپسی و اکلامپسی",
+    "category": "obstetric-emergency",
+    "icd10": "O14.9",
+    "summary_en": "New hypertension after 20 weeks' gestation with proteinuria or maternal organ dysfunction. Eclampsia is pre-eclampsia with a seizure. Delivery is the only definitive treatment.",
+    "summary_fa": "فشار خون بالا پس از هفتهٔ ۲۰ بارداری همراه با پروتئینوری یا اختلال عملکرد ارگان مادری. اکلامپسی همان پره‌اکلامپسی با تشنج است. زایمان تنها درمان قطعی است.",
+    "pathophysiology_en": "Abnormal trophoblast invasion leaves the spiral arteries poorly remodelled, producing placental ischaemia. The ischaemic placenta releases anti-angiogenic factors (sFlt-1, soluble endoglin) that sequester VEGF and PlGF, causing systemic endothelial dysfunction: vasoconstriction, increased permeability, platelet activation and glomerular endotheliosis. This explains the multi-organ pattern — hypertension, proteinuria, pulmonary oedema, hepatic ischaemia and cerebral oedema.",
+    "symptoms": [
+      {
+        "en": "Severe headache, often frontal and persistent",
+        "fa": "سردرد شدید، معمولاً پیشانی و پایدار",
+        "key": true
+      },
+      {
+        "en": "Visual disturbance (flashing lights, blurring, scotomata)",
+        "fa": "اختلال بینایی (جرقه، تاری، اسکوتوما)",
+        "key": true
+      },
+      {
+        "en": "Epigastric or right upper quadrant pain",
+        "fa": "درد اپی‌گاستر یا ربع فوقانی راست",
+        "key": true
+      },
+      {
+        "en": "New hypertension after 20 weeks (≥140/90)",
+        "fa": "فشار خون جدید پس از هفتهٔ ۲۰ (≥۱۴۰/۹۰)",
+        "key": true
+      },
+      {
+        "en": "Sudden facial, hand or abdominal swelling",
+        "fa": "تورم ناگهانی صورت، دست یا شکم"
+      },
+      {
+        "en": "Nausea without another cause",
+        "fa": "تهوع بدون علت دیگر"
+      }
+    ],
+    "red_flags": [
+      "Seizure (eclampsia) — magnesium sulfate now",
+      "Blood pressure ≥160/110 — treat within 30 minutes",
+      "HELLP: haemolysis, elevated liver enzymes, low platelets",
+      "Pulmonary oedema with SpO2 < 94%",
+      "Placental abruption or fetal compromise",
+      "Headache with visual loss — occipital oedema"
+    ],
+    "diagnostics": [
+      {
+        "test": "Blood pressure, repeated and confirmed",
+        "finding": "≥140/90 measured on two occasions ≥4 h apart, or ≥160/110 at any point",
+        "class": "I"
+      },
+      {
+        "test": "Urine protein:creatinine ratio",
+        "finding": "≥30 mg/mmol (0.3 mg/mg) is significant; dipstick is screening only",
+        "class": "I"
+      },
+      {
+        "test": "Full blood count, platelets",
+        "finding": "Platelets <100 ×10⁹/L suggests HELLP or DIC",
+        "class": "I"
+      },
+      {
+        "test": "Liver enzymes (AST/ALT)",
+        "finding": "More than 2× the upper limit of normal suggests hepatic involvement",
+        "class": "I"
+      },
+      {
+        "test": "Creatinine, uric acid",
+        "finding": "Rising creatinine indicates renal involvement; uric acid rises early",
+        "class": "IIa"
+      },
+      {
+        "test": "LDH, blood film",
+        "finding": "Haemolysis with schistocytes supports HELLP",
+        "class": "I"
+      },
+      {
+        "test": "Fetal cardiotocography and ultrasound",
+        "finding": "Growth restriction, oligohydramnios, abnormal Doppler",
+        "class": "I"
+      },
+      {
+        "test": "PlGF or sFlt-1:PlGF ratio",
+        "finding": "Very low PlGF or high ratio supports pre-eclampsia when diagnosis is uncertain",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Immediate stabilisation (do not wait for delivery)",
+        "items": [
+          "Severe hypertension: labetalol 200 mg PO, or hydralazine 5 mg IV, or nifedipine 10 mg PO — target <160/110",
+          "Magnesium sulfate 4 g IV loading over 15–20 min, then 1 g/h — for eclampsia treatment and seizure prophylaxis in severe disease",
+          "Corticosteroids for fetal lung maturity if 24–34 weeks and delivery is anticipated within 7 days"
+        ]
+      },
+      {
+        "line": "Delivery",
+        "items": [
+          "The only definitive treatment; timing balances maternal risk against prematurity",
+          "≥37 weeks: offer delivery",
+          "34–36+6 weeks: deliver if severe features",
+          "Before 34 weeks: expectant management only in a unit with neonatal intensive care"
+        ]
+      },
+      {
+        "line": "After delivery",
+        "items": [
+          "Continue magnesium 24 h postpartum if eclampsia",
+          "Blood pressure often peaks at days 3–6 postpartum",
+          "Antihypertensives may be needed for weeks; ACE inhibitors are safe while breastfeeding for most drugs"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "NICE NG133 Hypertension in pregnancy",
+        "year": 2023,
+        "ref": "Diagnosis, monitoring and management of pre-eclampsia"
+      },
+      {
+        "source": "ACOG Practice Bulletin 222",
+        "year": 2020,
+        "ref": "Gestational hypertension and pre-eclampsia"
+      },
+      {
+        "source": "ISSHP classification",
+        "year": 2021,
+        "ref": "International Society for the Study of Hypertension in Pregnancy"
+      }
+    ],
+    "related_drugs": [
+      "labetalol",
+      "nicardipine",
+      "amlodipine",
+      "magnesium-sulfate"
+    ],
+    "prognosis_en": "With treatment, maternal mortality is low in high-income settings but eclampsia carries 1–2% maternal mortality and 10–15% perinatal mortality. Pre-eclampsia roughly doubles the long-term risk of ischaemic heart disease and stroke; patients should be told this and screened.",
+    "pearls": [
+      "A pregnant patient with severe headache is pre-eclampsia until excluded — check blood pressure before anything else.",
+      "Do not use a single normal blood pressure to reassure; pre-eclampsia can present between readings.",
+      "Magnesium sulfate is for seizure prophylaxis and treatment, not for blood pressure.",
+      "Headache, visual change and epigastric pain are the triad that precedes eclampsia.",
+      "Aspirin 75–150 mg from 12 weeks reduces pre-eclampsia risk in high-risk pregnancies."
+    ],
+    "symptom_keys": [
+      "headache",
+      "visual_disturbance",
+      "epigastric_pain",
+      "hypertension",
+      "oedema",
+      "seizure",
+      "obstetric_hypertension"
+    ],
+    "key_symptom_keys": [
+      "headache",
+      "visual_disturbance",
+      "obstetric_hypertension"
+    ]
+  },
+  {
+    "id": "d102",
+    "slug": "paediatric-fever-limp",
+    "name_en": "The Child with Fever and a Limp (Septic Arthritis vs Transient Synovitis)",
+    "name_fa": "کودک با تب و لنگش (آرتریت سپتیک در برابر سینوویت گذرا)",
+    "category": "pediatric-orthopedic",
+    "icd10": "M00.9",
+    "summary_en": "The child who cannot weight-bear with a fever needs urgent exclusion of septic arthritis, which destroys the joint within days. Transient synovitis is far commoner, self-limited, and afebrile.",
+    "summary_fa": "کودکی که با تب توان تحمل وزن ندارد، نیازمند رد فوری آرتریت سپتیک است که ظرف چند روز مفصل را تخریب می‌کند. سینوویت گذرا بسیار شایع‌تر، خودمحدودشونده و بدون تب است.",
+    "pathophysiology_en": "Septic arthritis usually follows haematogenous spread, most often Staphylococcus aureus, into a synovial joint whose vascular synovium allows bacterial seeding. Purulent exudate and neutrophil proteases destroy cartilage within days. Transient synovitis is a self-limited inflammatory effusion, often post-viral, without bacterial invasion. Osteomyelitis may accompany either.",
+    "symptoms": [
+      {
+        "en": "Inability to bear weight or refusal to walk",
+        "fa": "ناتوانی در تحمل وزن یا امتناع از راه‌رفتن",
+        "key": true
+      },
+      {
+        "en": "Fever",
+        "fa": "تب",
+        "key": true
+      },
+      {
+        "en": "Joint pain, usually hip and referred to the thigh or knee",
+        "fa": "درد مفصل، معمولاً لگن با انتشار به ران یا زانو",
+        "key": true
+      },
+      {
+        "en": "Pseudoparalysis of the limb — holds it still",
+        "fa": "فلج کاذب اندام — آن را بی‌حرکت نگه می‌دارد"
+      },
+      {
+        "en": "Recent viral illness (suggests transient synovitis)",
+        "fa": "بیماری ویروسی اخیر (به‌نفع سینوویت گذرا)"
+      },
+      {
+        "en": "Prior antibiotic use (can mask septic arthritis)",
+        "fa": "مصرف قبلی آنتی‌بیوتیک (می‌تواند آرتریت سپتیک را بپوشاند)"
+      }
+    ],
+    "red_flags": [
+      "Fever with a joint that cannot bear weight — treat as septic arthritis until excluded",
+      "Purulent aspirate or positive blood culture",
+      "Rapid joint destruction within 24–48 hours",
+      "Sepsis: tachycardia, hypotension, altered consciousness",
+      "Neonate or immunocompromised — presentation may be blunted and decay faster"
+    ],
+    "diagnostics": [
+      {
+        "test": "Joint aspiration (before antibiotics)",
+        "finding": "Turbid fluid, WBC >50,000/µL, Gram stain or culture positive — the definitive test",
+        "class": "I"
+      },
+      {
+        "test": "Blood culture",
+        "finding": "Positive in 40–60% of septic arthritis; guides therapy",
+        "class": "I"
+      },
+      {
+        "test": "CRP and ESR",
+        "finding": "CRP >20 mg/L supports septic arthritis; a normal CRP has a high negative predictive value",
+        "class": "I"
+      },
+      {
+        "test": "Ultrasound of the hip",
+        "finding": "Effusion — cannot distinguish septic from transient",
+        "class": "I"
+      },
+      {
+        "test": "Kocher criteria",
+        "finding": "Non-weight-bearing, temperature >38.5°C, ESR >40, WBC >12 — 4/4 = 99% probability of septic arthritis",
+        "class": "I"
+      },
+      {
+        "test": "X-ray",
+        "finding": "Usually normal early; excludes fracture, osteomyelitis, Perthes",
+        "class": "I"
+      },
+      {
+        "test": "MRI",
+        "finding": "Osteomyelitis, adjacent abscess, soft tissue involvement",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Septic arthritis — emergency",
+        "items": [
+          "Joint aspiration and washout, usually arthroscopic or open",
+          "Empiric IV antibiotics active against S. aureus (flucloxacillin or cefazolin; vancomycin if MRSA prevalent)",
+          "Narrow once culture returns",
+          "Total 3–4 weeks IV then oral, guided by response and CRP"
+        ]
+      },
+      {
+        "line": "Transient synovitis",
+        "items": [
+          "Analgesia and rest; weight-bearing as tolerated",
+          "Resolves in 1–2 weeks",
+          "No antibiotics"
+        ]
+      },
+      {
+        "line": "When uncertain",
+        "items": [
+          "Treat as septic arthritis: aspirate and start antibiotics",
+          "A missed septic joint causes permanent damage; an unnecessary course of antibiotics does not"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "AAP Clinical Report: Septic Arthritis and Osteomyelitis",
+        "year": 2021,
+        "ref": "Evaluation and management in children"
+      },
+      {
+        "source": "Kocher criteria",
+        "year": 1999,
+        "ref": "Differentiating septic arthritis from transient synovitis of the hip"
+      }
+    ],
+    "related_drugs": [
+      "ceftriaxone",
+      "vancomycin",
+      "clindamycin",
+      "ibuprofen"
+    ],
+    "prognosis_en": "With prompt aspiration and antibiotics, outcome is good. Delay beyond 4–5 days markedly increases the risk of cartilage destruction, avascular necrosis and growth disturbance. Transient synovitis resolves fully.",
+    "pearls": [
+      "A child who will not weight-bear with a fever has septic arthritis until proven otherwise.",
+      "Aspirate before antibiotics — culture from a treated joint is usually sterile.",
+      "Hip pain in a child is often referred to the knee; examine the hip.",
+      "CRP normalises faster than ESR and is the better test for response.",
+      "Neonates may have no fever and no focal signs — a swollen, immobile limb is enough."
+    ],
+    "symptom_keys": [
+      "fever",
+      "limp",
+      "joint_pain",
+      "non_weight_bearing",
+      "pseudoparalysis"
+    ],
+    "key_symptom_keys": [
+      "fever",
+      "limp"
+    ]
+  },
+  {
+    "id": "d103",
+    "slug": "neck-mass-weight-loss",
+    "name_en": "Neck Mass with Weight Loss (Suspected Head and Neck Malignancy)",
+    "name_fa": "تودهٔ گردن همراه با کاهش وزن (بدخیمی سر و گردن مشکوک)",
+    "category": "oncology",
+    "icd10": "C76.0",
+    "summary_en": "A persistent neck mass in an adult — especially with weight loss, hoarseness, dysphagia or a smoking history — is a head and neck cancer referral, not an infection to watch. Squamous cell carcinoma is the commonest, arising from mucosa of the upper aerodigestive tract, often HPV-related when oropharyngeal.",
+    "summary_fa": "تودهٔ پایدار گردن در بزرگسال — به‌ویژه با کاهش وزن، خشونت صوت، دیسفاژی یا سابقهٔ مصرف دخانیات — ارجاع به سرطان سر و گردن است، نه عفونتی که باید تحت نظر بماند. کارسینوم سلول سنگفرشی شایع‌ترین است و از مخاط مسیر هوایی-گوارشی فوقانی منشأ می‌گیرد؛ در ناحیهٔ اوروفارنکس اغلب مرتبط با HPV است.",
+    "pathophysiology_en": "Mucosal squamous epithelium accumulates genetic damage from tobacco and alcohol. Loss of TP53 and CDKN2A, and EGFR amplification, drive clonal expansion and invasion. HPV-positive oropharyngeal cancers instead express E6/E7, which inactivate p53 and Rb; they have a distinctly better prognosis and are treated differently. Lymphatic drainage carries tumour cells to cervical nodes, so a metastatic node often presents before the primary is found.",
+    "symptoms": [
+      {
+        "en": "Painless neck lump persisting more than 3 weeks",
+        "fa": "تودهٔ گردن بی‌درد پایدار بیش از ۳ هفته",
+        "key": true
+      },
+      {
+        "en": "Unintentional weight loss",
+        "fa": "کاهش وزن ناخواسته",
+        "key": true
+      },
+      {
+        "en": "Hoarseness lasting more than 3 weeks",
+        "fa": "خشونت صوت بیش از ۳ هفته",
+        "key": true
+      },
+      {
+        "en": "Dysphagia or odynophagia",
+        "fa": "دیسفاژی یا اودینوفاژی",
+        "key": true
+      },
+      {
+        "en": "Oral ulcer not healing in 3 weeks",
+        "fa": "زخم دهانی که در ۳ هفته بهبود نمی‌یابد"
+      },
+      {
+        "en": "Unilateral ear pain or referred otalgia",
+        "fa": "درد یک‌طرفهٔ گوش یا اوتالژی ارجاعی"
+      },
+      {
+        "en": "Haemoptysis or nasal obstruction",
+        "fa": "هموپتیزی یا انسداد بینی"
+      }
+    ],
+    "red_flags": [
+      "Neck mass with airway compromise or stridor",
+      "Rapidly enlarging mass with overlying skin change",
+      "Hoarseness with a neck mass suggests vocal cord palsy from tumour invasion",
+      "Weight loss with a supraclavicular node — consider lung or gastric primary",
+      "New neck mass in a patient with prior head and neck cancer"
+    ],
+    "diagnostics": [
+      {
+        "test": "Full head and neck examination including flexible nasendoscopy",
+        "finding": "Identifies mucosal primary, vocal cord mobility, second primary",
+        "class": "I"
+      },
+      {
+        "test": "Fine-needle aspiration of the node",
+        "finding": "Cytology and HPV p16 testing; the first-line test for a neck mass",
+        "class": "I"
+      },
+      {
+        "test": "Contrast-enhanced CT neck and chest",
+        "finding": "Extent, nodal level, distant disease, unknown primary search",
+        "class": "I"
+      },
+      {
+        "test": "PET-CT",
+        "finding": "Occult primary, distant metastasis, staging",
+        "class": "IIa"
+      },
+      {
+        "test": "Panendoscopy with biopsy under anaesthesia",
+        "finding": "Tissue diagnosis and primary identification",
+        "class": "I"
+      },
+      {
+        "test": "p16 immunohistochemistry",
+        "finding": "Surrogate for HPV in oropharyngeal cancer; changes staging and prognosis",
+        "class": "I"
+      },
+      {
+        "test": "EBV DNA and nasopharyngeal biopsy",
+        "finding": "If nasopharyngeal carcinoma suspected (endemic areas, unilateral effusion)",
+        "class": "IIa"
+      }
+    ],
+    "treatment": [
+      {
+        "line": "Multidisciplinary assessment",
+        "items": [
+          "Head and neck cancer MDT: surgery, radiation oncology, medical oncology, speech and language therapy, dietetics",
+          "Staging drives treatment: early disease is often single-modality; advanced is combined"
+        ]
+      },
+      {
+        "line": "Localised disease",
+        "items": [
+          "Surgery (resection with clear margins, neck dissection) or definitive radiotherapy",
+          "Oropharyngeal HPV-positive disease responds well to radiotherapy; de-escalation trials ongoing"
+        ]
+      },
+      {
+        "line": "Locally advanced disease",
+        "items": [
+          "Concurrent chemoradiotherapy with cisplatin is standard",
+          "Induction chemotherapy reserved for selected cases"
+        ]
+      },
+      {
+        "line": "Metastatic or recurrent",
+        "items": [
+          "Pembrolizumab with or without chemotherapy for PD-L1 positive disease",
+          "Cetuximab-based regimens; palliative radiotherapy for symptoms"
+        ]
+      }
+    ],
+    "guidelines": [
+      {
+        "source": "NICE NG36 Suspected cancer: recognition and referral",
+        "year": 2023,
+        "ref": "Head and neck cancer referral criteria"
+      },
+      {
+        "source": "NCCN Head and Neck Cancers",
+        "year": 2024,
+        "ref": "Staging and treatment by site"
+      },
+      {
+        "source": "AJCC Cancer Staging Manual, 8th edition",
+        "year": 2017,
+        "ref": "HPV-mediated oropharyngeal staging"
+      }
+    ],
+    "related_drugs": [
+      "cisplatin",
+      "pembrolizumab",
+      "cetuximab",
+      "morphine"
+    ],
+    "prognosis_en": "Five-year survival ranges from over 80% in early oral cavity disease to under 40% in advanced hypopharyngeal disease. HPV-positive oropharyngeal cancer has substantially better survival than HPV-negative at the same stage.",
+    "pearls": [
+      "A neck lump lasting more than three weeks in an adult needs urgent assessment, not antibiotics.",
+      "Antibiotics given for a presumed infected node delay diagnosis — a course is reasonable but a persistent lump must be re-examined.",
+      "A supraclavicular node points to lung or abdomen, not the head and neck.",
+      "Examine the whole upper aerodigestive tract; a small primary can hide in the tonsillar fossa or base of tongue.",
+      "Weight loss plus a neck mass is the presentation most often missed as 'recurrent tonsillitis'."
+    ],
+    "symptom_keys": [
+      "neck_mass",
+      "weight_loss",
+      "hoarseness",
+      "dysphagia",
+      "otalgia",
+      "lymphadenopathy"
+    ],
+    "key_symptom_keys": [
+      "neck_mass",
+      "weight_loss"
+    ]
   }
 ]

@@ -183,6 +183,66 @@ RED_FLAG_RULES = [
         "fa": "تشنج نخستین یا طولانی نیاز به بررسی قند، الکترولیت‌ها و علت زمینه‌ای دارد؛ "
         "صرع مداوم اورژانس است.",
     },
+    # ---------------------------------------------------------------------
+    # Obstetric red flags.
+    #
+    # These were absent, so a pregnant patient with severe headache and a blood
+    # pressure of 165/110 — pre-eclampsia until excluded — produced no rule at
+    # all. A triage engine that covers the heart and not the pregnancy is not
+    # safe for half the patients it sees.
+    # ---------------------------------------------------------------------
+    {
+        "id": "rf-obstetric-hypertension",
+        "requires": {"obstetric_hypertension"},
+        "modifiers": set(),
+        "min_modifiers": 0,
+        "severity": "emergency",
+        "en": (
+            "Severe headache or hypertension in pregnancy (or postpartum) is "
+            "pre-eclampsia until excluded. Assess blood pressure now, check urine "
+            "protein and platelets, and involve obstetrics the same day — "
+            "eclampsia and HELLP deteriorate quickly."
+        ),
+        "fa": (
+            "سردرد شدید یا فشار خون بالا در بارداری (یا پس از زایمان) تا رد نشدن، "
+            "پره\u200cاکلامپسی است. همین حالا فشار خون را بسنجید، پروتئین ادرار و "
+            "پلاکت را بررسی کنید و همان روز با متخصص زنان تماس بگیرید؛ اکلامپسی و "
+            "سندرم HELLP به‌سرعت بدتر می‌شوند."
+        ),
+    },
+    {
+        "id": "rf-obstetric-haemorrhage",
+        "requires": {"obstetric_haemorrhage"},
+        "modifiers": set(),
+        "min_modifiers": 0,
+        "severity": "emergency",
+        "en": (
+            "Vaginal bleeding after 20 weeks is placental abruption or praevia "
+            "until excluded. Do not perform a digital vaginal examination. "
+            "Transfer to obstetric care with intravenous access."
+        ),
+        "fa": (
+            "خونریزی واژینال پس از هفتهٔ ۲۰ تا رد نشدن، کنده‌شدن جفت یا جفت سرراهی "
+            "است. معاینهٔ واژینال با انگشت انجام ندهید. با دسترسی وریدی به مرکز "
+            "زایمانی منتقل کنید."
+        ),
+    },
+    {
+        "id": "rf-reduced-fetal-movement",
+        "requires": {"reduced_fetal_movement"},
+        "modifiers": set(),
+        "min_modifiers": 0,
+        "severity": "urgent",
+        "en": (
+            "Reduced fetal movement needs same-day cardiotocography and "
+            "assessment, not reassurance by phone."
+        ),
+        "fa": (
+            "کاهش حرکت جنین نیازمند ثبت ضربان قلب جنین و ارزیابی در همان روز است، "
+            "نه اطمینان‌دادن تلفنی."
+        ),
+    },
+
 ]
 
 # Symptom → candidate diseases used by the differential engine.
@@ -229,8 +289,55 @@ def triage(
     severities = [f["severity"] for f in fired]
     if "emergency" in severities:
         level, level_fa = "emergency", "اورژانس"
-        advice_en = f"Call emergency services now ({EMERGENCY_NUMBERS}) or go to the nearest emergency department. Do not drive yourself. Chew 300 mg aspirin only if advised by a dispatcher and you have no allergy or active bleeding."
-        advice_fa = f"همین حالا با اورژانس تماس بگیرید ({EMERGENCY_NUMBERS}) یا به نزدیک‌ترین اورژانس بروید. خودتان رانندگی نکنید. جویدن ۳۰۰ میلی‌گرم آسپرین فقط در صورت توصیه اپراتور و نبود حساسیت یا خونریزی فعال."
+        # The aspirin instruction used to be attached to every emergency. Aspirin
+        # is right for a suspected myocardial infarction, and wrong in pregnancy
+        # (pre-eclampsia), in stroke (before haemorrhage is excluded) and in
+        # haemorrhage. One sentence for all emergencies is a patient-safety bug,
+        # not a simplification.
+        fired_ids = {f["rule_id"] for f in fired}
+        if "rf-obstetric-hypertension" in fired_ids:
+            advice_en = (
+                f"Call emergency services now ({EMERGENCY_NUMBERS}) or go to the "
+                "nearest obstetric unit today. Do not drive yourself. Do not take "
+                "aspirin — this presentation is pre-eclampsia until excluded, and "
+                "blood pressure control plus magnesium is the treatment, not aspirin."
+            )
+            advice_fa = (
+                f"همین حالا با اورژانس تماس بگیرید ({EMERGENCY_NUMBERS}) یا امروز به "
+                "نزدیک‌ترین مرکز زایمانی بروید. خودتان رانندگی نکنید. آسپرین مصرف نکنید — "
+                "این وضعیت تا رد نشدن پره‌اکلامپسی است و درمان آن کنترل فشار خون و "
+                "منیزیم است، نه آسپرین."
+            )
+        elif "rf-obstetric-haemorrhage" in fired_ids or "rf-haemorrhage" in fired_ids:
+            advice_en = (
+                f"Call emergency services now ({EMERGENCY_NUMBERS}). Do not drive "
+                "yourself. Do not take aspirin or any antiplatelet — this is bleeding."
+            )
+            advice_fa = (
+                f"همین حالا با اورژانس تماس بگیرید ({EMERGENCY_NUMBERS}). خودتان رانندگی "
+                "نکنید. آسپرین یا هر ضدپلاکت مصرف نکنید — این خونریزی است."
+            )
+        elif "rf-chest-pain-radiating" in fired_ids:
+            advice_en = (
+                f"Call emergency services now ({EMERGENCY_NUMBERS}) or go to the "
+                "nearest emergency department. Do not drive yourself. Chew 300 mg "
+                "aspirin only if advised by a dispatcher and you have no allergy or "
+                "active bleeding."
+            )
+            advice_fa = (
+                f"همین حالا با اورژانس تماس بگیرید ({EMERGENCY_NUMBERS}) یا به نزدیک‌ترین "
+                "اورژانس بروید. خودتان رانندگی نکنید. جویدن ۳۰۰ میلی‌گرم آسپرین فقط در صورت "
+                "توصیه اپراتور و نبود حساسیت یا خونریزی فعال."
+            )
+        else:
+            advice_en = (
+                f"Call emergency services now ({EMERGENCY_NUMBERS}) or go to the "
+                "nearest emergency department. Do not drive yourself."
+            )
+            advice_fa = (
+                f"همین حالا با اورژانس تماس بگیرید ({EMERGENCY_NUMBERS}) یا به نزدیک‌ترین "
+                "اورژانس بروید. خودتان رانندگی نکنید."
+            )
     elif "urgent" in severities:
         level, level_fa = "urgent", "فوری"
         advice_en = "Seek same-day clinical assessment (urgent care, cardiology clinic or emergency department if symptoms worsen)."

@@ -301,6 +301,69 @@ def detect_language(text: str) -> str:
     return "fa" if persian >= max(3, 0.25 * (persian + latin)) else "en"
 
 
+
+
+
+def _is_neonatal_phrasing(lowered: str) -> bool:
+    return any(w in lowered for w in ("newborn", "neonate", "نوزاد", "day-old", "days old"))
+
+
+def _child_age_months(lowered: str) -> float | None:
+    """The patient's age in years if under 18, else None.
+
+    Recognises "3-year-old", "3 year old", "18 months", "6 weeks", "2yo",
+    "a 5-year-old". Returns None when no age is stated: guessing that a
+    patient is an adult would route a child's case to internal medicine.
+    """
+    import re as _re
+
+    # years
+    m = _re.search(r"\b(\d{1,2})\s*(?:-|\s)?\s*(?:year|yr)s?\s*(?:-|\s)?\s*old\b", lowered)
+    if not m:
+        m = _re.search(r"\b(\d{1,2})\s*y\s*o\b", lowered)
+    if m:
+        years = float(m.group(1))
+        return years if years < 18 else None
+    # months
+    m = _re.search(r"\b(\d{1,2})\s*(?:-|\s)?\s*month[s]?\s*(?:-|\s)?\s*old\b", lowered)
+    if m:
+        return float(m.group(1)) / 12.0
+    # weeks (neonates)
+    m = _re.search(r"\b(\d{1,2})\s*(?:-|\s)?\s*week[s]?\s*(?:-|\s)?\s*old\b", lowered)
+    if m:
+        return float(m.group(1)) / 52.0
+    # days — a days-old patient is a neonate and must not fall through to
+    # hepatology because the word "jaundice" scored higher.
+    m = _re.search(r"\b(\d{1,2})\s*(?:-|\s)?\s*day[s]?\s*(?:-|\s)?\s*old\b", lowered)
+    if m:
+        return float(m.group(1)) / 365.25
+    return None
+
+
+#: Terms that establish the context in which a case must be read, rather than
+#: naming a topic. Kept deliberately short: an anchor that fires wrongly is worse
+#: than no anchor, because it overrides the evidence of everything else.
+_SPECIALTY_ANCHORS: dict[str, tuple[str, ...]] = {
+    "obstetrics": (
+        "pregnant", "pregnancy", "gestation", "antenatal", "postpartum",
+        "trimester", "باردار", "بارداری", "حاملگی",
+    ),
+    "pediatrics": ("child", "infant", "toddler", "neonate", "کودک", "شیرخوار", "نوزاد"),
+    "neonatology": ("newborn", "neonate", "نوزاد", "term infant"),
+    "emergency-medicine": ("cardiac arrest", "unresponsive", "احیا", "ایست قلبی"),
+    "critical-care": ("ventilated", "icu", "intubated", "septic shock", "ونتیلاتور"),
+}
+
+#: How much an anchor raises its specialty. 4.0 is enough to dominate several
+#: incidental single-keyword matches without making the anchor absolute: a case
+#: that is genuinely about another organ still ties and is then resolved by the
+#: drug-ownership rule below.
+_ANCHOR_MULTIPLIER = 4.0
+
+#: The score an anchor grants a specialty that matched nothing else. Chosen to
+#: exceed a couple of incidental single-keyword hits but not to be unassailable.
+_ANCHOR_FLOOR = 0.9
+
 def _score_specialties(text: str) -> tuple[list[tuple[str, list[str]]], float]:
     """Rank specialties by how strongly the message points at them.
 
@@ -351,6 +414,46 @@ def _score_specialties(text: str) -> tuple[list[tuple[str, list[str]]], float]:
                 weight /= max(1, term_counts.get(term.lower(), 1)) ** 0.5
                 scores[s.id] = scores.get(s.id, 0.0) + weight
                 hits.setdefault(s.id, []).append(term)
+
+    # ------------------------------------------------------------------
+    # Contextual anchors.
+    #
+    # Flat keyword counting failed on a real case: "pregnant at 34 weeks with
+    # severe headache and BP 165/110" scored exactly one keyword for obstetrics
+    # ("pregnant") and one for neurology ("headache"), and neurology won the
+    # tie. The message was about a pregnant patient; the pregnancy is not a
+    # topic among others, it reframes every other finding.
+    #
+    # An anchor is a term that establishes the *context* a case is being read
+    # in. Present, it multiplies its specialty's score — it does not merely add
+    # to it, because one mention of "pregnant" should outweigh several incidental
+    # matches for headache, BP and weeks.
+    # ------------------------------------------------------------------
+    def _anchor(specialty_id: str, label: str) -> None:
+        # Multipliers cannot lift a specialty that scored nothing, and that is
+        # exactly the case anchors exist for: "a 3-year-old with fever and a limp"
+        # contains no paediatric keyword at all. Floor, then scale.
+        scores[specialty_id] = max(scores.get(specialty_id, 0.0), _ANCHOR_FLOOR) * _ANCHOR_MULTIPLIER
+        hits.setdefault(specialty_id, []).append(f"[anchor] {label}")
+
+    for specialty_id, anchor_terms in _SPECIALTY_ANCHORS.items():
+        if any(_hit(t) for t in anchor_terms):
+            _anchor(specialty_id, anchor_terms[0])
+
+    # Age as an anchor. A paediatric age is stated as an age, not as the word
+    # "child": "a 3-year-old with fever and a limp" is a paediatrics case, and no
+    # keyword list can enumerate 1-year-old through 17-year-old.
+    age_years = _child_age_months(lowered)
+    if age_years is not None:
+        _anchor("pediatrics", "age < 18")
+        # The neonatal period is the first 28 days (0.077 years), not the first
+        # month. "3 week old with jaundice" is a neonate; "18 months old" is not.
+        if age_years <= 28 / 365.25 or _is_neonatal_phrasing(lowered):
+            _anchor("neonatology", "neonate")
+            # Neonatal jaundice belongs to neonatology, not hepatology. An organ
+            # keyword beating the age frame would send a four-day-old to the
+            # liver clinic, so the frame wins outright inside the window.
+            scores["neonatology"] = max(scores.get("neonatology", 0.0), max(scores.values()) + 1.0)
 
     if not scores:
         return [], 0.0

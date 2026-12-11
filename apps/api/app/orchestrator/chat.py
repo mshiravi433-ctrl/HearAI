@@ -248,13 +248,42 @@ def _render_tool_result(
 
     if tool_id == "differential":
         ranked = result.get("differential") or []
-        for row in ranked[:5]:
-            name = row.get("name_fa" if fa else "name") or row.get("disease") or row.get("slug", "")
-            score = row.get("score") or row.get("confidence")
-            shown = f" ({score})" if score is not None else ""
-            lines.append(f"- {name}{shown}")
         if not ranked:
-            lines.append("- " + ("تشخیص افتراقی رتبه‌بندی نشد" if fa else "No differential ranked"))
+            lines.append(
+                "- " + ("تشخیص افتراقی رتبه‌بندی نشد" if fa else "No differential ranked")
+            )
+            return lines
+        lines.append(
+            "**" + ("فرضیه‌های افتراقی" if fa else "Differential hypotheses") + "**"
+        )
+        for row in ranked[:5]:
+            # The engine returns name_en / name_fa, not `name`; reading the wrong
+            # key rendered the bare slug, so the answer listed "preeclampsia"
+            # where it should have said "Pre-eclampsia and Eclampsia".
+            name = row.get("name_fa" if fa else "name_en") or row.get("slug", "")
+            conf = row.get("heuristic_confidence")
+            rank = row.get("rank")
+            head = f"{rank}. " if rank else ""
+            shown = f" — ~{conf:.0f}% heuristic" if isinstance(conf, (int, float)) else ""
+            lines.append(f"{head}**{name}**{shown}")
+            support = row.get("supporting_evidence") or []
+            if support:
+                lines.append("   - " + ("به‌نفع: " if fa else "for: ") + ", ".join(support[:4]))
+            conflict = row.get("conflicting_evidence") or []
+            if conflict:
+                lines.append("   - " + ("علیه: " if fa else "against: ") + ", ".join(conflict[:3]))
+            missing = row.get("missing_data") or []
+            if missing:
+                lines.append(
+                    "   - "
+                    + ("نبود اطلاعات: " if fa else "missing: ")
+                    + ", ".join(missing[:4])
+                )
+        # The disclaimer is part of the result, not decoration. A ranked list
+        # without it reads as a diagnosis.
+        disclaimer = result.get("disclaimer_fa" if fa else "disclaimer_en")
+        if disclaimer:
+            lines.append(f"_{disclaimer}_")
         return lines
 
     # Calculators and anything else with a score.

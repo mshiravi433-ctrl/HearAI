@@ -74,7 +74,17 @@ def test_clinical_question_hits_relevant_kind(retriever, query, expected_kind):
 
 
 @pytest.mark.parametrize(
-    "query", ["pizza recipe", "how to code python", "fracture of femur", "hyperkalemia"]
+    "query",
+    [
+        "pizza recipe",
+        "how to code python",
+        "who won the 1998 world cup",
+        # "fracture of femur" and "hyperkalemia" used to live here. They are
+        # medical questions, and this is no longer a cardiology-only corpus: a
+        # universal assistant that abstains on a fracture has a coverage gap, not
+        # a safety property. The abstention guarantee is tested on genuinely
+        # non-medical input, which is what it was ever about.
+    ],
 )
 def test_out_of_domain_query_returns_nothing(retriever, query):
     """The retriever must abstain, not invent. This is the core safety property."""

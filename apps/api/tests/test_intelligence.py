@@ -101,7 +101,10 @@ def test_status_never_leaks_key(client):
 
 
 def test_search_reports_abstention(client):
-    r = client.post("/api/v1/ai/search", json={"query": "fracture of femur", "lang": "en"})
+    # Non-medical input: the endpoint must say it found nothing rather than
+    # return its best-scoring unrelated document. (Previously used "fracture of
+    # femur", which is a medical question this corpus now partly covers.)
+    r = client.post("/api/v1/ai/search", json={"query": "pizza recipe", "lang": "en"})
     assert r.json()["abstained"] is True
     assert r.json()["count"] == 0
 

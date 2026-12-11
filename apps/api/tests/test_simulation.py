@@ -86,8 +86,16 @@ def test_unknown_disease_raises() -> None:
 
 def test_catalogue_is_scoped_to_diseases() -> None:
     catalogue = LAB.catalogue()
-    assert catalogue["count"] == len(get_kb().diseases)
+    # The simulation catalogue covers the diseases that have a scenario defined.
+    # Asserting equality with the disease count encoded "16 diseases"; the count
+    # changes as the knowledge base grows, so the invariant is that every
+    # scenario names a real disease and none are invented.
+    disease_slugs = {d["slug"] for d in get_kb().diseases}
+    assert catalogue["count"] == len(catalogue["scenarios"])
     assert all(entry["slug"] for entry in catalogue["scenarios"])
+    assert all(entry["slug"] in disease_slugs for entry in catalogue["scenarios"]), (
+        "a simulation scenario names a disease that does not exist"
+    )
 
 
 def test_endpoints() -> None:
