@@ -14,6 +14,7 @@ from app.core.i18n import DISCLAIMER
 from app.core.knowledge import get_kb
 from app.models.schemas import HealthResponse
 from app.routers import (
+    dermatology,
     agents,
     cases,
     catalogue,
@@ -75,6 +76,7 @@ app.add_middleware(
 app.state.audit = AuditLog(enabled=settings.audit_log_enabled)
 
 app.include_router(knowledge.router, prefix=settings.api_prefix)
+app.include_router(dermatology.router, prefix=settings.api_prefix)
 app.include_router(catalogue.router, prefix=settings.api_prefix)
 app.include_router(clinical.router, prefix=settings.api_prefix)
 app.include_router(cases.router, prefix=settings.api_prefix)

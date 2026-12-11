@@ -41,6 +41,7 @@ import {
   IconChevron,
   IconEvidence,
   IconFlask,
+  IconHeart,
   IconMenu,
   IconMoon,
   IconPulse,
@@ -52,7 +53,7 @@ import {
 
 type Subject = {
   href: string;
-  key: "labs" | "resources" | "library" | "settings";
+  key: "labs" | "resources" | "library" | "dermatology" | "settings";
   fa: string;
   en: string;
   hintFa: string;
@@ -109,6 +110,24 @@ const SUBJECTS: Subject[] = [
       { href: "/calculators", fa: "محاسبه‌گرها", en: "Calculators" },
       { href: "/monographs", fa: "تک‌نگاری‌ها", en: "Monographs" },
       { href: "/procedures", fa: "اقدامات", en: "Procedures" },
+    ],
+  },
+  {
+    href: "/dermatology",
+    key: "dermatology",
+    fa: "پوست",
+    en: "Dermatology",
+    hintFa: "پروفایل بیماری، پروتکل درمان، پروندهٔ دارو با ماتریس جمعیت، و حل‌کنندهٔ مورد",
+    hintEn: "Disease profiles, treatment protocols, drug dossiers with population matrix, and case solver",
+    Icon: IconHeart,
+    members: [
+      { href: "/dermatology", fa: "نمای کلی", en: "Overview" },
+      { href: "/dermatology/diseases", fa: "بیماری‌ها", en: "Diseases" },
+      { href: "/dermatology/treatment", fa: "درمان", en: "Treatment" },
+      { href: "/dermatology/medications", fa: "داروها", en: "Medications" },
+      { href: "/dermatology/case-solver", fa: "حل‌کنندهٔ مورد", en: "Case solver" },
+      { href: "/dermatology/research", fa: "پژوهش زنده", en: "Live research" },
+      { href: "/dermatology/sources", fa: "منابع داده", en: "Data sources" },
     ],
   },
   {
