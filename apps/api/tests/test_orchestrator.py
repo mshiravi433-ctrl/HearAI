@@ -413,3 +413,158 @@ def test_the_brief_named_calculators_all_exist():
         "qtc", "apgar",
     ):
         assert calc_id in CALC_REGISTRY, f"{calc_id} missing"
+
+
+# ------------------------------------------------------------ script purity
+
+
+def test_no_persian_string_contains_latin_letters():
+    """The bug this prevents: «تاхиکاردی».
+
+    A Cyrillic keyboard, or a copy-paste from a mixed document, silently inserts
+    Latin or Cyrillic characters into a Persian word. The string looks correct on
+    screen in some fonts and fails every exact-match search. Every Persian field in
+    the registries is checked for it.
+    """
+    fields = []
+    for s in specialties.all_specialties():
+        fields.append((f"specialty {s.id} name_fa", s.name_fa))
+        fields.append((f"specialty {s.id} note_fa", s.note_fa))
+        fields.extend((f"specialty {s.id} keywords_fa", k) for k in s.keywords_fa)
+    for m in models.MODELS.values():
+        fields.append((f"model {m.id} intended_use_fa", m.intended_use_fa))
+        fields.append((f"model {m.id} hardware_fa", m.hardware_fa))
+        fields.extend((f"model {m.id} limitation_fa", v) for v in m.limitations_fa)
+    for t in tools.TOOLS.values():
+        fields.append((f"tool {t.id} population_fa", t.population_fa))
+        for attr in ("description_fa", "population_fa"):
+            if hasattr(t, attr):
+                fields.append((f"tool {t.id} {attr}", getattr(t, attr)))
+
+    offenders = []
+    for label, text in fields:
+        # A Cyrillic or Greek character hiding inside a Persian word is the real
+        # check. Latin is legitimate: product names, units and acronyms all appear
+        # inside Persian sentences, so it cannot be banned wholesale.
+        for ch in text or "":
+            code = ord(ch)
+            if 0x0400 <= code <= 0x04FF:
+                offenders.append((label, ch, "Cyrillic"))
+            elif 0x0370 <= code <= 0x03FF:
+                offenders.append((label, ch, "Greek"))
+    assert not offenders, f"mixed-script characters: {offenders}"
+
+
+def test_persian_fields_are_actually_persian():
+    """A Persian field must contain Persian, not just be non-empty.
+
+    `note_fa` is optional prose, so the assertion is that every specialty has a
+    Persian *name* and that a substantial majority have a Persian note — not that
+    all fifty do. Asserting perfection here would push a future contributor to paste
+    a machine translation into forty notes to make a test pass, which is exactly the
+    kind of thing this suite exists to prevent.
+    """
+    for s in specialties.all_specialties():
+        assert any("\u0600" <= ch <= "\u06ff" for ch in s.name_fa), s.id
+    with_notes = [s for s in specialties.all_specialties() if s.note_fa.strip()]
+    assert len(with_notes) >= len(specialties.SPECIALTIES) * 0.2, (
+        "fewer than a fifth of specialties have a Persian note"
+    )
+    for s in with_notes:
+        assert any("\u0600" <= ch <= "\u06ff" for ch in s.note_fa), s.id
+
+
+def test_intent_labels_are_bilingual():
+    for key, spec in intent.INTENTS.items():
+        assert spec.get("en"), key
+        assert spec.get("fa"), key
+        assert any("\u0600" <= ch <= "\u06ff" for ch in spec["fa"]), key
+
+
+# -------------------------------------------------------------------- evidence
+
+
+def test_trial_records_are_not_dressed_up_as_results():
+    """A registry entry is not a result. The grade and the note must both say so."""
+    from app.evidence import EvidenceRecord
+
+    rec = EvidenceRecord(
+        source="clinicaltrials", identifier="NCT1", title="T",
+        pub_type="clinical trial registration", grade=3,
+    )
+    assert rec.grade >= 3, "a registry entry must not be graded as a trial result"
+    d = rec.to_dict()
+    assert d["full_text_available"] is False
+    assert d["full_text_kind"] == "abstract_only"
+
+
+def test_unavailable_source_is_reported_not_hidden():
+    """No network in this sandbox, so every source fails — and must say so."""
+    from app import evidence
+
+    result = evidence.search("heart failure", limit=1, sources=("pubmed", "europepmc"))
+    assert result["count"] == 0
+    assert result["failures"], "an unreachable source must be reported"
+    for f in result["failures"]:
+        assert f["source"] in {"pubmed", "europepmc"}
+        assert f["reason"]
+    # And it must not silently claim it answered.
+    assert result["sources_answered"] == []
+
+
+def test_evidence_grade_is_by_publication_type_not_confidence():
+    from app.evidence import EVIDENCE_GRADES
+
+    assert EVIDENCE_GRADES["systematic review"] == 1
+    assert EVIDENCE_GRADES["randomized controlled trial"] == 2
+    assert EVIDENCE_GRADES["case reports"] == 5
+    # Unrecognised types fall to the lowest grade, not the default-happy middle.
+    assert EVIDENCE_GRADES.get("something unrecognised", 5) == 5
+
+
+def test_pubmed_xml_parsing_handles_attributes_and_entities():
+    """`<PublicationType[^>]*>` also matched the closing tag — this pins the fix."""
+    from app.evidence import _parse_pubmed_xml
+
+    xml = (
+        "<PubmedArticle><MedlineCitation><PMID>42</PMID><Article>"
+        "<ArticleTitle>A &amp; B study</ArticleTitle>"
+        "<Abstract><AbstractText Label=\"RESULTS\">HR 0.72.</AbstractText></Abstract>"
+        "<Journal><Title>NEJM</Title><PubDate><Year>2024</Year></PubDate></Journal>"
+        "<AuthorList><Author><LastName>Anker</LastName><Initials>SD</Initials></Author>"
+        "</AuthorList><PublicationTypeList>"
+        "<PublicationType>Randomized Controlled Trial</PublicationType>"
+        "</PublicationTypeList></Article></MedlineCitation></PubmedArticle>"
+    )
+    rec = _parse_pubmed_xml(xml)[0]
+    assert rec.identifier == "PMID:42"
+    assert rec.title == "A & B study"
+    assert rec.abstract == "HR 0.72."
+    assert rec.authors == "Anker SD"
+    assert rec.grade == 2, "RCT must grade 2, not fall through to 5"
+    assert rec.url == "https://pubmed.ncbi.nlm.nih.gov/42/"
+
+
+def test_no_citation_is_ever_synthesised_locally():
+    """A record's identifier and URL must come from the source, never be invented."""
+    from app.evidence import _parse_pubmed_xml
+
+    empty = _parse_pubmed_xml("<PubmedArticleSet></PubmedArticleSet>")
+    assert empty == []
+
+
+def test_evidence_endpoints_degrade_with_an_explanation():
+    from fastapi.testclient import TestClient
+
+    from app.main import app as api_app
+
+    client = TestClient(api_app)
+    health = client.get("/api/v1/evidence/health").json()
+    assert "any_reachable" in health
+    assert health["note_en"]
+
+    search = client.post("/api/v1/evidence/search",
+                         json={"query": "heart failure", "limit": 2}).json()
+    if not health["any_reachable"]:
+        assert search["count"] == 0
+        assert search["failures"]

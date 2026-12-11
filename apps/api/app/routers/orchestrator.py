@@ -328,3 +328,55 @@ def status(request: Request):
             "نیست، در کل محصول در دسترس نیست."
         ),
     }
+
+
+# -------------------------------------------------------------------- evidence
+
+
+class EvidenceQuery(BaseModel):
+    query: str = Field(min_length=2, max_length=500)
+    limit: int = Field(default=5, ge=1, le=20)
+    sources: list[str] = Field(default_factory=lambda: ["europepmc", "pubmed"])
+
+
+@router.post("/evidence/search")
+def evidence_search(payload: EvidenceQuery):
+    """Search PubMed / Europe PMC / ClinicalTrials.gov directly.
+
+    No language model is in this path. A summary step that runs before the caller
+    sees the records would be able to invent a trial, so the records are returned
+    verbatim and any synthesis happens later and separately.
+    """
+    from app import evidence
+
+    valid = set(evidence.SOURCES)
+    chosen = tuple(s for s in payload.sources if s in valid) or ("europepmc", "pubmed")
+    return evidence.search(payload.query, limit=payload.limit, sources=chosen)
+
+
+@router.get("/evidence/health")
+def evidence_health():
+    """Which external sources are reachable from this deployment, right now."""
+    from app import evidence
+
+    return evidence.health()
+
+
+@router.get("/evidence/drug-label")
+def evidence_drug_label(name: str):
+    from app import evidence
+
+    try:
+        records = evidence.drug_label(name)
+    except evidence.EvidenceUnavailable as exc:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "error": "evidence_source_unavailable",
+                "source": "openfda",
+                "reason": str(exc),
+                "note_en": "The label source is unreachable; no label text was retrieved.",
+                "note_fa": "منبع برچسب در دسترس نیست؛ هیچ متنی بازیابی نشد.",
+            },
+        ) from exc
+    return {"drug": name, "count": len(records), "records": [r.to_dict() for r in records]}

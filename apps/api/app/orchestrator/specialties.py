@@ -868,7 +868,28 @@ _SPECIALTIES: list[Specialty] = [
     ),
 ]
 
-SPECIALTIES: dict[str, Specialty] = {s.id: s for s in _SPECIALTIES}
+def _with_notes() -> dict[str, Specialty]:
+    """Attach the prose notes from `specialty_notes.py`.
+
+    `Specialty` is frozen — deliberately, because a registry that can be mutated after
+    construction is one whose contents depend on import order. So the notes are
+    applied with `dataclasses.replace` while the mapping is built, not assigned
+    afterwards.
+
+    A specialty without a note keeps its (empty) default: incomplete, not broken.
+    """
+    from dataclasses import replace
+
+    from app.orchestrator.specialty_notes import NOTES
+
+    out: dict[str, Specialty] = {}
+    for spec in _SPECIALTIES:
+        note = NOTES.get(spec.id)
+        out[spec.id] = replace(spec, note_en=note[0], note_fa=note[1]) if note else spec
+    return out
+
+
+SPECIALTIES: dict[str, Specialty] = _with_notes()
 
 
 # --------------------------------------------------------------------- lookup
