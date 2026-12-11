@@ -3,6 +3,7 @@
     "id": "dr001",
     "slug": "aspirin",
     "generic_name": "Aspirin",
+    "name_fa": "آسپرین",
     "brand_names": [
       "Bayer",
       "Ecotrin",
@@ -52,6 +53,7 @@
     "id": "dr002",
     "slug": "clopidogrel",
     "generic_name": "Clopidogrel",
+    "name_fa": "کلوپیدوگرل",
     "brand_names": [
       "Plavix",
       "Iscover"
@@ -95,6 +97,7 @@
     "id": "dr003",
     "slug": "ticagrelor",
     "generic_name": "Ticagrelor",
+    "name_fa": "تیکاگرلور",
     "brand_names": [
       "Brilinta",
       "Brilique"
@@ -141,6 +144,7 @@
     "id": "dr004",
     "slug": "warfarin",
     "generic_name": "Warfarin",
+    "name_fa": "وارفارین",
     "brand_names": [
       "Coumadin",
       "Jantoven"
@@ -188,6 +192,7 @@
     "id": "dr005",
     "slug": "apixaban",
     "generic_name": "Apixaban",
+    "name_fa": "آپیکسابان",
     "brand_names": [
       "Eliquis"
     ],
@@ -230,6 +235,7 @@
     "id": "dr006",
     "slug": "rivaroxaban",
     "generic_name": "Rivaroxaban",
+    "name_fa": "ریواروکسابان",
     "brand_names": [
       "Xarelto"
     ],
@@ -272,6 +278,7 @@
     "id": "dr007",
     "slug": "dabigatran",
     "generic_name": "Dabigatran etexilate",
+    "name_fa": "دابیگاتران",
     "brand_names": [
       "Pradaxa"
     ],
@@ -314,6 +321,7 @@
     "id": "dr008",
     "slug": "amiodarone",
     "generic_name": "Amiodarone",
+    "name_fa": "آمیودارون",
     "brand_names": [
       "Cordarone",
       "Pacerone"
@@ -365,6 +373,7 @@
     "id": "dr009",
     "slug": "metoprolol",
     "generic_name": "Metoprolol succinate (ER)",
+    "name_fa": "متوپرولول",
     "brand_names": [
       "Toprol-XL",
       "Betaloc",
@@ -415,6 +424,7 @@
     "id": "dr010",
     "slug": "bisoprolol",
     "generic_name": "Bisoprolol fumarate",
+    "name_fa": "بیزوپرولول",
     "brand_names": [
       "Concor",
       "Zebeta"
@@ -459,6 +469,7 @@
     "id": "dr011",
     "slug": "carvedilol",
     "generic_name": "Carvedilol",
+    "name_fa": "کارودیلول",
     "brand_names": [
       "Coreg",
       "Dilatrend"
@@ -504,6 +515,7 @@
     "id": "dr012",
     "slug": "sacubitril-valsartan",
     "generic_name": "Sacubitril/valsartan",
+    "name_fa": "ساکوبیتریل/والسارتان",
     "brand_names": [
       "Entresto"
     ],
@@ -546,6 +558,7 @@
     "id": "dr013",
     "slug": "spironolactone",
     "generic_name": "Spironolactone",
+    "name_fa": "اسپیرونولاکتون",
     "brand_names": [
       "Aldactone"
     ],
@@ -590,6 +603,7 @@
     "id": "dr014",
     "slug": "furosemide",
     "generic_name": "Furosemide",
+    "name_fa": "فوروزماید",
     "brand_names": [
       "Lasix"
     ],
@@ -635,6 +649,7 @@
     "id": "dr015",
     "slug": "empagliflozin",
     "generic_name": "Empagliflozin",
+    "name_fa": "امپاگلیفلوزین",
     "brand_names": [
       "Jardiance"
     ],
@@ -680,6 +695,7 @@
     "id": "dr016",
     "slug": "dapagliflozin",
     "generic_name": "Dapagliflozin",
+    "name_fa": "داپاگلیفلوزین",
     "brand_names": [
       "Forxiga",
       "Farxiga"
@@ -722,6 +738,7 @@
     "id": "dr017",
     "slug": "atorvastatin",
     "generic_name": "Atorvastatin",
+    "name_fa": "آتورواستاتین",
     "brand_names": [
       "Lipitor"
     ],
@@ -766,6 +783,7 @@
     "id": "dr018",
     "slug": "digoxin",
     "generic_name": "Digoxin",
+    "name_fa": "دیگوکسین",
     "brand_names": [
       "Lanoxin",
       "Digitek"
@@ -813,6 +831,7 @@
     "id": "dr019",
     "slug": "diltiazem",
     "generic_name": "Diltiazem",
+    "name_fa": "دیلتیازم",
     "brand_names": [
       "Cardizem",
       "Tiazac"
@@ -858,6 +877,7 @@
     "id": "dr020",
     "slug": "amlodipine",
     "generic_name": "Amlodipine",
+    "name_fa": "آملودیپین",
     "brand_names": [
       "Norvasc",
       "Istin"
@@ -900,6 +920,7 @@
     "id": "dr021",
     "slug": "ivabradine",
     "generic_name": "Ivabradine",
+    "name_fa": "ایوابرادین",
     "brand_names": [
       "Procoralan",
       "Corlanor"
@@ -945,6 +966,7 @@
     "id": "dr022",
     "slug": "nitroglycerin",
     "generic_name": "Nitroglycerin (glyceryl trinitrate)",
+    "name_fa": "نیتروگلیسیرین",
     "brand_names": [
       "Nitrostat",
       "Nitro-Dur",
@@ -992,6 +1014,7 @@
     "id": "dr023",
     "slug": "verapamil",
     "generic_name": "Verapamil",
+    "name_fa": "وراپامیل",
     "brand_names": [
       "Isoptin",
       "Calan"
@@ -1037,6 +1060,7 @@
     "id": "dr024",
     "slug": "lidocaine",
     "generic_name": "Lidocaine",
+    "name_fa": "لیدوکائین",
     "brand_names": [
       "Xylocaine"
     ],
@@ -1080,6 +1104,7 @@
     "id": "dr025",
     "slug": "mexiletine",
     "generic_name": "Mexiletine",
+    "name_fa": "مکزیلتین",
     "brand_names": [
       "Mexitil"
     ],
@@ -1123,6 +1148,7 @@
     "id": "dr026",
     "slug": "mavacamten",
     "generic_name": "Mavacamten",
+    "name_fa": "ماواکامتن",
     "brand_names": [
       "Camzyos"
     ],
@@ -1162,6 +1188,7 @@
     "id": "dr027",
     "slug": "colchicine",
     "generic_name": "Colchicine",
+    "name_fa": "کلشی‌سین",
     "brand_names": [
       "Colcrys",
       "Mitigare"
@@ -1205,6 +1232,7 @@
     "id": "dr028",
     "slug": "ibuprofen",
     "generic_name": "Ibuprofen",
+    "name_fa": "ایبوپروفن",
     "brand_names": [
       "Advil",
       "Motrin",
@@ -1252,6 +1280,7 @@
     "id": "dr029",
     "slug": "ceftriaxone",
     "generic_name": "Ceftriaxone",
+    "name_fa": "سفتریاکسون",
     "brand_names": [
       "Rocephin"
     ],
@@ -1293,6 +1322,7 @@
     "id": "dr030",
     "slug": "vancomycin",
     "generic_name": "Vancomycin",
+    "name_fa": "وانکومایسین",
     "brand_names": [
       "Vancocin"
     ],
@@ -1332,6 +1362,7 @@
     "id": "dr031",
     "slug": "gentamicin",
     "generic_name": "Gentamicin",
+    "name_fa": "جنتامایسین",
     "brand_names": [
       "Garamycin"
     ],
@@ -1374,6 +1405,7 @@
     "id": "dr032",
     "slug": "rifampicin",
     "generic_name": "Rifampicin",
+    "name_fa": "ریفامپیسین",
     "brand_names": [
       "Rifadin"
     ],
@@ -1417,6 +1449,7 @@
     "id": "dr033",
     "slug": "enoxaparin",
     "generic_name": "Enoxaparin",
+    "name_fa": "انوکساپارین",
     "brand_names": [
       "Clexane",
       "Lovenox"
@@ -1461,6 +1494,7 @@
     "id": "dr034",
     "slug": "alteplase",
     "generic_name": "Alteplase (rt-PA)",
+    "name_fa": "آلتیپلاز",
     "brand_names": [
       "Activase",
       "Actilyse"
@@ -1507,6 +1541,7 @@
     "id": "dr035",
     "slug": "morphine",
     "generic_name": "Morphine",
+    "name_fa": "مورفین",
     "brand_names": [
       "MS Contin",
       "Duramorph"
@@ -1551,6 +1586,7 @@
     "id": "dr036",
     "slug": "hydrogen-sulfide-donor",
     "generic_name": "Sodium thiosulfate",
+    "name_fa": "سدیم تیوسولفات",
     "brand_names": [
       "Nithiodote"
     ],
@@ -1589,6 +1625,7 @@
     "id": "dr037",
     "slug": "losartan",
     "generic_name": "Losartan",
+    "name_fa": "لوسارتان",
     "brand_names": [
       "Cozaar"
     ],
@@ -1633,6 +1670,7 @@
     "id": "dr038",
     "slug": "heparin",
     "generic_name": "Unfractionated Heparin (UFH)",
+    "name_fa": "هپارین",
     "brand_names": [
       "Heparin sodium"
     ],
@@ -1676,6 +1714,7 @@
     "id": "dr039",
     "slug": "ranolazine",
     "generic_name": "Ranolazine",
+    "name_fa": "رانولازین",
     "brand_names": [
       "Ranexa"
     ],
@@ -1718,6 +1757,7 @@
     "id": "dr040",
     "slug": "dronedarone",
     "generic_name": "Dronedarone",
+    "name_fa": "دروندارون",
     "brand_names": [
       "Multaq"
     ],
@@ -1761,6 +1801,7 @@
     "id": "dr041",
     "slug": "magnesium-sulfate",
     "generic_name": "Magnesium sulfate",
+    "name_fa": "سولفات منیزیم",
     "brand_names": [
       "MgSO4"
     ],
@@ -1803,6 +1844,7 @@
     "id": "dr042",
     "slug": "sotalol",
     "generic_name": "Sotalol",
+    "name_fa": "سوتالول",
     "brand_names": [
       "Betapace"
     ],
@@ -1848,6 +1890,7 @@
     "id": "dr043",
     "slug": "atropine",
     "generic_name": "Atropine sulfate",
+    "name_fa": "آتروپین",
     "brand_names": [
       "AtroPen"
     ],
@@ -1888,6 +1931,7 @@
     "id": "dr044",
     "slug": "dopamine",
     "generic_name": "Dopamine",
+    "name_fa": "دوپامین",
     "brand_names": [
       "Intropin"
     ],
@@ -1929,6 +1973,7 @@
     "id": "dr045",
     "slug": "epinephrine",
     "generic_name": "Epinephrine (adrenaline)",
+    "name_fa": "اپی‌نفرین",
     "brand_names": [
       "EpiPen",
       "Adrenalin"
@@ -1970,6 +2015,7 @@
     "id": "dr046",
     "slug": "disopyramide",
     "generic_name": "Disopyramide",
+    "name_fa": "دیسوپیرامید",
     "brand_names": [
       "Norpace"
     ],
@@ -2015,6 +2061,7 @@
     "id": "dr047",
     "slug": "labetalol",
     "generic_name": "Labetalol",
+    "name_fa": "لابِتالول",
     "brand_names": [
       "Trandate",
       "Normodyne"
@@ -2058,6 +2105,7 @@
     "id": "dr048",
     "slug": "nitroprusside",
     "generic_name": "Sodium nitroprusside",
+    "name_fa": "نیتروپروساید سدیم",
     "brand_names": [
       "Nipride"
     ],
@@ -2101,6 +2149,7 @@
     "id": "dr049",
     "slug": "nicardipine",
     "generic_name": "Nicardipine",
+    "name_fa": "نیکاردیپین",
     "brand_names": [
       "Cardene"
     ],
@@ -2142,6 +2191,7 @@
     "id": "dr050",
     "slug": "nadolol",
     "generic_name": "Nadolol",
+    "name_fa": "نادولول",
     "brand_names": [
       "Corgard"
     ],
@@ -2184,6 +2234,7 @@
     "id": "dr051",
     "slug": "ondansetron",
     "generic_name": "Ondansetron",
+    "name_fa": "اندانسترون",
     "brand_names": [
       "Zofran"
     ],
@@ -2225,6 +2276,7 @@
     "id": "dr052",
     "slug": "enalapril",
     "generic_name": "Enalapril",
+    "name_fa": "انالاپریل",
     "brand_names": [
       "Vasotec",
       "Renitec"
@@ -2273,6 +2325,7 @@
     "id": "dr053",
     "slug": "norepinephrine",
     "generic_name": "Norepinephrine (noradrenaline)",
+    "name_fa": "نوراپی‌نفرین",
     "brand_names": [
       "Levophed"
     ],
@@ -2315,6 +2368,7 @@
     "id": "dr054",
     "slug": "omeprazole",
     "generic_name": "Omeprazole",
+    "name_fa": "امپرازول",
     "brand_names": [
       "Prilosec",
       "Losec"
@@ -2360,6 +2414,7 @@
     "id": "dr055",
     "slug": "sildenafil",
     "generic_name": "Sildenafil",
+    "name_fa": "سیلدنافیل",
     "brand_names": [
       "Viagra",
       "Revatio"
@@ -2404,6 +2459,7 @@
     "id": "dr056",
     "slug": "tadalafil",
     "generic_name": "Tadalafil",
+    "name_fa": "تادالافیل",
     "brand_names": [
       "Cialis",
       "Adcirca"
@@ -2446,6 +2502,7 @@
     "id": "dr057",
     "slug": "clarithromycin",
     "generic_name": "Clarithromycin",
+    "name_fa": "کلاریترومایسین",
     "brand_names": [
       "Biaxin",
       "Klacid"
@@ -2492,6 +2549,7 @@
     "id": "dr058",
     "slug": "torsemide",
     "generic_name": "Torasemide",
+    "name_fa": "تورمزامید",
     "brand_names": [
       "Demadex",
       "Soaanz"
@@ -2541,6 +2599,7 @@
     "id": "dr059",
     "slug": "metolazone",
     "generic_name": "Metolazone",
+    "name_fa": "متولازون",
     "brand_names": [
       "Zaroxolyn",
       "Mykrox"
@@ -2589,6 +2648,7 @@
     "id": "dr060",
     "slug": "eplerenone",
     "generic_name": "Eplerenone",
+    "name_fa": "اپلرنون",
     "brand_names": [
       "Inspra"
     ],
@@ -2634,6 +2694,7 @@
     "id": "dr061",
     "slug": "vericiguat",
     "generic_name": "Vericiguat",
+    "name_fa": "وریسیگوات",
     "brand_names": [
       "Verquvo"
     ],
@@ -2677,6 +2738,7 @@
     "id": "dr062",
     "slug": "ivabradine-2",
     "generic_name": "Ivabradine (chronic use)",
+    "name_fa": "ایوابرادین (مصرف مزمن)",
     "brand_names": [
       "Corlanor",
       "Procoralan"
@@ -2724,6 +2786,7 @@
     "id": "dr063",
     "slug": "apixaban-low",
     "generic_name": "Apixaban (low-dose prophylactic)",
+    "name_fa": "آپیکسابان (دوز پیشگیری)",
     "brand_names": [
       "Eliquis 2.5"
     ],
@@ -2768,6 +2831,7 @@
     "id": "dr064",
     "slug": "insulin-glulisine",
     "generic_name": "Insulin glulisine",
+    "name_fa": "انسولین گلولیزین",
     "brand_names": [
       "Apidra"
     ],
@@ -2812,6 +2876,7 @@
     "id": "dr065",
     "slug": "digitalis-purpurea",
     "generic_name": "Digitalis purpurea leaf extract",
+    "name_fa": "عصارهٔ برگ دیژیتالیس پورپورا",
     "brand_names": [
       "Digoxin leaf (Digitalis purpurea)",
       "Foxglove leaf"
@@ -2859,6 +2924,7 @@
     "id": "dr066",
     "slug": "orthosiphon",
     "generic_name": "Orthosiphon aristatus (Java tea)",
+    "name_fa": "چای جاوه (اورتوسیفون)",
     "brand_names": [
       "Java tea",
       "Kumis kucing"
@@ -2904,6 +2970,7 @@
     "id": "dr067",
     "slug": "berberine",
     "generic_name": "Berberine",
+    "name_fa": "بربرین",
     "brand_names": [
       "Berberine HCl",
       "Goldenseal extract"
@@ -2949,6 +3016,7 @@
     "id": "dr068",
     "slug": "hawthorn",
     "generic_name": "Crataegus monogyna extract",
+    "name_fa": "عصارهٔ زالزالک",
     "brand_names": [
       "Hawthorn",
       "Crataegus extract WS 1442"
@@ -2993,6 +3061,7 @@
     "id": "dr069",
     "slug": "ginkgo",
     "generic_name": "Ginkgo biloba extract",
+    "name_fa": "عصارهٔ ژینکو بیلوبا",
     "brand_names": [
       "Ginkgo",
       "EGb 761",
@@ -3039,6 +3108,7 @@
     "id": "dr070",
     "slug": "licorice",
     "generic_name": "Glycyrrhiza glabra root",
+    "name_fa": "ریشهٔ شیرین‌بیان",
     "brand_names": [
       "Licorice root",
       "DGL (deglycyrrhizinated)"
@@ -3085,6 +3155,7 @@
     "id": "dr071",
     "slug": "garlic",
     "generic_name": "Allium sativum extract",
+    "name_fa": "عصارهٔ سیر",
     "brand_names": [
       "Garlic",
       "Kwai",
@@ -3132,6 +3203,7 @@
     "id": "dr072",
     "slug": "ginseng",
     "generic_name": "Panax ginseng root",
+    "name_fa": "ریشهٔ جینسینگ",
     "brand_names": [
       "Korean ginseng",
       "Ginsana"
@@ -3178,6 +3250,7 @@
     "id": "dr073",
     "slug": "st-johns-wort",
     "generic_name": "Hypericum perforatum extract",
+    "name_fa": "عصارهٔ گل راعی (هایپریکوم)",
     "brand_names": [
       "St John's wort",
       "Kira"
@@ -3223,6 +3296,7 @@
     "id": "dr074",
     "slug": "coenzyme-q10",
     "generic_name": "Coenzyme Q10 (ubidecarenone)",
+    "name_fa": "کوآنزیم Q۱۰",
     "brand_names": [
       "CoQ10",
       "Ubiquinol",
@@ -3268,6 +3342,7 @@
     "id": "dr075",
     "slug": "semaglutide",
     "generic_name": "Semaglutide",
+    "name_fa": "سماگلوتاید",
     "brand_names": [
       "Ozempic (diabetes)",
       "Wegovy (obesity)",
@@ -3317,6 +3392,7 @@
     "id": "dr076",
     "slug": "finrenone",
     "generic_name": "Finerenone",
+    "name_fa": "فینرنون",
     "brand_names": [
       "Kerendia"
     ],
@@ -3361,6 +3437,7 @@
     "id": "dr077",
     "slug": "dapagliflozin-hf",
     "generic_name": "Dapagliflozin (HF indication)",
+    "name_fa": "داپاگلیفلوزین (اندیکاسیون نارسایی قلبی)",
     "brand_names": [
       "Forxiga HF",
       "Farxiga HF"
@@ -3409,6 +3486,7 @@
     "id": "dr078",
     "slug": "inclisiran",
     "generic_name": "Inclisiran",
+    "name_fa": "اینکلیسیران",
     "brand_names": [
       "Leqvio"
     ],
@@ -3452,6 +3530,7 @@
     "id": "dr079",
     "slug": "bempedoic-acid",
     "generic_name": "Bempedoic acid",
+    "name_fa": "بمپدوییک اسید",
     "brand_names": [
       "Nexletol",
       "Nilemdo"
@@ -3497,6 +3576,7 @@
     "id": "dr080",
     "slug": "trimethoprim",
     "generic_name": "Trimethoprim",
+    "name_fa": "تری‌متوپریم",
     "brand_names": [
       "Proloprim",
       "Monotrim"
@@ -3543,6 +3623,7 @@
     "id": "dr081",
     "slug": "aprepitant",
     "generic_name": "Aprepitant",
+    "name_fa": "آپره‌پیتانت",
     "brand_names": [
       "Emend"
     ],

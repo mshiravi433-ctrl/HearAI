@@ -300,3 +300,120 @@ def test_emergency_skips_the_differential():
     d = _chat("crushing chest pain radiating to the arm with sweating").json()
     assert d["safety"]["emergency"] is True
     assert "differential" not in d["computed"]
+
+
+# ---------------------------------------------------------------------------
+# Regressions found by asking the chat questions a clinician would ask.
+#
+# All three had the same shape: a component that was correct in isolation was
+# wired to its caller through a signature or a field name that no longer matched.
+# The generic per-tool exception guard turned each into a quiet `not_available`
+# line, so the product reported "this capability is unavailable" when the truth
+# was "this call is broken". A silent fallback is the reason none of it was
+# caught by tests that exercised the engine directly.
+# ---------------------------------------------------------------------------
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.main import app  # noqa: E402
+
+_client = TestClient(app)
+
+
+def _ask(message: str, lang: str = "en") -> dict:
+    r = _client.post("/api/v1/chat", json={"message": message, "lang": lang})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_interaction_tool_actually_runs():
+    """The engine signature is check_interactions(kb, slugs), not check(names)."""
+    body = _ask("What is the interaction between warfarin and amiodarone?")
+    assert "interactions" in body["computed"], (
+        "the interaction tool reported itself unavailable instead of running; "
+        f"not_available was {body['not_available']}"
+    )
+    missing = [n for n in body["not_available"] if n["capability"] == "interactions"]
+    assert missing == [], f"interactions still failing: {missing}"
+
+
+def test_interaction_result_reaches_the_answer_text():
+    """
+    The value must survive the formatter.
+
+    The renderer used to read calculator fields from every tool, so a successful
+    interaction check rendered as `- **interactions**: None —`. The check had run
+    and its result was discarded on the way to the page.
+    """
+    body = _ask("What is the interaction between warfarin and amiodarone?")
+    answer = body["answer_markdown"]
+    assert "None" not in answer.split("### Evidence")[0], (
+        f"computed value rendered as None: {answer[:200]}"
+    )
+    assert "warfarin" in answer.lower() and "amiodarone" in answer.lower()
+    # A severity word must be present; the engine classifies this pair as major.
+    assert any(w in answer.lower() for w in ("major", "moderate", "contraindicated"))
+
+
+def test_brand_names_resolve_to_the_generic():
+    """"Coumadin" is warfarin. A pharmacist should not have to know the slug."""
+    from app.core.knowledge import get_kb
+
+    kb = get_kb()
+    assert [d["slug"] for d in kb.resolve_drug("Coumadin")] == ["warfarin"]
+    assert [d["slug"] for d in kb.resolve_drug("coumadin")] == ["warfarin"]
+    slugs, unresolved = kb.resolve_drug_slugs(["Coumadin", "Amiodarone"])
+    assert set(slugs) == {"warfarin", "amiodarone"}
+    assert unresolved == []
+
+
+def test_unknown_drug_is_reported_not_guessed():
+    """A drug outside the curated set must be named, never silently dropped."""
+    from app.core.knowledge import get_kb
+
+    kb = get_kb()
+    slugs, unresolved = kb.resolve_drug_slugs(["warfarin", "notadrug"])
+    assert slugs == ["warfarin"]
+    assert unresolved == ["notadrug"]
+
+
+def test_interaction_with_uncurated_drug_explains_the_gap():
+    body = _ask("Interaction between warfarin and amoxicillin?")
+    missing = [n for n in body["not_available"] if n["capability"] == "interactions"]
+    assert missing, "expected an explicit coverage failure for an uncurated drug"
+    reason = missing[0]["reason_en"].lower()
+    assert "amoxicillin" in reason, f"the failing name must be named: {reason}"
+    assert "coverage" in reason or "not" in reason
+
+
+def test_every_drug_has_a_persian_name():
+    """
+    The product is Persian-first and had zero Persian drug names across 81 drugs.
+
+    A physician typing «وارفارین» was reaching the drug only through a 4-entry
+    hand-written lexicon; 77 drugs were unreachable in the interface language.
+    """
+    from app.core.knowledge import get_kb
+
+    kb = get_kb()
+    missing = [d["slug"] for d in kb.drugs if not d.get("name_fa")]
+    assert missing == [], f"drugs with no Persian name: {missing}"
+
+
+def test_persian_query_retrieves_the_right_drug():
+    from app.ai.rag import get_retriever
+    from app.core.knowledge import get_kb
+
+    retriever = get_retriever(get_kb())
+    cases = {
+        "آمیودارون": "Amiodarone",
+        "آپیکسابان": "Apixaban",
+        "کلوپیدوگرل": "Clopidogrel",
+        "وارفارین": "Warfarin",
+    }
+    for query, expected in cases.items():
+        hits = retriever.search(query, top_k=1)
+        assert hits, f"{query} retrieved nothing"
+        assert hits[0]["title"] == expected, (
+            f"{query} ranked {hits[0]['title']} first, expected {expected}"
+        )

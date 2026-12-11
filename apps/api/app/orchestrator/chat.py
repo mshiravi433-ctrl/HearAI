@@ -126,20 +126,42 @@ def _run_tool_steps(plan: plan_mod.Plan, question: str) -> dict[str, Any]:
                 result = diff_engine.diagnose(get_kb(), symptoms)
                 payload = {"ok": True, "tool": "differential", "result": result}
             elif step.tool == "interactions":
-                drugs = [d for d in (step.args.get("drugs") or "").split(",") if d]
-                if len(drugs) < 2:
+                # The engine is `check_interactions(kb, slugs)`: the knowledge base
+                # first, and slugs rather than the names a clinician typed. Calling
+                # it as `check(drugs)` raised AttributeError, which the per-tool
+                # guard turned into a quiet `not_available` line — so the tool
+                # looked unavailable rather than broken. Resolve, then check.
+                from app.core.knowledge import get_kb
+
+                kb = get_kb()
+                raw = [d.strip() for d in (step.args.get("drugs") or "").split(",")]
+                raw = [d for d in raw if d]
+                slugs, unresolved = kb.resolve_drug_slugs(raw)
+
+                if len(slugs) < 2:
+                    # Name the names that failed. "Fewer than two drugs" is true
+                    # and useless; "amoxicillin is not in the curated set" tells
+                    # the clinician whether to trust the silence.
+                    unknown_txt = ", ".join(unresolved) if unresolved else ", ".join(raw)
                     failures.append({
                         "tool": "interactions",
-                        "reason_en": "Fewer than two drug names were recognised.",
-                        "reason_fa": "کمتر از دو نام دارو شناسایی شد.",
+                        "reason_en": (
+                            f"Could not match at least two drugs in the curated set "
+                            f"(unmatched: {unknown_txt}). This is a coverage limit, "
+                            "not a statement that no interaction exists."
+                        ),
+                        "reason_fa": (
+                            f"دست‌کم دو دارو در مجموعهٔ مدون شناسایی نشد "
+                            f"(شناسایی‌نشده: {unknown_txt}). این محدودیت پوشش است، "
+                            "نه شاهدی بر نبود تداخل."
+                        ),
                     })
                     step.result = {"ok": False}
                     continue
-                payload = {
-                    "ok": True,
-                    "tool": "interactions",
-                    "result": interaction_engine.check(drugs),
-                }
+
+                result = interaction_engine.check_interactions(kb, slugs)
+                result["unresolved_names"] = unresolved
+                payload = {"ok": True, "tool": "interactions", "result": result}
             elif step.tool == "labs":
                 payload = {"ok": True, "tool": "labs", "result": lab_engine.interpret([])}
             else:
@@ -174,6 +196,87 @@ def _symptoms_in(text: str) -> list[str]:
 # ------------------------------------------------------------------- assembling
 
 
+def _render_tool_result(
+    tool_id: str, payload: dict[str, Any], result: dict[str, Any], fa: bool
+) -> list[str]:
+    """Render one computed tool result as markdown lines.
+
+    Each engine returns a different shape, and the previous version assumed
+    calculator shape for all of them — so a successful interaction check printed
+    as `- **interactions**: None —`. The value had been computed correctly and
+    then discarded by the formatter. This dispatches on the tool and falls back
+    to a generic rendering rather than emitting a bare None.
+    """
+    lines: list[str] = []
+
+    if tool_id == "interactions":
+        found = result.get("interactions") or []
+        summary = result.get("summary_fa" if fa else "summary_en") or ""
+        if summary:
+            lines.append(f"- {summary}")
+        for item in found:
+            sev = item.get("severity", "")
+            a, b = item.get("drug_a", ""), item.get("drug_b", "")
+            manage = item.get("management_fa" if fa else "management_en") or ""
+            lines.append(f"- **{a} + {b}** — _{sev}_")
+            if manage:
+                lines.append(f"  {manage}")
+        unresolved = result.get("unresolved_names") or []
+        if unresolved:
+            lines.append(
+                "- "
+                + (
+                    f"شناسایی نشد: {', '.join(unresolved)} — این نام‌ها در مجموعهٔ مدون نیستند."
+                    if fa
+                    else f"Not in the curated set: {', '.join(unresolved)} — no statement is made about them."
+                )
+            )
+        note = result.get("coverage_note")
+        if note and not fa:
+            lines.append(f"  _{note}_")
+        return lines
+
+    if tool_id in {"labs", "egfr"}:
+        summary = result.get("summary_en") or result.get("interpretation")
+        if summary:
+            lines.append(f"- {summary}")
+        for flag in (result.get("flags") or [])[:8]:
+            lines.append(f"  - {flag}")
+        if not summary and not result.get("flags"):
+            lines.append("- " + ("نتیجه‌ای برای تفسیر نیست" if fa else "Nothing to interpret"))
+        return lines
+
+    if tool_id == "differential":
+        ranked = result.get("differential") or []
+        for row in ranked[:5]:
+            name = row.get("name_fa" if fa else "name") or row.get("disease") or row.get("slug", "")
+            score = row.get("score") or row.get("confidence")
+            shown = f" ({score})" if score is not None else ""
+            lines.append(f"- {name}{shown}")
+        if not ranked:
+            lines.append("- " + ("تشخیص افتراقی رتبه‌بندی نشد" if fa else "No differential ranked"))
+        return lines
+
+    # Calculators and anything else with a score.
+    score = result.get("display_score") or result.get("score")
+    label = result.get("risk_label_fa" if fa else "risk_label") or ""
+    interp = result.get("interpretation_fa" if fa else "interpretation") or ""
+    source = payload.get("source_fa" if fa else "source_en") or ""
+    if score is not None or label:
+        lines.append(f"- **{tool_id}**: {score if score is not None else ''} {('— ' + label) if label else ''}".rstrip())
+        if interp:
+            lines.append(f"  {interp}")
+        if source:
+            lines.append(f"  ({source})")
+        return lines
+
+    # Last resort: name the keys that came back, so the reader can see the tool
+    # ran and what it returned, rather than a misleading `None`.
+    keys = ", ".join(k for k in result if not k.startswith("_")) or "—"
+    lines.append(f"- **{tool_id}**: " + ("نتیجه ثبت شد" if fa else "result recorded") + f" ({keys})")
+    return lines
+
+
 def _deterministic_answer(
     plan: plan_mod.Plan, hits: list[dict[str, Any]], lang: str, question: str
 ) -> str:
@@ -194,15 +297,7 @@ def _deterministic_answer(
         parts.append("### " + ("مقادیر محاسبه‌شده" if fa else "Computed values"))
         for tool_id, payload in plan.computed.items():
             result = payload.get("result") or {}
-            score = result.get("display_score") or result.get("score")
-            label = result.get("risk_label_fa" if fa else "risk_label") or ""
-            interp = result.get("interpretation_fa" if fa else "interpretation") or ""
-            source = payload.get("source_fa" if fa else "source_en") or ""
-            parts.append(f"- **{tool_id}**: {score} — {label}")
-            if interp:
-                parts.append(f"  {interp}")
-            if source:
-                parts.append(f"  ({source})")
+            parts.extend(_render_tool_result(tool_id, payload, result, fa))
         parts.append("")
 
     if hits:

@@ -274,13 +274,18 @@ def build_corpus(kb: KnowledgeBase) -> list[Passage]:
         # `name_en`, which silently produced drug passages with no drug name in
         # them — they could never be retrieved.
         name = g.get("generic_name") or g.get("name_en") or g["slug"]
+        # The Persian name now lives in the seed data. Before this, every drug
+        # document's Persian title was empty unless it was an herbal entry, so a
+        # Persian query could only reach a drug through the hand-written lexicon
+        # — which covered four of eighty-one drugs.
+        name_fa = g.get("name_fa") or g.get("herbal_name") or ""
         herbal = g.get("herbal_name") or ""
         docs.append(
             Passage(
                 doc_id=f"drug:{g['slug']}",
                 kind="drug",
                 title_en=name,
-                title_fa=herbal or name,
+                title_fa=name_fa or name,
                 route=f"/drugs/{g['slug']}",
                 text_en=_join(
                     name, g.get("brand_names"), g.get("drug_class"),
@@ -290,7 +295,7 @@ def build_corpus(kb: KnowledgeBase) -> list[Passage]:
                     g.get("overdose"), g.get("renal_adjustment"),
                 ),
                 text_fa=_join(
-                    herbal, g.get("mechanism_fa"), g.get("adult_dosage_fa"),
+                    name_fa, herbal, g.get("mechanism_fa"), g.get("adult_dosage_fa"),
                 ),
                 meta={
                     "drug_class": g.get("drug_class"),
@@ -451,7 +456,12 @@ class Retriever:
         for d in self.docs:
             title_norm = _normalise_fa(d.title_en).strip().lower()
             alias_norm = _normalise_fa(d.alias).strip().lower()
-            if q_norm in {title_norm, alias_norm}:
+            # The Persian title belongs in the exact-match set for the same reason
+            # the English one does. Without it, "آمیودارون" could never score the
+            # exact bonus, so the amiodarone page competed on BM25 alone against
+            # nine interaction pairs and lost.
+            title_fa_norm = _normalise_fa(d.title_fa).strip().lower()
+            if q_norm in {title_norm, alias_norm, title_fa_norm}:
                 exact_bonus.append(12.0)
             elif d.kind in entity_kinds and alias_norm in query_tokens:
                 exact_bonus.append(9.0)
