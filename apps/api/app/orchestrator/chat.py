@@ -105,16 +105,25 @@ def _run_tool_steps(plan: plan_mod.Plan, question: str) -> dict[str, Any]:
             continue
         try:
             if step.tool == "differential":
+                # `diagnose` takes the knowledge base first; the orchestrator does
+                # not carry one, so the engine is called through the same accessor
+                # the routers use rather than constructing a second instance.
                 symptoms = _symptoms_in(question)
-                result = diff_engine.rank(symptoms) if hasattr(diff_engine, "rank") else None
-                if result is None:
+                if not symptoms:
                     failures.append({
                         "tool": "differential",
-                        "reason_en": "The differential engine has no callable ranker.",
-                        "reason_fa": "موتور تشخیص افتراقی تابع رتبه‌بندی ندارد.",
+                        "reason_en": "No recognised symptom in the request, so there is "
+                                     "nothing to rank. A differential from no findings "
+                                     "would be a guess.",
+                        "reason_fa": "هیچ علامت شناخته‌شده‌ای در درخواست نیست، پس چیزی "
+                                     "برای رتبه‌بندی وجود ندارد. تشخیص افتراقی بدون یافته، "
+                                     "حدس است.",
                     })
                     step.result = {"ok": False}
                     continue
+                from app.core.knowledge import get_kb
+
+                result = diff_engine.diagnose(get_kb(), symptoms)
                 payload = {"ok": True, "tool": "differential", "result": result}
             elif step.tool == "interactions":
                 drugs = [d for d in (step.args.get("drugs") or "").split(",") if d]

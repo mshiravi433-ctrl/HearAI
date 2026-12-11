@@ -72,6 +72,8 @@ class ChatResponse(BaseModel):
     route: dict[str, Any]
     computed: dict[str, Any]
     citations: list[dict[str, Any]]
+    external_evidence: list[dict[str, Any]] = []
+    external_status: dict[str, Any] = {}
     abstained: bool
     safety: dict[str, Any]
     missing: list[str]

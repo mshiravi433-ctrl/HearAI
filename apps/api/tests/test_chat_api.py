@@ -259,3 +259,44 @@ def test_persian_question_is_answered_in_persian():
     d = _chat("در بیمار با نارسایی قلب، مهارکننده SGLT2 چه جایگاهی دارد؟").json()
     assert d["language"] == "fa"
     assert any("\u0600" <= ch <= "\u06ff" for ch in d["answer_markdown"])
+
+
+# ------------------------------------------------------------------- evidence
+
+
+def test_answer_survives_unreachable_literature_sources():
+    """No egress in this sandbox: the local corpus must still answer, and say so."""
+    d = _chat("what does the literature say about SGLT2 inhibitors?").json()
+    assert d["citations"], "the local corpus must still supply citations"
+    # Either literature was searched, or the response says it was not.
+    if not d["external_evidence"]:
+        assert d["external_status"].get("note_en"), (
+            "an empty external result must be explained, not silent"
+        )
+
+
+def test_external_records_never_claim_full_text_without_it():
+    d = _chat("SGLT2 heart failure trial").json()
+    for rec in d["external_evidence"]:
+        if rec["full_text_kind"] == "abstract_only":
+            assert rec["full_text_available"] is False, rec["identifier"]
+        assert rec["url"].startswith("https://"), rec["identifier"]
+
+
+def test_differential_runs_and_ranks_real_candidates():
+    """The differential engine takes a knowledge base; a wrong call silently
+    reported the tool as unavailable instead of ranking anything."""
+    d = _chat("patient with fever, cough and shortness of breath").json()
+    assert "differential" in d["computed"], (
+        f"differential did not run; not_available={d['not_available']}"
+    )
+    candidates = d["computed"]["differential"]["result"]["differential"]
+    assert candidates, "a differential with no candidates is not a diagnosis list"
+    assert all("slug" in c for c in candidates)
+
+
+def test_emergency_skips_the_differential():
+    """Escalation outranks analysis: a red flag must not wait for ranking."""
+    d = _chat("crushing chest pain radiating to the arm with sweating").json()
+    assert d["safety"]["emergency"] is True
+    assert "differential" not in d["computed"]
