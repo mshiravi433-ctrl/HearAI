@@ -163,3 +163,89 @@ def test_egfr_kidney_stages():
 def test_bmi():
     r = calculators.bmi_calculator(weight_kg=80, height_cm=180)
     assert r.score == pytest.approx(24.7, abs=0.1)
+
+
+# ---------------------------------------------------------------------------
+# Catalogue completeness.
+#
+# The engine and the published catalogue are two files that must agree, and they
+# stopped agreeing: `GET /calculators` documented 11 instruments while the
+# registry executed 24. Thirteen were callable over HTTP and invisible to anyone
+# who read the catalogue to find out what the platform could do — which is the
+# whole purpose of a catalogue.
+#
+# These tests are the contract. They cannot check that a score is clinically
+# right; they check that nothing is hidden and that what is promised is real.
+# ---------------------------------------------------------------------------
+
+from app.core.knowledge import get_kb  # noqa: E402
+
+
+def test_every_executable_calculator_is_documented():
+    documented = {c["key"] for c in get_kb().calculators}
+    executable = set(calculators.REGISTRY)
+    assert executable - documented == set(), (
+        "these calculators run but are absent from the catalogue: "
+        f"{sorted(executable - documented)}"
+    )
+
+
+def test_every_documented_calculator_is_executable():
+    documented = {c["key"] for c in get_kb().calculators}
+    executable = set(calculators.REGISTRY)
+    assert documented - executable == set(), (
+        "the catalogue promises calculators with no engine: "
+        f"{sorted(documented - executable)}"
+    )
+
+
+def test_documented_inputs_are_real_engine_parameters():
+    """A catalogue that names an input the engine does not take is a 422 in waiting."""
+    import inspect
+
+    offenders = []
+    for entry in get_kb().calculators:
+        params = set(inspect.signature(calculators.REGISTRY[entry["key"]]).parameters)
+        if "kwargs" in params:
+            continue
+        extra = set(entry["inputs"]) - params
+        if extra:
+            offenders.append((entry["key"], sorted(extra)))
+    assert offenders == [], f"documented inputs with no parameter: {offenders}"
+
+
+def test_every_catalogue_entry_states_its_limits():
+    """Population and limitation are the fields that stop a score being over-trusted."""
+    for entry in get_kb().calculators:
+        for field in (
+            "name_en",
+            "name_fa",
+            "purpose_en",
+            "purpose_fa",
+            "population_en",
+            "population_fa",
+            "limitation_en",
+            "limitation_fa",
+            "guideline",
+            "source_status",
+        ):
+            assert entry.get(field), f"{entry.get('key')} has no {field}"
+        assert entry["source_status"] in {"standard-of-care", "demo-unvalidated"}, (
+            f"{entry['key']} has an unrecognised source_status {entry['source_status']!r}"
+        )
+
+
+def test_unvalidated_calculators_say_so():
+    """
+    Three instruments here are approximations of published nomograms. They are
+    allowed to exist. They are not allowed to describe themselves as validated,
+    because a clinician reading the catalogue cannot otherwise tell.
+    """
+    known_demos = {"grace", "timi-nstemi", "apache2"}
+    demos = {
+        c["key"] for c in get_kb().calculators if c["source_status"] == "demo-unvalidated"
+    }
+    assert known_demos <= demos, (
+        "these are demo approximations but are marked validated: "
+        f"{sorted(known_demos - demos)}"
+    )

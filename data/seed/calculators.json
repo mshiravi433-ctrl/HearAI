@@ -233,5 +233,270 @@
     "limitation_fa": "در آسیب حاد کلیه یا توده عضلانی غیرمعمول اعتبارسنجی نشده است.",
     "guideline": "NKF/ASN 2021",
     "source_status": "standard-of-care"
+  },
+  {
+    "key": "perc",
+    "name_en": "PERC Rule",
+    "name_fa": "قاعدهٔ PERC",
+    "purpose_en": "Rule out pulmonary embolism when pretest probability is already low.",
+    "purpose_fa": "رد آمبولی ریه وقتی احتمال پیش‌آزمون از قبل پایین است.",
+    "inputs": [
+      "age_ge_50",
+      "heart_rate_ge_100",
+      "oxygen_sat_lt_95",
+      "unilateral_leg_swelling",
+      "haemoptysis",
+      "prior_dvt_pe",
+      "recent_surgery_or_trauma",
+      "oestrogen_use"
+    ],
+    "population_en": "Adults with suspected PE and low clinical probability (<15%)",
+    "population_fa": "بزرگسالان مشکوک به PE با احتمال بالینی پایین (کمتر از ۱۵٪)",
+    "limitation_en": "Only valid below 15% pretest probability. Applying it to a likely PE produces false reassurance, which is the specific harm it can cause.",
+    "limitation_fa": "فقط زیر ۱۵٪ احتمال پیش‌آزمون معتبر است. به‌کار بردن آن در PE محتمل، اطمینان کاذب می‌دهد و همان آسیب مشخصی است که می‌تواند ایجاد کند.",
+    "guideline": "ESC 2019 PE",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "curb65",
+    "name_en": "CURB-65",
+    "name_fa": "CURB-65",
+    "purpose_en": "30-day mortality risk in community-acquired pneumonia.",
+    "purpose_fa": "ریسک مرگ‌ومیر ۳۰ روزه در پنومونی اکتسابی از جامعه.",
+    "inputs": [
+      "confusion",
+      "urea_mmol_l",
+      "respiratory_rate",
+      "systolic_bp",
+      "diastolic_bp",
+      "age"
+    ],
+    "population_en": "Adults with community-acquired pneumonia",
+    "population_fa": "بزرگسالان با پنومونی اکتسابی از جامعه",
+    "limitation_en": "Urea is in mmol/L, not the mg/dL of urea nitrogen some labs report. Entering the wrong unit shifts the score by a full point.",
+    "limitation_fa": "اوره بر حسب mmol/L است، نه mg/dL نیتروژن اوره که برخی آزمایشگاه‌ها گزارش می‌کنند. ورود واحد اشتباه امتیاز را یک درجه جابه‌جا می‌کند.",
+    "guideline": "BTS 2009",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "qsofa",
+    "name_en": "qSOFA",
+    "name_fa": "qSOFA",
+    "purpose_en": "Bedside screen for sepsis outside the ICU.",
+    "purpose_fa": "غربالگری کنار تخت برای سپسیس خارج از ICU.",
+    "inputs": [
+      "respiratory_rate_ge_22",
+      "altered_mentation",
+      "systolic_bp_le_100"
+    ],
+    "population_en": "Adults with suspected infection outside the ICU",
+    "population_fa": "بزرگسالان با عفونت مشکوک خارج از ICU",
+    "limitation_en": "A screening prompt, not a diagnosis. A negative qSOFA does not exclude sepsis, and the 2021 guidelines do not recommend it as a stand-alone tool.",
+    "limitation_fa": "یادآور غربالگری است، نه تشخیص. qSOFA منفی سپسیس را رد نمی‌کند و گایدلاین ۲۰۲۱ آن را به‌عنوان ابزار مستقل توصیه نمی‌کند.",
+    "guideline": "Sepsis-3 (JAMA 2016)",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "sofa",
+    "name_en": "SOFA",
+    "name_fa": "SOFA",
+    "purpose_en": "Sequential organ failure assessment in suspected or known sepsis.",
+    "purpose_fa": "ارزیابی متوالی نارسایی ارگان در سپسیس مشکوک یا شناخته‌شده.",
+    "inputs": [
+      "pao2_fio2",
+      "platelets_10e3_ul",
+      "bilirubin_mg_dl",
+      "map_mmhg",
+      "gcs",
+      "creatinine_mg_dl"
+    ],
+    "population_en": "Critically ill adults, usually in ICU",
+    "population_fa": "بزرگسالان بدحال، معمولاً در ICU",
+    "limitation_en": "Describes organ dysfunction at one moment; the trend over 48 hours carries more meaning than any single value. Assumes baseline organ function is normal.",
+    "limitation_fa": "نقص ارگان را در یک لحظه توصیف می‌کند؛ روند ۴۸ ساعته معنای بیشتری از هر مقدار واحد دارد. عملکرد پایهٔ ارگان را طبیعی فرض می‌کند.",
+    "guideline": "Sepsis-3 (JAMA 2016)",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "apache2",
+    "name_en": "APACHE II",
+    "name_fa": "APACHE II",
+    "purpose_en": "ICU severity classification and predicted hospital mortality.",
+    "purpose_fa": "طبقه‌بندی شدت در ICU و مرگ‌ومیر بیمارستانی پیش‌بینی‌شده.",
+    "inputs": [
+      "age",
+      "temperature_c",
+      "mean_arterial_pressure",
+      "heart_rate",
+      "respiratory_rate",
+      "oxygenation",
+      "arterial_ph",
+      "sodium_mmol_l",
+      "potassium_mmol_l",
+      "creatinine_mg_dl",
+      "haematocrit_pct",
+      "wbc_10e3_ul",
+      "gcs",
+      "chronic_health",
+      "acute_renal_failure"
+    ],
+    "population_en": "Adults admitted to intensive care",
+    "population_fa": "بزرگسالان بستری در مراقبت ویژه",
+    "limitation_en": "A population statistic applied to one patient. The original score uses PaO2 with FiO2; this implementation takes FiO2 alone and will under-score hypoxaemia.",
+    "limitation_fa": "آماری جمعیتی است که به یک بیمار تعمیم داده می‌شود. نسخهٔ اصلی PaO2 را همراه FiO2 می‌گیرد؛ این پیاده‌سازی فقط FiO2 را می‌گیرد و هیپوکسمی را کم‌امتیاز می‌کند.",
+    "guideline": "Knaus 1985",
+    "source_status": "demo-unvalidated"
+  },
+  {
+    "key": "child-pugh",
+    "name_en": "Child-Pugh",
+    "name_fa": "Child-Pugh",
+    "purpose_en": "Cirrhosis severity, class A to C.",
+    "purpose_fa": "شدت سیروز، کلاس A تا C.",
+    "inputs": [
+      "bilirubin_mg_dl",
+      "albumin_g_dl",
+      "inr",
+      "ascites",
+      "encephalopathy"
+    ],
+    "population_en": "Adults with cirrhosis",
+    "population_fa": "بزرگسالان با سیروز",
+    "limitation_en": "Two of the five items — ascites and encephalopathy — are graded by clinical judgement, so two clinicians can score the same patient differently.",
+    "limitation_fa": "دو مورد از پنج مورد — آسیت و آنسفالوپاتی — با قضاوت بالینی درجه‌بندی می‌شوند، پس دو پزشک می‌توانند یک بیمار را متفاوت امتیاز دهند.",
+    "guideline": "Child 1964; Pugh 1973",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "meld",
+    "name_en": "MELD-Na",
+    "name_fa": "MELD-Na",
+    "purpose_en": "90-day mortality in end-stage liver disease, for transplant urgency.",
+    "purpose_fa": "مرگ‌ومیر ۹۰ روزه در بیماری کبدی انتهایی، برای فوریت پیوند.",
+    "inputs": [
+      "bilirubin_mg_dl",
+      "inr",
+      "creatinine_mg_dl",
+      "sodium_mmol_l",
+      "dialysis_in_last_week"
+    ],
+    "population_en": "Adults with chronic end-stage liver disease",
+    "population_fa": "بزرگسالان با بیماری کبدی انتهایی مزمن",
+    "limitation_en": "Developed for allocation, not prognosis at the bedside. Values are floored and capped by the formula, so small changes at the extremes move nothing.",
+    "limitation_fa": "برای تخصیص عضو ساخته شده است، نه پیش‌آگهی کنار تخت. مقادیر توسط فرمول کف و سقف می‌خورند، پس تغییرات کوچک در انتهاها چیزی را جابه‌جا نمی‌کنند.",
+    "guideline": "UNOS/OPTN; Kim 2008",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "cockcroft-gault",
+    "name_en": "Cockcroft-Gault Creatinine Clearance",
+    "name_fa": "کلیرانس کراتینین Cockcroft-Gault",
+    "purpose_en": "Creatinine clearance for drug dose adjustment.",
+    "purpose_fa": "کلیرانس کراتینین برای تنظیم دوز دارو.",
+    "inputs": [
+      "age",
+      "weight_kg",
+      "creatinine_mg_dl",
+      "sex"
+    ],
+    "population_en": "Adults needing renal dose adjustment",
+    "population_fa": "بزرگسالان نیازمند تنظیم دوز کلیوی",
+    "limitation_en": "Most drug labels were written against this estimate, not against eGFR — which is why both exist. It uses actual weight and over-estimates in obesity and in oedema.",
+    "limitation_fa": "بیشتر برچسب‌های دارویی بر پایهٔ همین تخمین نوشته شده‌اند، نه eGFR — به همین دلیل هر دو وجود دارند. از وزن واقعی استفاده می‌کند و در چاقی و ادم بیش‌برآورد می‌کند.",
+    "guideline": "Cockcroft & Gault 1976",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "corrected-calcium",
+    "name_en": "Corrected Calcium",
+    "name_fa": "کلسیم تصحیح‌شده",
+    "purpose_en": "Serum calcium adjusted for albumin.",
+    "purpose_fa": "کلسیم سرم تصحیح‌شده بر پایهٔ آلبومین.",
+    "inputs": [
+      "calcium_mg_dl",
+      "albumin_g_dl"
+    ],
+    "population_en": "Adults with abnormal total calcium and abnormal albumin",
+    "population_fa": "بزرگسالان با کلسیم تام و آلبومین غیرطبیعی",
+    "limitation_en": "An estimate for a measurement that exists: ionised calcium is the physiological value. The correction is unreliable in critical illness and chronic kidney disease.",
+    "limitation_fa": "تخمینی است برای اندازه‌گیری‌ای که وجود دارد: کلسیم یونیزه مقدار فیزیولوژیک است. این تصحیح در بیماری بحرانی و بیماری مزمن کلیه نامطمئن است.",
+    "guideline": "Corrected-calcium convention",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "anion-gap",
+    "name_en": "Anion Gap",
+    "name_fa": "گپ آنیونی",
+    "purpose_en": "Classify a metabolic acidosis as high- or normal-gap.",
+    "purpose_fa": "طبقه‌بندی اسیدوز متابولیک به گپ بالا یا طبیعی.",
+    "inputs": [
+      "sodium_mmol_l",
+      "chloride_mmol_l",
+      "bicarbonate_mmol_l"
+    ],
+    "population_en": "Adults with a metabolic acidosis",
+    "population_fa": "بزرگسالان با اسیدوز متابولیک",
+    "limitation_en": "The normal range depends on the analyser; a \"normal\" gap with a low albumin can still be a raised gap. Compare with the lab's own reference range.",
+    "limitation_fa": "محدودهٔ طبیعی به دستگاه آزمایشگاه بستگی دارد؛ گپ «طبیعی» با آلبومین پایین می‌تواند در واقع بالا باشد. با محدودهٔ مرجع همان آزمایشگاه مقایسه شود.",
+    "guideline": "Acid-base physiology",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "osmolality",
+    "name_en": "Serum Osmolality",
+    "name_fa": "اسمولالیتی سرم",
+    "purpose_en": "Calculated osmolality, and the osmolal gap when a measured value is supplied.",
+    "purpose_fa": "اسمولالیتی محاسبه‌شده، و گپ اسمولال وقتی مقدار اندازه‌گیری‌شده داده شود.",
+    "inputs": [
+      "sodium_mmol_l",
+      "glucose_mg_dl",
+      "bun_mg_dl",
+      "ethanol_mg_dl",
+      "measured_osmolality"
+    ],
+    "population_en": "Adults with suspected toxic alcohol ingestion or a sodium disorder",
+    "population_fa": "بزرگسالان با مصرف مشکوک الکل سمی یا اختلال سدیم",
+    "limitation_en": "The gap needs a measured osmolality; without one this returns a calculated value only. A normal gap does not exclude toxic alcohol ingestion early in the course.",
+    "limitation_fa": "گپ به اسمولالیتی اندازه‌گیری‌شده نیاز دارد؛ بدون آن فقط مقدار محاسبه‌شده برمی‌گردد. گپ طبیعی در ساعات نخست، مصرف الکل سمی را رد نمی‌کند.",
+    "guideline": "Osmolal gap convention",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "qtc",
+    "name_en": "QTc",
+    "name_fa": "QTc",
+    "purpose_en": "Rate-corrected QT interval, by four formulae.",
+    "purpose_fa": "فاصلهٔ QT تصحیح‌شده با نرخ، با چهار فرمول.",
+    "inputs": [
+      "qt_ms",
+      "rr_ms",
+      "formula"
+    ],
+    "population_en": "Adults on QT-prolonging drugs, or with syncope",
+    "population_fa": "بزرگسالان تحت داروهای طولانی‌کنندهٔ QT، یا با سنکوپ",
+    "limitation_en": "The four formulae disagree at fast and slow heart rates; Bazett over-corrects above 100 bpm. A manual RR measurement is the largest source of error here.",
+    "limitation_fa": "چهار فرمول در نرخ‌های تند و کند با هم اختلاف دارند؛ Bazett بالای ۱۰۰ ضربه بیش‌تصحیح می‌کند. اندازه‌گیری دستی RR بزرگ‌ترین منبع خطا در اینجا است.",
+    "guideline": "AHA/ACC 2023 (drug-induced QT)",
+    "source_status": "standard-of-care"
+  },
+  {
+    "key": "apgar",
+    "name_en": "APGAR",
+    "name_fa": "APGAR",
+    "purpose_en": "Newborn condition at one and five minutes after birth.",
+    "purpose_fa": "وضعیت نوزاد در دقیقهٔ یک و پنج پس از تولد.",
+    "inputs": [
+      "heart_rate",
+      "respiratory_effort",
+      "muscle_tone",
+      "reflex_irritability",
+      "colour"
+    ],
+    "population_en": "Newborns at delivery",
+    "population_fa": "نوزادان هنگام تولد",
+    "limitation_en": "Describes how a newborn is responding to resuscitation; it does not predict neurological outcome, and the 1-minute score should not be used to decide whether to resuscitate.",
+    "limitation_fa": "توصیف می‌کند نوزاد چگونه به احیا پاسخ می‌دهد؛ پیامد عصبی را پیش‌بینی نمی‌کند، و امتیاز دقیقهٔ ۱ نباید مبنای تصمیم برای احیا باشد.",
+    "guideline": "Apgar 1953; AAP/ACOG 2015",
+    "source_status": "standard-of-care"
   }
 ]
