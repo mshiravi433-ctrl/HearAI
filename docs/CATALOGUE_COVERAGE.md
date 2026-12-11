@@ -61,7 +61,7 @@ An earlier draft scored candidates by edit distance. It proposed
 `Vitamin B12 ~ thiamine`. Those are different drugs, and the cost of the
 confusion is a wrong box on the counter. Fuzzy matching is not in the pipeline.
 
-Result: **1,520 trade names reaching 1,739 ATC5 codes (30.0% of the drug index)**,
+Result: **1,520 trade names reaching 1,724 ATC5 codes (29.7% of the drug index)**,
 each carrying the manufacturer, dose forms, IRC registration (68% of products) and
 the English and Persian generic names. 895 of the source's 1,892 generic names
 mapped; **997 did not and are not included** — mostly Iranian-only combination
@@ -114,12 +114,22 @@ and the hand-written ones carry a visible mark. Nothing is machine-translated.
   losartan, «آموکس» → amoxicillin, «سپورکس» → cefalexin, «والترکس» →
   valaciclovir.
 
-## The two bugs worth recording
+## The three bugs worth recording
 
 **«وبا» (cholera) used to return «جینکوبیلوبا» (ginkgo biloba).** Arabic script
 joins its words, so a substring matcher was matching *inside* a word — silently,
 for every Persian query. Persian now requires exact, prefix or word-start
 matches; Latin keeps substring, where a delimiter makes it meaningful.
+
+**Salt names collapsed into one bucket.** `canonical()` strips the salt form
+from a drug name so `metformin hydrochloride` and `metformin` meet. Every word in
+`calcium citrate` is a salt word, so both were stripped and the name became `""` —
+and `""` was a usable dictionary key. Sixteen substances then shared one index
+entry, and an Iranian brand whose generic was a salt inherited all nineteen of
+their ATC codes. In the UI, searching «وبا» returned calcium citrate labelled
+«نیترات نقره» (silver nitrate). The fix keeps a name that is entirely salt words,
+refuses to store an empty key, and a test asserts the index has no `""`.
+`test_iran_brand_join.py` would fail on the old behaviour.
 
 **Persian long vowels drift between spellings.** The Iranian source writes
 «لواتیروکسین»; users type «لووتیروکسین». A cluster of و/ی/ا collapses to one

@@ -39,9 +39,11 @@ from __future__ import annotations
 
 import argparse
 import collections
+from collections import Counter
 import html
 import json
 import re
+
 import sys
 import zipfile
 from pathlib import Path
@@ -133,12 +135,27 @@ def normalise(text: str) -> str:
 
 
 def canonical(text: str) -> str:
-    s = normalise(text)
-    s = SALT.sub(" ", s)
-    s = re.sub(r"\s+", " ", s).strip()
+    """
+    Reduce a drug name to the molecule, dropping the salt form.
+
+    Returns "" when nothing is left, and callers MUST treat "" as "unknown"
+    rather than as a name. That is not a style choice: `calcium citrate` loses
+    both words (citrate is a salt suffix, calcium a salt prefix), so it used to
+    canonicalise to "", and every such drug shared one key in the index. One
+    Iranian brand whose generic was a salt then inherited 19 unrelated ATC codes
+    — which is how searching «وبا» surfaced calcium citrate as «نیترات نقره».
+
+    A name that is *only* a salt word (`calcium`, `silver nitrate`) is kept whole,
+    because stripping it would leave "" and that molecule is what the brand is.
+    """
+    raw = normalise(text)
+    stripped = SALT.sub(" ", raw)
+    stripped = re.sub(r"\s+", " ", stripped).strip()
+    # Nothing but salt words: keep the original, it is a real substance.
+    s = stripped or raw
     for wrong, right in SPELLING.items():
         s = s.replace(wrong, right)
-    return s
+    return s.strip()
 
 
 def build_index() -> dict[str, set[str]]:
@@ -154,7 +171,10 @@ def build_index() -> dict[str, set[str]]:
     drug_path = Path(settings.data_dir) / "drug-catalog.json"
     for drug in json.loads(drug_path.read_text(encoding="utf-8"))["drugs"]:
         for name in drug.get("names", []):
-            index[canonical(name)].add(drug["atc5"])
+            key = canonical(name)
+            if not key:
+                continue
+            index[key].add(drug["atc5"])
             # WHO writes combinations as "a and b, c"; the first component alone
             # is still a true statement about that component's code.
             first = canonical(name.split(" and ")[0].split(",")[0])
@@ -240,7 +260,15 @@ def build(rows: list[dict[str, str]]) -> dict[str, Any]:
                 unmatched.add(generic)
 
     brands: dict[str, dict[str, Any]] = {}
-    fa_generic: dict[str, str] = {}
+    # code -> Persian name -> how many source rows used that pair.
+    #
+    # The first version of this did `fa_generic.setdefault(code, persian)`, which
+    # attaches whichever Persian name arrived first to *every* code of that row's
+    # generic. One brand called نقره‌نیکس carries a combination of Calcium and
+    # Silver nitrate, so a single setdefault gave 19 unrelated ATC codes the name
+    # «نیترات نقره» — calcium citrate was labelled silver nitrate in search. A
+    # code now takes the name that the most rows actually agree on.
+    fa_votes: dict[str, Counter[str]] = {}
     for row in rows:
         generic = row.get(generic_col, "")
         brand = row.get(brand_col, "")
@@ -261,9 +289,14 @@ def build(rows: list[dict[str, str]]) -> dict[str, Any]:
             entry["forms"].add(row[form_col])
         if row.get(maker_col):
             entry["companies"].add(row[maker_col])
-        persian = row.get(fa_col)
-        for code in codes:
-            fa_generic.setdefault(code, persian)
+        persian = (row.get(fa_col) or "").strip()
+        if persian:
+            for code in codes:
+                fa_votes.setdefault(code, Counter())[persian] += 1
+
+    fa_generic: dict[str, str] = {
+        code: votes.most_common(1)[0][0] for code, votes in fa_votes.items()
+    }
 
     return {
         "version": "2026-12-12",
