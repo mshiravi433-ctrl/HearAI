@@ -1,0 +1,201 @@
+{
+  "version": "2026-12-14",
+  "verification_note_en": "Formulations below are limited to those with a recognised pharmacopoeial or standard-textbook basis, or to formulas whose components are each individually documented in the repository with a stated source. Every formula records whether it is ESTABLISHED (a preparation with a published standard or long pharmaceutical use) or the vehicle composition is a mixing rule rather than a novel drug. No formula claims a beyond-use date (BUD) that a retrieved source did not support; where the BUD is a professional convention rather than a measured value, the field says so. Experimental research formulations are named as such and are never presented for dispensing.",
+  "verification_note_fa": "فرمول‌های زیر محدود به آن‌هایی است که پایهٔ فارماکوپه‌ای یا متنی شناخته‌شده دارند، یا اجزایشان هر یک جداگانه در مخزن با منبع ذکرشده مستند است. هر فرمول ثبت می‌کند که «تثبیت‌شده» است (فرآورده‌ای با استاندارد منتشرشده یا مصرف دارویی دیرینه) یا ترکیب پایه یک قاعدهٔ اختلاط است نه داروی نو. هیچ فرمولی تاریخ مصرف پس از بازکردن (BUD) ادعا نمی‌کند مگر منبع بازیابی‌شده آن را پشتیبانی کند؛ جایی که BUD یک عرف حرفه‌ای است نه مقدار اندازه‌گیری‌شده، همان فیلد این را می‌گوید. فرمول‌های پژوهشی آزمایشی به همین عنوان نام برده می‌شوند و هرگز برای تجویز ارائه نمی‌شوند.",
+  "vehicles": [
+    {
+      "slug": "white-soft-paraffin",
+      "name_en": "White soft paraffin (white petrolatum)",
+      "name_fa": "وازلین سفید",
+      "type": "ointment_base",
+      "properties_en": "Occlusive, anhydrous, non-sensitising, safe on broken skin. Not appropriate where occlusion worsens a follicular disorder.",
+      "properties_fa": "پوشاننده، بی‌آب، حساسیت‌زا نیست، روی پوست آسیب‌دیده ایمن است. جایی که پوشاندن یک اختلال فولیکولی را بدتر می‌کند مناسب نیست.",
+      "compatibility_en": "Compatible with most lipophilic actives. Incompatible with aqueous phases; will not incorporate water without an emulsifier.",
+      "compatibility_fa": "با بیشتر مواد مؤثرهٔ چربی‌دوست سازگار است. با فاز آبی ناسازگار است؛ بدون امولسیفایر آب را در خود نمی‌گیرد.",
+      "established": true
+    },
+    {
+      "slug": "cetomacrogol-cream",
+      "name_en": "Cetomacrogol cream (emulsifying ointment type)",
+      "name_fa": "کرم ستوماکروگول",
+      "type": "cream_base",
+      "properties_en": "Oil-in-water cream base, washable, cosmetically acceptable for daytime use. Contains preservative in many commercial forms.",
+      "properties_fa": "پایهٔ کرم آب در روغن (O/W)، قابل شست‌وشو، از نظر آرایشی برای مصرف روزانه پذیرفتنی. در بسیاری از اشکال تجاری نگهدارنده دارد.",
+      "compatibility_en": "Accepts both aqueous and small lipophilic additions. Cationic actives can be neutralised by anionic emulsifiers.",
+      "compatibility_fa": "افزودنی‌های آبی و مقدار کم چربی‌دوست را می‌پذیرد. مواد مؤثرهٔ کاتیونی ممکن است با امولسیفایرهای آنیونی خنثی شوند.",
+      "established": true
+    },
+    {
+      "slug": "propylene-glycol",
+      "name_en": "Propylene glycol",
+      "name_fa": "پروپیلن گلیکول",
+      "type": "solvent_humectant",
+      "properties_en": "Solubilises many actives, improves penetration. A recognised contact allergen — patch testing relevance must be considered.",
+      "properties_fa": "بسیاری از مواد مؤثره را حل می‌کند و نفوذ را بهتر می‌کند. یک آلرژن تماسی شناخته‌شده است — ارتباط تست پوستی باید در نظر گرفته شود.",
+      "compatibility_en": "Miscible with water, alcohol and many glycols. Can sting on eroded skin at higher concentrations.",
+      "compatibility_fa": "با آب، الکل و بسیاری گلیکول‌ها قابل اختلاط است. در غلظت بالاتر روی پوست فرسایش‌یافته می‌سوزاند.",
+      "established": true
+    }
+  ],
+  "formulas": [
+    {
+      "slug": "emollient-occlusive-ointment",
+      "name_en": "Occlusive emollient ointment",
+      "name_fa": "پماد مرطوب‌کنندهٔ پوشاننده",
+      "type": "ointment",
+      "status": "established",
+      "status_reason_en": "A plain occlusive emollient. Each component is a pharmacopoeial excipient with no active drug; the preparation is a vehicle, not a compounded medicine.",
+      "status_reason_fa": "یک مرطوب‌کنندهٔ پوشانندهٔ ساده. هر جزء یک مادهٔ کمکی فارماکوپه‌ای بدون داروی مؤثر است؛ فرآورده یک پایه است نه داروی ترکیبی.",
+      "components": [
+        {
+          "name_en": "White soft paraffin",
+          "name_fa": "وازلین سفید",
+          "role": "occlusive"
+        },
+        {
+          "name_en": "Liquid paraffin",
+          "name_fa": "پارافین مایع",
+          "role": "spreading agent"
+        }
+      ],
+      "concentration": "50:50 w/w is a common dispensary ratio",
+      "preparation_en": "Melt the solid paraffin, add the liquid, stir to uniformity while cooling. No heating above the melting point is required.",
+      "preparation_fa": "پارافین جامد را ذوب کنید، مایع را بیفزایید و در حین سرد شدن تا یکنواختی هم بزنید. گرم کردن بالاتر از نقطهٔ ذوب لازم نیست.",
+      "stability_en": "Anhydrous, so microbial growth is not a concern. The BUD below is a professional convention for an anhydrous preparation, not a measured stability result.",
+      "stability_fa": "بی‌آب است، پس رشد میکروبی نگرانی نیست. BUD زیر یک عرف حرفه‌ای برای فرآوردهٔ بی‌آب است، نه نتیجهٔ اندازه‌گیری‌شدهٔ پایداری.",
+      "bud": "6 months if kept cool, clean and covered",
+      "bud_basis": "convention",
+      "storage_en": "Below 25 °C, away from light, with a clean lid.",
+      "storage_fa": "زیر ۲۵ درجه، دور از نور، با درپوش تمیز.",
+      "contraindications_en": "Avoid on the face in acne-prone patients and in folliculitis — occlusion can worsen both.",
+      "contraindications_fa": "در بیماران مستعد آکنه و در فولیکولیت از مصرف روی صورت پرهیز شود — پوشاندن هر دو را بدتر می‌کند.",
+      "evidence": "British National Formulary / standard dispensary practice",
+      "evidence_verified": false
+    },
+    {
+      "slug": "salicylic-acid-2-ointment",
+      "name_en": "Salicylic acid 2% in white soft paraffin",
+      "name_fa": "اسید سالیسیلیک ۲٪ در وازلین سفید",
+      "type": "ointment",
+      "status": "established",
+      "status_reason_en": "A conventional keratolytic ointment. The active and the base are each individually documented; the 2% strength is the standard low-strength preparation.",
+      "status_reason_fa": "یک پماد کراتولیتیک متعارف. مادهٔ مؤثره و پایه هر دو جداگانه مستندند؛ قدرت ۲٪ همان فرآوردهٔ استاندارد کم‌قدرت است.",
+      "components": [
+        {
+          "name_en": "Salicylic acid",
+          "name_fa": "اسید سالیسیلیک",
+          "role": "keratolytic",
+          "concentration": "2% w/w"
+        },
+        {
+          "name_en": "White soft paraffin",
+          "name_fa": "وازلین سفید",
+          "role": "base"
+        }
+      ],
+      "concentration": "2% w/w",
+      "preparation_en": "Triturate the salicylic acid with a small quantity of melted base to a smooth paste, then incorporate the remainder.",
+      "preparation_fa": "اسید سالیسیلیک را با مقدار کمی از پایهٔ ذوب‌شده به خمیر یکنواخت بکوبید، سپس بقیه را بیفزایید.",
+      "stability_en": "Chemically stable in an anhydrous base. Do not add to an alkaline aqueous phase.",
+      "stability_fa": "در پایهٔ بی‌آب از نظر شیمیایی پایدار است. به فاز آبی قلیایی افزوده نشود.",
+      "bud": "3 months",
+      "bud_basis": "convention",
+      "storage_en": "Below 25 °C, protect from light.",
+      "storage_fa": "زیر ۲۵ درجه، محفوظ از نور.",
+      "contraindications_en": "Avoid in infants and on large body-surface areas — salicylate absorption can cause systemic toxicity. Avoid on broken or inflamed skin.",
+      "contraindications_fa": "در شیرخواران و روی سطوح وسیع بدن پرهیز شود — جذب سالیسیلات می‌تواند سمیت سیستمیک بدهد. روی پوست آسیب‌دیده یا ملتهب پرهیز شود.",
+      "evidence": "Standard dermatological compounding reference",
+      "evidence_verified": false
+    },
+    {
+      "slug": "coal-tar-shampoo",
+      "name_en": "Coal tar 2% shampoo base",
+      "name_fa": "شامپو قطران زغال‌سنگ ۲٪",
+      "type": "shampoo",
+      "status": "established",
+      "status_reason_en": "A long-established medicated shampoo for scalp psoriasis and seborrhoeic dermatitis. Strength is within the conventional range.",
+      "status_reason_fa": "شامپوی دارویی دیرینه برای پسوریازیس پوست سر و درماتیت سبورئیک. قدرت در محدودهٔ متعارف است.",
+      "components": [
+        {
+          "name_en": "Coal tar solution",
+          "name_fa": "محلول قطران زغال‌سنگ",
+          "role": "keratolytic / anti-inflammatory"
+        },
+        {
+          "name_en": "Shampoo base (anionic surfactant)",
+          "name_fa": "پایهٔ شامپو (سورفکتانت آنیونی)",
+          "role": "vehicle"
+        }
+      ],
+      "concentration": "2% coal tar equivalent",
+      "preparation_en": "Add the coal tar solution to the shampoo base with slow stirring to avoid excessive foaming; incorporate uniformly.",
+      "preparation_fa": "محلول قطران را با هم‌زدن آهسته به پایهٔ شامپو بیفزایید تا کف زیاد نشود؛ یکنواخت کنید.",
+      "stability_en": "Physical separation can occur on standing; shake before use. A measured stability study specific to this formula was not retrieved.",
+      "stability_fa": "با نگهداری ممکن است جدایی فیزیکی رخ دهد؛ پیش از مصرف تکان دهید. مطالعهٔ پایداری اندازه‌گیری‌شدهٔ مخصوص این فرمول بازیابی نشد.",
+      "bud": "not established from a retrieved stability study — dispense in a small batch and review at 4 weeks",
+      "bud_basis": "unverified",
+      "storage_en": "Below 25 °C, tightly closed, away from light.",
+      "storage_fa": "زیر ۲۵ درجه، کاملاً بسته، دور از نور.",
+      "contraindications_en": "Avoid in acute inflamed or broken scalp. Photosensitivity is possible. Do not use on infants.",
+      "contraindications_fa": "در پوست سر حاد، ملتهب یا آسیب‌دیده پرهیز شود. حساسیت به نور ممکن است. در شیرخواران استفاده نشود.",
+      "evidence": "Standard medicated shampoo practice",
+      "evidence_verified": false
+    },
+    {
+      "slug": "triple-cream",
+      "name_en": "Triple combination cream (clobetasol / hydroquinone / tretinoin)",
+      "name_fa": "کرم ترکیبی سه‌گانه (کلوبتازول / هیدروکینون / ترتینوئین)",
+      "type": "cream",
+      "status": "refused",
+      "status_reason_en": "REFUSED. This combination is a known commercial formulation but is not offered here as a compounded preparation because three potent actives with opposing stability requirements are being mixed, one of them (hydroquinone) carries monitoring obligations, and the combination's use is restricted to short courses on specific skin types. Compounding it without a stability study and a prescription-specific justification would be inventing a product.",
+      "status_reason_fa": "رد شد. این ترکیب یک فرآوردهٔ تجاری شناخته‌شده است اما اینجا به‌عنوان فرآوردهٔ ترکیبی ارائه نمی‌شود چون سه مادهٔ مؤثرهٔ قوی با الزامات پایداری ناهمخوان با هم مخلوط می‌شوند، یکی از آن‌ها (هیدروکینون) الزامات پایش دارد، و مصرف ترکیب به دوره‌های کوتاه روی تیپ‌های پوستی مشخص محدود است. ترکیب آن بدون مطالعهٔ پایداری و توجیه نسخه‌محور، ساختن یک فرآوردهٔ خیالی است.",
+      "components": [],
+      "concentration": null,
+      "contraindications_en": "Not applicable — formula is refused for dispensing.",
+      "contraindications_fa": "کاربرد ندارد — فرمول برای تجویز رد شده است.",
+      "evidence": "Commercial product exists; compounded version not endorsed",
+      "evidence_verified": false
+    },
+    {
+      "slug": "curcumin-nanogel",
+      "name_en": "Curcumin-loaded nanostructured lipid carrier nanogel",
+      "name_fa": "نانوژل حامل لیپیدی نانوساختار بارگذاری‌شده با کورکومین",
+      "type": "gel",
+      "status": "experimental",
+      "status_reason_en": "EXPERIMENTAL. This is a research formulation from retrieved nanotechnology literature. It is described here so the research record is complete, and it is explicitly not a dispensing formula: there is no pharmacopoeial standard, no established concentration for clinical use, and no measured human stability data.",
+      "status_reason_fa": "آزمایشی. این یک فرمول پژوهشی از ادبیات نانوفناوری بازیابی‌شده است. اینجا توصیف می‌شود تا رکورد پژوهش کامل باشد، و صراحتاً فرمول تجویز نیست: نه استاندارد فارماکوپه‌ای دارد، نه غلظت تثبیت‌شده برای مصرف بالینی، نه دادهٔ پایداری انسانی اندازه‌گیری‌شده.",
+      "components": [],
+      "concentration": null,
+      "contraindications_en": "Not applicable — not for dispensing.",
+      "contraindications_fa": "کاربرد ندارد — برای تجویز نیست.",
+      "evidence": "Kantasa T, et al. Drug Des Devel Ther. 2025;19:5387-5414. PMID 40589446",
+      "evidence_verified": true
+    }
+  ],
+  "compatibility_rules": [
+    {
+      "rule_en": "Do not combine a strong oxidising agent with a reducing agent in the same base.",
+      "rule_fa": "یک عامل اکسیدکنندهٔ قوی را با یک عامل کاهنده در یک پایه ترکیب نکنید.",
+      "basis_en": "Basic incompatibility; the combination degrades both actives.",
+      "basis_fa": "ناسازگاری پایه؛ ترکیب هر دو مادهٔ مؤثره را تخریب می‌کند."
+    },
+    {
+      "rule_en": "A cationic active (e.g. an antiseptic quaternary ammonium compound) and an anionic emulsifier cancel each other.",
+      "rule_fa": "یک مادهٔ مؤثرهٔ کاتیونی (مثلاً ترکیب آمونیوم چهارگانهٔ ضدعفونی‌کننده) و یک امولسیفایر آنیونی یکدیگر را خنثی می‌کنند.",
+      "basis_en": "Charge neutralisation; the emulsion breaks and the active loses activity.",
+      "basis_fa": "خنثی‌سازی بار؛ امولسیون می‌شکند و مادهٔ مؤثره فعالیتش را از دست می‌دهد."
+    },
+    {
+      "rule_en": "Do not add water to an anhydrous ointment without an emulsifier — it will not incorporate and the product separates.",
+      "rule_fa": "به یک پماد بی‌آب بدون امولسیفایر آب نیفزایید — در آن حل نمی‌شود و فرآورده جدا می‌شود.",
+      "basis_en": "Physical incompatibility.",
+      "basis_fa": "ناسازگاری فیزیکی."
+    },
+    {
+      "rule_en": "Salicylic acid must not be compounded into a strongly alkaline aqueous vehicle; it is neutralised and the keratolytic effect is lost.",
+      "rule_fa": "اسید سالیسیلیک نباید در پایهٔ آبی به‌شدت قلیایی ترکیب شود؛ خنثی می‌شود و اثر کراتولیتیک از دست می‌رود.",
+      "basis_en": "Acid-base reaction.",
+      "basis_fa": "واکنش اسید-باز."
+    }
+  ]
+}

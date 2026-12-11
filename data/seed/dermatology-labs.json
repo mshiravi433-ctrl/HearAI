@@ -1,0 +1,315 @@
+{
+  "version": "2026-12-14",
+  "verification_note_en": "Tests below are recorded only where a retrieved source described the test's role. Sensitivity and specificity are recorded ONLY where a source in this session stated a figure; otherwise performance is null and the UI shows 'not established'. This is deliberate: a plausible-looking sensitivity number that nobody measured is worse than an empty field. The does_not_exclude list on each test is the operational form of the rule that a negative result cannot exclude a disease when sampling, treatment or sensitivity limit it.",
+  "verification_note_fa": "آزمون‌ها تنها جایی ثبت شده‌اند که منبعی بازیابی‌شده نقش آزمون را توصیف کرده باشد. حساسیت و ویژگی تنها جایی ثبت شده‌اند که منبعی در این نشست عددی اعلام کرده باشد؛ وگرنه عملکرد null است و رابط «تثبیت‌نشده» نشان می‌دهد. این تعمدی است: عدد حساسیت ظاهراً معقول که کسی اندازه نگرفته، بدتر از فیلد خالی است. فهرست «رد نمی‌کند» روی هر آزمون، شکل عملیاتی قاعده‌ای است که نتیجهٔ منفی نمی‌تواند بیماری را رد کند وقتی نمونه‌گیری، درمان یا حساسیت آن را محدود می‌کند.",
+  "tests": [
+    {
+      "slug": "koh-microscopy",
+      "name_en": "KOH microscopy",
+      "name_fa": "بررسی میکروسکوپی KOH",
+      "category": "mycology",
+      "invasiveness": "minimal",
+      "turnaround": "minutes",
+      "conditions": ["plaque-psoriasis", "seborrheic-dermatitis"],
+      "indication_en": "Rapid detection of dermatophyte hyphae in scale from skin, hair or nail when a fungal infection is a plausible mimic.",
+      "indication_fa": "تشخیص سریع هیف درماتوفیت در شورهٔ پوست، مو یا ناخن وقتی عفونت قارچی بدل محتملی است.",
+      "when_to_order_en": "Before starting a topical corticosteroid on a scaly plaque of uncertain cause, and before escalating to systemic immunosuppression.",
+      "when_to_order_fa": "پیش از شروع کورتیکواستروئید موضعی روی پلاک شوره‌ای با علت نامعلوم، و پیش از ارتقا به سرکوب ایمنی سیستمیک.",
+      "sample_en": "Skin scale scraped from the active edge of the lesion; hair plucked from the roots; nail clippings from subungual debris.",
+      "sample_fa": "شورهٔ پوست تراشیده از لبهٔ فعال ضایعه؛ مو کنده‌شده از ریشه؛ خرده‌ناخن از ترشحات زیرناخنی.",
+      "preparation_en": "Clean the site with alcohol, collect from the advancing edge rather than the centre, place on a slide with 10–20% KOH, warm gently, examine under low then high power.",
+      "preparation_fa": "محل را با الکل تمیز کنید، از لبهٔ پیشرونده نه مرکز نمونه بگیرید، روی لام با KOH ۱۰ تا ۲۰٪ بگذارید، ملایم گرم کنید، ابتدا با بزرگ‌نمایی کم سپس زیاد بررسی کنید.",
+      "performance": null,
+      "performance_note_en": "No sensitivity or specificity was stated by a source retrieved in this session. Sensitivity is known in the literature to depend heavily on operator skill and sampling site, which is why no single figure is recorded here.",
+      "performance_note_fa": "هیچ منبع بازیابی‌شده در این نشست حساسیت یا ویژگی اعلام نکرد. در ادبیات، حساسیت به‌شدت به مهارت اپراتور و محل نمونه بستگی دارد، به همین دلیل هیچ عدد واحدی اینجا ثبت نشده.",
+      "positive_en": "Branching septate hyphae on microscopy supports a dermatophyte infection. Treatment can start on this basis in a typical presentation.",
+      "positive_fa": "هیف‌های سپتات منشعب در میکروسکوپ عفونت درماتوفیتی را پشتیبانی می‌کند. در ارائهٔ تیپیک می‌توان بر این پایه درمان را شروع کرد.",
+      "negative_en": "No hyphae seen. This does not exclude a dermatophyte infection.",
+      "negative_fa": "هیفی دیده نشد. عفونت درماتوفیتی را رد نمی‌کند.",
+      "false_positive_en": "Artifacts can mimic hyphae: clothing fibres, mosaic fungus (a KOH artifact in normal skin), and cell borders. A culture or PCR confirms when the picture is atypical.",
+      "false_positive_fa": "آرتیفکت‌ها می‌توانند هیف را تقلید کنند: الیاف لباس، قارچ موزاییکی (آرتیفکت KOH در پوست سالم) و مرزهای سلولی. در تصویر آتیپیک، کشت یا PCR تأیید می‌کند.",
+      "false_negative_en": "Sampling from the centre of a lesion instead of the advancing edge, prior antifungal treatment, insufficient scale, and recent scratching all produce false negatives. A single negative does not exclude.",
+      "false_negative_fa": "نمونه‌گیری از مرکز ضایعه به‌جای لبهٔ پیشرونده، درمان ضدقارچی پیشین، شورهٔ ناکافی و خاراندن اخیر همه منفی کاذب می‌دهند. یک منفی واحد رد نمی‌کند.",
+      "invalid_sample_en": "If no scale can be obtained, or the sample is mostly exudate rather than keratin, the result is not interpretable. Report it as an unsuccessful sample, not as negative.",
+      "invalid_sample_fa": "اگر شوره به‌دست نیاید، یا نمونه بیشتر ترشح باشد تا کراتین، نتیجه قابل تفسیر نیست. آن را نمونهٔ ناموفق گزارش کنید، نه منفی.",
+      "does_not_exclude": [
+        {
+          "en": "Dermatophyte infection when the sample came from the lesion centre rather than the advancing edge.",
+          "fa": "عفونت درماتوفیتی وقتی نمونه از مرکز ضایعه گرفته شده نه لبهٔ پیشرونده."
+        },
+        {
+          "en": "Dermatophyte infection when the patient has used a topical antifungal or a corticosteroid recently, both of which suppress visible hyphae.",
+          "fa": "عفونت درماتوفیتی وقتی بیمار اخیراً ضدقارچ موضعی یا کورتیکواستروئید مصرف کرده، که هر دو هیف قابل‌رؤیت را سرکوب می‌کنند."
+        },
+        {
+          "en": "Non-dermatophyte moulds and Candida, which may not be visible on a standard KOH preparation.",
+          "fa": "کپک‌های غیردرماتوفیت و کاندیدا، که ممکن است در یک گسترش استاندارد KOH دیده نشوند."
+        }
+      ],
+      "pathway": {
+        "positive": {
+          "next_en": "Treat the dermatophyte infection. Reassess the original plaque diagnosis after treatment: a psoriasis plaque does not clear with antifungals, and clearing confirms the fungal diagnosis.",
+          "next_fa": "عفونت درماتوفیتی را درمان کنید. تشخیص پلاک اولیه را پس از درمان بازبینی کنید: پلاک پسوریازیس با ضدقارچ پاک نمی‌شود، و پاک شدن تشخیص قارچی را تأیید می‌کند.",
+          "because_en": "A positive KOH is evidence of fungus, not evidence against a co-existing inflammatory dermatosis.",
+          "because_fa": "KOH مثبت شاهد قارچ است، نه شاهدی علیه یک درماتوز التهابی هم‌زمان."
+        },
+        "negative": {
+          "next_en": "If the clinical picture still suggests a dermatophyte (annular, active edge, itch), repeat the sample from the advancing edge or send a culture. Do not exclude on a single negative.",
+          "next_fa": "اگر تصویر بالینی هنوز به درماتوفیت می‌خورد (حلقوی، لبهٔ فعال، خارش)، نمونه را از لبهٔ پیشرونده تکرار کنید یا کشت بفرستید. با یک منفی واحد رد نکنید.",
+          "because_en": "Sensitivity depends on sampling; a badly taken sample is a failed test, not a negative one.",
+          "because_fa": "حساسیت به نمونه‌گیری بستگی دارد؛ نمونهٔ بدگرفته آزمون شکست‌خورده است، نه منفی."
+        },
+        "equivocal": {
+          "next_en": "Send a fungal culture for a definitive answer before committing to a prolonged antifungal course.",
+          "next_fa": "پیش از تعهد به یک دورهٔ طولانی ضدقارچ، کشت قارچی برای پاسخ قطعی بفرستید.",
+          "because_en": "An equivocal preparation cannot carry a treatment decision.",
+          "because_fa": "گسترش مبهم نمی‌تواند تصمیم درمانی را حمل کند."
+        },
+        "unsuccessful_sample": {
+          "next_en": "Repeat sampling. Report as unsuccessful, not negative.",
+          "next_fa": "نمونه‌گیری را تکرار کنید. به‌عنوان ناموفق گزارش کنید، نه منفی.",
+          "because_en": "A test that did not run carries no information.",
+          "because_fa": "آزمونی که انجام نشد هیچ اطلاعاتی ندارد."
+        },
+        "not_done": {
+          "next_en": "Consider whether the mimic is plausible enough to test before starting a corticosteroid.",
+          "next_fa": "پیش از شروع کورتیکواستروئید بررسی کنید که آیا بدل آن‌قدر محتمل است که آزمون لازم باشد.",
+          "because_en": "A corticosteroid on an unrecognised tinea can produce tinea incognito.",
+          "because_fa": "کورتیکواستروئید روی تینه‌ای ناشناخته می‌تواند تینهٔ ناشناس (incognito) ایجاد کند."
+        }
+      },
+      "escalate_en": "Dermatology review if repeated sampling is negative and the plaque fails to respond to appropriate treatment.",
+      "escalate_fa": "ارجاع به پوست اگر نمونه‌گیری مکرر منفی است و پلاک به درمان مناسب پاسخ نمی‌دهد."
+    },
+    {
+      "slug": "patch-test",
+      "name_en": "Epicutaneous patch testing",
+      "name_fa": "تست پوستی تماسی (اپیکوتان)",
+      "category": "allergy",
+      "invasiveness": "moderate",
+      "turnaround": "72-96 hours",
+      "conditions": ["allergic-contact-dermatitis", "dyshidrotic-eczema", "irritant-contact-dermatitis"],
+      "indication_en": "Identification of a type IV delayed hypersensitivity allergen in a patient with a dermatitis of a distribution compatible with contact exposure.",
+      "indication_fa": "شناسایی آلرژن حساسیت تأخیری نوع IV در بیمار با درماتیتی که توزیعش با مواجههٔ تماسی می‌خواند.",
+      "when_to_order_en": "When the history or distribution suggests an allergen — occupational exposure, a new cosmetic, a metal, or a hand/foot eczema that fails to clear with ordinary treatment.",
+      "when_to_order_fa": "وقتی شرح حال یا توزیع به یک آلرژن اشاره می‌کند — مواجههٔ شغلی، آرایشی تازه، فلز، یا اگزمای دست/پا که با درمان معمول پاک نمی‌شود.",
+      "sample_en": "Not a specimen test. Allergen patches are applied to the upper back.",
+      "sample_fa": "آزمون نمونه نیست. پچ‌های آلرژن روی پشت فوقانی گذاشته می‌شوند.",
+      "preparation_en": "Avoid systemic corticosteroids and potent topical corticosteroids on the test site for a period before testing. Apply the series to intact skin of the upper back, remove at 48 hours and read again at 72–96 hours.",
+      "preparation_fa": "پیش از آزمون از کورتیکواستروئید سیستمیک و کورتیکواستروئید موضعی قوی روی محل آزمون پرهیز کنید. سری را روی پوست سالم پشت فوقانی بگذارید، در ۴۸ ساعت بردارید و در ۷۲ تا ۹۶ ساعت دوباره بخوانید.",
+      "performance": null,
+      "performance_note_en": "Patch testing has no meaningful sensitivity or specificity in the usual sense: it demonstrates sensitisation, not disease. A positive reaction is a fact about the immune system, not a diagnosis — relevance to the current dermatitis must be established by history and by the effect of avoidance.",
+      "performance_note_fa": "تست پوستی تماسی حساسیت یا ویژگی معناداری به معنای معمول ندارد: حساسیت‌زایی را نشان می‌دهد، نه بیماری را. واکنش مثبت واقعیتی دربارهٔ دستگاه ایمنی است، نه تشخیص — ارتباط آن با درماتیت فعلی باید با شرح حال و اثر پرهیز اثبات شود.",
+      "positive_en": "A positive reaction indicates sensitisation to that allergen. It must be correlated with the exposure history and with clinical improvement on avoidance before it is called clinically relevant.",
+      "positive_fa": "واکنش مثبت نشانهٔ حساسیت‌زایی به آن آلرژن است. پیش از آنکه بالینی مرتبط خوانده شود باید با شرح مواجهه و بهبود بالینی با پرهیز تطبیق داده شود.",
+      "negative_en": "No reaction. This does not exclude contact allergy to an allergen not included in the tested series, nor a recently lost sensitisation.",
+      "negative_fa": "هیچ واکنشی نیست. این حساسیت تماسی به آلرژنی که در سری آزمون نبوده را رد نمی‌کند، و نه حساسیت‌زدایی ازدست‌رفتهٔ اخیر را.",
+      "false_positive_en": "An angry back (autoeczematisation, excited skin syndrome) can produce multiple false-positive reactions when the patient's skin is generally inflamed. Irritant reactions to metals or to the tape itself are also mistaken for positives.",
+      "false_positive_fa": "پدیدهٔ «پشت آزرده» (اگزمانیزاسیون خودکار) وقتی پوست بیمار به‌طور کلی ملتهب است می‌تواند چند واکنش مثبت کاذب بدهد. واکنش‌های تحریکی به فلزات یا به خود چسب هم با مثبت اشتباه می‌شوند.",
+      "false_negative_en": "Systemic corticosteroids, potent topical steroids on the test site, recent UV exposure, and testing during a widespread flare all suppress reactions. Testing too early after a severe reaction can also be negative.",
+      "false_negative_fa": "کورتیکواستروئید سیستمیک، استروئید موضعی قوی روی محل آزمون، مواجههٔ UV اخیر و آزمون در خلال شعله‌کشیدن گسترده همه واکنش‌ها را سرکوب می‌کنند. آزمون خیلی زود پس از واکنش شدید هم می‌تواند منفی باشد.",
+      "invalid_sample_en": "If the patient cannot avoid steroids before the test, the test is invalid. Reschedule rather than report as negative.",
+      "invalid_sample_fa": "اگر بیمار نتواند پیش از آزمون از استروئید پرهیز کند، آزمون بی‌اعتبار است. آن را منفی گزارش نکنید؛ زمانش را عوض کنید.",
+      "does_not_exclude": [
+        {
+          "en": "Contact allergy to any allergen not on the tested series — the standard series covers common haptens, not the patient's whole world.",
+          "fa": "حساسیت تماسی به هر آلرژنی که در سری آزمون نبوده — سری استاندارد هاپتن‌های شایع را پوشش می‌دهد، نه کل محیط بیمار."
+        },
+        {
+          "en": "Type I immediate hypersensitivity, which patch testing does not detect at all.",
+          "fa": "حساسیت فوری نوع I، که تست پوستی تماسی اصلاً تشخیص نمی‌دهد."
+        },
+        {
+          "en": "A true allergy suppressed by the patient's concurrent corticosteroids or recent UV exposure.",
+          "fa": "حساسیت واقعی که با کورتیکواستروئید هم‌زمان بیمار یا مواجههٔ UV اخیر سرکوب شده است."
+        }
+      ],
+      "pathway": {
+        "positive": {
+          "next_en": "Establish relevance: confirm the exposure, advise avoidance, and reassess in 4–8 weeks. A positive patch test with no exposure and no improvement on avoidance is sensitisation without proven relevance.",
+          "next_fa": "ارتباط را اثبات کنید: مواجهه را تأیید کنید، پرهیز را توصیه کنید و در ۴ تا ۸ هفته بازبینی کنید. تست مثبت بدون مواجهه و بدون بهبود با پرهیز، حساسیت‌زایی بدون ارتباط اثبات‌شده است.",
+          "because_en": "A hapten's presence in the immune system does not prove it is causing the current rash.",
+          "because_fa": "حضور هاپتن در دستگاه ایمنی اثبات نمی‌کند که همان بثورات فعلی را ایجاد می‌کند."
+        },
+        "negative": {
+          "next_en": "Do not exclude contact dermatitis. Review the exposure history, consider a supplementary series (cosmetics, occupational, botanical), and consider repeating the test when the patient is off suppressive therapy.",
+          "next_fa": "درماتیت تماسی را رد نکنید. شرح مواجهه را بازبینی کنید، یک سری مکمل (آرایشی، شغلی، گیاهی) را در نظر بگیرید، و هنگامی که بیمار از درمان سرکوب‌کننده دور است تکرار آزمون را در نظر بگیرید.",
+          "because_en": "The series is finite and steroidal suppression is common; a negative is a statement about this test, not about the skin.",
+          "because_fa": "سری محدود است و سرکوب استروئیدی شایع؛ منفی گزاره‌ای دربارهٔ این آزمون است، نه دربارهٔ پوست."
+        },
+        "equivocal": {
+          "next_en": "A weak or doubtful reaction should be read as sensitisation if consistent with exposure, and repeated at a later date if not.",
+          "next_fa": "واکنش ضعیف یا مشکوک اگر با مواجهه بخواند حساسیت‌زایی خوانده می‌شود، و اگر نخواند در زمان بعدی تکرار می‌شود.",
+          "because_en": "Doubtful reactions are common and resolving them needs the exposure history.",
+          "because_fa": "واکنش‌های مشکوک شایع‌اند و حل‌شان نیازمند شرح مواجهه است."
+        },
+        "unsuccessful_sample": {
+          "next_en": "The test could not be run because steroids were not stopped, or the patches fell off. Reschedule.",
+          "next_fa": "آزمون اجرا نشد چون استروئید قطع نشده بود یا پچ‌ها افتاده بودند. زمان را عوض کنید.",
+          "because_en": "An invalid test is missing data.",
+          "because_fa": "آزمون بی‌اعتبار دادهٔ غایب است."
+        },
+        "not_done": {
+          "next_en": "Consider whether the distribution and history warrant patch testing before committing to long-term topical treatment.",
+          "next_fa": "پیش از تعهد به درمان موضعی بلندمدت بررسی کنید که آیا توزیع و شرح حال، آزمون تماسی را توجیه می‌کند.",
+          "because_en": "Identifying an avoidable allergen can remove the need for suppressive therapy.",
+          "because_fa": "شناسایی یک آلرژن قابل‌پرهیز می‌تواند نیاز به درمان سرکوب‌کننده را بردارد."
+        }
+      },
+      "escalate_en": "Refer to a specialist contact dermatitis clinic if the standard series is negative but the history is strong.",
+      "escalate_fa": "در صورت منفی بودن سری استاندارد با شرح حال قوی، به کلینیک تخصصی درماتیت تماسی ارجاع دهید."
+    },
+    {
+      "slug": "skin-biopsy",
+      "name_en": "Skin biopsy",
+      "name_fa": "بیوپسی پوست",
+      "category": "histopathology",
+      "invasiveness": "moderate",
+      "turnaround": "3-7 days",
+      "conditions": ["atopic-dermatitis", "plaque-psoriasis", "drug-induced-dermatitis", "nummular-eczema"],
+      "indication_en": "Histological assessment when the clinical picture is atypical, when a serious mimic must be excluded, or when a systemic diagnosis is suspected.",
+      "indication_fa": "ارزیابی هیستولوژیک وقتی تصویر بالینی آتیپیک است، یا وقتی باید یک بدل جدی رد شود، یا وقتی تشخیص سیستمیک مشکوک است.",
+      "when_to_order_en": "Atypical morphology, failure to respond to appropriate treatment, suspected malignancy, suspected severe cutaneous adverse reaction, or when the differential includes a systemic dermatosis.",
+      "when_to_order_fa": "مورفولوژی آتیپیک، عدم پاسخ به درمان مناسب، بدخیمی مشکوک، واکنش شدید پوستی مشکوک، یا وقتی تشخیص افتراقی یک درماتوز سیستمیک را شامل می‌شود.",
+      "sample_en": "A 4 mm punch is usual for inflammatory dermatoses; a shave or incisional biopsy for a diagnostic exophytic lesion; an excisional biopsy for a suspected melanoma when diagnosis and removal coincide.",
+      "sample_fa": "پانچ ۴ میلی‌متری معمولاً برای درماتوزهای التهابی؛ بیوپسی شیو یا برشی برای ضایعهٔ اگزوفیتیک تشخیصی؛ بیوپسی برداشتی برای ملانوم مشکوک وقتی تشخیص و برداشت هم‌زمان اتفاق می‌افتند.",
+      "preparation_en": "Choose a lesion that is evolving and not previously treated, take the edge of an active lesion, anaesthetise, obtain a full-depth specimen containing dermis, and fix in formalin. Do not scrape or crush the specimen.",
+      "preparation_fa": "ضایعه‌ای را انتخاب کنید که در حال تحول است و قبلاً درمان نشده، لبهٔ ضایعهٔ فعال را بگیرید، بی‌حسی کنید، نمونهٔ عمق‌کامل شامل درم بگیرید و در فرمالین نگه دارید. نمونه را نخراشید و خرد نکنید.",
+      "performance": null,
+      "performance_note_en": "Histopathology is not a test with sensitivity and specificity in the way a serology test is: it is an interpretive diagnosis by a pathologist. Concordance between dermatopathologists is high for classic patterns and lower for early or treated lesions, which is why the report asks for clinical-pathological correlation.",
+      "performance_note_fa": "هیستوپاتولوژی آزمونی با حساسیت و ویژگی به معنای یک آزمون سرولوژی نیست: تشخیص تفسیری توسط پاتولوژیست است. همخوانی میان درماتوپاتولوژیست‌ها در الگوهای کلاسیک بالاست و در ضایعات زودرس یا درمان‌شده کمتر، به همین دلیل گزارش نیاز به تطبیق بالینی-آسیب‌شناختی را می‌طلبد.",
+      "positive_en": "A histopathological report supported by the clinical picture confirms the diagnosis. Early, treated or partially excised lesions are under-represented in their diagnostic features.",
+      "positive_fa": "گزارش هیستوپاتولوژیک که با تصویر بالینی پشتیبانی شود تشخیص را تأیید می‌کند. ضایعات زودرس، درمان‌شده یا ناقص‌برداشته در ویژگی‌های تشخیصی کمتر بازنمایی می‌شوند.",
+      "negative_en": "A normal or non-specific report does not exclude a disease that does not always produce a diagnostic histological pattern.",
+      "negative_fa": "گزارش نرمال یا غیراختصاصی بیماری‌ای را رد نمی‌کند که همیشه الگوی هیستولوژیک تشخیصی تولید نمی‌کند.",
+      "false_positive_en": "Treated lesions can show 'pharmacological distortion' mimicking another disease. Regressing lesions and biopsy-site changes cause diagnostic confusion.",
+      "false_positive_fa": "ضایعات درمان‌شده می‌توانند «تحریف دارویی» نشان دهند که بیماری دیگری را تقلید می‌کند. ضایعات در حال پسروی و تغییرات محل بیوپسی سردرگمی تشخیصی می‌سازند.",
+      "false_negative_en": "Biopsy of an old, treated or central lesion, superficial sampling lacking dermis, and crush artefact all reduce diagnostic yield. One non-diagnostic biopsy does not exclude.",
+      "false_negative_fa": "بیوپسی از ضایعهٔ قدیمی، درمان‌شده یا مرکزی، نمونه‌گیری سطحی بدون درم، و آرتیفکت خردشدن همه بازده تشخیصی را کم می‌کنند. یک بیوپسی غیرتشخیصی رد نمی‌کند.",
+      "invalid_sample_en": "Superficial shaves that lack dermis, or specimens submitted without orientation and clinical history, are inadequate. An inadequate specimen should be reported as inadequate, not as normal.",
+      "invalid_sample_fa": "شیوهای سطحی که درم ندارند، یا نمونه‌های بدون جهت‌گیری و شرح بالینی، ناکافی‌اند. نمونهٔ ناکافی باید ناکافی گزارش شود، نه نرمال.",
+      "does_not_exclude": [
+        {
+          "en": "An inflammatory dermatosis sampled after treatment has begun — corticosteroid effect obscures the native pattern.",
+          "fa": "درماتوز التهابی که پس از شروع درمان نمونه‌گیری شده — اثر کورتیکواستروئید الگوی اصلی را پنهان می‌کند."
+        },
+        {
+          "en": "Disease in an uninvolved-looking site when the biopsy was taken from a late or treated lesion.",
+          "fa": "بیماری در محل به‌ظاهر سالم وقتی بیوپسی از ضایعهٔ دیررس یا درمان‌شده گرفته شده است."
+        },
+        {
+          "en": "Conditions diagnosed primarily by molecular or immunofluorescence testing, which standard H&E cannot detect.",
+          "fa": "بیماری‌هایی که عمدتاً با آزمون مولکولی یا ایمونوفلورسانس تشخیص داده می‌شوند، که H&E استاندارد نمی‌تواند تشخیص دهد."
+        }
+      ],
+      "pathway": {
+        "positive": {
+          "next_en": "Correlate the report with the clinical picture and with any laboratory findings. A histological diagnosis that does not fit the clinical presentation is a reason to review the specimen or take a second biopsy, not to overrule the patient.",
+          "next_fa": "گزارش را با تصویر بالینی و یافته‌های آزمایشگاهی تطبیق دهید. تشخیص هیستولوژیک که با تصویر بالینی نمی‌خواند دلیلی برای بازبینی نمونه یا بیوپسی دوم است، نه برای نادیده‌گرفتن بیمار.",
+          "because_en": "Histopathology is interpretation, and a mismatch is information.",
+          "because_fa": "هیستوپاتولوژی تفسیر است، و ناهمخوانی یک اطلاعات است."
+        },
+        "negative": {
+          "next_en": "If the clinical suspicion remains high, consider a second biopsy from a different, untreated, actively evolving lesion.",
+          "next_fa": "اگر ظن بالینی بالا می‌ماند، بیوپسی دوم از ضایعه‌ای دیگر، درمان‌نشده و فعال در نظر بگیرید.",
+          "because_en": "Sampling error is the commonest reason for a non-diagnostic biopsy.",
+          "because_fa": "خطای نمونه‌گیری شایع‌ترین علت بیوپسی غیرتشخیصی است."
+        },
+        "equivocal": {
+          "next_en": "Ask for a second opinion from a dermatopathologist and consider deeper sections or special stains.",
+          "next_fa": "بازبینی دوم از یک درماتوپاتولوژیست بخواهید و برش‌های عمیق‌تر یا رنگ‌آمیزی‌های ویژه را در نظر بگیرید.",
+          "because_en": "An equivocal report often means the sections do not include the diagnostic level of the lesion.",
+          "because_fa": "گزارش مبهم اغلب یعنی برش‌ها سطح تشخیصی ضایعه را در بر نمی‌گیرند."
+        },
+        "unsuccessful_sample": {
+          "next_en": "Repeat the biopsy with a specimen that includes dermis and with clinical history on the request form.",
+          "next_fa": "بیوپسی را با نمونه‌ای که درم دارد و با شرح بالینی روی برگهٔ درخواست تکرار کنید.",
+          "because_en": "Without dermis most inflammatory patterns are not diagnosable.",
+          "because_fa": "بدون درم بیشتر الگوهای التهابی قابل تشخیص نیستند."
+        },
+        "not_done": {
+          "next_en": "Document why biopsy is not indicated, so that a future clinician can see the reasoning.",
+          "next_fa": "دلیل عدم انجام بیوپسی را ثبت کنید تا پزشک آینده استدلال را ببیند.",
+          "because_en": "An undocumented omission is indistinguishable from an oversight.",
+          "because_fa": "حذف ثبت‌نشده از یک غفلت قابل تفکیک نیست."
+        }
+      },
+      "escalate_en": "Refer to dermatology or a dermatopathology service when the diagnosis remains uncertain after one adequate biopsy.",
+      "escalate_fa": "وقتی پس از یک بیوپسی کافی تشخیص نامعلوم می‌ماند به پوست یا سرویس درماتوپاتولوژی ارجاع دهید."
+    },
+    {
+      "slug": "tryptase-serum",
+      "name_en": "Serum tryptase",
+      "name_fa": "تریپتاز سرم",
+      "category": "mast-cell",
+      "invasiveness": "minimal",
+      "turnaround": "same day",
+      "conditions": ["drug-induced-dermatitis"],
+      "indication_en": "Evaluation of anaphylaxis or a suspected mast cell activation disorder when a severe immediate reaction has occurred.",
+      "indication_fa": "ارزیابی آنافیلاکسی یا اختلال فعال‌سازی ماست‌سل مشکوک وقتی یک واکنش فوری شدید رخ داده است.",
+      "when_to_order_en": "During or shortly after a suspected anaphylactic event, and at baseline weeks later to compare.",
+      "when_to_order_fa": "در خلال یا کمی پس از یک رویداد آنافیلاکتیک مشکوک، و در حالت پایه هفته‌ها بعد برای مقایسه.",
+      "sample_en": "Serum, timed from the onset of symptoms. An acute sample taken within a few hours of the event is compared with a baseline sample weeks later.",
+      "sample_fa": "سرم، با زمان‌گیری از شروع علائم. نمونهٔ حاد در عرض چند ساعت از رویداد با نمونهٔ پایه هفته‌ها بعد مقایسه می‌شود.",
+      "preparation_en": "Collect in a plain tube, separate promptly, and record the exact time from symptom onset on the request.",
+      "preparation_fa": "در لولهٔ ساده بگیرید، سریع جدا کنید، و زمان دقیق از شروع علائم را روی برگهٔ درخواست ثبت کنید.",
+      "performance": null,
+      "performance_note_en": "No sensitivity or specificity was stated by a retrieved source. Tryptase is used as a supportive criterion in diagnostic consensus, not as a stand-alone test, which is why no performance figure is recorded.",
+      "performance_note_fa": "هیچ منبع بازیابی‌شده حساسیت یا ویژگی اعلام نکرد. تریپتاز به‌عنوان معیار پشتیبان در اجماع تشخیصی به کار می‌رود، نه آزمونی مستقل، به همین دلیل هیچ عدد عملکردی ثبت نشده.",
+      "positive_en": "A rise above the patient's baseline supports mast cell activation. The level alone does not establish the cause.",
+      "positive_fa": "افزایش بالاتر از پایهٔ بیمار فعال‌سازی ماست‌سل را پشتیبانی می‌کند. عدد به‌تنهایی علت را اثبات نمی‌کند.",
+      "negative_en": "A normal tryptase does not exclude anaphylaxis, and does not exclude mast cell activation without a rise.",
+      "negative_fa": "تریپتاز نرمال آنافیلاکسی را رد نمی‌کند، و بدون افزایش، فعال‌سازی ماست‌سل را هم رد نمی‌کند.",
+      "false_positive_en": "Hereditary alpha-tryptasaemia raises baseline tryptase in an otherwise well person. Renal impairment reduces clearance.",
+      "false_positive_fa": "آلفا-تریپتازمی ارثی تریپتاز پایه را در فرد سالم بالا می‌برد. نارسایی کلیه کلیرانس را کم می‌کند.",
+      "false_negative_en": "A sample taken too late after the reaction, or an anaphylaxis mediated without substantial mast cell degranulation, gives a false negative.",
+      "false_negative_fa": "نمونهٔ دیرگرفته پس از واکنش، یا آنافیلاکسی‌ای که بدون دگرانولاسیون چشمگیر ماست‌سل رخ داده، منفی کاذب می‌دهد.",
+      "invalid_sample_en": "A sample without a recorded time, or one taken outside the acute window, is not interpretable for the acute question.",
+      "invalid_sample_fa": "نمونهٔ بدون زمان ثبت‌شده، یا نمونه‌ای که بیرون از پنجرهٔ حاد گرفته شده، برای پرسش حاد قابل تفسیر نیست.",
+      "does_not_exclude": [
+        {
+          "en": "Anaphylaxis when the sample was taken late or the reaction was not mast-cell mediated.",
+          "fa": "آنافیلاکسی وقتی نمونه دیر گرفته شده یا واکنش با واسطهٔ ماست‌سل نبوده است."
+        },
+        {
+          "en": "A drug reaction of a delayed (type IV) mechanism — tryptase is not relevant to these and its normality means nothing about them.",
+          "fa": "واکنش دارویی با مکانیسم تأخیری (نوع IV) — تریپتاز به این‌ها مربوط نیست و نرمال بودنش درباره‌شان چیزی نمی‌گوید."
+        }
+      ],
+      "pathway": {
+        "positive": {
+          "next_en": "Refer for allergy assessment. Stop the suspected agent and document it; the diagnosis of the cause rests on the exposure history, not the tryptase.",
+          "next_fa": "برای ارزیابی آلرژی ارجاع دهید. عامل مشکوک را قطع و ثبت کنید؛ تشخیص علت بر شرح مواجهه استوار است، نه تریپتاز.",
+          "because_en": "Tryptase confirms mast cell involvement, not which drug caused it.",
+          "because_fa": "تریپتاز درگیری ماست‌سل را تأیید می‌کند، نه اینکه کدام دارو علت است."
+        },
+        "negative": {
+          "next_en": "Do not exclude anaphylaxis. The history and the acute management are the diagnosis; tryptase is supportive only.",
+          "next_fa": "آنافیلاکسی را رد نکنید. شرح حال و مدیریت حاد خودِ تشخیص‌اند؛ تریپتاز فقط پشتیبان است.",
+          "because_en": "A normal value in a convincing clinical event does not overrule the event.",
+          "because_fa": "مقدار نرمال در یک رویداد بالینی قانع‌کننده رویداد را باطل نمی‌کند."
+        },
+        "equivocal": {
+          "next_en": "Repeat at baseline weeks later to establish the patient's own normal, then compare.",
+          "next_fa": "هفته‌ها بعد در حالت پایه تکرار کنید تا نرمال خود بیمار مشخص شود، سپس مقایسه کنید.",
+          "because_en": "Tryptase is interpretable as a change from baseline, not as a single absolute value.",
+          "because_fa": "تریپتاز به‌عنوان تغییر از پایه قابل تفسیر است، نه یک مقدار مطلق واحد."
+        },
+        "unsuccessful_sample": {
+          "next_en": "The acute window has passed; a late sample cannot answer the acute question. Record the event clinically.",
+          "next_fa": "پنجرهٔ حاد گذشته؛ نمونهٔ دیررس نمی‌تواند به پرسش حاد پاسخ دهد. رویداد را بالینی ثبت کنید.",
+          "because_en": "A test taken outside its window is not a negative test.",
+          "because_fa": "آزمون گرفته‌شده بیرون از پنجره‌اش آزمون منفی نیست."
+        },
+        "not_done": {
+          "next_en": "If the reaction was immediate and severe, an acute sample should have been taken. Document the omission.",
+          "next_fa": "اگر واکنش فوری و شدید بوده، باید نمونهٔ حاد گرفته می‌شد. این حذف را ثبت کنید.",
+          "because_en": "The acute window is narrow and does not recur.",
+          "because_fa": "پنجرهٔ حاد باریک است و تکرار نمی‌شود."
+        }
+      },
+      "escalate_en": "Immediate emergency care for an acute severe reaction; allergy specialist referral afterwards.",
+      "escalate_fa": "مراقبت اورژانسی فوری برای واکنش حاد شدید؛ ارجاع به متخصص آلرژی پس از آن."
+    }
+  ]
+}

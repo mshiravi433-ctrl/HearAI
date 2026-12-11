@@ -25,6 +25,15 @@ from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.core.knowledge import get_kb
 from app.integrations import connectors as cx
+from app.integrations import compounding as compound
+from app.integrations import decision_engine as decision
+from app.integrations import derm_benchmark
+from app.integrations import derm_interactions as dxi
+from app.integrations import derm_intel
+from app.integrations import histopathology as histo
+from app.integrations import image_intel as img
+from app.integrations import lab_engine as labs
+from app.integrations import phytotherapy as phyto
 from app.integrations.case_solver import solve as solve_case
 from app.integrations.drug_intel import drug_dossier
 
@@ -485,3 +494,278 @@ def case_solver(payload: dict[str, Any], request: Request) -> dict[str, Any]:
     _audit(request, "derm.case", {"top": result["differential"][0]["slug"] if result["differential"] else None,
                                   "flags": len(result["red_flags"])})
     return result
+
+
+# --------------------------------------------------------------------------- #
+# Disease intelligence (canonical profiles)
+# --------------------------------------------------------------------------- #
+
+@router.get("/profiles")
+def profiles() -> dict[str, Any]:
+    """Every condition with an honest completeness score against the schema."""
+    return derm_intel.catalogue()
+
+
+@router.get("/profiles/{slug}")
+def profile_detail(slug: str) -> dict[str, Any]:
+    """The sourced profile, or the template of what it would need.
+
+    A condition with no deep dive returns a `proposal`, which contains no clinical
+    claims — only the schema it would have to satisfy and the structural facts the
+    repository already holds.
+    """
+    p = derm_intel.profile(slug)
+    if p is not None and p["authored"]:
+        return p
+    try:
+        return derm_intel.proposal(slug)
+    except KeyError:
+        raise HTTPException(404, f"'{slug}' is not in the knowledge base")
+
+
+@router.get("/profiles/{slug}/tabs")
+def profile_tabs(slug: str) -> dict[str, Any]:
+    """The twelve tabs, each marked sourced / partial / gap."""
+    if derm_intel.profile(slug) is None:
+        raise HTTPException(404, f"'{slug}' is not in the vertical")
+    return {"slug": slug, "tabs": derm_intel.tabs_for(slug)}
+
+
+@router.get("/profiles/treatment/{slug}")
+def treatment_detail(slug: str) -> dict[str, Any]:
+    """Treatment rows classified by line and recommendation class."""
+    try:
+        return derm_intel.treatment(slug)
+    except KeyError:
+        raise HTTPException(404, f"no sourced treatment for '{slug}'")
+
+
+# --------------------------------------------------------------------------- #
+# Phytotherapy
+# --------------------------------------------------------------------------- #
+
+@router.get("/phytotherapy")
+def phytotherapy_catalogue() -> dict[str, Any]:
+    """The herbal database, with evidence levels kept separate."""
+    return phyto.catalogue()
+
+
+@router.get("/phytotherapy/{slug}")
+def phytotherapy_plant(slug: str) -> dict[str, Any]:
+    p = phyto.plant(slug)
+    if p is None:
+        raise HTTPException(404, f"'{slug}' is not in the herbal database")
+    return p
+
+
+@router.get("/phytotherapy/indication/{indication}")
+def phytotherapy_for(indication: str) -> dict[str, Any]:
+    """Which plants were studied in a condition. Not a recommendation."""
+    return phyto.by_indication(indication)
+
+
+@router.post("/phytotherapy/interactions")
+def phytotherapy_interactions(payload: dict[str, Any]) -> dict[str, Any]:
+    """Check herbs against the curated interaction dataset, and report its gaps."""
+    slugs = payload.get("plants") or []
+    if not isinstance(slugs, list):
+        raise HTTPException(422, "send {'plants': [slug, ...]}")
+    return phyto.interaction_flags(slugs)
+
+
+# --------------------------------------------------------------------------- #
+# Compounding
+# --------------------------------------------------------------------------- #
+
+@router.get("/compounding")
+def compounding_catalogue() -> dict[str, Any]:
+    """Formulas, vehicles and compatibility rules, with the dispensing gate."""
+    return compound.catalogue()
+
+
+@router.get("/compounding/{slug}")
+def compounding_formula(slug: str) -> dict[str, Any]:
+    f = compound.formula(slug)
+    if f is None:
+        raise HTTPException(404, f"'{slug}' is not a catalogued formula")
+    return f
+
+
+@router.post("/compounding/compatibility")
+def compounding_compatibility(payload: dict[str, Any]) -> dict[str, Any]:
+    """Check a proposed mixture. Unknown ingredients return `assessed: false`."""
+    ingredients = payload.get("ingredients") or []
+    if not isinstance(ingredients, list) or not ingredients:
+        raise HTTPException(422, "send {'ingredients': [name, ...]}")
+    return compound.check_compatibility(ingredients)
+
+
+# --------------------------------------------------------------------------- #
+# Laboratory decision engine
+# --------------------------------------------------------------------------- #
+
+@router.get("/labs")
+def labs_catalogue() -> dict[str, Any]:
+    return labs.catalogue()
+
+
+@router.get("/labs/{slug}")
+def lab_test(slug: str) -> dict[str, Any]:
+    t = labs.test(slug)
+    if t is None:
+        raise HTTPException(404, f"'{slug}' is not in the test catalogue")
+    return t
+
+
+@router.get("/labs/{slug}/pathway")
+def lab_pathway(slug: str, result: str = Query(..., pattern="^(positive|negative|equivocal|unsuccessful_sample|not_done)$")) -> dict[str, Any]:
+    """Resolve the next step for one result branch."""
+    try:
+        return labs.pathway(slug, result)
+    except KeyError:
+        raise HTTPException(404, f"'{slug}' is not in the test catalogue")
+
+
+@router.post("/labs/{slug}/interpret")
+def lab_interpret(slug: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Interpret a result in context, including what a negative leaves open."""
+    result = payload.get("result")
+    if result not in ("positive", "negative", "equivocal", "unsuccessful_sample", "not_done"):
+        raise HTTPException(422, "result must be positive|negative|equivocal|unsuccessful_sample|not_done")
+    try:
+        return labs.interpret(slug, result, payload.get("context") or {})
+    except KeyError:
+        raise HTTPException(404, f"'{slug}' is not in the test catalogue")
+
+
+@router.get("/labs/condition/{slug}")
+def labs_for_condition(slug: str) -> dict[str, Any]:
+    try:
+        return labs.for_condition(slug)
+    except KeyError:
+        raise HTTPException(404, f"no laboratory content for '{slug}'")
+
+
+# --------------------------------------------------------------------------- #
+# Biopsy & histopathology
+# --------------------------------------------------------------------------- #
+
+@router.get("/biopsy")
+def biopsy_procedures() -> dict[str, Any]:
+    return {
+        "procedures": histo.procedures(),
+        "stains": histo.stains(),
+        "rule_en": "No report is final until a qualified pathologist has reviewed the slides and signed it.",
+        "rule_fa": "هیچ گزارشی نهایی نیست تا زمانی که پاتولوژیست واجد شرایط لام‌ها را بررسی و امضا کند.",
+    }
+
+
+@router.get("/biopsy/{slug}")
+def biopsy_procedure(slug: str) -> dict[str, Any]:
+    p = histo.procedure(slug)
+    if p is None:
+        raise HTTPException(404, f"'{slug}' is not a catalogued procedure")
+    return p
+
+
+@router.get("/biopsy/expected/{slug}")
+def biopsy_expected(slug: str) -> dict[str, Any]:
+    """Reference histopathology for a condition — not a patient's result."""
+    return histo.expected_findings(slug)
+
+
+@router.post("/biopsy/draft-report")
+def biopsy_draft(payload: dict[str, Any]) -> dict[str, Any]:
+    """Build a draft report for pathologist review. Never a diagnosis."""
+    return histo.draft_report(payload)
+
+
+# --------------------------------------------------------------------------- #
+# Image intelligence
+# --------------------------------------------------------------------------- #
+
+@router.get("/images")
+def image_references(slug: str | None = Query(None)) -> dict[str, Any]:
+    """Licence-labelled reference images from the repository."""
+    return img.references_for(slug)
+
+
+@router.post("/images/analyse")
+async def image_analyse(request: Request, label: str | None = Query(None)) -> dict[str, Any]:
+    """Measure the quality of an uploaded photograph.
+
+    Accepts a raw image body. The image is analysed in memory and is not written
+    to disk. No diagnosis is returned — see `diagnosis_unavailable_reason`.
+    """
+    body = await request.body()
+    if not body:
+        raise HTTPException(422, "send the image bytes as the request body")
+    if len(body) > 20 * 1024 * 1024:
+        raise HTTPException(413, "image is larger than 20 MB")
+    result = img.analyse(body, label=label)
+    _audit(request, "derm.image", {"ok": result.get("ok"), "usable": (result.get("quality") or {}).get("usable_for_review")})
+    return result
+
+
+@router.post("/images/compare")
+async def image_compare(request: Request) -> dict[str, Any]:
+    """Compare two photographs. Expects JSON with two base64 fields."""
+    payload = await request.json()
+    import base64
+    try:
+        left = base64.b64decode(payload.get("left") or "")
+        right = base64.b64decode(payload.get("right") or "")
+    except Exception:
+        raise HTTPException(422, "left and right must be base64-encoded image data")
+    return img.compare_serial(left, right)
+
+
+# --------------------------------------------------------------------------- #
+# Interactions (dermatology, six-level)
+# --------------------------------------------------------------------------- #
+
+@router.get("/interactions/levels")
+def interaction_levels() -> dict[str, Any]:
+    """The six classification levels the specification asks for."""
+    return {
+        "levels": dxi.levels(),
+        "note_en": "Levels 5 and 6 are distinguished by what the check established, not by a guess.",
+        "note_fa": "سطوح ۵ و ۶ بر اساس آنچه بررسی اثبات کرده از هم جدا می‌شوند، نه بر پایهٔ حدس.",
+    }
+
+
+@router.post("/interactions/check")
+def interactions_check(payload: dict[str, Any]) -> dict[str, Any]:
+    """Check a dermatology medication list across drug, food, herb and duplicate axes."""
+    drugs = payload.get("drugs") or []
+    if not isinstance(drugs, list):
+        raise HTTPException(422, "send {'drugs': [slug, ...]}")
+    return dxi.check(drugs)
+
+
+# --------------------------------------------------------------------------- #
+# Clinical decision engine
+# --------------------------------------------------------------------------- #
+
+@router.post("/decide")
+def decide(payload: dict[str, Any], request: Request) -> dict[str, Any]:
+    """Run the auditable decision rules over a patient summary."""
+    if not payload:
+        raise HTTPException(422, "send a patient summary")
+    result = decision.evaluate(payload)
+    _audit(request, "derm.decide", {"rules_fired": result["audit"]["fired"]})
+    return result
+
+
+# --------------------------------------------------------------------------- #
+# Benchmark harness
+# --------------------------------------------------------------------------- #
+
+@router.get("/benchmark")
+def benchmark_run() -> dict[str, Any]:
+    """Run the 153-case behavioural harness.
+
+    This measures properties of the code, not diagnostic accuracy. Read
+    `what_this_does_not_measure_en` before quoting any number from it.
+    """
+    return derm_benchmark.run()

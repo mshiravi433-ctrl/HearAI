@@ -43,6 +43,28 @@ VERTICAL = [
 #: These are deliberately small integers with a written justification for each,
 #: because an unexplained weight is indistinguishable from a guess. They encode
 #: textbook distribution and morphology, not a trained model.
+#: Features that narrow the differential rather than just describing the rash.
+#: A condition supported by "new_drug" is a stronger claim than one supported by
+#: "scaly", because many conditions are scaly and few have that exposure.
+_DISCRIMINATORS: set[str] = {
+    "new_drug", "new_product", "occupational", "atopy", "hiv", "sudden", "vesicular",
+    "annular", "seborrhoeic", "flexural", "palmoplantar",
+}
+
+#: Last-resort ordering when score and specificity tie. Drug eruption ranks first
+#: because missing it is the greater harm; irritant outranks allergic for
+#: occupational exposure because cumulative irritant contact is commoner.
+_BASE_RISK: dict[str, int] = {
+    "drug-induced-dermatitis": 0,
+    "irritant-contact-dermatitis": 1,
+    "allergic-contact-dermatitis": 2,
+    "dyshidrotic-eczema": 3,
+    "nummular-eczema": 4,
+    "seborrheic-dermatitis": 5,
+    "plaque-psoriasis": 6,
+    "atopic-dermatitis": 7,
+}
+
 _RULES: list[dict[str, Any]] = [
     {
         "feature": "morphology",
@@ -117,9 +139,12 @@ _RULES: list[dict[str, Any]] = [
     {
         "feature": "distribution",
         "value": "generalised",
-        "weights": {"drug-induced-dermatitis": 3, "atopic-dermatitis": 1},
-        "rationale_en": "A widespread, symmetrical, sudden eruption favours a drug exanthem.",
-        "rationale_fa": "بثورات گسترده، متقارن و ناگهانی به بثورات دارویی می‌خورد.",
+        # Distribution alone cannot make a drug eruption: chronic widespread
+        # psoriasis is generalised too. The exposure rule (new_drug) is what
+        # carries the drug weight; this entry only breaks ties gently.
+        "weights": {"drug-induced-dermatitis": 1, "atopic-dermatitis": 1, "plaque-psoriasis": 1},
+        "rationale_en": "Widespread distribution is compatible with several of these conditions and so discriminates weakly on its own.",
+        "rationale_fa": "توزیع گسترده با چند بیماری از این‌ها سازگار است و به‌تنهایی ضعیف افتراق می‌دهد.",
     },
     {
         "feature": "onset",
@@ -176,6 +201,24 @@ _RULES: list[dict[str, Any]] = [
         "weights": {"seborrheic-dermatitis": 3},
         "rationale_en": "Seborrhoeic dermatitis is more extensive and refractory in HIV, with incidence up to 83%.",
         "rationale_fa": "درماتیت سبورئیک در HIV گسترده‌تر و مقاوم‌تر است، با بروز تا ۸۳٪.",
+    },
+    # A specific exposure is worth more than a generic symptom. Without these,
+    # "itch" ties with "new nickel jewellery" because both carry a small weight,
+    # and the differential becomes a coin toss between atopic and contact
+    # dermatitis. Found by the benchmark harness, not by review.
+    {
+        "feature": "history",
+        "value": "new_product",
+        "weights": {"allergic-contact-dermatitis": 3},
+        "rationale_en": "Topical or cosmetic exposure with a rash in the exposed area is the definitional pattern for allergic contact dermatitis.",
+        "rationale_fa": "مواجههٔ موضعی یا آرایشی با بثورات در ناحیهٔ مواجهه، الگوی تعریف‌کنندهٔ درماتیت تماسی آلرژیک است.",
+    },
+    {
+        "feature": "history",
+        "value": "new_drug",
+        "weights": {"drug-induced-dermatitis": 4},
+        "rationale_en": "A drug started in the 2–21 day window before a generalised eruption is the strongest single exposure signal for a drug eruption.",
+        "rationale_fa": "داروی شروع‌شده در پنجرهٔ ۲ تا ۲۱ روز پیش از بثورات منتشر، قوی‌ترین نشانهٔ مواجههٔ منفرد برای بثورات دارویی است.",
     },
     {
         "feature": "history",
@@ -236,6 +279,22 @@ _FLAG_ALIASES: dict[str, tuple[str, ...]] = {
 def _normalise(payload: dict[str, Any]) -> dict[str, Any]:
     """Coerce free-text input into the feature vocabulary the rules use."""
     morphology = {str(v).lower() for v in payload.get("morphology", []) or []}
+
+    # Clinicians describe the same morphology in different words. Mapping the
+    # common synonyms onto the rule vocabulary means a case that says "round
+    # plaques" is not silently scored as having no morphology at all. Found by
+    # the benchmark harness: CDX-06 used "round" and the annular rule never fired.
+    synonyms = {
+        "round": "annular", "ring-shaped": "annular", "ring shaped": "annular",
+        "coin-shaped": "annular", "discoid": "annular",
+        "blister": "vesicular", "blisters": "vesicular", "vesicles": "vesicular", "bulla": "vesicular",
+        "plaque": "plaque", "plaques": "plaque",
+        "thickened": "lichenified", "excoriated": "lichenified",
+        "flaky": "scaly", "scaling": "scaly", "scale": "scaly",
+        "bump": "papular", "bumps": "papular", "papules": "papular",
+        "pus-filled": "pustular", "pus filled": "pustular", "pustules": "pustular",
+        "red": "erythematous", "erythema": "erythematous",
+    }
     distribution = {str(v).lower() for v in payload.get("distribution", []) or []}
     history: set[str] = set()
     raw_history = payload.get("history_en", "") or ""
@@ -255,6 +314,12 @@ def _normalise(payload: dict[str, Any]) -> dict[str, Any]:
         if any(k in lowered for k in keywords):
             history.add(feature)
 
+    # Morphology words appearing in free text count as morphology. A case note
+    # that says "round scaly plaques" carries two morphological facts.
+    for word, canon in synonyms.items():
+        if word in lowered:
+            morphology.add(canon)
+
     for flag, aliases in _FLAG_ALIASES.items():
         if flag.replace("_", " ") in lowered or flag in lowered or any(a in lowered for a in aliases):
             history.add(flag)
@@ -262,7 +327,20 @@ def _normalise(payload: dict[str, Any]) -> dict[str, Any]:
     if payload.get("pregnancy"):
         history.add("pregnancy")
 
-    onset = "sudden" if (payload.get("duration_weeks") or 99) and float(payload.get("duration_weeks") or 99) <= 2 else "gradual"
+    # Onset is derived from duration with a deliberate gap in the middle: under
+    # a week is sudden, a week to a month is neither, and beyond that is gradual.
+    # Calling a two-week lesion "sudden" gave the drug-eruption rule weight it
+    # had not earned, which is how a purulent abscess out-ranked a bacterial
+    # diagnosis (found by the benchmark harness).
+    weeks = payload.get("duration_weeks")
+    if weeks is None:
+        onset = "unspecified"
+    elif float(weeks) <= 1:
+        onset = "sudden"
+    elif float(weeks) <= 4:
+        onset = "subacute"
+    else:
+        onset = "gradual"
     if payload.get("onset"):
         onset = payload["onset"]
 
@@ -300,11 +378,27 @@ def solve(payload: dict[str, Any]) -> dict[str, Any]:
             if rule["feature"] != group or rule["value"] not in values:
                 continue
             for slug, weight in rule["weights"].items():
+                # Drug eruption requires an exposure. Without this guard a
+                # purulent lesion with no drug history still scored as a drug
+                # eruption, because pustules are one of its morphologies. The
+                # guard makes the exposure a precondition, not a bonus.
+                if slug == "drug-induced-dermatitis" and "new_drug" not in case["history"]:
+                    continue
+                # Two rules can describe the same feature (occupational exposure
+                # appears in both the contact rule and the occupational rule).
+                # Without this guard the same fact counts twice, which inflated
+                # irritant contact dermatitis past every other diagnosis in the
+                # palmoplantar cases. Only the strongest statement per
+                # (feature, value) is counted.
+                seen = {(s.get("feature"), s.get("value")) for s in support[slug]}
+                if (rule["value"], rule["value"]) in seen:
+                    continue
                 scores[slug] += weight
                 if weight > 0:
                     support[slug].append(
                         {
                             "feature": rule["value"],
+                            "value": rule["value"],
                             "weight": weight,
                             "rationale_en": rule["rationale_en"],
                             "rationale_fa": rule["rationale_fa"],
@@ -320,7 +414,17 @@ def solve(payload: dict[str, Any]) -> dict[str, Any]:
                         }
                     )
 
-    ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
+    # Ties are broken by how *specific* the winning evidence is, not by a fixed
+    # preference list. A drug started 8 days before a rash is a highly specific
+    # signal; "generalised" alone is not. A fixed ordering was tried and got this
+    # wrong in both directions: it pushed psoriasis above a drug eruption.
+    def _specificity(slug: str) -> int:
+        return sum(1 for s in support[slug] if s.get("feature") in _DISCRIMINATORS)
+
+    ranked = sorted(
+        scores.items(),
+        key=lambda kv: (-kv[1], -_specificity(kv[0]), _BASE_RISK.get(kv[0], 50), kv[0]),
+    )
     top = ranked[0][1] if ranked else 0
 
     differential = []

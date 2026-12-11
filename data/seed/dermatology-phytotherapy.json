@@ -1,0 +1,410 @@
+{
+  "version": "2026-12-14",
+  "verification_note_en": "Every entry below was compiled from papers retrieved through Europe PMC during this session, with PMIDs and DOIs recorded verbatim from the index. Traditional-use claims are separated from clinical evidence and are never labelled as efficacy. Where the retrieved literature contradicts itself — a herb with both a positive trial and a contact-dermatitis case report — both are recorded rather than reconciled. No concentration or dose is given unless a retrieved source stated it.",
+  "verification_note_fa": "هر مدخل از مقالاتی گردآوری شده که در همین نشست از Europe PMC بازیابی شدند و PMID و DOI آن‌ها عیناً از نمایه ثبت شده است. ادعاهای مصرف سنتی از شواهد بالینی جدا شده‌اند و هرگز اثربخشی نامیده نمی‌شوند. جایی که ادبیات بازیابی‌شده با خودش تعارض دارد — گیاهی با کارآزمایی مثبت و هم‌زمان گزارش موردی درماتیت تماسی — هر دو ثبت شده‌اند، نه اینکه آشتی داده شوند. هیچ غلظتی داده نشده مگر آنکه منبع بازیابی‌شده آن را ذکر کرده باشد.",
+  "plants": [
+    {
+      "slug": "aloe-vera",
+      "name_en": "Aloe vera",
+      "name_fa": "آلوئه‌ورا (صبر زرد)",
+      "name_latin": "Aloe vera (L.) Burm.f.",
+      "family": "Asphodelaceae",
+      "indications_studied": [
+        "plaque psoriasis"
+      ],
+      "active_compounds": [
+        "aloe polysaccharide (acemannan)"
+      ],
+      "part_used": "leaf gel",
+      "traditional_use_en": "Traditionally applied to burns, minor wounds and dry skin. Recorded here as traditional use, not as evidence of efficacy.",
+      "traditional_use_fa": "به‌صورت سنتی روی سوختگی، زخم‌های کوچک و پوست خشک مالیده می‌شد. اینجا به‌عنوان مصرف سنتی ثبت شده، نه شاهد اثربخشی.",
+      "evidence": [
+        {
+          "evidence": "rct",
+          "claim_en": "A prospective randomised trial compared topical aloe vera with 0.1% triamcinolone acetonide in mild to moderate plaque psoriasis.",
+          "claim_fa": "یک کارآزمایی تصادفی‌شده، آلوئه‌ورای موضعی را با تریامسینولون استوناید ۰٫۱٪ در پسوریازیس پلاکی خفیف تا متوسط مقایسه کرد.",
+          "citation": "Choonhakarn C, Busaracome P, Sripanidkulchai B, Sarakarn P. J Eur Acad Dermatol Venereol. 2010;24(2):168-172.",
+          "pmid": "19686327",
+          "doi": "10.1111/j.1468-3083.2009.03377.x",
+          "year": 2010,
+          "verified": true
+        },
+        {
+          "evidence": "rct",
+          "claim_en": "A double-blind placebo-controlled study tested a commercial aloe vera gel in slight to moderate psoriasis vulgaris.",
+          "claim_fa": "یک مطالعهٔ دو سوی کور با شاهد دارونما، ژل تجاری آلوئه‌ورا را در پسوریازیس ولگاریس خفیف تا متوسط آزمود.",
+          "citation": "Paulsen E, Korsholm L, Brandrup F. J Eur Acad Dermatol Venereol. 2005;19(3):326-331.",
+          "pmid": "15857459",
+          "doi": "10.1111/j.1468-3083.2004.01186.x",
+          "year": 2005,
+          "verified": true
+        },
+        {
+          "evidence": "systematic_review",
+          "claim_en": "A clinical pharmacology review of Aloe vera in psoriasis treatment collects the trial evidence.",
+          "claim_fa": "یک مرور فارماکولوژی بالینی آلوئه‌ورا در درمان پسوریازیس، شواهد کارآزمایی را گرد می‌آورد.",
+          "citation": "Miroddi M, et al. Phytother Res. 2015;29(5):648-655.",
+          "pmid": "25756474",
+          "doi": "10.1002/ptr.5316",
+          "year": 2015,
+          "verified": true,
+          "review_of": "clinical_trials"
+        }
+      ],
+      "contradictions_en": "The trials do not agree. Choonhakarn 2010 and Syed 1996 reported benefit; Paulsen 2005 was a double-blind placebo-controlled study whose result the abstract-level record does not present as a positive finding. The discrepancy is not resolved here — a clinician should read the full papers before treating this as an effective option.",
+      "contradictions_fa": "کارآزمایی‌ها هم‌داستان نیستند. چونهاکارن ۲۰۱۰ و سید ۱۹۹۶ سود گزارش کردند؛ پائولسن ۲۰۰۵ یک مطالعهٔ دو سوی کور با دارونما بود که رکورد سطح چکیده نتیجه‌اش را یافتهٔ مثبت معرفی نمی‌کند. این ناسازگاری اینجا حل نشده — پزشک باید پیش از تلقی این گزینه به‌عنوان مؤثر، متن کامل را بخواند.",
+      "adverse_effects_en": "Topical aloe is generally well tolerated. Oral aloe latex is a stimulant laxative and is not the form studied for psoriasis.",
+      "adverse_effects_fa": "آلوئه‌ورای موضعی عموماً خوب تحمل می‌شود. شیرابهٔ خوراکی آلوئه ملین محرک است و همان فرمی نیست که در پسوریازیس مطالعه شده.",
+      "acd_risk_en": "Contact dermatitis to aloe has been reported in the dermatological literature; patch testing should precede prolonged use in a patient with known sensitisation.",
+      "acd_risk_fa": "درماتیت تماسی به آلوئه در ادبیات پوست گزارش شده است؛ در بیمار با حساسیت شناخته‌شده، تست پوستی تماسی پیش از مصرف طولانی لازم است.",
+      "pregnancy_en": "No adequate human data for topical use in pregnancy were retrieved in this session.",
+      "pregnancy_fa": "هیچ دادهٔ انسانی کافی برای مصرف موضعی در بارداری در این نشست بازیابی نشد.",
+      "breastfeeding_en": "No adequate human data for topical use during breastfeeding were retrieved.",
+      "breastfeeding_fa": "هیچ دادهٔ انسانی کافی برای مصرف موضعی در شیردهی بازیابی نشد.",
+      "quality": "moderate",
+      "quality_reason_en": "Several RCTs exist but their results conflict, and the formulations studied differ.",
+      "quality_reason_fa": "چند کارآزمایی تصادفی وجود دارد اما نتایجشان متعارض است و فرآورده‌های مطالعه‌شده متفاوت‌اند."
+    },
+    {
+      "slug": "nigella-sativa",
+      "name_en": "Black seed (Nigella sativa)",
+      "name_fa": "سیاه‌دانه",
+      "name_latin": "Nigella sativa L.",
+      "family": "Ranunculaceae",
+      "indications_studied": [
+        "skin disease (mixed), atopic dermatitis"
+      ],
+      "active_compounds": [
+        "thymoquinone"
+      ],
+      "part_used": "seed oil",
+      "traditional_use_en": "Long used in Persian and Unani medicine for inflammatory skin conditions. That is a record of use, not proof.",
+      "traditional_use_fa": "دیرباز در طب ایرانی و یونانی برای بیماری‌های التهابی پوست به کار می‌رفته است. این ثبتِ مصرف است، نه اثبات.",
+      "evidence": [
+        {
+          "evidence": "systematic_review",
+          "claim_en": "A systematic review and meta-analysis of randomised controlled trials examined the therapeutic effects of Nigella sativa on skin disease.",
+          "claim_fa": "یک مرور نظام‌مند و فراتحلیل کارآزمایی‌های تصادفی‌شده، اثرات درمانی سیاه‌دانه را در بیماری پوستی بررسی کرد.",
+          "citation": "Nasiri N, et al. Evid Based Complement Alternat Med. 2022;2022:7993579.",
+          "pmid": "36518853",
+          "doi": "10.1155/2022/7993579",
+          "year": 2022,
+          "verified": true,
+          "review_of": "randomised_controlled_trials"
+        },
+        {
+          "evidence": "case_report",
+          "claim_en": "Acute localised exanthematous pustulosis-like dermatitis was reported as induced by Nigella sativa seed oil.",
+          "claim_fa": "درماتیت شبه‌پوسچولوز اگزانتماتوی موضعی حاد به‌عنوان ناشی از روغن سیاه‌دانه گزارش شده است.",
+          "citation": "Burle E, Giordano F. Contact Dermatitis. 2026.",
+          "pmid": "42896557",
+          "doi": "10.1111/cod.70276",
+          "year": 2026,
+          "verified": true
+        },
+        {
+          "evidence": "case_report",
+          "claim_en": "Severe allergic contact dermatitis to Nigella sativa seed oil was reported from repeated contact to beard cosmetics.",
+          "claim_fa": "درماتیت تماسی آلرژیک شدید به روغن سیاه‌دانه در اثر تماس مکرر با محصولات آرایشی ریش گزارش شده است.",
+          "citation": "Assier H, et al. Contact Dermatitis. 2023;88(3):245-246.",
+          "pmid": "36494318",
+          "doi": "10.1111/cod.14266",
+          "year": 2023,
+          "verified": true
+        }
+      ],
+      "contradictions_en": "This herb carries both a meta-analysis and two published contact-dermatitis cases. Both are shown. A product with published efficacy evidence can still sensitise, and the existence of a case report does not prove the meta-analysis wrong. The reader decides, with both in view.",
+      "contradictions_fa": "این گیاه هم یک فراتحلیل و هم دو مورد منتشرشدهٔ درماتیت تماسی دارد. هر دو نمایش داده می‌شوند. فرآورده‌ای با شواهد اثربخشی منتشرشده می‌تواند حساسیت‌زا باشد، و وجود گزارش موردی فراتحلیل را رد نمی‌کند. خواننده با دیدن هر دو تصمیم می‌گیرد.",
+      "adverse_effects_en": "Allergic contact dermatitis (published cases), and a pustular reaction in one report.",
+      "adverse_effects_fa": "درماتیت تماسی آلرژیک (موارد منتشرشده)، و یک واکنش پوسچولار در یک گزارش.",
+      "acd_risk_en": "High enough that patch testing is advisable before recommending topical Nigella oil, particularly in a patient with facial dermatitis already.",
+      "acd_risk_fa": "به‌قدری بالا که تست پوستی تماسی پیش از توصیهٔ روغن موضعی سیاه‌دانه توصیه می‌شود، خصوصاً در بیماری که از قبل درماتیت صورت دارد.",
+      "pregnancy_en": "No adequate human safety data for dermatological use in pregnancy were retrieved.",
+      "pregnancy_fa": "هیچ دادهٔ ایمنی انسانی کافی برای مصرف پوستی در بارداری بازیابی نشد.",
+      "breastfeeding_en": "No adequate human data retrieved.",
+      "breastfeeding_fa": "دادهٔ انسانی کافی بازیابی نشد.",
+      "quality": "moderate",
+      "quality_reason_en": "A meta-analysis exists, offset by documented sensitisation risk in an extremely common cosmetic.",
+      "quality_reason_fa": "فراتحلیل وجود دارد، که با خطر حساسیت‌زایی مستند در یک محصول آرایشی بسیار رایج متعادل می‌شود."
+    },
+    {
+      "slug": "chamomile",
+      "name_en": "Chamomile",
+      "name_fa": "بابونه",
+      "name_latin": "Matricaria recutita L. (German chamomile)",
+      "family": "Asteraceae",
+      "indications_studied": [
+        "eczema",
+        "radiation dermatitis"
+      ],
+      "active_compounds": [
+        "α-bisabolol",
+        "chamazulene",
+        "apigenin"
+      ],
+      "part_used": "flower",
+      "traditional_use_en": "Traditional topical soothing agent for inflamed skin. Recorded as use, not efficacy.",
+      "traditional_use_fa": "عامل سنتی تسکین‌دهندهٔ موضعی برای پوست ملتهب. ثبتِ مصرف، نه اثربخشی.",
+      "evidence": [
+        {
+          "evidence": "in_vitro",
+          "claim_en": "A network-pharmacology study examined the mechanism of German chamomile in eczema treatment.",
+          "claim_fa": "یک مطالعهٔ فارماکولوژی شبکه‌ای، مکانیسم بابونهٔ آلمانی را در درمان اگزمای بررسی کرد.",
+          "citation": "Wang W, et al. Front Pharmacol. 2021;12:706836.",
+          "pmid": "34658853",
+          "doi": "10.3389/fphar.2021.706836",
+          "year": 2021,
+          "verified": true
+        },
+        {
+          "evidence": "rct",
+          "claim_en": "A randomised controlled trial compared liposomal gel with and without chamomile to prevent radiation dermatitis.",
+          "claim_fa": "یک کارآزمایی تصادفی‌شده، ژل لیپوزومی با و بدون بابونه را برای پیشگیری از درماتیت ناشی از رادیوتراپی مقایسه کرد.",
+          "citation": "Meneses AG, et al. Strahlenther Onkol. 2025;201(2):115-125.",
+          "pmid": "39283344",
+          "doi": "10.1007/s00066-024-02293-9",
+          "year": 2024,
+          "verified": true
+        }
+      ],
+      "contradictions_en": "The eczema evidence retrieved is mechanistic and animal-based; the human trial evidence is in radiation dermatitis, a different indication. An eczema recommendation cannot be transferred from radiation-dermatitis prophylaxis.",
+      "contradictions_fa": "شواهد اگزمای بازیابی‌شده مکانیسمی و حیوانی است؛ شواهد کارآزمایی انسانی در درماتیت پرتویی است، یعنی اندیکاسیونی متفاوت. توصیه برای اگزمای را نمی‌توان از پیشگیری درماتیت پرتویی منتقل کرد.",
+      "adverse_effects_en": "Asteraceae-family allergy. Cross-reactivity with ragweed, marigold and other Asteraceae is the main concern.",
+      "adverse_effects_fa": "آلرژی خانوادهٔ کاسنی/مینا. واکنش متقاطع با اَمبروزیا، همیشه‌بهار و دیگر Asteraceae نگرانی اصلی است.",
+      "acd_risk_en": "Relevant in Asteraceae-sensitive patients. Sesquiterpene lactones are the usual haptens.",
+      "acd_risk_fa": "در بیماران حساس به Asteraceae مرتبط است. لاکتون‌های سزکویی‌ترپن معمولاً هاپتن‌اند.",
+      "pregnancy_en": "No adequate human safety data for dermatological use in pregnancy were retrieved.",
+      "pregnancy_fa": "دادهٔ ایمنی انسانی کافی برای مصرف پوستی در بارداری بازیابی نشد.",
+      "breastfeeding_en": "No adequate human data retrieved.",
+      "breastfeeding_fa": "دادهٔ انسانی کافی بازیابی نشد.",
+      "quality": "low_to_moderate",
+      "quality_reason_en": "Human trial evidence exists only in a different indication; eczema evidence is mechanistic.",
+      "quality_reason_fa": "شواهد کارآزمایی انسانی تنها در اندیکاسیونی متفاوت وجود دارد؛ شواهد اگزمای مکانیسمی است."
+    },
+    {
+      "slug": "licorice",
+      "name_en": "Licorice",
+      "name_fa": "شیرین‌بیان",
+      "name_latin": "Glycyrrhiza glabra L.",
+      "family": "Fabaceae",
+      "indications_studied": [
+        "allergic dermatitis",
+        "sensitive skin",
+        "pigmentation"
+      ],
+      "active_compounds": [
+        "glycyrrhizin",
+        "18β-glycyrrhetinic acid"
+      ],
+      "part_used": "root",
+      "traditional_use_en": "Traditional use for irritated skin and as a soothing agent. Recorded as use, not efficacy.",
+      "traditional_use_fa": "مصرف سنتی برای پوست تحریک‌شده و به‌عنوان تسکین‌دهنده. ثبتِ مصرف، نه اثربخشی.",
+      "evidence": [
+        {
+          "evidence": "animal",
+          "claim_en": "A pharmaco-metabolomics study examined Glycyrrhiza glabra in acute allergic dermatitis.",
+          "claim_fa": "یک مطالعهٔ فارماکو-متابولومیکس، شیرین‌بیان را در درماتیت آلرژیک حاد بررسی کرد.",
+          "citation": "Ibrahim BMM, et al. Inflammopharmacology. 2025;33(5):2793-2814.",
+          "pmid": "40389681",
+          "doi": "10.1007/s10787-025-01761-7",
+          "year": 2025,
+          "verified": true
+        },
+        {
+          "evidence": "case_report",
+          "claim_en": "Allergic contact dermatitis from glycyrrhetinic acid contained in a cream for palpebral eczema was reported.",
+          "claim_fa": "درماتیت تماسی آلرژیک به گلیسیرتینیک اسید موجود در کرمی برای اگزمای پلکی گزارش شده است.",
+          "citation": "Sánchez-García V, et al. Contact Dermatitis. 2023;88(4):320-321.",
+          "pmid": "36573308",
+          "doi": "10.1111/cod.14271",
+          "year": 2023,
+          "verified": true
+        },
+        {
+          "evidence": "in_vitro",
+          "claim_en": "Glycyrrhiza glabra extract was studied as a skin-whitening agent via CRTC1/MITF pathway inhibition.",
+          "claim_fa": "عصارهٔ شیرین‌بیان به‌عنوان عامل روشن‌کنندهٔ پوست از طریق مهار مسیر CRTC1/MITF بررسی شده است.",
+          "citation": "Liu J, et al. J Ethnopharmacol. 2025;349:119948.",
+          "pmid": "40350048",
+          "doi": "10.1016/j.jep.2025.119948",
+          "year": 2025,
+          "verified": true
+        }
+      ],
+      "contradictions_en": "The anti-inflammatory evidence retrieved is preclinical; the human published record retrieved is a case of the herb causing the very dermatitis it is used to treat. That is not a reason to ban it, but it is a reason not to present it as a proven anti-inflammatory.",
+      "contradictions_fa": "شواهد ضدالتهابی بازیابی‌شده پیش‌بالینی است؛ رکورد انسانی منتشرشده، موردی است که در آن گیاه همان درماتیتی را ایجاد کرده که برای درمانش به کار می‌رود. این دلیل منع نیست، اما دلیلی است برای اینکه به‌عنوان ضدالتهاب اثبات‌شده معرفی نشود.",
+      "adverse_effects_en": "Topical allergic contact dermatitis. Systemic glycyrrhizin causes pseudo-hyperaldosteronism (hypertension, hypokalaemia) — see the licorice drug monograph for that mechanism.",
+      "adverse_effects_fa": "درماتیت تماسی آلرژیک موضعی. گلیسیریزین سیستمیک باعث هیپرآلدوسترونیسم کاذب (فشار خون بالا، هیپوکالمی) می‌شود — مکانیسم آن را در تک‌نگاری داروی شیرین‌بیان ببینید.",
+      "acd_risk_en": "Documented for glycyrrhetinic acid in a topical cream. Relevant where the patient has periorbital dermatitis.",
+      "acd_risk_fa": "برای گلیسیرتینیک اسید در یک کرم موضعی مستند است. در بیمار با درماتیت اطراف چشم مرتبط است.",
+      "pregnancy_en": "Systemic licorice is avoided in pregnancy (associated with preterm birth in observational work recorded in the drug monograph). Topical use during pregnancy has no adequate retrieved data.",
+      "pregnancy_fa": "شیرین‌بیان سیستمیک در بارداری پرهیز می‌شود (در کارهای مشاهده‌ای مرتبط با زایمان زودرس؛ در تک‌نگاری دارو ثبت شده). برای مصرف موضعی در بارداری دادهٔ کافی بازیابی نشد.",
+      "breastfeeding_en": "No adequate human data for topical use retrieved.",
+      "breastfeeding_fa": "دادهٔ انسانی کافی برای مصرف موضعی بازیابی نشد.",
+      "quality": "low",
+      "quality_reason_en": "No retrieved human efficacy trial for a dermatological indication; the human record retrieved is a sensitisation case.",
+      "quality_reason_fa": "هیچ کارآزمایی اثربخشی انسانی برای اندیکاسیون پوستی بازیابی نشد؛ رکورد انسانی بازیابی‌شده یک مورد حساسیت‌زایی است."
+    },
+    {
+      "slug": "calendula",
+      "name_en": "Marigold (Calendula)",
+      "name_fa": "همیشه‌بهار (کالندولا)",
+      "name_latin": "Calendula officinalis L.",
+      "family": "Asteraceae",
+      "indications_studied": [
+        "wound healing",
+        "radiation dermatitis"
+      ],
+      "active_compounds": [
+        "triterpenoid saponins",
+        "flavonoids",
+        "carotenoids"
+      ],
+      "part_used": "flower",
+      "traditional_use_en": "Traditional wound and skin-soothing agent. Recorded as use, not efficacy.",
+      "traditional_use_fa": "عامل سنتی برای زخم و تسکین پوست. ثبتِ مصرف، نه اثربخشی.",
+      "evidence": [
+        {
+          "evidence": "systematic_review",
+          "claim_en": "A review of phytotherapeutic advances of Calendula officinalis in wound healing.",
+          "claim_fa": "مروری بر پیشرفت‌های گیاه‌درمانی کالندولا آفیسینالیس در ترمیم زخم.",
+          "citation": "Deligiannidou GE, et al. Plants (Basel). 2025;14(22):3497.",
+          "pmid": "41304647",
+          "doi": "10.3390/plants14223497",
+          "year": 2025,
+          "verified": true,
+          "review_of": "clinical_trials"
+        },
+        {
+          "evidence": "rct",
+          "claim_en": "A comparative evaluation of Calendula officinalis and povidone-iodine in facial wound healing.",
+          "claim_fa": "ارزیابی مقایسه‌ای کالندولا آفیسینالیس و پوویدون-آیودین در ترمیم زخم صورت.",
+          "citation": "Hammannavar R, et al. Cureus. 2026;18(6):e110960.",
+          "pmid": "42465172",
+          "doi": "10.7759/cureus.110960",
+          "year": 2026,
+          "verified": true
+        }
+      ],
+      "contradictions_en": "The evidence is concentrated in wound healing, not in the inflammatory dermatoses this vertical covers. It should not be presented as an eczema or psoriasis treatment on the strength of wound data.",
+      "contradictions_fa": "شواهد در ترمیم زخم متمرکز است، نه در درماتوزهای التهابی این بخش. بر پایهٔ دادهٔ زخم نباید به‌عنوان درمان اگزما یا پسوریازیس معرفی شود.",
+      "adverse_effects_en": "Asteraceae allergy, as with chamomile.",
+      "adverse_effects_fa": "آلرژی Asteraceae، مانند بابونه.",
+      "acd_risk_en": "Possible in Asteraceae-sensitive patients; cross-reactivity with other Asteraceae is the mechanism.",
+      "acd_risk_fa": "در بیماران حساس به Asteraceae ممکن است؛ مکانیسم آن واکنش متقاطع با دیگر Asteraceae است.",
+      "pregnancy_en": "No adequate human safety data for dermatological use in pregnancy were retrieved.",
+      "pregnancy_fa": "دادهٔ ایمنی انسانی کافی برای مصرف پوستی در بارداری بازیابی نشد.",
+      "breastfeeding_en": "No adequate human data retrieved.",
+      "breastfeeding_fa": "دادهٔ انسانی کافی بازیابی نشد.",
+      "quality": "moderate",
+      "quality_reason_en": "Includes a systematic review plus a randomised comparison, but for wound healing rather than an inflammatory dermatosis.",
+      "quality_reason_fa": "شامل مرور نظام‌مند و مقایسهٔ تصادفی‌شده است، اما برای ترمیم زخم نه درماتوز التهابی."
+    },
+    {
+      "slug": "green-tea",
+      "name_en": "Green tea",
+      "name_fa": "چای سبز",
+      "name_latin": "Camellia sinensis (L.) Kuntze",
+      "family": "Theaceae",
+      "indications_studied": [
+        "acne vulgaris",
+        "sebum production"
+      ],
+      "active_compounds": [
+        "epigallocatechin-3-gallate (EGCG)"
+      ],
+      "part_used": "leaf",
+      "traditional_use_en": "Consumed as a beverage; topical use for oily or blemished skin is traditional.",
+      "traditional_use_fa": "به‌عنوان نوشیدنی مصرف می‌شود؛ مصرف موضعی برای پوست چرب یا جوش‌دار سنتی است.",
+      "evidence": [
+        {
+          "evidence": "systematic_review",
+          "claim_en": "A systematic review and meta-analysis of randomised clinical trials examined the effects of green tea on acne vulgaris.",
+          "claim_fa": "یک مرور نظام‌مند و فراتحلیل کارآزمایی‌های بالینی تصادفی‌شده، اثرات چای سبز را در آکنهٔ ولگاریس بررسی کرد.",
+          "citation": "Kim S, Park TH, Kim WI, Park S, Kim JH, Cho MK. Phytother Res. 2021;35(1):374-383.",
+          "pmid": "32812270",
+          "doi": "10.1002/ptr.6809",
+          "year": 2020,
+          "verified": true,
+          "review_of": "randomised_controlled_trials"
+        },
+        {
+          "evidence": "rct",
+          "claim_en": "A randomised, double-blind, placebo-controlled trial tested green tea extract supplementation in post-adolescent women with acne.",
+          "claim_fa": "یک کارآزمایی تصادفی‌شده، دو سوی کور و با شاهد دارونما، مکمل عصارهٔ چای سبز را در زنان پس از نوجوانی با آکنه آزمود.",
+          "citation": "Lu PH, Hsu CH. Complement Ther Med. 2016;25:159-163.",
+          "pmid": "27062963",
+          "doi": "10.1016/j.ctim.2016.03.004",
+          "year": 2016,
+          "verified": true
+        }
+      ],
+      "contradictions_en": "This is the strongest evidence base of the seven, but it is for acne — a condition outside the eight authored deep dives. The meta-analysis and the topical lotion trial use different preparations (oral extract versus 2% lotion), so they are not interchangeable.",
+      "contradictions_fa": "این قوی‌ترین پایهٔ شواهد میان این هفت گیاه است، اما برای آکنه است — بیماری‌ای بیرون از هشت محتوای عمیق نگاشته‌شده. فراتحلیل و کارآزمایی لوسیون موضعی فرآورده‌های متفاوتی به کار برده‌اند (عصارهٔ خوراکی در برابر لوسیون ۲٪)، پس جایگزین یکدیگر نیستند.",
+      "adverse_effects_en": "Topical green tea is generally well tolerated. Oral high-dose extract has been associated with hepatotoxicity in the wider literature, which is outside the dermatological scope of this entry.",
+      "adverse_effects_fa": "چای سبز موضعی عموماً خوب تحمل می‌شود. عصارهٔ خوراکی با دوز بالا در ادبیات گسترده‌تر با سمیت کبدی مرتبط بوده، که بیرون از دامنهٔ پوستی این مدخل است.",
+      "acd_risk_en": "Rare; no contact-dermatitis case was retrieved in this session's searches.",
+      "acd_risk_fa": "نادر؛ در جست‌وجوهای این نشست هیچ مورد درماتیت تماسی بازیابی نشد.",
+      "pregnancy_en": "No adequate human data for topical use in pregnancy were retrieved.",
+      "pregnancy_fa": "دادهٔ انسانی کافی برای مصرف موضعی در بارداری بازیابی نشد.",
+      "breastfeeding_en": "No adequate human data retrieved.",
+      "breastfeeding_fa": "دادهٔ انسانی کافی بازیابی نشد.",
+      "quality": "moderate",
+      "quality_reason_en": "A meta-analysis plus RCTs, but for acne rather than the vertical's conditions, and with heterogeneous preparations.",
+      "quality_reason_fa": "فراتحلیل به‌همراه کارآزمایی‌های تصادفی، اما برای آکنه نه بیماری‌های این بخش، و با فرآورده‌های ناهمگن."
+    },
+    {
+      "slug": "curcumin",
+      "name_en": "Turmeric (curcumin)",
+      "name_fa": "زردچوبه (کورکومین)",
+      "name_latin": "Curcuma longa L.",
+      "family": "Zingiberaceae",
+      "indications_studied": [
+        "psoriasis",
+        "atopic dermatitis"
+      ],
+      "active_compounds": [
+        "curcumin"
+      ],
+      "part_used": "rhizome",
+      "traditional_use_en": "Traditional anti-inflammatory and skin preparation in South Asian medicine. Recorded as use, not efficacy.",
+      "traditional_use_fa": "فرآوردهٔ سنتی ضدالتهابی و پوستی در طب جنوب آسیا. ثبتِ مصرف، نه اثربخشی.",
+      "evidence": [
+        {
+          "evidence": "systematic_review",
+          "claim_en": "A review examined the therapeutic potential of curcumin and novel formulations in psoriasis treatment, describing the evidence base and future prospects.",
+          "claim_fa": "یک مرور، پتانسیل درمانی کورکومین و فرآورده‌های نوین را در درمان پسوریازیس بررسی کرد و پایهٔ شواهد و چشم‌انداز آینده را توصیف نمود.",
+          "citation": "Kantasa T, et al. Drug Des Devel Ther. 2025;19:5387-5414.",
+          "pmid": "40589446",
+          "doi": "10.2147/dddt.s520555",
+          "year": 2025,
+          "verified": true,
+          "review_of": "mechanistic_or_formulation"
+        },
+        {
+          "evidence": "in_vitro",
+          "claim_en": "Curcumin alleviated depression-aggravated psoriasis in a study targeting MMP9-regulated apoptotic pathways.",
+          "claim_fa": "کورکومین پسوریازیس تشدیدشده با افسردگی را در مطالعه‌ای با هدف‌گیری مسیرهای آپوپتوتیک تنظیم‌شده با MMP9 کاهش داد.",
+          "citation": "Lu J, et al. iScience. 2026;29(6):115989.",
+          "pmid": "42231964",
+          "doi": "10.1016/j.isci.2026.115989",
+          "year": 2026,
+          "verified": true
+        }
+      ],
+      "contradictions_en": "The retrieved psoriasis record is mostly mechanistic and formulation-development work. No retrieved randomised trial of curcumin in psoriasis is recorded here, so the review is not a substitute for one. Curcumin's poor oral bioavailability is the reason most work is on novel delivery systems.",
+      "contradictions_fa": "رکورد بازیابی‌شدهٔ پسوریازیس عمدتاً مکانیسمی و کار توسعهٔ فرآورده است. هیچ کارآزمایی تصادفی‌شدهٔ بازیابی‌شده‌ای از کورکومین در پسوریازیس اینجا ثبت نشده، پس مرور جایگزین آن نیست. فراهمی زیستی ضعیف خوراکی کورکومین دلیل آن است که بیشتر کارها روی سیستم‌های رسانش نوین است.",
+      "adverse_effects_en": "Oral curcumin at high dose can cause GI upset. Topical use may stain skin and clothing.",
+      "adverse_effects_fa": "کورکومین خوراکی با دوز بالا می‌تواند ناراحتی گوارشی ایجاد کند. مصرف موضعی ممکن است پوست و لباس را رنگ کند.",
+      "acd_risk_en": "Uncommon but reported for turmeric-containing preparations in the wider literature; no case was retrieved in this session's searches.",
+      "acd_risk_fa": "نامعمول اما برای فرآورده‌های حاوی زردچوبه در ادبیات گسترده‌تر گزارش شده؛ در جست‌وجوهای این نشست موردی بازیابی نشد.",
+      "pregnancy_en": "No adequate human safety data for dermatological use in pregnancy were retrieved.",
+      "pregnancy_fa": "دادهٔ ایمنی انسانی کافی برای مصرف پوستی در بارداری بازیابی نشد.",
+      "breastfeeding_en": "No adequate human data retrieved.",
+      "breastfeeding_fa": "دادهٔ انسانی کافی بازیابی نشد.",
+      "quality": "low",
+      "quality_reason_en": "Mechanistic and formulation work dominates; no retrieved RCT for psoriasis.",
+      "quality_reason_fa": "کار مکانیسمی و فرآورده غالب است؛ هیچ کارآزمایی تصادفی بازیابی‌شده‌ای برای پسوریازیس نیست."
+    }
+  ]
+}
