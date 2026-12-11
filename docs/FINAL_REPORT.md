@@ -292,3 +292,54 @@ rather than relaxed.
 
 Deployed: `5798cb2` → `dpl_Hqqe6dRVHvmQTd7hPwMmEDbrdfh6`, promoted, verified on
 `cardioai-omega.vercel.app/anatomy`.
+
+---
+
+## 23. MedGemma 2 as a provider, and the difference between configuration and evidence
+
+The provider layer already spoke OpenAI's `/chat/completions` shape, so adding
+MedGemma could have been four settings. It became `apps/api/app/ai/medgemma.py`
+for four reasons, all of them failure modes rather than preferences.
+
+**The silent-degradation bug.** The generic path sends
+`response_format: {"type":"json_object"}` whenever a caller wants structured
+output. That field is an OpenAI extension, not part of the schema every
+OpenAI-*compatible* server implements. A vLLM deployment of MedGemma that rejects
+it would fail every JSON call, the brain would fall back to the deterministic
+engine, and the deployment would keep working normally while never once using the
+model the operator configured. Nothing in the output would reveal it. There is
+now a retry that drops the field, and a test that fails if the retry is removed.
+It was verified end-to-end against a stand-in server that rejects
+`response_format`: `engine` came back `"llm"`, which is the whole point.
+
+**Sampling from the card, not from habit.** Temperature 1.0, top_p 0.95, top_k
+64. `top_k` has no field in the OpenAI schema, so it travels in `extra_body` and
+is ignored by servers that do not understand it.
+
+**The card's prohibitions as code.** MedGemma is "not intended to be used without
+appropriate validation, adaptation, or making meaningful modification", and its
+outputs "are not intended to directly inform clinical diagnosis, patient
+management decisions, treatment recommendations, clinical calculations or any
+other direct clinical practice applications". That is stricter than this
+project's generic provider rule, and it is encoded as constants that tests
+assert — because a caveat written only in a comment does not survive an edit.
+
+**Vision stays off.** MedGemma 2 accepts images, volumes, video and (in the 4B)
+audio. This deployment sends none of them: there is no consent, retention or
+de-identification path for patient images in this system. The status payload says
+so explicitly rather than reporting `vision_enabled: false` and leaving the
+reader to guess why. A capability is not a licence.
+
+Two new endpoints keep a distinction that matters operationally:
+`GET /ai/providers` reports what is configured, and `POST /ai/verify` sends one
+cheap request and reports what answered. The verify response returns 200 even on
+failure, because an unreachable provider is a finding, not an API error, and it
+carries the sentence "a successful check means a server answered; it does not
+establish the weights, the version, or the correctness of any answer". A green
+tick that a trainee reads as "checked" would be worse than no tick.
+
+The `/brain` page gained a provider panel ordered by what a reader should learn
+first: the permitted use, then whether anything is running, then what the model
+does when it is, then each named limitation, then the connection test.
+
+Tests: API 342 → 367, web 48 unchanged.

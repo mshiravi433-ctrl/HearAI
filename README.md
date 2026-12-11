@@ -83,6 +83,38 @@ docs          CARDIOAI_MASTER_SPEC.md ← the single developer specification
 5. **Mock honesty.** The orchestrator reports `engine: "mock"` and `llm_used: false`.
 6. **Audit trail.** Clinical endpoints append to an audit log.
 
+### Model providers
+
+The default deployment uses **no language model**: answers are assembled from
+the curated knowledge base by a deterministic retrieval engine and labelled
+`engine: "deterministic"`. That is a working mode, not a stub.
+
+**MedGemma 2** (Google's open medical model) can be enabled as the synthesis
+step — it explains retrieved passages, it is never the source of a fact. It is
+open-weights, so nothing is enabled by setting a key alone: you serve the model
+yourself and point the API at it.
+
+```bash
+vllm serve google/medgemma-2-E4B-it --port 8000 --max-model-len 16384
+# then: CARDIOAI_LLM_ENGINE=medgemma  CARDIOAI_LLM_BASE_URL=http://127.0.0.1:8000/v1
+```
+
+See [`apps/api/.env.medgemma.example`](apps/api/.env.medgemma.example). Two things
+the integration enforces rather than documents:
+
+- **The usage limits travel with the code.** Google's model card states the model
+  is not to be used without validation, and that its output is not intended to
+  directly inform diagnosis, management, treatment recommendations or clinical
+  calculations. Those clauses are constants in `apps/api/app/ai/medgemma.py`,
+  they are asserted by tests, and they are shown in the `/brain` provider panel.
+- **Vision is off.** MedGemma 2 accepts images; this system has no consent,
+  retention or de-identification path for patient images, so it does not send
+  any. A capability is not a licence.
+
+`GET /api/v1/ai/providers` reports what is configured; `POST /api/v1/ai/verify`
+sends one small request and reports what actually answers. Configuration is not
+evidence, and the two endpoints keep the distinction visible.
+
 ## Documentation
 
 - [`docs/CARDIOAI_MASTER_SPEC.md`](docs/CARDIOAI_MASTER_SPEC.md) — the complete
