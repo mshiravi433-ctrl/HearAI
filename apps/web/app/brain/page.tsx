@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { useLang } from "@/components/LangProvider";
 import { PageHeader, Disclaimer } from "@/components/ui";
+import { ProviderPanel } from "@/components/ProviderPanel";
 import { IconAlert, IconArrow, IconSearch, IconShield } from "@/components/Icons";
 import type { AiStatus, BrainAnswer, BrainCitation, StructuredAnswer } from "@/lib/types";
 
@@ -207,6 +208,12 @@ export default function BrainPage() {
           <span className="chip">
             {status.corpus.passages} {fa ? "گذر متن قابل بازیابی" : "retrievable passages"}
           </span>
+        </div>
+      )}
+
+      {status && (
+        <div className="mb-4">
+          <ProviderPanel status={status} lang={fa ? "fa" : "en"} />
         </div>
       )}
 

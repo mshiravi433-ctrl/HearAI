@@ -274,6 +274,18 @@ export const api = {
       body: JSON.stringify({ question, lang }),
     }),
   aiStatus: () => request<AiStatus>("/ai/status"),
+  // Asks the configured provider one cheap question. Returns `ok:false` with a
+  // reason rather than throwing, because an unreachable provider is a finding.
+  aiVerify: () => request<{
+    attempted: boolean;
+    ok: boolean;
+    served_model: string;
+    latency_ms: number;
+    detail_en: string;
+    detail_fa: string;
+    does_not_prove_en: string;
+    does_not_prove_fa: string;
+  }>("/ai/verify", { method: "POST" }),
   search: (query: string, lang: Lang = "en", topK = 8) =>
     request<{ query: string; count: number; hits: unknown[]; abstained: boolean }>(
       "/ai/search",

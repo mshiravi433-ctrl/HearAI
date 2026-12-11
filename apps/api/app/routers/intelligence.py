@@ -373,3 +373,51 @@ async def ecg_upload(
         },
     )
     return {**result, "lang": lang, "disclaimer": DISCLAIMER}
+
+
+@router.get("/ai/providers")
+def ai_providers() -> dict[str, Any]:
+    """The provider registry, described without credentials.
+
+    Reports what is *configured* separately from what is *working*. A base URL and
+    a model id in a config file prove nothing on their own; `POST /ai/verify` is
+    the smallest honest check, and this endpoint does not pretend otherwise.
+    """
+    from app.ai import medgemma
+
+    return {
+        "providers": provider.provider_status(),
+        "medgemma": medgemma.status_block(),
+        "verify_endpoint": "/api/v1/ai/verify",
+        "note_en": "Configuration is not evidence. Use POST /ai/verify to send one "
+        "small request and see what actually answers.",
+        "note_fa": "پیکربندی، مدرک نیست. با POST /ai/verify یک درخواست کوچک بفرستید تا "
+        "ببینید واقعاً چه چیزی پاسخ می‌دهد.",
+    }
+
+
+@router.post("/ai/verify")
+def ai_verify() -> dict[str, Any]:
+    """Send one cheap request to the configured provider and report the result.
+
+    Deliberately returns success even when the check fails: an unreachable
+    provider is a *finding*, not an API error. The caller needs the reason, and a
+    500 would hide it.
+    """
+    from app.ai import medgemma
+
+    result = medgemma.verify()
+    return {
+        "attempted": result.attempted,
+        "ok": result.ok,
+        "served_model": result.served_model,
+        "latency_ms": result.latency_ms,
+        "detail_en": result.detail_en,
+        "detail_fa": result.detail_fa,
+        # Restated on every verify so the check can never be read as a clearance.
+        "does_not_prove_en": "A successful check means a server answered. It does not "
+        "establish the weights, the version, or the correctness of any answer.",
+        "does_not_prove_fa": "بررسی موفق فقط یعنی سروری پاسخ داد. وزن‌ها، نسخه یا درستی "
+        "هیچ پاسخی را اثبات نمی‌کند.",
+        "disclaimer": DISCLAIMER,
+    }

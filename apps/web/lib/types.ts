@@ -295,6 +295,46 @@ export type BrainAnswer = {
   disclaimer: string;
 };
 
+export type MedGemmaModelInfo = {
+  id: string;
+  recognised: boolean;
+  label_en?: string;
+  label_fa?: string;
+  params?: string;
+  context?: number;
+  modalities_en?: string;
+  modalities_fa?: string;
+  note_en: string;
+  note_fa: string;
+};
+
+/**
+ * The MedGemma provider block.
+ *
+ * Every field here exists because one of them alone would let the UI overstate
+ * what is running. `configured` is not `enabled`, `enabled` is not `verified`,
+ * and the limits and role text describe what the model may and may not do.
+ */
+export type MedGemmaStatus = {
+  provider: string;
+  configured: boolean;
+  enabled: boolean;
+  model: MedGemmaModelInfo;
+  sampling: { temperature: number; top_p: number; top_k: number };
+  max_new_tokens: number;
+  vision_enabled: boolean;
+  vision_reason_en: string;
+  vision_reason_fa: string;
+  intended_use_en: string;
+  intended_use_fa: string;
+  limits_en: string[];
+  limits_fa: string[];
+  citation_en: string;
+  citation_fa: string;
+  role_en: string;
+  role_fa: string;
+};
+
 export type AiStatus = {
   engine: string;
   enabled: boolean;
@@ -304,6 +344,8 @@ export type AiStatus = {
   corpus: { passages: number; kinds: string[] };
   capabilities: Record<string, boolean>;
   disclaimer: string;
+  /** Present once the API reports provider capabilities; absent on older builds. */
+  medgemma?: MedGemmaStatus;
 };
 
 // --- Labs ----------------------------------------------------------------

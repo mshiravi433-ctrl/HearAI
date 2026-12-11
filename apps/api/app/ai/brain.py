@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.ai import provider
+from app.ai import medgemma, provider
 from app.ai.rag import get_retriever
 from app.agents.base import AgentResponse, Timer, evidence
 from app.core.i18n import DISCLAIMER
@@ -125,16 +125,30 @@ def _assemble_from_sources(
 def _answer_with_llm(
     question: str, context: str, lang: str
 ) -> tuple[dict[str, Any] | None, provider.LLMResult]:
-    result = provider.complete(
-        [
-            {
-                "role": "system",
-                "content": _SYSTEM.format(language_name=_LANG_NAME.get(lang, "English")),
-            },
-            {"role": "user", "content": _build_user_prompt(question, context, lang)},
-        ],
-        json_mode=True,
-    )
+    language_name = _LANG_NAME.get(lang, "English")
+
+    # MedGemma is a base model with its own documented sampling and its own
+    # out-of-scope clause, so it gets its own prompt rather than the generic one.
+    # The retrieval contract is identical either way: sources are supplied, and
+    # the model may only explain them.
+    if medgemma.is_medgemma():
+        result = provider.complete(
+            medgemma.build_messages(question, context, lang, language_name=language_name),
+            json_mode=True,
+            max_tokens=medgemma.MAX_NEW_TOKENS,
+            extra_body={"top_k": medgemma.SAMPLING["top_k"]},
+        )
+    else:
+        result = provider.complete(
+            [
+                {
+                    "role": "system",
+                    "content": _SYSTEM.format(language_name=language_name),
+                },
+                {"role": "user", "content": _build_user_prompt(question, context, lang)},
+            ],
+            json_mode=True,
+        )
     if not result.ok:
         return None, result
     parsed = provider.parse_json_block(result.text)

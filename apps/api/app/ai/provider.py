@@ -91,7 +91,7 @@ def ai_enabled() -> bool:
     A local server (vLLM/Ollama) legitimately needs no key, so an explicit
     `base_url` that is not the public OpenAI host also counts as configured.
     """
-    if settings.llm_engine.lower() not in {"openai", "openai-compatible", "llm"}:
+    if settings.llm_engine.lower() not in {"openai", "openai-compatible", "llm", "medgemma"}:
         return False
     for p in _providers():
         if not p.configured:
@@ -103,16 +103,27 @@ def ai_enabled() -> bool:
     return False
 
 
-def _post_chat(provider: Provider, payload: dict[str, Any]) -> LLMResult:
+def _post_chat(
+    provider: Provider,
+    payload: dict[str, Any],
+    *,
+    extra_body: dict[str, Any] | None = None,
+) -> LLMResult:
     started = time.perf_counter()
     url = f"{provider.base_url}/chat/completions"
     headers = {"Content-Type": "application/json"}
     if provider.api_key:
         headers["Authorization"] = f"Bearer {provider.api_key}"
 
+    body_out = dict(payload)
+    if extra_body:
+        # Server-specific sampling (MedGemma documents top_k, which the OpenAI
+        # schema has no field for). Merged last so it cannot be clobbered.
+        body_out.update(extra_body)
+
     try:
         with httpx.Client(timeout=settings.llm_timeout_seconds) as client:
-            resp = client.post(url, json=payload, headers=headers)
+            resp = client.post(url, json=body_out, headers=headers)
     except httpx.TimeoutException:
         return LLMResult(
             provider=provider.name,
@@ -165,6 +176,7 @@ def complete(
     json_mode: bool = False,
     max_tokens: int | None = None,
     temperature: float | None = None,
+    extra_body: dict[str, Any] | None = None,
 ) -> LLMResult:
     """Run a chat completion with provider fallback.
 
@@ -188,7 +200,24 @@ def complete(
         if not provider.configured:
             continue
         payload["model"] = provider.model
-        result = _post_chat(provider, payload)
+        result = _post_chat(provider, payload, extra_body=extra_body)
+
+        # `response_format` is an OpenAI extension, not part of the schema every
+        # OpenAI-*compatible* server implements. MedGemma served by vLLM is the
+        # live example. Without this retry, a server that rejects the field would
+        # fail every JSON call forever and the deployment would quietly fall back
+        # to the deterministic engine while appearing merely slow.
+        if (
+            not result.ok
+            and json_mode
+            and "response_format" in payload
+            and ("400" in result.error or "invalid" in result.error.lower())
+        ):
+            retry_payload = {k: v for k, v in payload.items() if k != "response_format"}
+            result = _post_chat(provider, retry_payload, extra_body=extra_body)
+            result.attempts = attempts + [
+                {"provider": provider.name, "retried": "without response_format"}
+            ]
         attempts.append(
             {
                 "provider": provider.name,
@@ -212,6 +241,9 @@ def complete(
 
 def provider_status() -> dict[str, Any]:
     """Configuration summary for /api/v1/ai/status — no secrets exposed."""
+    # Local import: medgemma imports this module, so a top-level one is circular.
+    from app.ai import medgemma
+
     providers = [
         {
             "name": p.name,
@@ -226,6 +258,7 @@ def provider_status() -> dict[str, Any]:
         "engine": settings.llm_engine,
         "enabled": ai_enabled(),
         "providers": providers,
+        "medgemma": medgemma.status_block(),
         "vision_enabled": False,
         "note": (
             "No API key is configured, so every answer is produced by the "

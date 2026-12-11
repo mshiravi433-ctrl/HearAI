@@ -36,7 +36,10 @@ class Settings(BaseSettings):
     # deterministic RAG assembler and needs no network access. `openai` talks to
     # any OpenAI-compatible /chat/completions endpoint (OpenAI, Azure OpenAI,
     # OpenRouter, Groq, Together, vLLM, Ollama, ...). Keys stay server-side.
-    llm_engine: str = "mock"  # mock | openai
+    # `medgemma` selects MedGemma 2 through an OpenAI-compatible server (vLLM,
+    # TGI, Ollama). It routes to the MedGemma prompt and sampling in
+    # app/ai/medgemma.py instead of the generic ones. `mock` needs no network.
+    llm_engine: str = "mock"  # mock | openai | medgemma
     llm_base_url: str = "https://api.openai.com/v1"
     llm_api_key: str = ""
     llm_model: str = "gpt-4o-mini"
