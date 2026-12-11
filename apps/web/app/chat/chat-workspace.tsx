@@ -23,7 +23,16 @@
  *    provider timeout must not be able to suppress an escalation.
  */
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLang } from "@/components/LangProvider";
+import {
+  IconArrow,
+  IconChevron,
+  IconMenu,
+  IconPlus,
+  IconX,
+} from "@/components/Icons";
 import { chatApi } from "@/lib/api";
 import type {
   ChatResponse,
@@ -140,17 +149,18 @@ const SUGGESTIONS = [
 // ------------------------------------------------------------------- component
 
 export default function ChatWorkspace() {
-  const [lang, setLang] = useState<Lang>("fa");
+  const { lang } = useLang();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [caps, setCaps] = useState<OrchestratorCapabilities | null>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const [showPanel, setShowPanel] = useState(true);
   const [persist, setPersist] = useState(true);
   const endRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
 
   const t = (en: string, fa: string) => (lang === "fa" ? fa : en);
   const rtl = lang === "fa";
@@ -210,7 +220,7 @@ export default function ChatWorkspace() {
   const newConversation = () => {
     setTurns([]);
     setConversationId(null);
-    setSidebarOpen(false);
+    setHistoryOpen(false);
   };
 
   const openConversation = async (id: string) => {
@@ -222,13 +232,13 @@ export default function ChatWorkspace() {
       }));
       setTurns(restored);
       setConversationId(id);
-      setSidebarOpen(false);
+      setHistoryOpen(false);
     } catch {
       /* ignore */
     }
   };
 
-  const deleteConversation = async (id: string) => {
+  const removeConversation = async (id: string) => {
     await chatApi.remove(id).catch(() => null);
     if (id === conversationId) newConversation();
     void loadConversations();
@@ -265,188 +275,254 @@ export default function ChatWorkspace() {
   return (
     <div
       dir={rtl ? "rtl" : "ltr"}
-      className="flex h-[calc(100dvh-3.5rem)] w-full overflow-hidden bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100"
+      className="relative flex h-dvh w-full flex-col overflow-hidden bg-[var(--chat-canvas)] text-[var(--fg)]"
     >
-      {/* ---------------------------------------------------------- sidebar */}
-      <aside
-        className={`${
-          sidebarOpen ? "flex" : "hidden"
-        } absolute inset-y-0 start-0 z-30 w-72 flex-col border-e border-black/10 bg-white dark:border-white/10 dark:bg-neutral-900 md:relative md:flex`}
-      >
-        <div className="flex items-center justify-between border-b border-black/10 p-3 dark:border-white/10">
-          <span className="text-xs font-semibold tracking-wider uppercase opacity-60">
-            {t("Conversations", "گفتگوها")}
+      {/* ------------------------------------------------------------ header
+          A thin bar, not a toolbar. On this page the conversation is the page,
+          so the header carries only what scrolling cannot reach: the menu, the
+          thread title, and a new conversation. */}
+      <header className="z-20 flex shrink-0 items-center gap-1 px-2 py-2 sm:px-3">
+        <button
+          onClick={() => window.dispatchEvent(new CustomEvent("cardioai:menu"))}
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[var(--fg-muted)] transition hover:bg-[var(--hover-wash)] hover:text-[var(--fg-strong)]"
+          aria-label={t("Menu", "منو")}
+        >
+          <IconMenu className="h-[19px] w-[19px]" />
+        </button>
+
+        <button
+          onClick={() => setHistoryOpen((v) => !v)}
+          className="flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] font-medium text-[var(--fg)] transition hover:bg-[var(--hover-wash)]"
+          aria-expanded={historyOpen}
+          aria-label={t("Conversations", "گفتگوها")}
+        >
+          <span className="truncate">
+            {conversations.find((c) => c.id === conversationId)?.title ||
+              t("New conversation", "گفتگوی نو")}
           </span>
-          <button
-            onClick={newConversation}
-            className="rounded-md bg-teal-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-teal-700"
-          >
-            {t("New", "جدید")}
-          </button>
-        </div>
-        <div className="flex-1 space-y-1 overflow-y-auto p-2">
-          {conversations.length === 0 && (
-            <p className="p-3 text-xs opacity-50">{t("No conversations yet.", "هنوز گفتگویی نیست.")}</p>
-          )}
-          {conversations.map((c) => (
-            <div
-              key={c.id}
-              className={`group flex items-start gap-1 rounded-md px-2 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/5 ${
-                c.id === conversationId ? "bg-black/5 dark:bg-white/5" : ""
-              }`}
-            >
-              <button
-                onClick={() => void openConversation(c.id)}
-                className="min-w-0 flex-1 text-start"
-              >
-                <span className="block truncate">{c.title}</span>
-                <span className="text-[11px] opacity-40">
-                  {c.message_count} {t("messages", "پیام")}
-                </span>
-              </button>
-              <button
-                onClick={() => void deleteConversation(c.id)}
-                aria-label={t("Delete", "حذف")}
-                className="opacity-0 transition group-hover:opacity-60 hover:!opacity-100"
-              >
-                ×
-              </button>
-            </div>
-          ))}
-        </div>
-        {caps && (
-          <div className="border-t border-black/10 p-3 dark:border-white/10">
-            <p className="mb-1.5 text-[11px] font-semibold tracking-wider uppercase opacity-50">
-              {t("This deployment", "این استقرار")}
-            </p>
-            {capabilityBadges.map((b) => (
-              <div key={b.en} className="flex items-start gap-1.5 py-0.5 text-[11px]">
-                <span className={b.ok ? "text-emerald-500" : "text-amber-500"}>
-                  {b.ok ? "●" : "○"}
-                </span>
-                <span className={b.ok ? "" : "opacity-60"} title={rtl ? b.reasonFa : b.reasonEn}>
-                  {rtl ? b.fa : b.en}
-                </span>
-              </div>
-            ))}
-            <p className="mt-2 text-[10px] leading-snug opacity-40">
-              {t(
-                `${caps.specialties} specialties · ${caps.tools_available} tools · ${caps.intents} intents`,
-                `${caps.specialties} تخصص · ${caps.tools_available} ابزار · ${caps.intents} نیت`,
-              )}
-            </p>
-          </div>
-        )}
-      </aside>
+          <IconChevron className="h-3 w-3 shrink-0 rotate-90 opacity-40" />
+        </button>
 
-      {/* ------------------------------------------------------------- main */}
-      <main className="relative flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-2 border-b border-black/10 px-3 py-2 dark:border-white/10">
-          <button
-            onClick={() => setSidebarOpen((v) => !v)}
-            className="rounded-md px-2 py-1 text-sm hover:bg-black/5 md:hidden dark:hover:bg-white/5"
-            aria-label={t("Conversations", "گفتگوها")}
-          >
-            ☰
-          </button>
-          <div className="min-w-0 flex-1">
-            <h1 className="truncate text-sm font-semibold">
-              {t("Medical assistant", "دستیار پزشکی")}
-            </h1>
-            <p className="truncate text-[11px] opacity-50">
-              {t(
-                "Ask anything. The system chooses the route, tools and evidence.",
-                "هر چیزی بپرسید. سامانه مسیر، ابزارها و شواهد را انتخاب می‌کند.",
-              )}
-            </p>
-          </div>
-          <button
-            onClick={() => setLang(lang === "fa" ? "en" : "fa")}
-            className="rounded-md border border-black/10 px-2 py-1 text-xs hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/5"
-          >
-            {lang === "fa" ? "EN" : "فا"}
-          </button>
-          <label className="hidden items-center gap-1.5 text-[11px] opacity-60 sm:flex">
-            <input
-              type="checkbox"
-              checked={persist}
-              onChange={(e) => setPersist(e.target.checked)}
-              className="accent-teal-600"
-            />
-            {t("Save", "ذخیره")}
-          </label>
-        </header>
+        <button
+          onClick={newConversation}
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[var(--fg-muted)] transition hover:bg-[var(--hover-wash)] hover:text-[var(--fg-strong)]"
+          aria-label={t("New conversation", "گفتگوی نو")}
+        >
+          <IconPlus className="h-[19px] w-[19px]" />
+        </button>
+      </header>
 
-        {/* transcript */}
-        <div className="flex-1 overflow-y-auto">
-          <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6">
-            {turns.length === 0 && <EmptyState lang={lang} onPick={(s) => setInput(s)} />}
-
-            {turns.map((turn, i) =>
-              turn.role === "user" ? (
-                <div key={i} className="flex justify-end">
-                  <div className="max-w-[85%] rounded-2xl rounded-ee-sm bg-teal-600 px-3.5 py-2 text-sm text-white whitespace-pre-wrap">
-                    {turn.content}
+      {/* ------------------------------------------------------------ thread */}
+      <div ref={scrollerRef} className="min-h-0 flex-1 overflow-y-auto scrollbar-thin">
+        <div className="mx-auto w-full max-w-3xl px-4 pb-40 pt-2 sm:px-6">
+          {turns.length === 0 ? (
+            <Welcome lang={lang} onPick={(v) => setInput(v)} />
+          ) : (
+            <div className="space-y-7">
+              {turns.map((turn, i) =>
+                turn.role === "user" ? (
+                  <div key={i} className="flex justify-end">
+                    <div className="max-w-[85%] whitespace-pre-wrap rounded-3xl bg-[var(--chat-bubble)] px-4 py-2.5 text-[15px] leading-relaxed text-[var(--fg-strong)]">
+                      {turn.content}
+                    </div>
                   </div>
+                ) : (
+                  <AssistantTurn
+                    key={i}
+                    turn={turn}
+                    lang={lang}
+                    showPanel={showPanel}
+                    onTogglePanel={() => setShowPanel((v) => !v)}
+                  />
+                ),
+              )}
+
+              {busy && (
+                <div className="flex items-center gap-2 text-[13px] text-[var(--fg-subtle)]">
+                  <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent-grok)]" />
+                  {t("Working — planner, tools, retrieval", "در حال اجرا — برنامه‌ریز، ابزارها، بازیابی")}
                 </div>
-              ) : (
-                <AssistantTurn
-                  key={i}
-                  turn={turn}
-                  lang={lang}
-                  showPanel={showPanel}
-                  onTogglePanel={() => setShowPanel((v) => !v)}
-                />
-              ),
-            )}
-
-            {busy && (
-              <div className="flex items-center gap-2 text-xs opacity-60">
-                <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-teal-500" />
-                {t("Working — planner, tools, retrieval", "در حال اجرا — برنامه‌ریز، ابزارها، بازیابی")}
-              </div>
-            )}
-            <div ref={endRef} />
-          </div>
+              )}
+              <div ref={endRef} />
+            </div>
+          )}
         </div>
+      </div>
 
-        {/* composer */}
-        <div className="border-t border-black/10 bg-white/80 p-3 backdrop-blur dark:border-white/10 dark:bg-neutral-950/80">
-          <div className="mx-auto w-full max-w-3xl">
-            <div className="flex items-end gap-2 rounded-xl border border-black/15 bg-white p-2 shadow-sm focus-within:border-teal-500 dark:border-white/15 dark:bg-neutral-900">
-              <textarea
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    void send();
-                  }
-                }}
-                rows={1}
-                placeholder={t(
-                  "Describe the case or ask a question…",
-                  "مورد بالینی را بنویسید یا پرسش خود را بپرسید…",
-                )}
-                className="max-h-40 min-h-[2.25rem] flex-1 resize-none bg-transparent px-1.5 py-1.5 text-sm outline-none"
-              />
+      {/* ---------------------------------------------------------- composer
+          Pinned under the thread. The disclaimer sits inside the same block so
+          it can never scroll away from the box that produced the answer. */}
+      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[var(--chat-canvas)] via-[var(--chat-canvas)] to-transparent px-4 pb-4 pt-12 sm:px-6">
+        <div className="mx-auto w-full max-w-3xl">
+          <div className="rounded-[26px] border border-[var(--hairline)] bg-[var(--chat-surface)] p-2 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.55)] transition focus-within:border-[var(--hairline-strong)]">
+            <textarea
+              value={input}
+              onChange={(e) => {
+                setInput(e.target.value);
+                const el = e.target;
+                el.style.height = "auto";
+                el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  void send();
+                }
+              }}
+              rows={1}
+              placeholder={t("Ask anything…", "هر چیزی بپرسید…")}
+              className="max-h-40 min-h-[44px] w-full resize-none bg-transparent px-3 py-2.5 text-[15px] leading-relaxed text-[var(--fg-strong)] outline-none placeholder:text-[var(--fg-faint)]"
+            />
+            <div className="flex items-center gap-1 px-1 pb-0.5">
+              <button
+                onClick={newConversation}
+                className="grid h-8 w-8 place-items-center rounded-full text-[var(--fg-muted)] transition hover:bg-[var(--hover-wash)] hover:text-[var(--fg-strong)]"
+                aria-label={t("New conversation", "گفتگوی نو")}
+              >
+                <IconPlus className="h-[17px] w-[17px]" />
+              </button>
+              <label className="flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-1 text-[11px] text-[var(--fg-subtle)] transition hover:bg-[var(--hover-wash)]">
+                <input
+                  type="checkbox"
+                  checked={persist}
+                  onChange={(e) => setPersist(e.target.checked)}
+                  className="h-3 w-3 accent-[var(--accent-grok)]"
+                />
+                {t("Save", "ذخیره")}
+              </label>
               <button
                 onClick={() => void send()}
                 disabled={busy || !input.trim()}
-                className="rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-40"
+                className="ms-auto grid h-9 w-9 place-items-center rounded-full bg-[var(--fg-strong)] text-[var(--chat-canvas)] transition hover:opacity-90 disabled:opacity-25"
+                aria-label={t("Send", "ارسال")}
               >
-                {t("Send", "ارسال")}
+                {busy ? (
+                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent opacity-60" />
+                ) : (
+                  <IconArrow className="h-[18px] w-[18px] flip-rtl" />
+                )}
               </button>
             </div>
-            <p className="mt-1.5 text-center text-[10px] leading-relaxed opacity-40">
-              {t(
-                "Decision support only. Not a diagnosis, prescription or treatment order. Every answer is a draft for a qualified clinician to check.",
-                "فقط پشتیبانی تصمیم. تشخیص، نسخه یا دستور درمان نیست. هر پاسخ پیش‌نویسی است برای بازبینی پزشک واجد شرایط.",
-              )}
-            </p>
+          </div>
+          <p className="mt-2 px-2 text-center text-[10.5px] leading-relaxed text-[var(--fg-faint)]">
+            {t(
+              "Decision support only. Not a diagnosis, prescription or treatment order. Every answer is a draft for a qualified clinician to check.",
+              "فقط پشتیبانی تصمیم. تشخیص، نسخه یا دستور درمان نیست. هر پاسخ پیش‌نویسی است برای بازبینی پزشک واجد شرایط.",
+            )}
+          </p>
+        </div>
+      </div>
+
+      {/* ---------------------------------------------------------- history
+          A sheet, not a permanent rail: the list is useful for a minute and
+          costs 288px on every screen for the rest of the day. */}
+      {historyOpen && (
+        <div className="absolute inset-0 z-30" role="dialog" aria-modal="true" aria-label={t("Conversations", "گفتگوها")}>
+          <div className="absolute inset-0 bg-black/40" onClick={() => setHistoryOpen(false)} />
+          <div className="absolute inset-x-2 top-2 mx-auto max-h-[70vh] w-auto max-w-md overflow-y-auto rounded-2xl border border-[var(--hairline)] bg-[var(--chat-surface)] p-2 shadow-2xl scrollbar-thin sm:inset-x-auto sm:start-3 sm:w-80">
+            <div className="flex items-center justify-between px-2 pb-1.5 pt-1">
+              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--fg-faint)]">
+                {t("Conversations", "گفتگوها")}
+              </span>
+              <button
+                onClick={newConversation}
+                className="rounded-md px-1.5 py-0.5 text-[11px] text-[var(--accent-grok)] hover:bg-[var(--hover-wash)]"
+              >
+                {t("New", "جدید")}
+              </button>
+            </div>
+            {conversations.length === 0 && (
+              <p className="px-2 py-3 text-[12px] text-[var(--fg-faint)]">
+                {t("No conversations yet.", "هنوز گفتگویی نیست.")}
+              </p>
+            )}
+            {conversations.map((c) => (
+              <div
+                key={c.id}
+                className={`group flex items-center gap-1 rounded-lg px-2 py-1.5 ${
+                  c.id === conversationId ? "bg-[var(--hover-wash)]" : "hover:bg-[var(--hover-wash)]"
+                }`}
+              >
+                <button
+                  onClick={() => {
+                    void openConversation(c.id);
+                    setHistoryOpen(false);
+                  }}
+                  className="min-w-0 flex-1 truncate text-start text-[12.5px] text-[var(--fg)]"
+                >
+                  {c.title || "—"}
+                </button>
+                <button
+                  onClick={() => void removeConversation(c.id)}
+                  className="opacity-0 transition group-hover:opacity-50 hover:!opacity-100"
+                  aria-label={t("Delete", "حذف")}
+                >
+                  <IconX className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))}
+            {caps && (
+              <p className="mt-1 border-t border-[var(--hairline)] px-2 pb-1 pt-2 text-[10.5px] leading-snug text-[var(--fg-faint)]">
+                {t(
+                  `${caps.specialties} specialties · ${caps.tools_available} tools · ${caps.intents} intents`,
+                  `${caps.specialties} تخصص · ${caps.tools_available} ابزار · ${caps.intents} نیت`,
+                )}
+              </p>
+            )}
           </div>
         </div>
-      </main>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The empty state is the product in one screen: a greeting, one box, four
+ * starts. It replaces a screen that opened with a 30-item sidebar and a
+ * paragraph about routing — which described the machinery instead of offering
+ * to do something with it.
+ */
+function Welcome({ lang, onPick }: { lang: Lang; onPick: (s: string) => void }) {
+  const rtl = lang === "fa";
+  const starters = [
+    {
+      fa: "بیمار ۵۸ ساله با درد قفسهٔ سینه و تغییرات ECG — اول چه باید کرد؟",
+      en: "A 58-year-old with chest pain and ECG changes — what first?",
+    },
+    {
+      fa: "آیا این بیمار برای درمان ضدویروسی مناسب است؟",
+      en: "Is this patient a candidate for antiviral therapy?",
+    },
+    {
+      fa: "تداخل دارویی بین وارفارین و آسپرین چیست؟",
+      en: "What is the interaction between warfarin and aspirin?",
+    },
+    {
+      fa: "کد ICD-10 برای سندرم نفروتیک چیست؟",
+      en: "What is the ICD-10 code for nephrotic syndrome?",
+    },
+  ];
+  return (
+    <div className="flex min-h-[48vh] flex-col justify-center pt-4">
+      <h1 className="text-[26px] font-semibold leading-tight tracking-tight text-[var(--fg-strong)] sm:text-[30px]">
+        {rtl ? "امروز دربارهٔ چه چیزی فکر می‌کنید؟" : "What do you want to work through?"}
+      </h1>
+      <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-[var(--fg-subtle)]">
+        {rtl
+          ? "یک مورد، یک پرسش دارویی یا یک تصمیم بالینی بنویسید. سامانه خودش مسیر، ابزارها و شواهد را انتخاب می‌کند — و هر چه اجرا نکرده باشد را می‌گوید."
+          : "Describe a case, a drug question or a clinical decision. The system picks the route, the tools and the evidence — and says what it did not run."}
+      </p>
+      <div className="mt-6 grid gap-2 sm:grid-cols-2">
+        {starters.map((s) => (
+          <button
+            key={s.en}
+            onClick={() => onPick(rtl ? s.fa : s.en)}
+            className="rounded-2xl border border-[var(--hairline)] bg-[var(--hover-wash)] p-3.5 text-start text-[12.5px] leading-relaxed text-[var(--fg-muted)] transition hover:border-[var(--hairline-strong)] hover:text-[var(--fg)]"
+          >
+            {rtl ? s.fa : s.en}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -507,7 +583,7 @@ function AssistantTurn({
   if (!r) return null;
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 text-[15px] leading-relaxed">
       {/* Escalation is rendered from structured safety data, never from prose. */}
       {r.safety.emergency && <EmergencyBanner safety={r.safety} lang={lang} />}
 

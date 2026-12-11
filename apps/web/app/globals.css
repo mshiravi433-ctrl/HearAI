@@ -60,6 +60,19 @@
     linear-gradient(180deg, #070d18 0%, #060b14 48%, #05090f 100%);
 
   --grid-line: rgba(148, 163, 184, 0.055);
+
+  /* ---- conversation surfaces (Grok-shaped) ----
+     The chat canvas, the raised composer, and the hairline that separates them.
+     These are roles, not colours: light mode redefines them below, so a plugin
+     written once renders in both themes. */
+  --chat-canvas: #0a0a0a;
+  --chat-surface: #161616;
+  --chat-bubble: rgba(255, 255, 255, 0.08);
+  --hairline: rgba(255, 255, 255, 0.10);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
+  --hover-wash: rgba(255, 255, 255, 0.06);
+  --accent-grok: #1d9bf0;
+  --accent-grok-ink: #ffffff;
 }
 
 [data-theme="light"] {
@@ -107,6 +120,16 @@
     linear-gradient(180deg, #fbfcfe 0%, #f5f8fd 50%, #eef3fa 100%);
 
   --grid-line: rgba(15, 35, 66, 0.045);
+
+  /* conversation surfaces — same roles, inverted for daylight */
+  --chat-canvas: #ffffff;
+  --chat-surface: #ffffff;
+  --chat-bubble: #eef1f5;
+  --hairline: rgba(15, 35, 66, 0.12);
+  --hairline-strong: rgba(15, 35, 66, 0.22);
+  --hover-wash: rgba(15, 35, 66, 0.045);
+  --accent-grok: #0f7ad2;
+  --accent-grok-ink: #ffffff;
 }
 
 /* In light mode the accent ramp must darken to keep AA contrast on white. */

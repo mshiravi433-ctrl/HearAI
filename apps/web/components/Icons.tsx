@@ -75,6 +75,9 @@ export const IconMenu = (p: P) => (
 export const IconX = (p: P) => (
   <svg {...base(p)}><path d="M6 6l12 12M18 6 6 18" /></svg>
 );
+export const IconPlus = (p: P) => (
+  <svg {...base(p)}><path d="M12 5v14M5 12h14" /></svg>
+);
 export const IconUpload = (p: P) => (
   <svg {...base(p)}><path d="M12 20V9M7.5 13.5 12 9l4.5 4.5M5 4h14" /></svg>
 );

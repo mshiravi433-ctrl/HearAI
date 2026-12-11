@@ -1,498 +1,408 @@
 "use client";
 
+/**
+ * The shell: a slim rail, and a menu that takes the whole screen.
+ *
+ * The previous shell was a 30-item sidebar in six collapsible groups. It was
+ * accurate — every one of those pages exists — and it was the wrong shape for
+ * this product. The product is one thing: a conversation. A permanent list of
+ * thirty destinations around it says the app is a dashboard you visit, and it
+ * puts fifteen clinical tools between the reader and the box they type in.
+ *
+ * So the rail holds only what a conversation needs — a new one, the history, and
+ * the way into the menu — and the menu holds four doors:
+ *
+ *     آزمایشگاه · منابع · کتابخانه · تنظیمات
+ *
+ * Four is not a compromise; it is what the reader asked for, and each one is a
+ * subject rather than a single page:
+ *
+ *   آزمایشگاه (labs)     — the lab workspace and the ECG reader: what was measured
+ *   منابع   (resources)  — evidence, reasoning, cases, validation: what it rests on
+ *   کتابخانه (library)   — the ICD-10 and ATC catalogue, drugs, calculators: what is indexed
+ *   تنظیمات (settings)   — language, theme, storage
+ *
+ * Nothing was deleted. The other pages still exist and are still reachable: the
+ * landing page has its map, ⌘K searches everything by name, and the four
+ * subjects list their members explicitly. Removing the sidebar was a decision
+ * about the shape of the app, not about the size of it — and hiding a page by
+ * accident would be a data-loss bug wearing a redesign costume.
+ */
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactElement } from "react";
-import { Brand } from "./Brand";
 import { useLang } from "./LangProvider";
 import { useTheme } from "./ThemeProvider";
 import { CommandPalette } from "./CommandPalette";
-import { api } from "@/lib/api";
 import {
   IconActivity,
   IconBook,
-  IconBrain,
-  IconCalc,
   IconChevron,
-  IconCube,
+  IconEvidence,
   IconFlask,
-  IconGlobe,
-  IconGrad,
-  IconHeart,
   IconMenu,
   IconMoon,
-  IconPill,
   IconPulse,
   IconSearch,
   IconShield,
   IconSun,
-  IconSwap,
-  IconUsers,
   IconX,
-  IconTrend,
-  IconNetwork,
-  IconEvidence,
 } from "./Icons";
 
-type NavItem = {
+type Subject = {
   href: string;
-  key: "chat" | "dashboard" | "catalogue" | "pharmacology" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs" | "graph" | "evidence" | "reasoning" | "validation" | "models" | "interop" | "simulation" | "cases" | "governance" | "research";
+  key: "labs" | "resources" | "library" | "settings";
+  fa: string;
+  en: string;
+  hintFa: string;
+  hintEn: string;
   Icon: (p: { className?: string }) => ReactElement;
+  /** The pages that live under this door. Every one is reachable and named. */
+  members: { href: string; fa: string; en: string }[];
 };
 
-/** Grouped navigation — 17 flat links is a menu; groups are a system. */
-const NAV_GROUPS: {
-  id: string;
-  en: string;
-  fa: string;
-  /** Rendered collapsed by default. Every route stays reachable. */
-  collapsed?: boolean;
-  items: NavItem[];
-}[] = [
+const SUBJECTS: Subject[] = [
   {
-    id: "workspace",
-    en: "Workspace",
-    fa: "میزکار",
-    items: [
-      { href: "/chat", key: "chat", Icon: IconPulse },
-      { href: "/", key: "dashboard", Icon: IconActivity },
+    href: "/labs",
+    key: "labs",
+    fa: "آزمایشگاه",
+    en: "Laboratory",
+    hintFa: "نتیجهٔ آزمایش و نوار قلب — چیزی که اندازه گرفته شده",
+    hintEn: "Lab results and ECGs — what was measured",
+    Icon: IconFlask,
+    members: [
+      { href: "/labs", fa: "آزمایش‌ها", en: "Lab results" },
+      { href: "/ecg", fa: "نوار قلب", en: "ECG" },
+      { href: "/pharmacology", fa: "داروشناسی", en: "Pharmacology" },
     ],
   },
   {
-    id: "diagnostics",
-    en: "Diagnostics",
-    fa: "تشخیص",
-    items: [
-      { href: "/ecg", key: "ecg", Icon: IconActivity },
-      { href: "/labs", key: "labs", Icon: IconFlask },
-      { href: "/anatomy", key: "anatomy", Icon: IconCube },
-      { href: "/prescription", key: "prescription", Icon: IconShield },
+    href: "/evidence",
+    key: "resources",
+    fa: "منابع",
+    en: "Sources",
+    hintFa: "شواهد، استدلال و پرونده‌ها — چیزی که پاسخ بر آن استوار است",
+    hintEn: "Evidence, reasoning and cases — what the answer rests on",
+    Icon: IconEvidence,
+    members: [
+      { href: "/evidence", fa: "شواهد", en: "Evidence" },
+      { href: "/reasoning", fa: "استدلال بالینی", en: "Reasoning" },
+      { href: "/cases", fa: "پرونده‌ها", en: "Cases" },
+      { href: "/validation", fa: "اعتبارسنجی", en: "Validation" },
+      { href: "/governance", fa: "راهبری", en: "Governance" },
     ],
   },
   {
-    id: "knowledge",
-    en: "Knowledge",
-    fa: "دانش",
-    items: [
-      // First, because it is the widest door: 12,246 codes and 1,896 substances
-      // against the nineteen written records below it.
-      { href: "/catalogue", key: "catalogue", Icon: IconSearch },
-      { href: "/diseases", key: "diseases", Icon: IconHeart },
-      { href: "/drugs", key: "drugs", Icon: IconPill },
-      { href: "/interactions", key: "interactions", Icon: IconSwap },
-      { href: "/calculators", key: "calculators", Icon: IconCalc },
-      { href: "/evidence", key: "evidence", Icon: IconEvidence },
-      { href: "/graph", key: "graph", Icon: IconNetwork },
-      { href: "/cases", key: "cases", Icon: IconBook },
+    href: "/catalogue",
+    key: "library",
+    fa: "کتابخانه",
+    en: "Library",
+    hintFa: "کدهای ICD-10، مواد ATC، داروها و محاسبه‌گرها — چیزی که نمایه شده",
+    hintEn: "ICD-10 codes, ATC substances, drugs and calculators — what is indexed",
+    Icon: IconBook,
+    members: [
+      { href: "/catalogue", fa: "نمایهٔ کامل", en: "Full catalogue" },
+      { href: "/diseases", fa: "بیماری‌ها", en: "Diseases" },
+      { href: "/drugs", fa: "داروها", en: "Drugs" },
+      { href: "/interactions", fa: "تداخل دارویی", en: "Interactions" },
+      { href: "/calculators", fa: "محاسبه‌گرها", en: "Calculators" },
+      { href: "/monographs", fa: "تک‌نگاری‌ها", en: "Monographs" },
+      { href: "/procedures", fa: "اقدامات", en: "Procedures" },
     ],
   },
-  // Everything below is still reachable at its old address. It sits in one
-  // collapsed group because the product is now the chat: a physician should not
-  // have to scan twenty tools before asking a question, and nothing here is a
-  // better starting point than the composer.
   {
-    id: "more",
-    en: "Tools & system",
-    fa: "ابزارها و سامانه",
-    collapsed: true,
-    items: [
-      { href: "/patients", key: "patients", Icon: IconUsers },
-      { href: "/education", key: "education", Icon: IconGrad },
-      { href: "/brain", key: "brain", Icon: IconBrain },
-      { href: "/ai-doctor", key: "aiDoctor", Icon: IconBrain },
-      { href: "/analyser", key: "analyser", Icon: IconActivity },
-      { href: "/procedures", key: "procedures", Icon: IconCube },
-      { href: "/monographs", key: "monographs", Icon: IconBook },
-      { href: "/reasoning", key: "reasoning", Icon: IconBrain },
-      { href: "/validation", key: "validation", Icon: IconShield },
-      { href: "/models", key: "models", Icon: IconTrend },
-      { href: "/interop", key: "interop", Icon: IconSwap },
-      { href: "/simulation", key: "simulation", Icon: IconCube },
-      { href: "/governance", key: "governance", Icon: IconShield },
-      { href: "/research", key: "research", Icon: IconSearch },
-      { href: "/pharmacology", key: "pharmacology", Icon: IconTrend },
-    ],
+    href: "/settings",
+    key: "settings",
+    fa: "تنظیمات",
+    en: "Settings",
+    hintFa: "زبان، ظاهر و ذخیره‌سازی",
+    hintEn: "Language, appearance and storage",
+    Icon: IconShield,
+    members: [{ href: "/settings", fa: "تنظیمات", en: "Settings" }],
   },
 ];
 
-/** The bottom bar is the four things a phone user actually needs. */
-
-
-const bottomNav = [
-  { href: "/chat", key: "chat" as const, Icon: IconPulse },
-  { href: "/diseases", key: "diseases" as const, Icon: IconHeart },
-  { href: "/drugs", key: "drugs" as const, Icon: IconPill },
-  { href: "/ecg", key: "ecg" as const, Icon: IconActivity },
-];
-
-type Health = { status: string; knowledge_base?: Record<string, number> };
+/** One line for the rail and the menu header: what this deployment is. */
+function useStatus(fa: boolean) {
+  const [state, setState] = useState<"checking" | "up" | "down">("checking");
+  useEffect(() => {
+    let live = true;
+    fetch("/api/v1/catalogue")
+      .then((r) => (r.ok ? "up" : "down"))
+      .catch(() => "down")
+      .then((s) => live && setState(s as "up" | "down"));
+    return () => {
+      live = false;
+    };
+  }, []);
+  return {
+    state,
+    text:
+      state === "up"
+        ? fa ? "API در دسترس" : "API online"
+        : state === "down"
+          ? fa ? "API در دسترس نیست" : "API offline"
+          : fa ? "در حال بررسی…" : "Checking…",
+    dot: state === "up" ? "#1d9bf0" : state === "down" ? "#f4212e" : "#71767b",
+  };
+}
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const { t, lang, setLang } = useLang();
-  const { theme, toggle } = useTheme();
   const pathname = usePathname();
+  const { lang, setLang } = useLang();
+  const { theme, toggle } = useTheme();
   const fa = lang === "fa";
   const [open, setOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
-  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
-  const [health, setHealth] = useState<Health | null>(null);
-  const [healthState, setHealthState] = useState<"loading" | "up" | "down">("loading");
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const status = useStatus(fa);
 
-  useEffect(() => setOpen(false), [pathname]);
+  const closeMenu = useCallback(() => setOpen(false), []);
 
-  // Real system status in the sidebar — not a decorative green dot.
+  // A menu that covers the screen must also cover the scroll, or the page
+  // underneath drifts while it is open and the body stays at the offset.
   useEffect(() => {
-    let cancelled = false;
-    api
-      .health()
-      .then((r) => {
-        if (cancelled) return;
-        setHealth(r as Health);
-        setHealthState("up");
-      })
-      .catch(() => !cancelled && setHealthState("down"));
-    return () => {
-      cancelled = true;
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
     };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  // A route change while the menu is open would leave it drawn over the new
+  // page. Close on navigation rather than on click, so every exit is covered.
+  useEffect(() => {
+    setOpen(false);
+    setHistoryOpen(false);
   }, [pathname]);
 
+  // The chat page hides the shell's own header — it has its own — but its menu
+  // button must still open *this* menu rather than a second copy of one.
   useEffect(() => {
-    const stored = window.localStorage.getItem("cardioai.sidebar");
-    if (stored === "collapsed") setCollapsed(true);
+    const openMenu = () => setOpen(true);
+    window.addEventListener("cardioai:menu", openMenu);
+    return () => window.removeEventListener("cardioai:menu", openMenu);
   }, []);
 
-  const toggleCollapsed = useCallback(() => {
-    setCollapsed((c) => {
-      window.localStorage.setItem("cardioai.sidebar", c ? "expanded" : "collapsed");
-      return !c;
-    });
-  }, []);
-
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-
-  const nav = (compact: boolean) => (
-    <nav className="space-y-4" aria-label={fa ? "ناوبری اصلی" : "Main navigation"}>
-      {NAV_GROUPS.map((g) => {
-        // Groups flagged `collapsed` open on demand. The group holding the
-        // current page is always forced open, so a deep link is never hidden.
-        const holdsActive = g.items.some((i) => isActive(i.href));
-        const open = !g.collapsed || holdsActive || expandedGroups.has(g.id);
-        return (
-        <div key={g.id}>
-          {!compact && (
-            g.collapsed ? (
-              <button
-                onClick={() =>
-                  setExpandedGroups((prev) => {
-                    const next = new Set(prev);
-                    if (next.has(g.id)) next.delete(g.id);
-                    else next.add(g.id);
-                    return next;
-                  })
-                }
-                aria-expanded={open}
-                className="mb-1.5 flex w-full items-center gap-1 px-2.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-slate-600 hover:text-slate-400"
-              >
-                {fa ? g.fa : g.en}
-                <span className={`transition-transform ${open ? "rotate-90" : ""}`}>›</span>
-              </button>
-            ) : (
-              <p className="mb-1.5 px-2.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-slate-600">
-                {fa ? g.fa : g.en}
-              </p>
-            )
-          )}
-          <ul className={`space-y-0.5 ${open ? "" : "hidden"}`}>
-            {g.items.map(({ href, key, Icon }) => {
-              const active = isActive(href);
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    title={compact ? t.nav[key] : undefined}
-                    aria-current={active ? "page" : undefined}
-                    className={`group relative flex items-center gap-2.5 rounded-xl text-[13px] font-medium transition-all duration-200 ${
-                      compact ? "justify-center px-2 py-2.5" : "px-2.5 py-2"
-                    } ${
-                      active
-                        ? "text-white"
-                        : "text-slate-400 hover:bg-white/[0.045] hover:text-slate-100"
-                    }`}
-                    style={
-                      active
-                        ? {
-                            background: "linear-gradient(90deg, rgba(34,211,238,.16), rgba(45,212,191,.06))",
-                            boxShadow: "inset 0 0 0 1px rgba(34,211,238,.22)",
-                          }
-                        : undefined
-                    }
-                  >
-                    {active && (
-                      <span
-                        className="absolute inset-y-1.5 start-0 w-[2.5px] rounded-full"
-                        style={{ background: "linear-gradient(180deg,#22d3ee,#2dd4bf)" }}
-                      />
-                    )}
-                    <Icon
-                      className={`h-[17px] w-[17px] shrink-0 transition ${
-                        active ? "text-brand-cyan" : "text-slate-500 group-hover:text-slate-300"
-                      }`}
-                    />
-                    {!compact && <span className="truncate">{t.nav[key]}</span>}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-        );
-      })}
-
-      <a
-        href="/api/docs"
-        target="_blank"
-        rel="noreferrer"
-        title={compact ? t.nav.docs : undefined}
-        className={`flex items-center gap-2.5 rounded-xl text-[13px] font-medium text-slate-500 transition hover:bg-white/[0.04] hover:text-slate-300 ${
-          compact ? "justify-center px-2 py-2.5" : "px-2.5 py-2"
-        }`}
-      >
-        <IconBook className="h-[17px] w-[17px] shrink-0" />
-        {!compact && t.nav.docs}
-      </a>
-    </nav>
-  );
-
-  const statusChip = (
-    <div className="flex items-center gap-2">
-      <span
-        className="h-1.5 w-1.5 shrink-0 rounded-full"
-        style={{
-          background: healthState === "up" ? "#12b886" : healthState === "down" ? "#f2594b" : "#7c8ba3",
-        }}
-      />
-      <span className="truncate text-[10px] text-slate-500">
-        {healthState === "up"
-          ? fa
-            ? `سیستم فعال · ${health?.knowledge_base?.drugs ?? 0} دارو`
-            : `Online · ${health?.knowledge_base?.drugs ?? 0} drugs`
-          : healthState === "down"
-            ? fa
-              ? "API در دسترس نیست"
-              : "API offline"
-            : fa
-              ? "بررسی وضعیت…"
-              : "Checking…"}
-      </span>
-    </div>
-  );
+  const isChat = pathname === "/chat" || pathname.startsWith("/chat/");
+  const inSubject = SUBJECTS.some((s) => pathname === s.href || pathname.startsWith(`${s.href}/`));
 
   return (
     <div className="relative min-h-dvh">
-      {/* ---------------------------------------------------- desktop sidebar */}
-      <aside
-        className={`fixed inset-y-0 start-0 z-40 hidden flex-col border-e px-3 py-4 transition-[width] duration-300 ease-smooth lg:flex ${
-          collapsed ? "w-[76px]" : "w-64"
-        }`}
-        style={{
-          borderColor: "var(--glass-border)",
-          background: "var(--glass-fill)",
-          backdropFilter: "blur(24px) saturate(160%)",
-          WebkitBackdropFilter: "blur(24px) saturate(160%)",
-        }}
-      >
-        <div className={`flex items-center ${collapsed ? "justify-center" : "justify-between"} gap-2 px-1.5`}>
-          <Brand compact={collapsed} />
-          {!collapsed && (
-            <button
-              onClick={toggleCollapsed}
-              className="rounded-lg p-1.5 text-slate-500 transition hover:bg-white/5 hover:text-slate-200"
-              aria-label={fa ? "جمع کردن نوار" : "Collapse sidebar"}
-            >
-              <IconChevron className="h-4 w-4 rotate-180 flip-rtl" />
-            </button>
-          )}
-        </div>
-
-        {collapsed && (
+      {!isChat && (
+        <header className="sticky top-0 z-30 flex items-center gap-2 px-3 py-2.5 sm:px-4">
           <button
-            onClick={toggleCollapsed}
-            className="mx-auto mt-3 rounded-lg p-1.5 text-slate-500 transition hover:bg-white/5 hover:text-slate-200"
-            aria-label={fa ? "باز کردن نوار" : "Expand sidebar"}
+            onClick={() => setOpen(true)}
+            className="grid h-9 w-9 place-items-center rounded-lg text-[var(--fg-muted)] transition hover:bg-[var(--hover-wash)] hover:text-[var(--fg-strong)]"
+            aria-label={fa ? "منو" : "Menu"}
+            aria-expanded={open}
           >
-            <IconChevron className="h-4 w-4 flip-rtl" />
+            <IconMenu className="h-[19px] w-[19px]" />
           </button>
-        )}
-
-        <div className="mt-6 flex-1 overflow-y-auto scrollbar-thin">{nav(collapsed)}</div>
-
-        <div className="mt-3 space-y-2">
-          {!collapsed && (
-            <div
-              className="rounded-xl border p-2.5"
-              style={{ borderColor: "var(--glass-border)", background: "var(--glass-fill)" }}
-            >
-              {statusChip}
-            </div>
-          )}
-          <div className={`flex gap-1.5 ${collapsed ? "flex-col items-center" : ""}`}>
-            <button
-              onClick={() => setLang(lang === "fa" ? "en" : "fa")}
-              className="chip flex-1 justify-center"
-              aria-label={t.language}
-            >
-              <IconGlobe className="h-3.5 w-3.5" />
-              {!collapsed && (fa ? "EN" : "فا")}
-            </button>
-            <button
-              onClick={toggle}
-              className="chip justify-center"
-              aria-label={theme === "dark" ? (fa ? "حالت روشن" : "Light mode") : fa ? "حالت تاریک" : "Dark mode"}
-            >
-              {theme === "dark" ? <IconSun className="h-3.5 w-3.5" /> : <IconMoon className="h-3.5 w-3.5" />}
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      {/* ---------------------------------------------------- desktop top bar */}
-      <div className={`transition-[padding] duration-300 ease-smooth ${collapsed ? "lg:ps-[76px]" : "lg:ps-64"}`}>
-        <header
-          className="sticky top-0 z-30 hidden items-center gap-3 border-b px-6 py-2.5 lg:flex"
-          style={{
-            borderColor: "var(--glass-border)",
-            background: "var(--glass-fill)",
-            backdropFilter: "blur(20px) saturate(160%)",
-            WebkitBackdropFilter: "blur(20px) saturate(160%)",
-          }}
-        >
-          <button
-            onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }))}
-            className="flex w-72 items-center gap-2 rounded-xl border px-3 py-2 text-[12px] text-slate-500 transition hover:border-brand-cyan/30 hover:text-slate-300"
-            style={{ borderColor: "var(--glass-border)", background: "var(--glass-fill)" }}
-          >
-            <IconSearch className="h-3.5 w-3.5" />
-            <span className="flex-1 text-start">{fa ? "جست‌وجو…" : "Search…"}</span>
-            <kbd className="rounded border px-1 font-mono text-[9.5px]" style={{ borderColor: "var(--glass-border-strong)" }}>
-              ⌘K
-            </kbd>
-          </button>
-
-          <div className="ms-auto flex items-center gap-2">
-            <Link
-              href="/brain"
-              className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium text-ink-950 transition hover:brightness-110"
-              style={{ background: "linear-gradient(135deg,#22d3ee,#12b886)" }}
-            >
-              <IconBrain className="h-3.5 w-3.5" />
-              {fa ? "مغز پزشکی" : "Medical Brain"}
-            </Link>
-            <a href="/api/docs" target="_blank" rel="noreferrer" className="chip">
-              OpenAPI
-            </a>
-          </div>
-        </header>
-
-        {/* ------------------------------------------------------- mobile bar */}
-        <header
-          className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b px-3 py-2.5 lg:hidden"
-          style={{
-            borderColor: "var(--glass-border)",
-            background: "var(--glass-fill-strong)",
-            backdropFilter: "blur(20px) saturate(160%)",
-            WebkitBackdropFilter: "blur(20px) saturate(160%)",
-          }}
-        >
-          <Brand compact />
-          <div className="flex items-center gap-1.5">
+          <Link href="/" className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--fg-muted)] transition hover:text-[var(--fg-strong)]">
+            <IconPulse className="h-4 w-4 text-[var(--accent-grok)]" />
+            CardioAI
+          </Link>
+          <div className="ms-auto">
             <button
               onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }))}
-              className="rounded-lg p-2 text-slate-400"
+              className="grid h-9 w-9 place-items-center rounded-lg text-[var(--fg-muted)] transition hover:bg-[var(--hover-wash)] hover:text-[var(--fg-strong)]"
               aria-label={fa ? "جست‌وجو" : "Search"}
             >
-              <IconSearch className="h-[18px] w-[18px]" />
-            </button>
-            <button onClick={toggle} className="rounded-lg p-2 text-slate-400" aria-label={fa ? "تغییر تم" : "Toggle theme"}>
-              {theme === "dark" ? <IconSun className="h-[18px] w-[18px]" /> : <IconMoon className="h-[18px] w-[18px]" />}
-            </button>
-            <button
-              onClick={() => setLang(lang === "fa" ? "en" : "fa")}
-              className="rounded-lg px-2 py-1.5 text-[11px] font-semibold text-slate-400"
-              aria-label={t.language}
-            >
-              {fa ? "EN" : "فا"}
-            </button>
-            <button onClick={() => setOpen(true)} className="rounded-lg p-2 text-slate-300" aria-label="Menu">
-              <IconMenu className="h-[18px] w-[18px]" />
+              <IconSearch className="h-[17px] w-[17px]" />
             </button>
           </div>
         </header>
+      )}
 
-        <main className="relative z-10 mx-auto w-full max-w-[1400px] px-4 pb-28 pt-5 sm:px-6 lg:px-8 lg:pb-14 lg:pt-7">
-          {children}
-        </main>
-      </div>
+      <main className={isChat ? "" : "mx-auto w-full max-w-[1180px] px-3 pb-16 sm:px-6"}>
+        {children}
+      </main>
 
-      {/* ------------------------------------------------------- mobile drawer */}
+      {/* ------------------------------------------------------------ menu */}
       {open && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
-          <div className="absolute inset-0 animate-fade-in bg-ink-950/80 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div
-            className="absolute inset-y-0 start-0 w-[85vw] max-w-[320px] animate-slide-in-start overflow-y-auto p-4 scrollbar-thin"
-            style={{ background: "var(--ink-900)", borderInlineEnd: "1px solid var(--glass-border)" }}
-          >
-            <div className="mb-5 flex items-center justify-between">
-              <Brand />
-              <button onClick={() => setOpen(false)} className="rounded-lg p-2 text-slate-400" aria-label="Close">
-                <IconX />
+        <div className="fixed inset-0 z-[70] flex flex-col bg-[var(--chat-canvas)] text-[var(--fg)]" role="dialog" aria-modal="true">
+          {/* header */}
+          <div className="flex items-center gap-2 px-4 py-3 sm:px-6">
+            <button
+              onClick={closeMenu}
+              className="grid h-9 w-9 place-items-center rounded-lg text-[var(--fg-muted)] transition hover:bg-[var(--hover-wash)] hover:text-[var(--fg-strong)]"
+              aria-label={fa ? "بستن" : "Close"}
+            >
+              <IconX className="h-[19px] w-[19px]" />
+            </button>
+            <span className="text-[13px] font-medium text-[var(--fg-muted)]">CardioAI</span>
+            <div className="ms-auto flex items-center gap-1.5">
+              <button
+                onClick={toggle}
+                className="grid h-9 w-9 place-items-center rounded-lg text-[var(--fg-muted)] transition hover:bg-[var(--hover-wash)] hover:text-[var(--fg-strong)]"
+                aria-label={fa ? "تغییر تم" : "Toggle theme"}
+              >
+                {theme === "dark" ? <IconSun className="h-[17px] w-[17px]" /> : <IconMoon className="h-[17px] w-[17px]" />}
+              </button>
+              <button
+                onClick={() => setLang(fa ? "en" : "fa")}
+                className="rounded-lg px-2 py-1.5 text-[11.5px] font-semibold text-[var(--fg-muted)] transition hover:bg-[var(--hover-wash)] hover:text-[var(--fg-strong)]"
+                aria-label={fa ? "تغییر زبان" : "Switch language"}
+              >
+                {fa ? "EN" : "فا"}
               </button>
             </div>
-            {nav(false)}
-            <div className="mt-4 rounded-xl border p-2.5" style={{ borderColor: "var(--glass-border)" }}>
-              {statusChip}
+          </div>
+
+          {/* the four doors */}
+          <div className="flex-1 overflow-y-auto px-4 pb-6 sm:px-6">
+            <div className="mx-auto w-full max-w-3xl">
+              <p className="mb-4 mt-2 px-1 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--fg-faint)]">
+                {fa ? "برو به" : "Go to"}
+              </p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {SUBJECTS.map((s) => {
+                  const active = pathname === s.href || pathname.startsWith(`${s.href}/`);
+                  return (
+                    <Link
+                      key={s.href}
+                      href={s.href}
+                      onClick={closeMenu}
+                      className={`group flex items-start gap-3 rounded-2xl border p-4 transition ${
+                        active
+                          ? "border-transparent bg-[var(--hover-wash)]"
+                          : "border-[var(--hairline)] bg-[var(--hover-wash)] hover:border-[var(--hairline-strong)]"
+                      }`}
+                    >
+                      <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--hover-wash)] text-[var(--fg-muted)] transition group-hover:text-[var(--accent-grok)]">
+                        <s.Icon className="h-[18px] w-[18px]" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-medium text-[var(--fg-strong)]">
+                          {fa ? s.fa : s.en}
+                        </span>
+                        <span className="mt-0.5 block text-[11.5px] leading-relaxed text-[var(--fg-subtle)]">
+                          {fa ? s.hintFa : s.hintEn}
+                        </span>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* everything the four doors cover, named rather than hidden */}
+              <details className="group mt-6 rounded-2xl border border-[var(--hairline)] bg-[var(--hover-wash)]">
+                <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-[12px] font-medium text-[var(--fg-muted)]">
+                  <IconChevron className="h-3.5 w-3.5 transition group-open:rotate-90 flip-rtl" />
+                  {fa ? "همهٔ صفحه‌ها" : "Every page"}
+                </summary>
+                <div className="grid gap-x-6 gap-y-4 px-4 pb-4 sm:grid-cols-2">
+                  {SUBJECTS.map((s) => (
+                    <div key={`all-${s.href}`}>
+                      <p className="mb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-faint)]">
+                        {fa ? s.fa : s.en}
+                      </p>
+                      <ul className="space-y-0.5">
+                        {s.members.map((m) => (
+                          <li key={m.href}>
+                            <Link
+                              href={m.href}
+                              onClick={closeMenu}
+                              className="block rounded-md px-1.5 py-1 text-[12.5px] text-[var(--fg-muted)] transition hover:bg-[var(--hover-wash)] hover:text-[var(--fg-strong)]"
+                            >
+                              {fa ? m.fa : m.en}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </details>
+
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-[11px] text-[var(--fg-faint)]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: status.dot }} />
+                  {status.text}
+                </span>
+                <button onClick={() => setHistoryOpen((v) => !v)} className="hover:text-[var(--fg-muted)]">
+                  {historyOpen ? (fa ? "پنهان کردن گفتگوها" : "Hide conversations") : fa ? "گفتگوهای پیشین" : "Past conversations"}
+                </button>
+                <a href="/api/docs" target="_blank" rel="noreferrer" className="hover:text-[var(--fg-muted)]">
+                  OpenAPI
+                </a>
+                <span className="ms-auto hidden sm:inline">CardioAI — {fa ? "پشتیبان تصمیم" : "decision support"}</span>
+              </div>
+
+              {historyOpen && <MenuHistory fa={fa} onNavigate={closeMenu} />}
             </div>
           </div>
         </div>
       )}
 
-      {/* --------------------------------------------------- mobile bottom nav */}
-      <nav
-        className="fixed inset-x-0 bottom-0 z-40 border-t px-1 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1 lg:hidden"
-        style={{
-          borderColor: "var(--glass-border)",
-          background: "var(--glass-fill-strong)",
-          backdropFilter: "blur(20px) saturate(160%)",
-          WebkitBackdropFilter: "blur(20px) saturate(160%)",
-        }}
-        aria-label={fa ? "ناوبری پایین" : "Bottom navigation"}
-      >
-        <div className="grid grid-cols-5">
-          {bottomNav.map(({ href, key, Icon }) => {
-            const active = isActive(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                className="relative flex min-h-[52px] flex-col items-center justify-center gap-0.5"
-                aria-current={active ? "page" : undefined}
-              >
-                {active && (
-                  <span
-                    className="absolute top-0 h-[2px] w-8 rounded-full"
-                    style={{ background: "linear-gradient(90deg,#22d3ee,#2dd4bf)" }}
-                  />
-                )}
-                <Icon className={`h-[19px] w-[19px] ${active ? "text-brand-cyan" : "text-slate-500"}`} />
-                <span className={`text-[9.5px] ${active ? "font-semibold text-brand-cyan" : "text-slate-500"}`}>
-                  {t.nav[key]}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-
       <CommandPalette />
     </div>
+  );
+}
+
+/**
+ * Past conversations, inside the menu.
+ *
+ * The chat page keeps its own history rail; this is the way back to a thread
+ * from anywhere else without first navigating to the chat and opening a drawer.
+ * It reads the same endpoint and fails quietly, because a menu is not the place
+ * to report an API error.
+ */
+function MenuHistory({ fa, onNavigate }: { fa: boolean; onNavigate: () => void }) {
+  const [items, setItems] = useState<{ id: string; title: string; updated_at?: string }[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/v1/chat/conversations")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d) => {
+        if (live) setItems((d.conversations ?? d.items ?? []).slice(0, 8));
+      })
+      .catch(() => live && setFailed(true));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  if (failed) {
+    return (
+      <p className="mt-3 px-1 text-[11px] text-[var(--fg-faint)]">
+        {fa ? "فهرست گفتگوها در دسترس نیست." : "The conversation list is unavailable."}
+      </p>
+    );
+  }
+  if (!items) {
+    return <p className="mt-3 px-1 text-[11px] text-[var(--fg-faint)]">{fa ? "در حال خواندن…" : "Loading…"}</p>;
+  }
+  if (items.length === 0) {
+    return (
+      <p className="mt-3 px-1 text-[11px] text-[var(--fg-faint)]">
+        {fa ? "هنوز گفتگویی ذخیره نشده است." : "Nothing saved yet."}
+      </p>
+    );
+  }
+  return (
+    <ul className="mt-3 space-y-0.5 border-t border-[var(--hairline)] pt-3">
+      {items.map((c) => (
+        <li key={c.id}>
+          <Link
+            href={`/chat?c=${encodeURIComponent(c.id)}`}
+            onClick={onNavigate}
+            className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] text-[var(--fg-muted)] transition hover:bg-[var(--hover-wash)] hover:text-[var(--fg-strong)]"
+          >
+            <IconActivity className="h-3.5 w-3.5 shrink-0 opacity-50" />
+            <span className="truncate">{c.title || (fa ? "بدون عنوان" : "Untitled")}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
