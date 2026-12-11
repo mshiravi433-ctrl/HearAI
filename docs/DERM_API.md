@@ -1,6 +1,6 @@
 # Dermatology Intelligence — API Integration
 
-**Version:** 2026-12 | **Base:** `/api/v1/dermatology` | **Endpoints:** 53
+**Version:** 2026-12 | **Base:** `/api/v1/dermatology` | **Endpoints:** 53 (the full route list is reproduced at the end of this document)
 
 All endpoints are registered on `app/routers/dermatology.py`, mounted in
 `app/main.py`. The web client calls them through Next.js rewrites so the browser
@@ -24,15 +24,18 @@ never addresses the API host directly.
 | Method | Path | Returns |
 |---|---|---|
 | GET | `/treatment/{slug}` | Ranked treatment lines |
+| GET | `/diseases`, `/diseases/{slug}` | The wider condition catalogue |
 | GET | `/drugs/{slug}` | Full dossier |
-| GET | `/drugs/{slug}/matrix` | The 13-row population matrix |
+| GET | `/drugs/{slug}/dosing-matrix` | The 13-row population matrix |
+| GET | `/drugs` | The drug catalogue |
 | GET | `/drugs/{slug}/administration` | Administration guidance, or `None` with a reason |
 
 ### Case solving & decisions
 
 | Method | Path | Returns |
 |---|---|---|
-| POST | `/case/solve` | Ranked differential, red flags, `calibration: "none"` |
+| POST | `/case` | Ranked differential, red flags, `fits_knowledge_base`, `calibration: "none"` |
+| GET | `/case/schema` | The input schema the solver accepts |
 | POST | `/decide` | Auditable rules, blocked rules, ranked missing information |
 
 ### Interactions & safety
@@ -54,6 +57,7 @@ never addresses the API host directly.
 | GET | `/labs/{slug}/pathway?result=` | Next step for one of five branches |
 | POST | `/labs/{slug}/interpret` | Context-aware reading |
 | GET | `/labs/condition/{slug}` | Tests mapped to a condition |
+| GET | `/sources`, `/sources/probe` | Registry status and a live probe |
 
 ### Pathology
 
@@ -99,6 +103,7 @@ never addresses the API host directly.
 | GET | `/research/search` | One domain, with `kind` on failure |
 | GET | `/research/all-domains` | All eight, per-domain failure visible |
 | GET | `/research/trials` | Registry entries (not results) |
+| GET | `/research` | The research router's own PICO/design helpers |
 
 ### Compare, reports, benchmark
 
@@ -109,6 +114,7 @@ never addresses the API host directly.
 | GET | `/reports/kinds` | Three kinds |
 | POST | `/reports/build` | Markdown + structured sections, always draft |
 | GET | `/benchmark` | 153 cases, properties measured vs not measured |
+| GET | `/trials` | Trial registry passthrough |
 
 ---
 
@@ -194,3 +200,42 @@ as a difference when only one subject answered.
 One regression test pins the decision-engine input contract after the web form
 was found sending `mucosal` where the engine reads `mucosal_involvement` — a
 mismatch that silently disabled the emergency rule while the page looked fine.
+
+
+---
+
+## Complete route list
+
+Reproduced verbatim so this document cannot drift from the router:
+
+```
+GET  /benchmark                       GET  /biopsy
+POST /biopsy/draft-report             GET  /biopsy/expected/{slug}
+GET  /biopsy/{slug}                   POST /case
+GET  /case/schema                     GET  /compare/conditions
+GET  /compare/medications             GET  /compounding
+POST /compounding/compatibility       GET  /compounding/{slug}
+POST /decide                          GET  /diseases
+GET  /diseases/{slug}                 GET  /drugs
+GET  /drugs/{slug}                    GET  /drugs/{slug}/administration
+GET  /drugs/{slug}/dosing-matrix      GET  /images
+POST /images/analyse                  POST /images/compare
+POST /interactions/check              GET  /interactions/levels
+GET  /labs                            GET  /labs/condition/{slug}
+GET  /labs/{slug}                     POST /labs/{slug}/interpret
+GET  /labs/{slug}/pathway             GET  /phytotherapy
+GET  /phytotherapy/indication/{id}    POST /phytotherapy/interactions
+GET  /phytotherapy/{slug}             GET  /profiles
+GET  /profiles/treatment/{slug}       GET  /profiles/{slug}
+GET  /profiles/{slug}/tabs            POST /reports/build
+GET  /reports/kinds                   GET  /research
+GET  /research/all-domains            GET  /research/domains
+GET  /research/search                 GET  /research/trials
+GET  /safety/checks                   POST /safety/validate
+POST /safety/validate-decision        GET  /search
+GET  /search/suggest                  GET  /sources
+GET  /sources/probe                   GET  /treatment/{slug}
+GET  /trials
+```
+
+All under `/api/v1/dermatology`.
