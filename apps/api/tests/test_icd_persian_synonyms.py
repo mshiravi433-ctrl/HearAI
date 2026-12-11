@@ -126,12 +126,24 @@ def test_the_coverage_document_matches_the_index() -> None:
     import re
     from pathlib import Path
 
+    import json
+
     icd = get_icd_catalogue()
-    wikidata = sum(1 for c in icd.codes if icd.name_fa(c["code"]))
+    seed = json.loads(
+        (Path(__file__).resolve().parents[3] / "data" / "seed" / "icd10-names-fa.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    from_wikipedia = int(seed.get("coverage", {}).get("from_wikipedia_langlinks", 0))
+    named = sum(1 for c in icd.codes if icd.name_fa(c["code"]))
+    wikidata = named - from_wikipedia
     synonym = sum(
         1 for c in icd.codes if not icd.name_fa(c["code"]) and icd.synonyms(c["code"])
     )
-    none = len(icd.codes) - wikidata - synonym
+    # Every code falls in exactly one of the four buckets, so the remainder is
+    # what is left after the two sourced names and the hand-written ones.
+    none = len(icd.codes) - named - synonym
+    assert wikidata + from_wikipedia + synonym + none == len(icd.codes)
 
     doc = Path(__file__).resolve().parents[3] / "docs" / "CATALOGUE_COVERAGE.md"
     if not doc.exists():  # pragma: no cover - repository layout differs
@@ -140,6 +152,7 @@ def test_the_coverage_document_matches_the_index() -> None:
 
     for label, value in (
         ("Wikidata label for the code", wikidata),
+        ("English Wikipedia → Persian article", from_wikipedia),
         ("Hand-written common name", synonym),
         ("No Persian name", none),
     ):

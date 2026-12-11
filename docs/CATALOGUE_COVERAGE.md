@@ -26,7 +26,8 @@ thing. Every screen shows which of the two it is showing. That is enforced by
 | Dataset | Licence | Size | Vendored as |
 |---|---|---|---|
 | WHO ICD-10 (2019) | CC0-1.0 | 22 chapters, 274 blocks, 12,246 codes | `data/seed/icd10-catalog.json` |
-| Wikidata ICD-10 Persian labels (P494) | CC0-1.0 | **1,477 titles (12.1%)** | `data/seed/icd10-names-fa.json` |
+| Wikidata ICD-10 Persian labels (P494) | CC0-1.0 | 1,477 titles | `data/seed/icd10-names-fa.json` |
+| English Wikipedia fa-langlinks | CC BY-SA 4.0 | 20 more titles | same file |
 | WHO ATC/DDD Index, 2026 snapshot | WHOCC index | 5,678 substances | merged into `drug-catalog.json` |
 | FDA NDC Directory 2020-06-17 | US Govt work | 1,896 substances, 469,166 products | merged into `drug-catalog.json` |
 | Iranian pharmaceutical drug database | **no licence declared** | 51,490 products, 2,902 trade names | `data/seed/iran-brands-atc.json` |
@@ -77,8 +78,9 @@ The app distinguishes them, because flattening them would be a lie:
 | Source | Count | What it is | API field |
 |---|---:|---|---|
 | Wikidata label for the code | 1,477 | a sourced name for that exact code | `title_fa_source: "wikidata"` |
-| Hand-written common name | 16 | what people say, may differ from the label | `title_fa_source: "synonym"` |
-| No Persian name | 10,753 | falls back to English, visibly | `title_fa_source: "none"` |
+| English Wikipedia → Persian article | 20 | the fa Wikipedia title of the same article | also `"wikidata"` |
+| Hand-written common name | 15 | what people say, may differ from the label | `title_fa_source: "synonym"` |
+| No Persian name | 10,734 | falls back to English, visibly | `title_fa_source: "none"` |
 
 Wikidata calls schizophrenia «روان‌گسیختگی»; every Iranian says «اسکیزوفرنی».
 Search matches both. The display shows the label, the alias is listed beneath it,
@@ -86,10 +88,10 @@ and the hand-written ones carry a visible mark. Nothing is machine-translated.
 
 ## What is deliberately missing
 
-- **Persian titles for 10,753 of 12,246 codes.** Wikidata does not have them, and
+- **Persian titles for 10,734 of 12,246 codes.** Wikidata does not have them, and
   no other open source does either — GitHub and PyPI were searched and returned
   nothing. A machine translation would put a plausible but unreviewed name on
-  12,246 medical codes, so the 12.1% stays 12.1% and says so.
+  12,246 medical codes, so the 12.2% stays 12.2% and says so.
 - **Ten of twelve per-chapter gaps.** Coverage is uneven by construction: chapter
   V (mental) is 30% because Wikidata is rich there, chapter XX (external causes)
   is 0.1% because it is not. Per-chapter counts are in the seed's `coverage`.
@@ -106,7 +108,7 @@ and the hand-written ones carry a visible mark. Nothing is machine-translated.
   written on its child (`I21` → `stemi`) without claiming siblings.
 - Unified search reaches the index: "cholera" and "dulaglutide" return results
   where they previously returned nothing, ranked below any written page.
-- Persian search over 1,477 titles plus 16 hand-written synonyms: «سکته قلبی», «نارسایی قلب»,
+- Persian search over 1,497 titles plus 15 hand-written synonyms: «سکته قلبی», «نارسایی قلب»,
   «سینه پهلو», «اکلامپسی», «اسکیزوفرنی», «زخم معده», «میگرن», «سرطان پستان».
 - Iranian trade names in search and on the drug page: «لوسار» and «کوزار» →
   losartan, «آموکس» → amoxicillin, «سپورکس» → cefalexin, «والترکس» →
