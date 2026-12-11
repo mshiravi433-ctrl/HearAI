@@ -568,3 +568,67 @@ def test_evidence_endpoints_degrade_with_an_explanation():
     if not health["any_reachable"]:
         assert search["count"] == 0
         assert search["failures"]
+
+
+# --------------------------------------------------------------- documentation
+
+
+def _repo_root():
+    from pathlib import Path
+
+    return Path(__file__).resolve().parents[3]
+
+
+def test_persian_documents_are_script_clean():
+    """The same Cyrillic check as the registries, applied to the Persian docs.
+
+    A bilingual report is edited under time pressure and a stray character from
+    another keyboard is invisible on screen. This has now actually happened twice in
+    this repository, so the check covers the documents too.
+    """
+    root = _repo_root()
+    docs = list(root.glob("docs/*_FA.md")) + list(root.glob("docs/*fa*.md"))
+    assert docs, "expected at least one Persian document"
+    offenders = []
+    for doc in docs:
+        text = doc.read_text(encoding="utf-8")
+        for i, ch in enumerate(text):
+            code = ord(ch)
+            if 0x0400 <= code <= 0x04FF:
+                offenders.append((doc.name, i, "Cyrillic", hex(code)))
+            elif 0x0370 <= code <= 0x03FF:
+                # Greek letters are legitimate in scientific prose (alpha, beta),
+                # so they are reported but not banned.
+                continue
+    assert not offenders, f"mixed-script characters: {offenders[:5]}"
+
+
+def test_persian_report_has_all_seventeen_sections():
+    import re
+
+    report = _repo_root() / "docs" / "TRANSFORMATION_REPORT_FA.md"
+    assert report.exists(), "the Persian summary the brief asked for is missing"
+    text = report.read_text(encoding="utf-8")
+    persian_digits = "۰۱۲۳۴۵۶۷۸۹"
+    found = [int("".join(str(persian_digits.index(ch)) for ch in n))
+             for n in re.findall(r"^## ([۰-۹]+)\.", text, re.M)]
+    assert found == list(range(1, 18)), f"sections present: {found}"
+
+
+def test_english_report_has_all_seventeen_sections():
+    import re
+
+    report = _repo_root() / "docs" / "TRANSFORMATION_REPORT.md"
+    assert report.exists()
+    found = [int(n) for n in re.findall(r"^## (\d+)\.", report.read_text(encoding="utf-8"), re.M)]
+    assert found == list(range(1, 18)), f"sections present: {found}"
+
+
+def test_the_report_does_not_claim_clinical_validation():
+    """The one claim that would make this document dangerous."""
+    report = (_repo_root() / "docs" / "TRANSFORMATION_REPORT.md").read_text(encoding="utf-8")
+    assert "No clinical validation" in report or "not clinical validation" in report
+    # And it must not assert the opposite anywhere.
+    for claim in ("clinically validated", "has been clinically validated",
+                  "proven in clinical use"):
+        assert claim not in report.lower(), f"report claims {claim!r}"

@@ -117,6 +117,10 @@ evidence, and the two endpoints keep the distinction visible.
 
 ## Documentation
 
+- [`docs/TRANSFORMATION_REPORT.md`](docs/TRANSFORMATION_REPORT.md) — the move from
+  a cardiology platform to a universal chat assistant: what was built, what was
+  measured, and what it does **not** claim. Persian summary:
+  [`docs/TRANSFORMATION_REPORT_FA.md`](docs/TRANSFORMATION_REPORT_FA.md).
 - [`docs/CARDIOAI_MASTER_SPEC.md`](docs/CARDIOAI_MASTER_SPEC.md) — the complete
   implementation specification: architecture, AI contract, clinical engines,
   API, data model, testing gates, compliance, roadmap, anti-patterns, runbook.
