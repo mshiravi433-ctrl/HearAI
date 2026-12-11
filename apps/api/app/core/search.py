@@ -85,8 +85,56 @@ COLLECTION_META: dict[str, dict[str, Any]] = {
 }
 
 
+# Persian letters that look alike or sort alike, folded to one form, plus the
+# Arabic forms of letters Persian spells differently. Without this, "آسپرين"
+# typed with an Arabic yeh does not match "آسپرین" in the data, and the user is
+# told the drug does not exist.
+_PERSIAN_FOLD = str.maketrans(
+    {
+        "ي": "ی",
+        "ى": "ی",
+        "ك": "ک",
+        "ة": "ه",
+        "ۀ": "ه",
+        "أ": "ا",
+        "إ": "ا",
+        "آ": "ا",
+        "ؤ": "و",
+        "\u0640": "",  # tatweel: a purely decorative elongation
+        "\u200c": "",  # ZWNJ: removed, not spaced, so "می‌شود" == "میشود"
+        "\u200f": "",
+        "\u200e": "",
+    }
+)
+
+# Persian and Arabic-Indic digits, so a dose or a chapter typed in either script
+# matches the same string.
+_DIGIT_FOLD = str.maketrans(
+    "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789"
+)
+
+# Persian diacritics (harakat) carry no lexical weight in a search.
+_DIACRITIC = re.compile(r"[\u064B-\u0652\u0670]")
+
+
 def _norm(text: str) -> str:
-    return re.sub(r"[\s_\-]+", " ", text.strip().lower())
+    """
+    One normaliser for both the index and the query.
+
+    Search is only as good as the equality it can see, and Persian has several
+    ways to write one word: the Arabic and Persian forms of yeh and kaf, a
+    zero-width non-joiner where another writer puts a space, and optional
+    diacritics. Each of those was previously a way for an exact name to return
+    nothing.
+    """
+    folded = (
+        text.strip()
+        .lower()
+        .translate(_PERSIAN_FOLD)
+        .translate(_DIGIT_FOLD)
+    )
+    folded = _DIACRITIC.sub("", folded)
+    return re.sub(r"[\s_\-]+", " ", folded).strip()
 
 
 @dataclass
@@ -174,10 +222,18 @@ class UnifiedSearch:
     def _drug_hits(self, needle: str, hits: list[Hit]) -> None:
         for drug in self.kb.drugs:
             candidates: list[tuple[int, str]] = []
-            scored = _score_text(needle, drug.get("generic_name", ""))
-            if scored:
-                candidates.append(scored)
-            for brand in drug.get("brand_names") or []:
+            # The Persian name is the only one most Iranian users will type, and
+            # it was not indexed at all — "متوپرولول" returned nothing while
+            # every record carried it.
+            for field in ("generic_name", "name_fa"):
+                scored = _score_text(needle, drug.get(field, ""))
+                if scored:
+                    candidates.append(scored)
+            # Brand names are searched in both languages. A patient knows the box,
+            # not the molecule, and the box is labelled in Persian here.
+            for brand in (drug.get("brand_names") or []) + (
+                drug.get("brand_names_fa") or []
+            ):
                 scored = _score_text(needle, brand)
                 if scored:
                     candidates.append((scored[0] - 5, scored[1]))
@@ -193,10 +249,12 @@ class UnifiedSearch:
                     id=drug["id"],
                     slug=drug["slug"],
                     title_en=drug["generic_name"],
-                    title_fa=drug.get("generic_name_fa", drug["generic_name"]),
+                    title_fa=drug.get("name_fa") or drug["generic_name"],
                     subtitle_en=f"{drug.get('drug_class', '')}"
                     + (f" · {' / '.join(drug['brand_names'][:2])}" if drug.get("brand_names") else ""),
-                    subtitle_fa=f"{drug.get('drug_class', '')}",
+                    subtitle_fa=f"{drug.get('drug_class', '')}"
+                    + (f" · {' / '.join((drug.get('brand_names_fa') or [''])[:2])}"
+                       if drug.get('brand_names_fa') else ""),
                     score=best[0],
                     match=best[1],
                     href=COLLECTION_META["drug"]["href"],
