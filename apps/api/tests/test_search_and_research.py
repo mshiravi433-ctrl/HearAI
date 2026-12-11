@@ -260,3 +260,32 @@ def test_trials_are_labelled_as_registration_not_result(client: TestClient) -> N
     body = client.get(f"{BASE}/research/trials", params={"condition": "atopic dermatitis"}).json()
     # Whether or not retrieval succeeds here, the standing statement must ship.
     assert "registered trial" in (body.get("standing_en") or "").lower() or body["ok"] is False
+
+
+# --------------------------------------------------------------------------- #
+# Bilingual search
+# --------------------------------------------------------------------------- #
+
+def test_persian_query_reaches_persian_icd_titles() -> None:
+    """A Persian-only term must reach the code, not just an English query."""
+    result = us.search("پسوریازیس", limit_per_group=5)
+    assert result["groups"]["icd10"]["count"] >= 1
+    for item in result["groups"]["icd10"]["items"]:
+        assert item["name_fa"]
+
+
+def test_icd_persian_coverage_is_declared_not_implied() -> None:
+    result = us.search("psoriasis", limit_per_group=2)
+    coverage = result["icd_persian_coverage"]
+    assert coverage["codes_total"] > coverage["codes_with_persian_title"] > 0
+    assert "not that the term is unknown" in coverage["note_en"]
+
+
+def test_codes_without_a_persian_title_are_left_empty() -> None:
+    """A gap is not filled by translation."""
+    result = us.search("L20", limit_per_group=3)
+    for item in result["groups"]["icd10"]["items"]:
+        if item.get("name_fa"):
+            assert any("\u0600" <= ch <= "\u06FF" for ch in item["name_fa"])
+        else:
+            assert item["name_fa"] is None

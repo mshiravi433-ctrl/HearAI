@@ -184,7 +184,7 @@ wrong".
 ## Contract tests
 
 `tests/test_dermatology_intel_modules.py`, `test_safety_layer.py`,
-`test_search_and_research.py`, `test_comparison_and_reports.py` — 114 tests total.
+`test_search_and_research.py`, `test_comparison_and_reports.py` — 117 tests total.
 
 They assert *refusals* rather than values: no diagnosis from an image, no final
 histology report, no invented sensitivity, no safety claim from an empty dataset,

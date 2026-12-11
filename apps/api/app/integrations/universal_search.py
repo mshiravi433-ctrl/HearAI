@@ -63,6 +63,23 @@ def _drugs() -> list[dict[str, Any]]:
 
 
 @lru_cache(maxsize=1)
+def _icd_fa() -> dict[str, str]:
+    """Persian ICD-10 titles, where they exist.
+
+    Coverage is 1,497 of 12,246 codes (12.2%), sourced from Wikidata labels and
+    exact-title Wikipedia langlinks. It is partial by construction: a code with no
+    Persian title is left without one rather than machine-translated, because a
+    translated code name in a clinical record is worse than an English one.
+    """
+    try:
+        payload = _load("icd10-names-fa.json")
+    except SeedUnavailable:
+        return {}
+    names = payload.get("names") if isinstance(payload, dict) else None
+    return names if isinstance(names, dict) else {}
+
+
+@lru_cache(maxsize=1)
 def _icd() -> list[dict[str, Any]]:
     payload = _load("icd10-catalog.json")
     rows = payload.get("codes") if isinstance(payload, dict) else payload
@@ -180,14 +197,17 @@ def search(query: str, *, limit_per_group: int = 8) -> dict[str, Any]:
 
     # ---- ICD-10 codes ------------------------------------------------------ #
     icd_rows = []
+    fa_names = _icd_fa()
     for row in _icd():
         code = str(row.get("code") or "")
         name = str(row.get("title") or row.get("name_en") or "")
-        if n in code.lower() or n in name.lower():
+        name_fa = row.get("name_fa") or row.get("title_fa") or fa_names.get(code)
+        # A Persian query must reach the code too, not just an English one.
+        if n in code.lower() or n in name.lower() or (name_fa and n in str(name_fa)):
             icd_rows.append({
                 "code": code,
                 "name_en": name,
-                "name_fa": row.get("name_fa") or row.get("title_fa"),
+                "name_fa": name_fa,
                 "chapter": row.get("chapter"),
                 "href": f"/dermatology?icd={code}",
             })
@@ -236,6 +256,14 @@ def search(query: str, *, limit_per_group: int = 8) -> dict[str, Any]:
         "groups": groups,
         "empty_groups": empty,
         "searched": list(groups.keys()),
+        "icd_persian_coverage": {
+            "codes_with_persian_title": len(_icd_fa()),
+            "codes_total": len(_icd()),
+            "note_en": "Persian ICD titles are available for a minority of codes. A missing "
+                       "Persian title means none was sourced, not that the term is unknown.",
+            "note_fa": "عنوان فارسی برای بخشی از کدها موجود است. نبودِ عنوان فارسی یعنی منبعی "
+                       "برای آن یافت نشده، نه اینکه اصطلاح ناشناخته است.",
+        },
         "note_en": "Results are grouped by module and are not ranked against each other. "
                    "A disease profile and an ICD code are different kinds of answer; blending "
                    "them into one score would hide where the answer came from. Literature is "

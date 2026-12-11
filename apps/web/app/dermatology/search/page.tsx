@@ -43,9 +43,15 @@ type Payload = {
   empty_groups: string[];
   note_en: string;
   note_fa: string;
+  icd_persian_coverage: {
+    codes_with_persian_title: number;
+    codes_total: number;
+    note_en: string;
+    note_fa: string;
+  };
 };
 
-const EXAMPLES = ["psoriasis", "L20", "itch", "methotrexate", "tinea", "chamomile"];
+const EXAMPLES = ["psoriasis", "L20", "itch", "methotrexate", "tinea", "chamomile", "پسوریازیس", "اگزما"];
 
 export default function SearchPage() {
   const { lang } = useLang();
@@ -181,8 +187,16 @@ export default function SearchPage() {
             ))}
           </div>
 
-          <div className="mt-3 rounded-lg border border-white/10 bg-white/[0.02] p-3">
+          <div className="mt-3 space-y-2 rounded-lg border border-white/10 bg-white/[0.02] p-3">
             <p className="text-[10px] leading-relaxed text-slate-500">{fa ? data.note_fa : data.note_en}</p>
+            {data.groups.icd10?.count > 0 && (
+              <p className="text-[9.5px] leading-relaxed text-slate-600">
+                {fa ? data.icd_persian_coverage.note_fa : data.icd_persian_coverage.note_en}
+                <span className="ml-1 font-mono">
+                  ({data.icd_persian_coverage.codes_with_persian_title}/{data.icd_persian_coverage.codes_total})
+                </span>
+              </p>
+            )}
           </div>
         </>
       )}

@@ -133,12 +133,12 @@ about clinical performance:
 
 | Suite | Tests |
 |---|---|
-| API (full) | 841 passed, 4 skipped |
+| API (full) | 844 passed, 4 skipped |
 | Benchmark harness | 153 cases |
 | Web (`node --test lib/*.test.mjs`) | 96 passed |
 | TypeScript | compiles clean |
 
-The 114 dermatology contract tests assert refusals rather than values. They exist
+The 117 dermatology contract tests assert refusals rather than values. They exist
 so that a future change which makes the system more confident without more
 evidence fails CI.
 

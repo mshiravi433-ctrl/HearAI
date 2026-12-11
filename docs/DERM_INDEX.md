@@ -15,6 +15,8 @@ before commit; the check is reproducible with the snippet in
 | 7 | Remaining limitations | [DERM_LIMITATIONS.md](DERM_LIMITATIONS.md) — 15 gaps, ordered by clinical risk |
 | 8 | Performance and cost | [DERM_PERFORMANCE.md](DERM_PERFORMANCE.md) — timings, memory, zero marginal cost |
 
+**Persian:** [DERM_OVERVIEW_FA.md](DERM_OVERVIEW_FA.md) — خلاصهٔ فارسی هر هشت سند
+
 ## Status at a glance
 
 | | |
@@ -22,7 +24,7 @@ before commit; the check is reproducible with the snippet in
 | API endpoints | 53 under `/api/v1/dermatology` |
 | Web pages | 18 under `/dermatology` |
 | Modules | 17, ~6,240 lines |
-| Tests | 841 passed, 4 skipped |
+| Tests | 844 passed, 4 skipped |
 | Web tests | 96 passed |
 | Benchmark | 153/153, 16 categories |
 | Sources | 25: 1 integrated, 6 api-reachable, 9 search-only, 6 blocked, 3 licensed |

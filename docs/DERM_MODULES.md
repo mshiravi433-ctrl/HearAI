@@ -303,5 +303,5 @@ carries an `absences` array. No accuracy figure appears anywhere in the response
 | Modules | 17 Python files, ~6,240 lines |
 | API endpoints | 53 under `/api/v1/dermatology` |
 | Web pages | 18 under `/dermatology` |
-| Tests | 841 passed, 4 skipped |
+| Tests | 844 passed, 4 skipped |
 | Benchmark | 153 cases, 153 passing |
