@@ -34,7 +34,7 @@ from app.integrations import histopathology as histo
 from app.integrations import image_intel as img
 from app.integrations import lab_engine as labs
 from app.integrations import phytotherapy as phyto
-from app.integrations import safety_layer
+from app.integrations import research_engine, safety_layer, universal_search
 from app.integrations.case_solver import solve as solve_case
 from app.integrations.drug_intel import drug_dossier
 
@@ -825,3 +825,78 @@ def safety_validate_decision(payload: dict[str, Any], request: Request) -> dict[
         "combination_note_fa": "یک قاعدهٔ فعال و یک بررسی ایمنی مسدود می‌توانند هم‌زمان وجود داشته باشند. "
                                "هیچ‌کدام دیگری را سرکوب نمی‌کند و بررسی مسدود هرگز اطمینان‌بخش نیست.",
     }
+
+
+# --------------------------------------------------------------------------- #
+# Universal search
+# --------------------------------------------------------------------------- #
+
+@router.get("/search")
+def search_everything(q: str = Query(..., min_length=2), limit: int = Query(8, ge=1, le=25)) -> dict[str, Any]:
+    """One search across profiles, conditions, medications, ICD-10 codes and herbals.
+
+    Results are grouped by module and deliberately not ranked against each other.
+    """
+    try:
+        return universal_search.search(q, limit_per_group=limit)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    except universal_search.SeedUnavailable as exc:
+        # A broken data mount must not look like "no matches".
+        raise HTTPException(503, f"knowledge base unavailable: {exc}")
+
+
+@router.get("/search/suggest")
+def search_suggest(q: str = Query(..., min_length=2), limit: int = Query(6, ge=1, le=15)) -> dict[str, Any]:
+    return {"query": q, "items": universal_search.suggestions(q, limit=limit)}
+
+
+# --------------------------------------------------------------------------- #
+# Research engine (eight domains)
+# --------------------------------------------------------------------------- #
+
+@router.get("/research/domains")
+def research_domains() -> dict[str, Any]:
+    """The eight evidence domains and the filter vocabulary."""
+    return research_engine.filters()
+
+
+@router.get("/research/search")
+def research_search(
+    subject: str = Query(..., min_length=2, description="disease, drug or Latin binomial"),
+    domain: str = Query("efficacy"),
+    since: str = Query("any"),
+    design: str | None = Query(None, description="comma-separated design ids"),
+    open_access_only: bool = Query(False),
+    population: str | None = Query(None),
+    page_size: int = Query(10, ge=1, le=50),
+) -> dict[str, Any]:
+    """Search one evidence domain.
+
+    A source that cannot be reached is reported as `source_unreachable` — a
+    statement about connectivity, never about whether evidence exists.
+    """
+    designs = [d.strip() for d in (design or "").split(",") if d.strip()] or None
+    try:
+        return research_engine.search(
+            subject,
+            domain=domain,
+            since=since,
+            designs=designs,
+            open_access_only=open_access_only,
+            population=population,
+            page_size=page_size,
+        )
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@router.get("/research/all-domains")
+def research_all(subject: str = Query(..., min_length=2), since: str = Query("any"), page_size: int = Query(5, ge=1, le=20)) -> dict[str, Any]:
+    return research_engine.search_all_domains(subject, since=since, page_size=page_size)
+
+
+@router.get("/research/trials")
+def research_trials(condition: str = Query(..., min_length=2), page_size: int = Query(10, ge=1, le=50)) -> dict[str, Any]:
+    """Registered trials. Registration is not a result."""
+    return research_engine.trials(condition, page_size=page_size)

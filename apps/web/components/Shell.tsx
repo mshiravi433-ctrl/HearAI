@@ -122,11 +122,13 @@ const SUBJECTS: Subject[] = [
     Icon: IconHeart,
     members: [
       { href: "/dermatology", fa: "نمای کلی", en: "Overview" },
+      { href: "/dermatology/search", fa: "جست‌وجوی همگانی", en: "Universal search" },
       { href: "/dermatology/diseases", fa: "بیماری‌ها", en: "Diseases" },
       { href: "/dermatology/treatment", fa: "درمان", en: "Treatment" },
       { href: "/dermatology/medications", fa: "داروها", en: "Medications" },
       { href: "/dermatology/case-solver", fa: "حل‌کنندهٔ مورد", en: "Case solver" },
       { href: "/dermatology/research", fa: "پژوهش زنده", en: "Live research" },
+      { href: "/dermatology/research-engine", fa: "موتور پژوهش", en: "Research engine" },
       { href: "/dermatology/profiles", fa: "پروفایل بیماری", en: "Disease profiles" },
       { href: "/dermatology/phytotherapy", fa: "گیاه‌درمانی", en: "Phytotherapy" },
       { href: "/dermatology/labs", fa: "موتور آزمایش", en: "Lab engine" },
