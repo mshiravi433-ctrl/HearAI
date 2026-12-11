@@ -34,7 +34,7 @@ from app.integrations import histopathology as histo
 from app.integrations import image_intel as img
 from app.integrations import lab_engine as labs
 from app.integrations import phytotherapy as phyto
-from app.integrations import research_engine, safety_layer, universal_search
+from app.integrations import comparison, report_export, research_engine, safety_layer, universal_search
 from app.integrations.case_solver import solve as solve_case
 from app.integrations.drug_intel import drug_dossier
 
@@ -900,3 +900,62 @@ def research_all(subject: str = Query(..., min_length=2), since: str = Query("an
 def research_trials(condition: str = Query(..., min_length=2), page_size: int = Query(10, ge=1, le=50)) -> dict[str, Any]:
     """Registered trials. Registration is not a result."""
     return research_engine.trials(condition, page_size=page_size)
+
+
+# --------------------------------------------------------------------------- #
+# Structured report export
+# --------------------------------------------------------------------------- #
+
+@router.get("/reports/kinds")
+def report_kinds() -> dict[str, Any]:
+    """The report kinds and what each one contains."""
+    return {
+        "kinds": report_export.kinds(),
+        "status_note_en": "Every export is an unsigned draft. It is not a medical record "
+                          "and carries no clinician signature.",
+        "status_note_fa": "هر خروجی یک پیش‌نویس امضانشده است. سند پزشکی نیست و امضای پزشک ندارد.",
+    }
+
+
+@router.post("/reports/build")
+def report_build(payload: dict[str, Any], request: Request) -> dict[str, Any]:
+    """Build a structured report. Markdown keeps each citation next to its claim."""
+    kind = payload.get("kind")
+    if not kind:
+        raise HTTPException(422, "send {'kind': ...}")
+    try:
+        result = report_export.build_report(
+            kind,
+            slug=payload.get("slug"),
+            summary=payload.get("summary") or {},
+            proposed_drugs=payload.get("proposed_drugs"),
+            lang=payload.get("lang") or "en",
+        )
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    _audit(request, "derm.report", {"kind": kind, "slug": payload.get("slug")})
+    return result
+
+
+# --------------------------------------------------------------------------- #
+# Comparison
+# --------------------------------------------------------------------------- #
+
+@router.get("/compare/conditions")
+def compare_conditions(slugs: str = Query(..., description="comma-separated slugs, 2-4")) -> dict[str, Any]:
+    """Compare conditions. A row only reads as a difference when all answered."""
+    requested = [s.strip() for s in slugs.split(",") if s.strip()]
+    try:
+        return comparison.compare_conditions(requested)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@router.get("/compare/medications")
+def compare_medications(ids: str = Query(..., description="comma-separated drug ids, 2-4")) -> dict[str, Any]:
+    """Compare medications on the fields the seed holds, with no extrapolation."""
+    requested = [s.strip() for s in ids.split(",") if s.strip()]
+    try:
+        return comparison.compare_medications(requested)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
