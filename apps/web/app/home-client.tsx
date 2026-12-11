@@ -213,7 +213,7 @@ export function HomeClient({
             <div className="flex flex-wrap items-center gap-2">
               <span className="chip" style={{ borderColor: "rgba(34,211,238,.32)", color: "#22d3ee" }}>
                 <span className="h-1.5 w-1.5 animate-breathe rounded-full bg-brand-cyan" />
-                {fa ? "پلتفرم هوش قلب و عروق" : "Cardiovascular intelligence"}
+                {fa ? "دستیار پزشکی گفتگومحور" : "Chat-first medical assistant"}
               </span>
               {ai && (
                 <span className="chip">
@@ -238,8 +238,8 @@ export function HomeClient({
 
             <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-slate-400">
               {fa
-                ? "از اطلس سه‌بعدی تا خوانش نوار قلب، آزمایش و نسخه — همه روی یک پایگاه دانش مشترک که در Git بازبینی می‌شود. هر پاسخ منبع دارد و هر بار که چیزی نمی‌دانیم، می‌گوییم."
-                : "From the 3D atlas to ECG, laboratory and prescription analysis — all on one shared knowledge base reviewed in Git. Every answer cites its source, and when something is not known, we say so."}
+                ? "از یک سؤال ساده تا اطلس سه‌بعدی، نوار قلب، آزمایش و نسخه — همه روی یک پایگاه دانش مشترک که در Git بازبینی می‌شود. هر پاسخ منبع دارد و هر بار که چیزی نمی‌دانیم، می‌گوییم."
+                : "From a plain question to the 3D atlas, ECG, laboratory and prescription analysis — all on one shared knowledge base reviewed in Git. Every answer cites its source, and when something is not known, we say so."}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
