@@ -133,6 +133,7 @@ const SUBJECTS: Subject[] = [
       { href: "/dermatology/pathology", fa: "پاتولوژی و ترکیب", en: "Pathology" },
       { href: "/dermatology/image-intel", fa: "هوش تصویر", en: "Image intelligence" },
       { href: "/dermatology/decision", fa: "موتور تصمیم", en: "Decision engine" },
+      { href: "/dermatology/safety", fa: "لایهٔ ایمنی", en: "Safety layer" },
       { href: "/dermatology/sources", fa: "منابع داده", en: "Data sources" },
     ],
   },

@@ -34,6 +34,7 @@ from app.integrations import histopathology as histo
 from app.integrations import image_intel as img
 from app.integrations import lab_engine as labs
 from app.integrations import phytotherapy as phyto
+from app.integrations import safety_layer
 from app.integrations.case_solver import solve as solve_case
 from app.integrations.drug_intel import drug_dossier
 
@@ -769,3 +770,58 @@ def benchmark_run() -> dict[str, Any]:
     `what_this_does_not_measure_en` before quoting any number from it.
     """
     return derm_benchmark.run()
+
+
+# --------------------------------------------------------------------------- #
+# Safety & validation layer
+# --------------------------------------------------------------------------- #
+
+@router.get("/safety/checks")
+def safety_checks() -> dict[str, Any]:
+    """The eight checks, declared even when none has been run."""
+    return {
+        "checks": safety_layer.checks(),
+        "policy_en": "A check that cannot run is reported as blocked, never as passed. "
+                     "`clear` is true only when every check ran and found nothing.",
+        "policy_fa": "بررسی‌ای که اجرا نمی‌شود در وضعیت مسدود گزارش می‌شود، هرگز تأییدشده. "
+                     "«پاک» تنها زمانی درست است که همهٔ بررسی‌ها اجرا شده و چیزی نیافته باشند.",
+    }
+
+
+@router.post("/safety/validate")
+def safety_validate(payload: dict[str, Any], request: Request) -> dict[str, Any]:
+    """Run all eight checks over a patient summary and any proposed agents."""
+    if not payload:
+        raise HTTPException(422, "send a patient summary")
+    summary = payload.get("summary") or payload
+    drugs = payload.get("proposed_drugs")
+    if drugs is not None and not isinstance(drugs, list):
+        raise HTTPException(422, "proposed_drugs must be a list")
+    result = safety_layer.validate(summary, proposed_drugs=drugs)
+    _audit(request, "derm.safety", {"overall": result["overall"], "clear": result["clear"]})
+    return result
+
+
+@router.post("/safety/validate-decision")
+def safety_validate_decision(payload: dict[str, Any], request: Request) -> dict[str, Any]:
+    """Decision rules and the safety layer together, which is how they are used.
+
+    The two are returned side by side rather than merged: a recommendation can
+    fire while a safety check that would qualify it is blocked, and the reader has
+    to see both facts.
+    """
+    if not payload:
+        raise HTTPException(422, "send a patient summary")
+    # `decision_result`, not `decision`: naming the local after the module alias
+    # shadows it and the module call fails on the next line.
+    decision_result = decision.evaluate(payload)
+    safety = safety_layer.validate(payload)
+    _audit(request, "derm.safety.decision", {"overall": safety["overall"]})
+    return {
+        "decision": decision_result,
+        "safety": safety,
+        "combination_note_en": "A fired rule and a blocked safety check can coexist. "
+                               "Neither suppresses the other, and a blocked check is never a reassurance.",
+        "combination_note_fa": "یک قاعدهٔ فعال و یک بررسی ایمنی مسدود می‌توانند هم‌زمان وجود داشته باشند. "
+                               "هیچ‌کدام دیگری را سرکوب نمی‌کند و بررسی مسدود هرگز اطمینان‌بخش نیست.",
+    }

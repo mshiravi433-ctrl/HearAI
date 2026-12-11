@@ -404,6 +404,44 @@ export type DecisionResult = {
   audit: { rules_evaluated: number; fired: number; blocked_for_missing_fact: number; rule_ids: string[] };
 };
 
+export type SafetyCheck = {
+  id: string;
+  en: string;
+  fa: string;
+  what_en: string;
+  what_fa: string;
+};
+
+export type SafetyFinding = {
+  check: string;
+  check_label_en: string;
+  check_label_fa: string;
+  verdict: "pass" | "flag" | "blocked";
+  severity: string;
+  finding_en: string;
+  finding_fa: string;
+  because_en: string;
+  because_fa: string;
+  needs: string[];
+};
+
+export type SafetyResult = {
+  checks: SafetyFinding[];
+  checks_run: number;
+  flagged: string[];
+  blocked: string[];
+  passed: string[];
+  /** True only when every check ran and found nothing. */
+  clear: boolean;
+  overall: "emergency" | "contraindicated" | "major" | "moderate" | "unverified" | "none_identified";
+  may_proceed_unqualified: boolean;
+  needs: string[];
+  human_approval_required: true;
+  must_review_en: string;
+  must_review_fa: string;
+  audit: { checks_declared: number; checks_run: number; policy: string };
+};
+
 export type BenchmarkResult = {
   total_cases: number;
   passed: number;
@@ -474,5 +512,9 @@ export const dermIntel = {
 
   decide: (summary: Record<string, unknown>) =>
     get<DecisionResult>("/decide", { method: "POST", body: JSON.stringify(summary) }),
+  safetyChecks: () => get<{ checks: SafetyCheck[]; policy_en: string; policy_fa: string }>("/safety/checks"),
+  safetyValidate: (summary: Record<string, unknown>, proposed_drugs: string[]) =>
+    get<SafetyResult>("/safety/validate", { method: "POST", body: JSON.stringify({ summary, proposed_drugs }) }),
+
   benchmark: () => get<BenchmarkResult>("/benchmark"),
 };
