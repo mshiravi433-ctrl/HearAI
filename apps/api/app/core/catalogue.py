@@ -76,6 +76,46 @@ def _data_dir() -> Path:
     return (here.parents[2] / configured).resolve()
 
 
+# Persian names for conditions that people search for and that Wikidata did not
+# label. Two kinds, deliberately not mixed:
+#   * a synonym of an existing title (اسکیزوفرنی for روانگسیختگی)
+#   * a title for a code that has none at all (زخم معده for K25)
+# Every entry was written by hand; none is machine-translated. Coverage gained
+# this way is counted separately from Wikidata coverage so the two never blur.
+_PERSIAN_SYNONYMS: dict[str, list[str]] = {
+    "F20": ["اسکیزوفرنی", "جنون جوانی"],
+    "F20.0": ["اسکیزوفرنی پارانوئید"],
+    "F25": ["اسکیزوفرنی"],
+    "K25": ["زخم معده", "اولسر معده"],
+    "K26": ["زخم اثنی عشر", "زخم دوازدهه"],
+    "K27": ["زخم پپتیک", "زخم گوارشی"],
+    "K21": ["ریفلاکس", "برگشت اسید", "سوزش سردل"],
+    "K29": ["گاستریت", "ورم معده"],
+    "K20": ["ازوفاژیت", "التهاب مری"],
+    "I10": ["فشار خون", "فشار خون بالا", "پرفشاری خون"],
+    "I11": ["بیماری قلبی ناشی از فشار خون"],
+    "J45": ["آسم", "تنگی نفس آلرژیک"],
+    "J15": ["ذات الریه"],
+    "E11.9": ["دیابت نوع ۲"],
+    "E03": ["کم کاری تیروئید"],
+    "E05": ["پرکاری تیروئید"],
+    "N20": ["سنگ کلیه", "سنگ کلیوی"],
+    "C50": ["سرطان سینه"],
+    "K70": ["سیروز"],
+    "M54.5": ["کمردرد", "درد کمر"],
+    "G43": ["میگرن"],
+    "G40": ["صرع", "تشنج"],
+    "B86": ["جرب", "گال"],
+    "A09": ["اسهال", "گاستروانتریت"],
+    "A91": ["تب دنگی"],
+    "U07.1": ["کرونا", "کووید ۱۹", "کووید"],
+    "U07.2": ["کرونا", "کووید ۱۹", "کووید"],
+    "N39.0": ["عفونت ادراری", "سوزش ادرار"],
+    "L20": ["اگزما"],
+    "L70": ["جوش", "آکنه"],
+}
+
+
 class IcdCatalogue:
     """The complete ICD-10 index, with a code → row map built once."""
 
@@ -92,6 +132,15 @@ class IcdCatalogue:
         # stays answerable, and so a missing name is visibly missing.
         self.names_fa: dict[str, str] = (names_fa or {}).get("names", {})
         self.names_fa_coverage: dict[str, Any] = (names_fa or {}).get("coverage", {})
+
+        # A Persian title is one name for a disease. Patients use another, and
+        # often several: Wikidata calls schizophrenia «روانگسیختگی», while every
+        # Iranian says «اسکیزوفرنی». Synonyms are kept in their own map so that
+        # a title stays a title — the display never silently shows a synonym as
+        # if it were the label, but search finds both.
+        self.synonyms_fa: dict[str, list[str]] = {}
+        for code, words in _PERSIAN_SYNONYMS.items():
+            self.synonyms_fa.setdefault(code, []).extend(words)
 
     # ------------------------------------------------------------------ read
 
@@ -110,6 +159,10 @@ class IcdCatalogue:
     def name_fa(self, icd: str) -> str | None:
         """The Persian title for a code, or None. Never a guess, never a fallback."""
         return self.names_fa.get(icd.strip().upper())
+
+    def synonyms(self, icd: str) -> list[str]:
+        """Other Persian names for a code, for search only."""
+        return self.synonyms_fa.get(icd.strip().upper(), [])
 
     def block_for(self, icd: str) -> dict[str, Any] | None:
         row = self.code(icd)

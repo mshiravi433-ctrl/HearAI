@@ -113,11 +113,22 @@ export default function IcdCodePage() {
         {data.title_fa && (
           <p className="mt-1.5 text-[13px] text-slate-400" dir="rtl">
             {data.title_fa}
+            {data.title_fa_source === "synonym" && (
+              <span className="ms-1.5 rounded border border-amber-400/25 bg-amber-400/[0.07] px-1 py-0.5 text-[9.5px] text-amber-300/80">
+                {fa ? "نام رایج، دست‌نویس" : "common name, hand-written"}
+              </span>
+            )}
           </p>
         )}
         {!data.title_fa && fa && (
           <p className="mt-1.5 text-[11px] text-slate-500">
             عنوان فارسی این کد در ویکی‌داده موجود نیست؛ عنوان رسمی انگلیسی نشان داده می‌شود.
+          </p>
+        )}
+        {data.also_known_as_fa.length > 0 && (
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+            {fa ? "همچنین شناخته می‌شود به: " : "Also known as: "}
+            <span dir="rtl">{data.also_known_as_fa.join(" · ")}</span>
           </p>
         )}
       </section>

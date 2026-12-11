@@ -366,6 +366,12 @@ class UnifiedSearch:
             # Persian title of a code whose English title is unrelated, which
             # reads as a wrong result even when the code is right.
             scored = _score_text(needle, title_fa) if title_fa and _is_persian(needle) else None
+            if not scored and _is_persian(needle):
+                # «اسکیزوفرنی» is what people type; the title says «روانگسیختگی».
+                for word in icd.synonyms(code["code"]):
+                    scored = _score_text(needle, word)
+                    if scored:
+                        break
             if not scored:
                 scored = _score_text(needle, code["title"])
             if not scored:
@@ -376,7 +382,9 @@ class UnifiedSearch:
                     id=code["code"],
                     slug=code["code"],
                     title_en=code["title"],
-                    title_fa=title_fa or code["title"],
+                    title_fa=title_fa
+                    or (icd.synonyms(code["code"])[0] if icd.synonyms(code["code"]) else None)
+                    or code["title"],
                     subtitle_en=f"ICD-10 {code['code']} · index only",
                     subtitle_fa=f"ICD-10 {code['code']} · فقط نمایه",
                     score=scored[0] - 30,

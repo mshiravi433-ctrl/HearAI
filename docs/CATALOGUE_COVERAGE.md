@@ -9,11 +9,12 @@ medicine. So — what does it actually know?
 | | Named | Explained |
 |---|---:|---:|
 | Diseases | **12,246** | **19** |
-| Drugs | **1,896** | **81** |
-| Iranian brand names | **0** | **0** |
+| Drugs | **5,801** | **81** |
+| Iranian brand names | **1,520** | **0** |
 
 *Named* means: the code or substance exists in an index, has an official title,
-can be looked up by code, by name, and (for 1,108 diseases) by Persian name.
+can be looked up by code, by name, by Persian name (1,477 diseases) and by
+Iranian trade name (*e.g.* «لوسار» → losartan).
 *Explained* means: a written record with symptoms, diagnostics and treatment.
 
 Nineteen against 12,246 is not a rounding error, it is the honest shape of the
@@ -22,52 +23,113 @@ thing. Every screen shows which of the two it is showing. That is enforced by
 
 ## Where the data comes from
 
-| Dataset | Licence | Size | Imported by |
+| Dataset | Licence | Size | Vendored as |
 |---|---|---|---|
 | WHO ICD-10 (2019) | CC0-1.0 | 22 chapters, 274 blocks, 12,246 codes | `data/seed/icd10-catalog.json` |
-| Wikidata ICD-10 Persian labels (P494) | CC0-1.0 | 1,108 titles (9.0% of codes) | `data/seed/icd10-names-fa.json` |
-| FDA NDC Directory with ATC5/ATC4 | US Govt work | 1,896 substances, 542 groups, 469,166 product rows | `data/seed/drug-catalog.json` |
+| Wikidata ICD-10 Persian labels (P494) | CC0-1.0 | **1,477 titles (12.1%)** | `data/seed/icd10-names-fa.json` |
+| WHO ATC/DDD Index, 2026 snapshot | WHOCC index | 5,678 substances | merged into `drug-catalog.json` |
+| FDA NDC Directory 2020-06-17 | US Govt work | 1,896 substances, 469,166 products | merged into `drug-catalog.json` |
+| Iranian pharmaceutical drug database | **no licence declared** | 51,490 products, 2,902 trade names | `data/seed/iran-brands-atc.json` |
 
-Both are vendored in the repository. A serverless host has no disk to download
-into, and a reference that changes under a clinician mid-session is worse than
-one that is a year old and says its version.
+Everything is vendored. A serverless host has no disk to download into, and a
+reference that changes under a clinician mid-session is worse than one that is a
+year old and says its version.
+
+### Why the drug index is a merge, not a swap
+
+FDA NDC only knows what is sold in the United States: 1,896 substances, no
+combinations, 80 DDDs. Antibiotics common in Iran — cefalexin, spiramycin,
+artesunate — were unreachable through it. WHOCC lists 5,678 substances and gives
+every combination its own ATC5.
+
+Their union is **5,801 substances, 847 ATC4 groups, 682 combinations, 80 DDDs**,
+and every row records which sources it came from (`who`, `ndc`, or both). The
+DDD count did not grow with the merge, so the caveat below still applies:
+a DDD is a statistical unit, not a dose to give anyone.
+
+### Why the Iranian brands are a join, not a guess
+
+A trade name cannot be derived from a molecule, so the brand book is keyed by the
+generic name the Iranian source printed and joined to ATC5 through that name.
+Iranian pharmacy spells them differently from the WHO index — `Cefalexin`,
+`Acyclovir`, `Aspirin`, `Mesalamine` — so there is a synonym table, and **every
+entry in it was checked by hand as the same molecule**.
+
+An earlier draft scored candidates by edit distance. It proposed
+`Cloxacillin ~ dicloxacillin`, and worse, `Folinic acid ~ folic acid` and
+`Vitamin B12 ~ thiamine`. Those are different drugs, and the cost of the
+confusion is a wrong box on the counter. Fuzzy matching is not in the pipeline.
+
+Result: **1,520 trade names reaching 1,739 ATC5 codes (30.0% of the drug index)**,
+each carrying the manufacturer, dose forms, IRC registration (68% of products) and
+the English and Persian generic names. 895 of the source's 1,892 generic names
+mapped; **997 did not and are not included** — mostly Iranian-only combination
+products and older molecules absent from both reference sets. Both numbers are
+written into the seed file and shown in the app.
+
+The source repository declares **no licence**. That is recorded in the seed's
+`source` block and repeated here rather than glossed over.
+
+## Persian names are three different things
+
+The app distinguishes them, because flattening them would be a lie:
+
+| Source | Count | What it is | API field |
+|---|---:|---|---|
+| Wikidata label for the code | 1,477 | a sourced name for that exact code | `title_fa_source: "wikidata"` |
+| Hand-written common name | 16 | what people say, may differ from the label | `title_fa_source: "synonym"` |
+| No Persian name | 10,753 | falls back to English, visibly | `title_fa_source: "none"` |
+
+Wikidata calls schizophrenia «روان‌گسیختگی»; every Iranian says «اسکیزوفرنی».
+Search matches both. The display shows the label, the alias is listed beneath it,
+and the hand-written ones carry a visible mark. Nothing is machine-translated.
 
 ## What is deliberately missing
 
-- **Iranian trade names: 0.** The importer exists and is tested
-  (`app/scripts/import_iran_brands.py`, validator in `core/iran_brands.py`), but
-  no Iranian list has been supplied. Nothing was written from memory. The app
-  reports this state through `/api/v1/knowledge/iran_brands_status`.
-- **Persian titles for 11,138 codes.** Wikidata does not have them. Search
-  falls back to English visibly; the API returns `null`, never a translation.
-- **Dose, interactions, contraindications for 1,815 of 1,896 drugs.** These are
-  index rows, not monographs. A DDD appears for 80 substances and carries the
-  note that it is a statistical unit, not a recommended dose.
-- **Combination products.** The ATC build has none — a gap in the source file,
-  not a silent filter.
+- **Persian titles for 10,753 of 12,246 codes.** Wikidata does not have them, and
+  no other open source does either — GitHub and PyPI were searched and returned
+  nothing. A machine translation would put a plausible but unreviewed name on
+  12,246 medical codes, so the 12.1% stays 12.1% and says so.
+- **Ten of twelve per-chapter gaps.** Coverage is uneven by construction: chapter
+  V (mental) is 30% because Wikidata is rich there, chapter XX (external causes)
+  is 0.1% because it is not. Per-chapter counts are in the seed's `coverage`.
+- **Explanations for 5,720 of 5,801 drugs.** These are index rows, not
+  monographs. A DDD appears for 80 substances with that note attached.
 - **Any clinical advice on a catalogue row.** Refusing to generate it is the
   reason the catalogue is safe to publish at this breadth.
 
 ## What is genuinely new and works
 
-- Every ICD-10 code and ATC substance is addressable at `/catalogue`.
-- `depth: "curated" | "catalogue"` on every row, and a parent code reaches the
-  record written on its child (`I21` → `stemi`) without claiming siblings.
-- Unified search now reaches the index: "cholera" and "dulaglutide" return
-  results where they previously returned nothing, ranked below any written page.
-- Persian search over 1,108 titles: «سنگ کلیه», «سرطان روده», «هپاتیت ب»,
-  «پارکینسون», «کم خونی», «کروناویروس» resolve.
+- Every ICD-10 code and ATC substance is addressable at `/catalogue`, and every
+  drug page lists its Iranian trade names.
+- `depth: "curated" | "catalogue"` on every row; a parent code reaches the record
+  written on its child (`I21` → `stemi`) without claiming siblings.
+- Unified search reaches the index: "cholera" and "dulaglutide" return results
+  where they previously returned nothing, ranked below any written page.
+- Persian search over 1,477 titles plus 16 hand-written synonyms: «سکته قلبی», «نارسایی قلب»,
+  «سینه پهلو», «اکلامپسی», «اسکیزوفرنی», «زخم معده», «میگرن», «سرطان پستان».
+- Iranian trade names in search and on the drug page: «لوسار» and «کوزار» →
+  losartan, «آموکس» → amoxicillin, «سپورکس» → cefalexin, «والترکس» →
+  valaciclovir.
 
-## The bug worth recording
+## The two bugs worth recording
 
-«وبا» (cholera) used to return «جینکوبیلوبا» (ginkgo biloba). Arabic script
+**«وبا» (cholera) used to return «جینکوبیلوبا» (ginkgo biloba).** Arabic script
 joins its words, so a substring matcher was matching *inside* a word — silently,
 for every Persian query. Persian now requires exact, prefix or word-start
 matches; Latin keeps substring, where a delimiter makes it meaningful.
 
+**Persian long vowels drift between spellings.** The Iranian source writes
+«لواتیروکسین»; users type «لووتیروکسین». A cluster of و/ی/ا collapses to one
+placeholder before comparison — a placeholder and not a letter, because collapsing
+to و swallowed a following ا and broke «آسیکلوویر».
+
 ## Verification
 
-- API: 592 passed, 3 skipped (`apps/api/.venv/bin/python -m pytest`).
+- API: **622 passed, 3 skipped** (`apps/api/.venv/bin/python -m pytest`).
 - Web: `npm run build` — 34 routes.
+- The Iranian seed is reproducible:
+  `python -m app.scripts.import_iran_brands_atc --xlsx iran_drug_database.xlsx`
+  regenerates it byte-for-byte from the source spreadsheet.
 - `docs/CLASSIFICATION_REPORT.md` carries the same claims with per-item states,
   and its totals are re-derived by a test so it cannot drift.

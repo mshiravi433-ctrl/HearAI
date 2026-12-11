@@ -1,7 +1,7 @@
 """
 Persian titles for the catalogue, and the limits of them.
 
-The overlay covers roughly one code in eleven. Every test here is about keeping
+The overlay covers roughly one code in ten. Every test here is about keeping
 that number honest: a code with a Persian title must expose it, a code without
 one must expose None, and search must not quietly fall back to something that
 looks like a translation.
@@ -55,7 +55,13 @@ def test_a_code_without_a_persian_title_says_null_not_english(client: TestClient
     The field must be absent, not quietly filled with the English title — a
     caller cannot tell a translation from a fallback once the two look alike.
     """
-    body = client.get("/api/v1/catalogue/icd10/codes/I21").json()
+    # A00.1 (cholera due to Vibrio cholerae O1, El Tor) has no Persian title,
+    # and I21 («سکته قلبی») used to be the example here until Wikidata supplied
+    # one. Pick the code from the index rather than naming one, so the test keeps
+    # its meaning as the overlay grows.
+    icd = get_icd_catalogue()
+    untitled = next(c["code"] for c in icd.codes if c["code"] not in icd.names_fa)
+    body = client.get(f"/api/v1/catalogue/icd10/codes/{untitled}").json()
     assert body["title_fa"] is None
 
 

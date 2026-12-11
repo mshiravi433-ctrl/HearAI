@@ -59,6 +59,23 @@ def _iran_brands(atc5: str) -> list[dict[str, Any]]:
     return get_iran_brands_atc().for_atc5(atc5)
 
 
+def _display_fa(icd, code: str) -> tuple[str | None, str]:
+    """
+    The Persian name to show, and where it came from.
+
+    A Wikidata title wins. Without one, a hand-written synonym is shown — but the
+    caller is told it is a synonym (`title_fa_source`), because a synonym is one
+    common name for the condition, not the label a medical record would carry.
+    """
+    title = icd.name_fa(code)
+    if title:
+        return title, "wikidata"
+    alias = icd.synonyms(code)
+    if alias:
+        return alias[0], "synonym"
+    return None, "none"
+
+
 def _iran_name_fa(atc5: str) -> str | None:
     from app.core.iran_brands import get_iran_brands_atc
 
@@ -224,7 +241,13 @@ def icd10_code(code: str) -> dict[str, Any]:
         "title": row["title"],
         # Null when Wikidata has no Persian label for this code. The UI falls
         # back to the English title rather than inventing a translation.
-        "title_fa": icd.name_fa(row["code"]),
+        "title_fa": _display_fa(icd, row["code"])[0],
+        # "wikidata" | "synonym" | "none" — so a hand-written name is never
+        # mistaken for a sourced label.
+        "title_fa_source": _display_fa(icd, row["code"])[1],
+        # Other Persian names people search with (اسکیزوفرنی for روان‌گسیختگی).
+        # Shown as aliases, never substituted for the title.
+        "also_known_as_fa": icd.synonyms(row["code"]),
         "chapter": chapter,
         "block": block,
         "depth": "curated" if record else "catalogue",

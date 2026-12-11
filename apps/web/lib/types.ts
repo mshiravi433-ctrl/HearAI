@@ -895,6 +895,10 @@ export type IcdCodeDetail = {
   code: string;
   title: string;
   title_fa: string | null;
+  /** Where the Persian name came from — a sourced label or a hand-written name. */
+  title_fa_source: "wikidata" | "synonym" | "none";
+  /** Other Persian names people search with; never substituted for the title. */
+  also_known_as_fa: string[];
   chapter: IcdChapter | null;
   block: { code: string; title: string; chapter: string } | null;
   depth: "curated" | "catalogue";
