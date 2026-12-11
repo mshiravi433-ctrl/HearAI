@@ -3,7 +3,7 @@
 **Route:** `GET /api/v1/dermatology/dossier/{identifier}`  
 **Module:** `apps/api/app/integrations/disease_dossier.py`  
 **Page:** `/dermatology/dossier`  
-**Verified on:** 2026-12-11 (live-source reachability audit)
+**Verified on:** 2026-12-11, against production (`cardioai-api.vercel.app`), live mode
 
 The request was: *for every disease, when the user asks, seven classified and
 up-to-date sections must come back.* The seven are fixed, the order is fixed, and
@@ -216,6 +216,45 @@ Parsers are tested against trimmed real payloads, not invented ones, because the
 shape is the part that breaks when a third party changes its mind.
 
 ---
+
+## Two production defects found after first deploy
+
+Both were found by calling the deployed endpoint rather than by reading the code,
+and both are recorded because the code looked correct in each case.
+
+**1. Live mode returned every section empty.** The first production call reported
+`source_unreachable` for all seven live sections. The obvious reading — "Vercel
+blocks egress" — was wrong: `/sources/probe` from the same lambda showed five of
+six sources reachable, and Europe PMC specifically failing with an **8.2 s read
+timeout** on a one-result query.
+
+The cause was request structure, not connectivity. Each section fetched its own
+sources in sequence, so a full dossier issued about a dozen Europe PMC queries
+plus a StatPearls resolve and chapter fetch, one after another, each with a 9 s
+envelope. At 8.2 s the later calls could never succeed; the request was spending
+its time waiting its own turn.
+
+Two changes, and one measurement:
+
+| | before | after |
+|---|---|---|
+| Section builds | sequential | concurrent (`ThreadPoolExecutor`) |
+| StatPearls chapter | resolved per section (2×) | once per request (`LiveContext`) |
+| Per-call timeout | 9 s | 20 s, inside a 60 s function |
+| **Wall time, 12 remote calls** | **~18 s** | **3.0 s** |
+
+The chapter is resolved under a lock so two builders cannot both pay for it, and
+the context never outlives its request — a warm container must not pin a chapter
+that upstream has since updated. Ordering is restored explicitly after the
+fan-out, because threads do not have an order and the contract is one.
+
+**2. Stale responses were served with a fresh-looking timestamp.** Once live mode
+worked, a section reported `retrieved_at` ten minutes in the past — older than the
+running deployment. The CDN had cached the response, so the timestamp described
+the cached fetch, not the request. `retrieved_at` is the entire basis of the "up
+to date" claim, so a cached one is worse than none. Live dossier responses now
+send `Cache-Control: no-store`; the deterministic `live=false` variant is allowed
+a short `max-age`.
 
 ## Limiting facts
 

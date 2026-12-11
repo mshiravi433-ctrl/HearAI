@@ -621,3 +621,31 @@ def test_a_section_that_times_out_does_not_block_the_others(monkeypatch) -> None
     d = dd.build_dossier("atopic-dermatitis", live=True)
     assert len(d["sections"]) == 7
     assert sum(1 for s in d["sections"] if s["status"] != "not_available") >= 5
+
+
+# --------------------------------------------------------------------------- #
+# Cache headers — a live dossier must not be served from the CDN
+# --------------------------------------------------------------------------- #
+
+def test_a_live_dossier_is_not_cached_and_a_curated_one_is() -> None:
+    """`retrieved_at` is the point of the feature, so it cannot come from a cache.
+
+    Found in production: two calls ten minutes apart returned byte-identical
+    bodies whose `retrieved_at` predated a redeploy. The content was stale and
+    the timestamp claimed otherwise, which is worse than no timestamp.
+    """
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    client = TestClient(app)
+    base = "/api/v1/dermatology/dossier/atopic-dermatitis"
+
+    live = client.get(f"{base}?live=true&section=summary")
+    assert live.status_code == 200
+    assert "no-store" in live.headers.get("cache-control", ""), \
+        "a live dossier must not be cached by the CDN"
+
+    curated = client.get(f"{base}?live=false")
+    assert curated.status_code == 200
+    assert "max-age" in curated.headers.get("cache-control", ""), \
+        "the deterministic curated variant may be cached briefly"

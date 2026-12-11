@@ -21,7 +21,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 
 from app.core.knowledge import get_kb
 from app.integrations import connectors as cx
@@ -989,6 +989,7 @@ def dossier_for_disease(
     identifier: str,
     live: bool = Query(True, description="fetch current sources; false returns curated content only"),
     section: str | None = Query(None, description="return only one section key"),
+    response: Response = None,  # type: ignore[assignment]
 ) -> dict[str, Any]:
     """Build the classified, up-to-date dossier for one disease."""
     from app.integrations import disease_dossier as dossier
@@ -1011,6 +1012,17 @@ def dossier_for_disease(
         "slug": result["slug"], "live": live,
         "statuses": {s["key"]: s["status"] for s in result["sections"]},
     })
+
+    # A live dossier must not be cached by the CDN. `retrieved_at` is the whole
+    # point of the feature, and a cached response serves yesterday's timestamp as
+    # if it were this request's — which is exactly what happened when this route
+    # was first verified: two calls ten minutes apart returned byte-identical
+    # bodies whose `retrieved_at` predated a redeploy. The curated-only variant is
+    # deterministic, so it may be cached briefly.
+    if response is not None:
+        response.headers["Cache-Control"] = (
+            "no-store" if live else "public, max-age=300"
+        )
 
     if section:
         wanted = next((s for s in result["sections"] if s["key"] == section), None)
