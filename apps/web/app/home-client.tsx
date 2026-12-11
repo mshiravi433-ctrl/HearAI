@@ -232,9 +232,9 @@ export function HomeClient({
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
-              <Link href="/brain" className="btn-primary">
+              <Link href="/chat" className="btn-primary">
                 <IconBrain className="h-[18px] w-[18px]" />
-                {fa ? "پرسش بالینی" : "Ask a clinical question"}
+                {fa ? "شروع گفتگو با دستیار" : "Start with the assistant"}
               </Link>
               <Link href="/analyser" className="btn-ghost">
                 <IconPulse className="h-[17px] w-[17px]" />

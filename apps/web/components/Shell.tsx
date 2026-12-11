@@ -36,21 +36,26 @@ import {
 
 type NavItem = {
   href: string;
-  key: "dashboard" | "pharmacology" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs" | "graph" | "evidence" | "reasoning" | "validation" | "models" | "interop" | "simulation" | "cases" | "governance" | "research";
+  key: "chat" | "dashboard" | "pharmacology" | "aiDoctor" | "brain" | "analyser" | "labs" | "anatomy" | "diseases" | "drugs" | "interactions" | "ecg" | "calculators" | "prescription" | "procedures" | "patients" | "education" | "monographs" | "graph" | "evidence" | "reasoning" | "validation" | "models" | "interop" | "simulation" | "cases" | "governance" | "research";
   Icon: (p: { className?: string }) => ReactElement;
 };
 
 /** Grouped navigation — 17 flat links is a menu; groups are a system. */
-const NAV_GROUPS: { id: string; en: string; fa: string; items: NavItem[] }[] = [
+const NAV_GROUPS: {
+  id: string;
+  en: string;
+  fa: string;
+  /** Rendered collapsed by default. Every route stays reachable. */
+  collapsed?: boolean;
+  items: NavItem[];
+}[] = [
   {
     id: "workspace",
     en: "Workspace",
     fa: "میزکار",
     items: [
-      { href: "/", key: "dashboard", Icon: IconPulse },
-      { href: "/brain", key: "brain", Icon: IconBrain },
-      { href: "/ai-doctor", key: "aiDoctor", Icon: IconBrain },
-      { href: "/analyser", key: "analyser", Icon: IconActivity },
+      { href: "/chat", key: "chat", Icon: IconPulse },
+      { href: "/", key: "dashboard", Icon: IconActivity },
     ],
   },
   {
@@ -60,8 +65,8 @@ const NAV_GROUPS: { id: string; en: string; fa: string; items: NavItem[] }[] = [
     items: [
       { href: "/ecg", key: "ecg", Icon: IconActivity },
       { href: "/labs", key: "labs", Icon: IconFlask },
-      { href: "/prescription", key: "prescription", Icon: IconShield },
       { href: "/anatomy", key: "anatomy", Icon: IconCube },
+      { href: "/prescription", key: "prescription", Icon: IconShield },
     ],
   },
   {
@@ -72,39 +77,49 @@ const NAV_GROUPS: { id: string; en: string; fa: string; items: NavItem[] }[] = [
       { href: "/diseases", key: "diseases", Icon: IconHeart },
       { href: "/drugs", key: "drugs", Icon: IconPill },
       { href: "/interactions", key: "interactions", Icon: IconSwap },
+      { href: "/calculators", key: "calculators", Icon: IconCalc },
+      { href: "/evidence", key: "evidence", Icon: IconEvidence },
+      { href: "/graph", key: "graph", Icon: IconNetwork },
+      { href: "/cases", key: "cases", Icon: IconBook },
+    ],
+  },
+  // Everything below is still reachable at its old address. It sits in one
+  // collapsed group because the product is now the chat: a physician should not
+  // have to scan twenty tools before asking a question, and nothing here is a
+  // better starting point than the composer.
+  {
+    id: "more",
+    en: "Tools & system",
+    fa: "ابزارها و سامانه",
+    collapsed: true,
+    items: [
+      { href: "/patients", key: "patients", Icon: IconUsers },
+      { href: "/education", key: "education", Icon: IconGrad },
+      { href: "/brain", key: "brain", Icon: IconBrain },
+      { href: "/ai-doctor", key: "aiDoctor", Icon: IconBrain },
+      { href: "/analyser", key: "analyser", Icon: IconActivity },
       { href: "/procedures", key: "procedures", Icon: IconCube },
       { href: "/monographs", key: "monographs", Icon: IconBook },
-      { href: "/graph", key: "graph", Icon: IconNetwork },
-      { href: "/evidence", key: "evidence", Icon: IconEvidence },
       { href: "/reasoning", key: "reasoning", Icon: IconBrain },
       { href: "/validation", key: "validation", Icon: IconShield },
       { href: "/models", key: "models", Icon: IconTrend },
       { href: "/interop", key: "interop", Icon: IconSwap },
       { href: "/simulation", key: "simulation", Icon: IconCube },
-      { href: "/cases", key: "cases", Icon: IconBook },
       { href: "/governance", key: "governance", Icon: IconShield },
       { href: "/research", key: "research", Icon: IconSearch },
-      { href: "/calculators", key: "calculators", Icon: IconCalc },
       { href: "/pharmacology", key: "pharmacology", Icon: IconTrend },
-    ],
-  },
-  {
-    id: "records",
-    en: "Records & learning",
-    fa: "پرونده و آموزش",
-    items: [
-      { href: "/patients", key: "patients", Icon: IconUsers },
-      { href: "/education", key: "education", Icon: IconGrad },
     ],
   },
 ];
 
+/** The bottom bar is the four things a phone user actually needs. */
+
+
 const bottomNav = [
-  { href: "/", key: "dashboard" as const, Icon: IconPulse },
-  { href: "/brain", key: "brain" as const, Icon: IconBrain },
-  { href: "/ecg", key: "ecg" as const, Icon: IconActivity },
+  { href: "/chat", key: "chat" as const, Icon: IconPulse },
   { href: "/diseases", key: "diseases" as const, Icon: IconHeart },
   { href: "/drugs", key: "drugs" as const, Icon: IconPill },
+  { href: "/ecg", key: "ecg" as const, Icon: IconActivity },
 ];
 
 type Health = { status: string; knowledge_base?: Record<string, number> };
@@ -116,6 +131,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const fa = lang === "fa";
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
   const [health, setHealth] = useState<Health | null>(null);
   const [healthState, setHealthState] = useState<"loading" | "up" | "down">("loading");
 
@@ -153,14 +169,37 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   const nav = (compact: boolean) => (
     <nav className="space-y-4" aria-label={fa ? "ناوبری اصلی" : "Main navigation"}>
-      {NAV_GROUPS.map((g) => (
+      {NAV_GROUPS.map((g) => {
+        // Groups flagged `collapsed` open on demand. The group holding the
+        // current page is always forced open, so a deep link is never hidden.
+        const holdsActive = g.items.some((i) => isActive(i.href));
+        const open = !g.collapsed || holdsActive || expandedGroups.has(g.id);
+        return (
         <div key={g.id}>
           {!compact && (
-            <p className="mb-1.5 px-2.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-slate-600">
-              {fa ? g.fa : g.en}
-            </p>
+            g.collapsed ? (
+              <button
+                onClick={() =>
+                  setExpandedGroups((prev) => {
+                    const next = new Set(prev);
+                    if (next.has(g.id)) next.delete(g.id);
+                    else next.add(g.id);
+                    return next;
+                  })
+                }
+                aria-expanded={open}
+                className="mb-1.5 flex w-full items-center gap-1 px-2.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-slate-600 hover:text-slate-400"
+              >
+                {fa ? g.fa : g.en}
+                <span className={`transition-transform ${open ? "rotate-90" : ""}`}>›</span>
+              </button>
+            ) : (
+              <p className="mb-1.5 px-2.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-slate-600">
+                {fa ? g.fa : g.en}
+              </p>
+            )
           )}
-          <ul className="space-y-0.5">
+          <ul className={`space-y-0.5 ${open ? "" : "hidden"}`}>
             {g.items.map(({ href, key, Icon }) => {
               const active = isActive(href);
               return (
@@ -203,7 +242,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
             })}
           </ul>
         </div>
-      ))}
+        );
+      })}
 
       <a
         href="/api/docs"

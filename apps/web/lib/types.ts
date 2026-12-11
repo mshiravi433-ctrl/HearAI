@@ -676,3 +676,166 @@ export type StructuredAnswer = {
   language: string;
   question: string;
 };
+
+// ---------------------------------------------------------------------------
+// Orchestrator / chat
+//
+// These mirror app/routers/orchestrator.py. They are deliberately explicit about
+// provenance: `engine`, `steps_ran` and `not_available` are the fields the UI
+// needs to avoid implying a capability ran when it did not.
+// ---------------------------------------------------------------------------
+
+export type IntentShape = "answer" | "analysis" | "alert" | "document" | "explain";
+
+export interface ChatIntent {
+  intent: string;
+  intent_label: string;
+  intent_label_fa: string;
+  shape: IntentShape;
+  specialty: string;
+  specialty_candidates: { id: string; score: number }[];
+  confidence: number;
+  matched_terms: string[];
+  tool_candidates: string[];
+  missing: string[];
+  emergency_signal: boolean;
+  language: Lang;
+  references_attachment: boolean;
+  is_followup: boolean;
+  understood_en: string;
+  understood_fa: string;
+}
+
+export interface ChatSafety {
+  level: "routine" | "prompt" | "urgent" | "emergency";
+  emergency: boolean;
+  matched_signals: unknown[];
+  recognised_symptoms: string[];
+  fired_rules: string[];
+  advice_en: string;
+  advice_fa: string;
+  non_reassurance_en: string;
+  non_reassurance_fa: string;
+  mandatory_actions: string[];
+}
+
+export interface ChatStep {
+  kind: string;
+  label_en: string;
+  label_fa: string;
+  tool: string;
+  why_en: string;
+  why_fa: string;
+  ran: boolean;
+  ok: boolean;
+}
+
+export interface ChatRoute {
+  model_id: string;
+  model_name: string;
+  data_regime: string;
+  constrained: boolean;
+  deterministic: boolean;
+  reason_en: string;
+  reason_fa: string;
+  rejected: { model: string; why: string }[];
+  blocked_en: string;
+  blocked_fa: string;
+}
+
+export interface ChatComputedEntry {
+  result: Record<string, unknown> | null;
+  source_en: string;
+  source_fa: string;
+  limitations_en: string[];
+  limitations_fa: string[];
+}
+
+export interface ChatCitation {
+  n: number;
+  doc_id: string;
+  kind: string;
+  title: string;
+  route: string;
+  relevance: number;
+  snippet: string;
+}
+
+export interface ChatNotAvailable {
+  capability: string;
+  reason_en: string;
+  reason_fa: string;
+}
+
+export interface ChatResponse {
+  answer_markdown: string;
+  engine: "deterministic" | "llm";
+  language: Lang;
+  conversation_id: string | null;
+  intent: ChatIntent;
+  plan: {
+    intent: ChatIntent;
+    safety: ChatSafety;
+    route: ChatRoute;
+    specialty: string;
+    steps: ChatStep[];
+    computed: Record<string, unknown>;
+    clarify_en: string;
+    clarify_fa: string;
+  };
+  steps: ChatStep[];
+  steps_ran: string[];
+  route: ChatRoute;
+  computed: Record<string, ChatComputedEntry>;
+  citations: ChatCitation[];
+  abstained: boolean;
+  safety: ChatSafety;
+  missing: string[];
+  clarify_en: string;
+  clarify_fa: string;
+  not_available: ChatNotAvailable[];
+  model: { provider?: string; model?: string; ok?: boolean; error?: string | null; latency_ms?: number };
+  latency_ms: number;
+  disclaimer: { en: string; fa: string };
+  note_en: string;
+  note_fa: string;
+}
+
+export interface ConversationSummary {
+  id: string;
+  title: string;
+  created_at: string;
+  updated_at: string;
+  message_count: number;
+  specialty: string;
+  patient_id: string | null;
+  language: Lang;
+}
+
+export interface ConversationList {
+  conversations: ConversationSummary[];
+  storage: {
+    path: string;
+    encrypted_at_rest: boolean;
+    ephemeral: boolean;
+    note_en: string;
+    note_fa: string;
+  };
+}
+
+export interface OrchestratorCapabilities {
+  intents: number;
+  specialties: number;
+  tools_available: number;
+  tools_registered: number;
+  capabilities: {
+    text_reasoning: boolean;
+    image_understanding: boolean;
+    audio_transcription: boolean;
+  };
+  models_available: number;
+  models_registered: number;
+  not_implemented: { id: string; reason_en: string; reason_fa: string }[];
+  note_en: string;
+  note_fa: string;
+}

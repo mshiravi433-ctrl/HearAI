@@ -27,6 +27,7 @@ from app.routers import (
     precision,
     prognosis,
     reasoning,
+    orchestrator,
     reports,
     research,
     search,
@@ -90,6 +91,7 @@ app.include_router(reasoning.router, prefix=settings.api_prefix)
 app.include_router(search.router, prefix=settings.api_prefix)
 app.include_router(simulation.router, prefix=settings.api_prefix)
 app.include_router(validation.router, prefix=settings.api_prefix)
+app.include_router(orchestrator.router, prefix=settings.api_prefix)
 
 
 @app.get(f"{settings.api_prefix}/health", response_model=HealthResponse, tags=["system"])

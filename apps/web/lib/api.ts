@@ -35,6 +35,10 @@ import type {
   GraphNode,
   GraphPathResult,
   GraphEvidenceList,
+  ChatResponse,
+  ConversationList,
+  ConversationSummary,
+  OrchestratorCapabilities,
 } from "./types";
 
 export const API_BASE = "/api/v1";
@@ -509,4 +513,56 @@ export const api = {
     if (!res.ok) throw new ApiError(`Report generation failed (${res.status})`, res.status, null);
     return res.blob();
   },
+};
+
+// ---------------------------------------------------------------------------
+// Chat / orchestrator
+// ---------------------------------------------------------------------------
+
+export const chatApi = {
+  send: (payload: {
+    message: string;
+    conversation_id?: string | null;
+    language?: Lang;
+    patient_id?: string | null;
+    patient_context?: Record<string, unknown> | null;
+    persist?: boolean;
+  }) => request<ChatResponse>("/chat", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
+
+  conversations: () => request<ConversationList>("/chat/conversations"),
+
+  conversation: (id: string) =>
+    request<{ id: string; title: string; messages: Record<string, unknown>[] }>(
+      `/chat/conversations/${encodeURIComponent(id)}`,
+    ),
+
+  search: (q: string) =>
+    request<{ query: string; results: (ConversationSummary & { snippet?: string })[] }>(
+      `/chat/search?q=${encodeURIComponent(q)}`,
+    ),
+
+  remove: (id: string) =>
+    request<{ deleted: string; messages_deleted: number }>(
+      `/chat/conversations/${encodeURIComponent(id)}`,
+      { method: "DELETE" },
+    ),
+
+  feedback: (payload: {
+    conversation_id?: string | null;
+    rating: "helpful" | "not_helpful" | "unsafe" | "wrong";
+    intent?: string;
+    specialty?: string;
+    engine?: string;
+    comment?: string;
+  }) => request<Record<string, unknown>>("/chat/feedback", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
+
+  capabilities: () => request<OrchestratorCapabilities>("/orchestrator/capabilities"),
+
+  status: () => request<Record<string, unknown>>("/orchestrator/status"),
 };

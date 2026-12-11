@@ -5,6 +5,7 @@ export const dict = {
     appName: "CardioAI",
     tagline: "Cardiovascular Intelligence Platform",
     nav: {
+      chat: "Assistant",
       dashboard: "Dashboard",
       aiDoctor: "AI Doctor",
       brain: "Medical Brain",
@@ -56,6 +57,7 @@ export const dict = {
     appName: "CardioAI",
     tagline: "پلتفرم هوشمند قلب و عروق",
     nav: {
+      chat: "دستیار",
       dashboard: "داشبورد",
       aiDoctor: "دکتر هوشمند",
       brain: "مغز پزشکی",
