@@ -21,6 +21,7 @@ _SEED_FILES = {
     "calculators": "calculators.json",
     "procedures": "procedures.json",
     "monographs": "monographs.json",
+    "iran_brands": "iran-brands.json",
 }
 
 
@@ -88,12 +89,46 @@ class KnowledgeBase:
     # ------------------------------------------------------------------ load
     def reload(self) -> None:
         self._diseases = self._read("diseases")
-        self._drugs = self._read("drugs")
+        self._drugs = self._attach_iran_brands(self._read("drugs"))
         self._interactions = [i for i in self._read("interactions") if not i.get("deprecated")]
         self._calculators = self._read("calculators") if (_SEED_FILES["calculators"]) else []
         self._procedures = self._read("procedures")
         self._monographs = self._read("monographs")
         self.generation += 1
+
+    def _attach_iran_brands(self, drugs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """
+        Join the Iranian trade names onto each drug.
+
+        Kept in the loaded record rather than looked up per request so that the
+        search index, the drug page and any report all see the same list. When the
+        file is empty the field is an empty list, and `iran_brands_populated`
+        records that the list is missing rather than that the drug is unregistered.
+        """
+        path = self.dir / _SEED_FILES["iran_brands"]
+        if not path.exists():
+            for d in drugs:
+                d.setdefault("brand_names_fa", [])
+            return drugs
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            # A broken import must not take the whole knowledge base down; the
+            # drugs stay usable and the field stays empty.
+            for d in drugs:
+                d.setdefault("brand_names_fa", [])
+            return drugs
+        by_slug = data.get("drugs") or {}
+        for d in drugs:
+            entries = by_slug.get(d["slug"]) or []
+            names = [
+                e["brand_fa"]
+                for e in entries
+                if isinstance(e, dict) and e.get("brand_fa")
+            ]
+            d["brand_names_fa"] = names
+            d["iran_brands"] = entries
+        return drugs
 
     def _read(self, key: str) -> list[dict[str, Any]]:
         path = self.dir / _SEED_FILES[key]

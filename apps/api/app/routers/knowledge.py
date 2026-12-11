@@ -12,6 +12,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.core.i18n import pick
+from app.core.iran_brands import get_iran_brands
 from app.core.knowledge import get_kb
 from app.engines import interactions as ix
 
@@ -140,10 +141,24 @@ def get_drug(slug: str, request: Request, lang: str = Query("en", pattern="^(en|
     if d is None:
         raise HTTPException(status_code=404, detail={"error": "drug_not_found", "slug": slug})
     _audit(request, "drugs.get", {"slug": slug})
+    book = get_iran_brands()
+    iran = [b.model_dump(exclude_none=True) for b in book.for_drug(slug)]
     return {
         "slug": d["slug"],
         "name": d["generic_name"],
+        "name_fa": d.get("name_fa"),
         "brand_names": d.get("brand_names", []),
+        # The Iranian list is separate from the international one on purpose: a
+        # reader deciding what is in the pharmacy needs to know which names are
+        # registered here, not which names exist somewhere.
+        "brand_names_fa": [b["brand_fa"] for b in iran],
+        "iran_brands": iran,
+        "iran_brands_status": {
+            "populated": book.populated,
+            "listed": len(iran),
+            "note_en": book.status()["note_en"] if not iran else "",
+            "note_fa": book.status()["note_fa"] if not iran else "",
+        },
         "drug_class": d["drug_class"],
         "class_code": d["class_code"],
         "high_alert": bool(d.get("high_alert")),

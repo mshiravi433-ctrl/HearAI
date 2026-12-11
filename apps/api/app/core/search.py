@@ -134,7 +134,23 @@ def _norm(text: str) -> str:
         .translate(_DIGIT_FOLD)
     )
     folded = _DIACRITIC.sub("", folded)
+    # ZWNJ is removed above so "می‌شود" == "میشود", but a writer who used a
+    # space instead ("می شود") must reach the same record. Searching is a
+    # question about intent, not about a typist's convention, so the compact
+    # form is compared with the spaced form at scoring time — see _variants.
     return re.sub(r"[\s_\-]+", " ", folded).strip()
+
+
+def _variants(needle: str) -> list[str]:
+    """
+    Spellings of one query that must all be matched.
+
+    "تست لوزار", "تست‌لوزار" and "تستلوزار" are one brand written three ways.
+    The variant without spaces catches the spaced query; the original catches
+    everything else.
+    """
+    compact = needle.replace(" ", "")
+    return [needle] if compact == needle else [needle, compact]
 
 
 @dataclass
@@ -168,6 +184,16 @@ class Hit:
 
 
 def _score_text(needle: str, haystack: str) -> tuple[int, str] | None:
+    """Rank one field against every spelling of the query."""
+    best: tuple[int, str] | None = None
+    for variant in _variants(needle):
+        scored = _score_one(variant, haystack)
+        if scored and (best is None or scored[0] > best[0]):
+            best = scored
+    return best
+
+
+def _score_one(needle: str, haystack: str) -> tuple[int, str] | None:
     """Rank one field against the query. Returns (score, match kind)."""
     if not haystack:
         return None
