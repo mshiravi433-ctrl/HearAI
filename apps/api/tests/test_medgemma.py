@@ -249,11 +249,15 @@ def test_providers_endpoint_reports_medgemma_block(client):
     r = client.get("/api/v1/ai/providers")
     assert r.status_code == 200
     body = r.json()
+    mg = body["providers"]["medgemma"]
     # Model id may legitimately be empty (nothing configured); what must always be
     # present is an explanation of that state, in both languages.
-    assert body["medgemma"]["model"]["note_en"]
-    assert body["medgemma"]["model"]["note_fa"]
-    assert body["medgemma"]["vision_enabled"] is False
+    assert mg["model"]["note_en"]
+    assert mg["model"]["note_fa"]
+    assert mg["vision_enabled"] is False
+    # Exactly one source of truth: the block lives under `providers`, not also
+    # at the top level where the two copies could drift apart.
+    assert "medgemma" not in body
     assert body["verify_endpoint"] == "/api/v1/ai/verify"
     # No credential material, ever.
     assert "sk-" not in r.text

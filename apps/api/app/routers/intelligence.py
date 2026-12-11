@@ -386,8 +386,9 @@ def ai_providers() -> dict[str, Any]:
     from app.ai import medgemma
 
     return {
+        # provider_status() already nests the medgemma block; repeating it here
+        # would give a client two sources of truth that can drift apart.
         "providers": provider.provider_status(),
-        "medgemma": medgemma.status_block(),
         "verify_endpoint": "/api/v1/ai/verify",
         "note_en": "Configuration is not evidence. Use POST /ai/verify to send one "
         "small request and see what actually answers.",
