@@ -491,3 +491,133 @@ def test_who_gho_is_recorded_as_reachable_but_empty() -> None:
     gho = registry["who_gho"]
     assert gho["status"] == "api_reachable"
     assert "no dermatology indicators" in gho["gives_en"]
+
+
+# --------------------------------------------------------------------------- #
+# Concurrency — the fix that made live mode work in production
+# --------------------------------------------------------------------------- #
+
+def test_live_mode_fans_out_and_keeps_the_section_order(monkeypatch) -> None:
+    """Seven sections are built concurrently but returned in the fixed order.
+
+    This is the regression test for the production defect: sequentially, Europe
+    PMC alone measured 8.2 s per query from a Vercel lambda, so a dossier that
+    issued a dozen queued calls came back with every live section empty. Threads
+    do not have an order, so the ordering has to be restored explicitly — and it
+    is asserted here rather than assumed.
+    """
+    import time as _time
+
+    def slow_json(url, params=None, *, timeout=20.0):
+        _time.sleep(0.05)
+        if "esearch" in url:
+            return True, {"esearchresult": {"idlist": ["4439720"]}}, "", 50
+        if "esummary" in url:
+            return True, {"result": {"4439720": {
+                "accessionid": "NBK448071", "title": "Atopic Dermatitis",
+                "pubdate": "2026", "authors": [{"name": "Kolb L"}]}}}, "", 50
+        return True, {"hitCount": 1, "resultList": {"result": [
+            {"pmid": "1", "title": "A paper", "pubYear": "2026",
+             "authorString": "X Y", "journalTitle": "J"}]}}, "", 50
+
+    def slow_text(url, *, timeout=12.0):
+        _time.sleep(0.05)
+        return True, (
+            '<h2>Evaluation</h2><p>Diagnosis is clinical and laboratory testing '
+            'is not required for typical disease.</p>'
+            '<img src="/x/y.jpg" alt="Contributed by Someone, MD">'
+        ), "", 50
+
+    monkeypatch.setattr(dd, "_fetch_json", slow_json)
+    monkeypatch.setattr(dd, "_fetch_text", slow_text)
+
+    d = dd.build_dossier("atopic-dermatitis", live=True)
+    assert [s["key"] for s in d["sections"]] == SEVEN, "concurrent build reordered the contract"
+
+
+#: Answers both the `esearch` and `esummary` shapes, because one mock stands in
+#: for both calls: a fixture keyed only by `esearchresult` makes `esummary` fail,
+#: and then `chapter()` short-circuits before fetching anything and the test
+#: silently measures nothing.
+_ESUMMARY_OK = {
+    "esearchresult": {"idlist": ["4439720"]},
+    "result": {"4439720": {
+        "accessionid": "NBK448071", "title": "Atopic Dermatitis",
+        "pubdate": "2026", "authors": [{"name": "Kolb L"}]}},
+}
+
+
+def test_the_statpearls_chapter_is_fetched_once_per_request(monkeypatch) -> None:
+    """Two sections want the chapter; it must be paid for once, not twice."""
+    fetched: list[str] = []
+
+    def counting_text(url, *, timeout=12.0):
+        fetched.append(url)
+        return True, (
+            '<h2>Evaluation</h2><p>Diagnosis is clinical and no laboratory '
+            'testing is required for typical disease at all.</p>'
+            '<img src="/x/y.jpg" alt="Contributed by Someone, MD">'
+        ), "", 20
+
+    monkeypatch.setattr(dd, "_fetch_json", lambda *a, **kw: (True, _ESUMMARY_OK, "", 10))
+    monkeypatch.setattr(dd, "_fetch_text", counting_text)
+
+    ctx = dd.LiveContext("Atopic Dermatitis")
+    # Ask twice, as `laboratory` and `images` would.
+    ctx.chapter()
+    ctx.chapter()
+    assert len(fetched) == 1, f"chapter fetched {len(fetched)} times, expected 1"
+
+
+def test_the_statpearls_chapter_is_not_cached_across_requests(monkeypatch) -> None:
+    """A warm container must not pin a chapter that upstream has updated."""
+    fetched: list[int] = []
+
+    def counting_text(url, *, timeout=12.0):
+        fetched.append(1)
+        return True, '<h2>Evaluation</h2><p>' + ("text " * 20) + '</p>', "", 10
+
+    monkeypatch.setattr(dd, "_fetch_json", lambda *a, **kw: (True, _ESUMMARY_OK, "", 10))
+    monkeypatch.setattr(dd, "_fetch_text", counting_text)
+
+    dd.LiveContext("X").chapter()
+    dd.LiveContext("X").chapter()
+    assert len(fetched) == 2, "the cache outlived its request"
+
+
+def test_a_failed_query_keeps_its_place_in_the_fan_out(monkeypatch) -> None:
+    """A query that fails is reported, not dropped from the result map."""
+    def half_dead(query, *, page_size=5):
+        if "pregnancy" in query:
+            return {"source": "europepmc", "ok": False, "papers": [],
+                    "error": "ReadTimeout", "fetched_at": "x"}
+        return {"source": "europepmc", "ok": True, "hit_count": 1, "papers": [
+            {"title": "T", "url": "https://x/1", "year": "2026"}]}
+
+    monkeypatch.setattr(dd, "_lit", half_dead)
+    p = dd.profile("atopic-dermatitis")
+    sec = dd.build_special_populations(p, {}, live=True, ctx=None)
+    # Pregnancy failed, but children/lactation answered, so the section is partial
+    # and the note names what is missing rather than the section vanishing.
+    assert sec.status == "partial"
+    assert "pregnancy" in sec.note_en
+
+def test_a_section_that_times_out_does_not_block_the_others(monkeypatch) -> None:
+    """One slow source must cost its own section, not the whole response."""
+    import time as _time
+
+    def slow_json(url, params=None, *, timeout=20.0):
+        q = (params or {}).get("query", "")
+        if "pregnancy" in q:
+            _time.sleep(0.4)          # the slow one
+        else:
+            _time.sleep(0.01)
+        return True, {"hitCount": 1, "resultList": {"result": [
+            {"pmid": "1", "title": "A", "pubYear": "2026"}]}}, "", 400
+
+    monkeypatch.setattr(dd, "_fetch_json", slow_json)
+    monkeypatch.setattr(dd, "_fetch_text", lambda *a, **kw: (False, "", "no", 1))
+
+    d = dd.build_dossier("atopic-dermatitis", live=True)
+    assert len(d["sections"]) == 7
+    assert sum(1 for s in d["sections"] if s["status"] != "not_available") >= 5

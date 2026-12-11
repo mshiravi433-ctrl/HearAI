@@ -46,6 +46,8 @@ import html
 import json
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
+import threading
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -59,7 +61,14 @@ _HERE = Path(__file__).resolve()
 _REPO = _HERE.parents[4]
 _SEED = _REPO / "data" / "seed"
 
-_TIMEOUT = httpx.Timeout(9.0, connect=5.0)
+#: Timeout for a source call. Europe PMC measured 8.2 s from a Vercel lambda for a
+#: single one-result query (the /sources/probe endpoint records this), so a 9 s
+#: envelope is not enough once calls are queued. 20 s is comfortably inside the
+#: 60 s function budget while still failing in a time a clinician will wait.
+_TIMEOUT_S = 20.0
+#: The literature index is the slowest source and gets the whole envelope.
+_LIT_TIMEOUT_S = 20.0
+_TIMEOUT = httpx.Timeout(_TIMEOUT_S, connect=5.0)
 
 #: A browser-ish UA. Several government endpoints reject the default httpx agent.
 _HEADERS = {
@@ -416,7 +425,7 @@ def _fetch_json(
     url: str,
     params: dict[str, Any] | None = None,
     *,
-    timeout: float = 9.0,
+    timeout: float = _TIMEOUT_S,
 ) -> tuple[bool, Any, str, int]:
     """Return (ok, payload, error, latency_ms). Never raises."""
     started = time.monotonic()
@@ -632,6 +641,60 @@ def _query_name(p: dict[str, Any]) -> str:
     return short if len(short) >= 4 else name
 
 
+class LiveContext:
+    """Per-request cache for the expensive live lookups.
+
+    A dossier touches StatPearls from two different sections (`laboratory` for
+    its Evaluation text, `images` for its figures) and Europe PMC from six. Left
+    alone, that is a dozen sequential round trips inside one serverless request,
+    which is how live mode came back empty in production: not because the sources
+    were down — five of six probed fine from the same lambda — but because the
+    request ran out of time waiting its own turn.
+
+    This object resolves the chapter at most once, on first use, under a lock so
+    that two builders reaching for it concurrently do not both pay for it. It is
+    created per request and never outlives one, so a chapter updated upstream is
+    picked up on the next call rather than being pinned for the life of a warm
+    container.
+    """
+
+    def __init__(self, name_en: str) -> None:
+        self._name = name_en
+        self._lock = threading.Lock()
+        self._sp: dict[str, Any] | None = None
+        self._chapter: dict[str, Any] | None = None
+
+    def statpearls(self) -> dict[str, Any]:
+        """Resolved chapter metadata (accession, url, pubdate, authors)."""
+        with self._lock:
+            if self._sp is None:
+                self._sp = resolve_statpearls(self._name)
+            return self._sp
+
+    def chapter(self) -> dict[str, Any]:
+        """The chapter split into `## Heading` sections, fetched at most once."""
+        sp = self.statpearls()
+        with self._lock:
+            if self._chapter is None:
+                self._chapter = (
+                    fetch_statpearls_sections(sp["accession"])
+                    if sp.get("ok")
+                    else {"ok": False, "sections": {}, "figures": []}
+                )
+            return self._chapter
+
+    def section_text(self, *headings: str) -> str:
+        """First non-empty section among `headings`, or ''."""
+        ch = self.chapter()
+        if not ch.get("ok"):
+            return ""
+        for h in headings:
+            text = ch["sections"].get(h)
+            if text:
+                return text
+        return ""
+
+
 def _trim(text: str, limit: int) -> str:
     """Cut at a sentence boundary near `limit`, never mid-word."""
     text = re.sub(r"\s+", " ", text).strip()
@@ -667,6 +730,7 @@ def search_literature(
         _EPMC,
         {"query": query, "format": "json", "pageSize": page_size, "resultType": "lite",
          "sort": sort},
+        timeout=_LIT_TIMEOUT_S,
     )
     if not ok:
         out["error"] = err
@@ -727,6 +791,44 @@ _VET_EXCLUDE = "NOT (JOURNAL:\"Vet Dermatol\" OR TITLE:veterinary OR TITLE:canin
 
 def _lit(query: str, *, page_size: int = 5) -> dict[str, Any]:
     return search_literature(f"{query} {_VET_EXCLUDE}", page_size=page_size)
+
+
+#: Enough workers for the widest fan-out (the 2 + 4 queries the epidemiology and
+#: special-population sections issue) without opening more sockets than a
+#: serverless function wants to manage.
+_FANOUT = 6
+
+
+def _lit_many(queries: dict[str, str], *, page_size: int = 4) -> dict[str, dict[str, Any]]:
+    """Run several literature queries concurrently, keyed by caller-chosen name.
+
+    Sequential calls were the reason live mode returned nothing in production:
+    Europe PMC measured 8.2 s for a single one-result query from a Vercel lambda,
+    so the four queries behind `special_populations` spent 30+ seconds queueing
+    and every one of them hit its timeout. In parallel the wall time is the
+    slowest single call, not the sum.
+
+    A query that fails is returned with `ok=False` and its error; it never
+    disappears from the result, because "this query failed" and "this query found
+    nothing" lead to different notes in the UI.
+    """
+    if not queries:
+        return {}
+    out: dict[str, dict[str, Any]] = {}
+    with ThreadPoolExecutor(max_workers=min(_FANOUT, len(queries))) as pool:
+        futures = {
+            pool.submit(_lit, q, page_size=page_size): key
+            for key, q in queries.items()
+        }
+        for fut, key in futures.items():
+            try:
+                out[key] = fut.result()
+            except Exception as exc:  # noqa: BLE001 — a worker dying is a failed query
+                out[key] = {
+                    "source": "europepmc", "ok": False, "papers": [],
+                    "error": f"{type(exc).__name__}: {exc}"[:180], "fetched_at": _now(),
+                }
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -793,7 +895,8 @@ def _curated_rows(deep: dict[str, Any], group: str) -> list[dict[str, Any]]:
     return out
 
 
-def build_summary(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> Section:
+def build_summary(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
+                  ctx: "LiveContext | None" = None) -> Section:
     """خلاصه بیماری — the profile's authored summary, plus MedlinePlus by ICD code."""
     curated: list[dict[str, Any]] = []
     if p.get("summary_en"):
@@ -851,7 +954,8 @@ def build_summary(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> Sec
     )
 
 
-def build_epidemiology(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> Section:
+def build_epidemiology(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
+                       ctx: "LiveContext | None" = None) -> Section:
     """اپیدمیولوژی — authored claims, plus current literature and Iranian data."""
     curated = _curated_rows(deep, "epidemiology")
     live_items: list[dict[str, Any]] = []
@@ -859,13 +963,20 @@ def build_epidemiology(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -
 
     if live:
         name = _query_name(p)
-        general = _lit(_LIT_TEMPLATES["epidemiology"].format(name=name), page_size=4)
+        found = _lit_many(
+            {
+                "general": _LIT_TEMPLATES["epidemiology"].format(name=name),
+                "iran": _LIT_TEMPLATES["iranian"].format(name=name),
+            },
+            page_size=4,
+        )
+        general = found.get("general") or {}
         if general.get("ok"):
             sources.append("europepmc")
             live_items.extend(
                 {**paper, "kind": "epidemiology"} for paper in general["papers"]
             )
-        iran = _lit(_LIT_TEMPLATES["iranian"].format(name=name), page_size=4)
+        iran = found.get("iran") or {}
         if iran.get("ok") and iran["papers"]:
             live_items.extend({**paper, "kind": "iran"} for paper in iran["papers"])
             sources.append("europepmc_iran")
@@ -888,7 +999,8 @@ def build_epidemiology(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -
                    sources=sources, retrieved_at=_now(), note_en=note_en, note_fa=note_fa)
 
 
-def build_treatment(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> Section:
+def build_treatment(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
+                    ctx: "LiveContext | None" = None) -> Section:
     """پروتکل درمانی — lines of therapy from the seed, guidelines from the index."""
     curated = _curated_rows(deep, "treatment")
     live_items: list[dict[str, Any]] = []
@@ -920,7 +1032,8 @@ def build_treatment(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> S
     )
 
 
-def build_histopathology(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> Section:
+def build_histopathology(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
+                         ctx: "LiveContext | None" = None) -> Section:
     """بافت‌شناسی — staged microscopic findings, plus pathology literature."""
     curated = _curated_rows(deep, "histopathology")
     live_items: list[dict[str, Any]] = []
@@ -948,7 +1061,8 @@ def build_histopathology(p: dict[str, Any], deep: dict[str, Any], *, live: bool)
                    retrieved_at=_now(), note_en=note_en, note_fa=note_fa)
 
 
-def build_laboratory(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> Section:
+def build_laboratory(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
+                     ctx: "LiveContext | None" = None) -> Section:
     """آزمایشات بیماری — indicated tests and the tests that are not needed."""
     curated = _curated_rows(deep, "tests")
     live_items: list[dict[str, Any]] = []
@@ -960,27 +1074,26 @@ def build_laboratory(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> 
             sources.append("europepmc")
             live_items.extend({**x, "kind": "diagnostic"} for x in lit["papers"])
         # Fall back to the StatPearls Evaluation section only when the seed has
-        # no authored test rows for this disease.
-        if not curated:
-            sp = resolve_statpearls(p.get("name_en", ""))
+        # no authored test rows for this disease. The context means this reuses
+        # the chapter the images section already fetched.
+        if not curated and ctx is not None:
+            sp = ctx.statpearls()
             if sp.get("ok"):
-                ch = fetch_statpearls_sections(sp["accession"])
-                if ch.get("ok"):
-                    for heading in ("evaluation", "diagnosis", "workup"):
-                        text = ch["sections"].get(heading)
-                        if text:
-                            live_items.append(
-                                {
-                                    "kind": "reference",
-                                    "heading": heading.title(),
-                                    "text_en": text,
-                                    "source": f"StatPearls, {sp.get('title')}",
-                                    "url": sp["chapter_url"],
-                                    "pubdate": sp.get("pubdate"),
-                                }
-                            )
-                            sources.append("ncbi_statpearls")
-                            break
+                for heading in ("evaluation", "diagnosis", "workup"):
+                    text = ctx.section_text(heading)
+                    if text:
+                        live_items.append(
+                            {
+                                "kind": "reference",
+                                "heading": heading.title(),
+                                "text_en": text,
+                                "source": f"StatPearls, {sp.get('title')}",
+                                "url": sp["chapter_url"],
+                                "pubdate": sp.get("pubdate"),
+                            }
+                        )
+                        sources.append("ncbi_statpearls")
+                        break
 
     if not curated and not live_items:
         return Section(key="laboratory", status="not_available",
@@ -997,7 +1110,8 @@ def build_laboratory(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> 
                    retrieved_at=_now(), note_en=note_en, note_fa=note_fa)
 
 
-def build_special_populations(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> Section:
+def build_special_populations(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
+                              ctx: "LiveContext | None" = None) -> Section:
     """گسترش در جمعیت خاص — pregnancy, lactation, children, older adults.
 
     Four parallel queries, each tagged with the population it answers, so the UI
@@ -1023,10 +1137,20 @@ def build_special_populations(p: dict[str, Any], deep: dict[str, Any], *, live: 
     ]
 
     live_items: list[dict[str, Any]] = []
+
+    # Every population query goes out at once. Sequentially this section spent
+    # 30+ s in a serverless function and always came back empty.
+    wanted = {key: tmpl.format(name=name) for key, _en, _fa, tmpl in groups}
+    # Lactation gets its own query: the coarser "pregnancy OR lactation" term
+    # above would bury it, and it is a distinct clinical question.
+    wanted["lactation"] = (f'(TITLE:"{name}") AND (TITLE:lactation OR '
+                           f'TITLE:breastfeeding OR ABSTRACT:"breast-feeding")')
+    found = _lit_many(wanted, page_size=3)
+
     sources: list[str] = []
     failures = 0
-    for key, label_en, label_fa, tmpl in groups:
-        lit = _lit(tmpl.format(name=name), page_size=3)
+    for key, label_en, label_fa, _tmpl in groups:
+        lit = found.get(key) or {}
         if not lit.get("ok"):
             failures += 1
             continue
@@ -1037,10 +1161,7 @@ def build_special_populations(p: dict[str, Any], deep: dict[str, Any], *, live: 
                  "population_fa": label_fa, "hit_count": lit.get("hit_count")}
             )
 
-    # Lactation gets its own source: LactMed is a Bookshelf database, and the
-    # coarser "pregnancy OR lactation" query above would bury it.
-    lactation = _lit(f'(TITLE:"{name}") AND (TITLE:lactation OR TITLE:breastfeeding '
-                     f'OR ABSTRACT:"breast-feeding")', page_size=2)
+    lactation = found.get("lactation") or {}
     if lactation.get("ok") and lactation["papers"]:
         for paper in lactation["papers"]:
             live_items.append({**paper, "population": "lactation",
@@ -1068,7 +1189,8 @@ def build_special_populations(p: dict[str, Any], deep: dict[str, Any], *, live: 
                    note_en=note_en, note_fa=note_fa)
 
 
-def build_images(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> Section:
+def build_images(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
+                 ctx: "LiveContext | None" = None) -> Section:
     """عکس — licensed images with caption and attribution, or an explicit none.
 
     Only images we hold with a verified licence are shown against a diagnosis.
@@ -1087,10 +1209,10 @@ def build_images(p: dict[str, Any], deep: dict[str, Any], *, live: bool) -> Sect
     live_items: list[dict[str, Any]] = []
     sources = ["curated_images"] if curated else []
 
-    if live:
-        sp = resolve_statpearls(p.get("name_en", ""))
+    if live and ctx is not None:
+        sp = ctx.statpearls()
         if sp.get("ok"):
-            ch = fetch_statpearls_sections(sp["accession"])
+            ch = ctx.chapter()
             if ch.get("ok") and ch.get("figures"):
                 for fig in ch["figures"][:4]:
                     live_items.append(
@@ -1228,25 +1350,40 @@ def build_dossier(slug_or_icd: str, *, live: bool = True) -> dict[str, Any] | No
         return None
 
     deep = _deep().get(p["slug"]) or {}
-    built: list[Section] = []
-    for key in SECTION_KEYS:
+    #: One context per request: the StatPearls chapter is resolved once even
+    #: though two sections want it.
+    ctx = LiveContext(_query_name(p)) if live else None
+
+    def _run(key: str) -> Section:
         builder = _BUILDERS[key]
         try:
-            built.append(builder(p, deep, live=live))
+            return builder(p, deep, live=live, ctx=ctx)
         except Exception as exc:  # noqa: BLE001 — one broken section must not sink six
             # A builder failing is a defect, and it is reported as one. The
             # remaining six sections still return.
-            built.append(
-                Section(
-                    key=key,
-                    status="not_available",
-                    reason=_reason(
-                        "source_unreachable",
-                        detail_en=f"section builder error: {type(exc).__name__}",
-                        detail_fa=f"خطای سازندهٔ بخش: {type(exc).__name__}",
-                    ),
-                )
+            return Section(
+                key=key,
+                status="not_available",
+                reason=_reason(
+                    "source_unreachable",
+                    detail_en=f"section builder error: {type(exc).__name__}",
+                    detail_fa=f"خطای سازندهٔ بخش: {type(exc).__name__}",
+                ),
             )
+
+    if not live:
+        # Offline is pure local file reading: parallelising it buys nothing and
+        # costs a thread pool on a path that runs in microseconds.
+        built = [_run(k) for k in SECTION_KEYS]
+    else:
+        # The seven sections are independent, and six of them wait on the
+        # network. Built in sequence they summed to more than a serverless
+        # request allows; built together the wall time is the slowest section,
+        # not the total. Order is restored below from SECTION_KEYS, because the
+        # contract is an order and threads do not have one.
+        with ThreadPoolExecutor(max_workers=len(SECTION_KEYS)) as pool:
+            by_key = dict(zip(SECTION_KEYS, pool.map(_run, SECTION_KEYS)))
+        built = [by_key[k] for k in SECTION_KEYS]
 
     counts = {"sourced": 0, "partial": 0, "not_available": 0}
     for s in built:
