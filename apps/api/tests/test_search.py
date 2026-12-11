@@ -42,6 +42,10 @@ def test_every_collection_is_indexed() -> None:
         "calculator": "score",
         "graph": "ejection",
         "evidence": "guideline",
+        # The index collections are reached by a term that is in medicine but not
+        # in the curated corpus — which is the whole point of having them.
+        "icd_code": "cholera",
+        "atc_drug": "dulaglutide",
     }
     for expected, query in probes.items():
         result = search_all(KB, GRAPH, query)

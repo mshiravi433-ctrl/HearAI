@@ -16,6 +16,7 @@ from app.models.schemas import HealthResponse
 from app.routers import (
     agents,
     cases,
+    catalogue,
     clinical,
     governance,
     graph,
@@ -74,6 +75,7 @@ app.add_middleware(
 app.state.audit = AuditLog(enabled=settings.audit_log_enabled)
 
 app.include_router(knowledge.router, prefix=settings.api_prefix)
+app.include_router(catalogue.router, prefix=settings.api_prefix)
 app.include_router(clinical.router, prefix=settings.api_prefix)
 app.include_router(cases.router, prefix=settings.api_prefix)
 app.include_router(agents.router, prefix=settings.api_prefix)

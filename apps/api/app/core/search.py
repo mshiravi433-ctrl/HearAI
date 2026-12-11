@@ -62,6 +62,22 @@ COLLECTION_META: dict[str, dict[str, Any]] = {
         "href": "/procedures/{slug}",
         "why": {"en": "Procedure reference", "fa": "مرجع اقدام"},
     },
+    "icd_code": {
+        "label": {"en": "ICD-10 codes", "fa": "کدهای ICD-10"},
+        "href": "/catalogue/icd10/{slug}",
+        "why": {
+            "en": "Code and title only — no clinical advice",
+            "fa": "فقط کد و عنوان — بدون توصیهٔ بالینی",
+        },
+    },
+    "atc_drug": {
+        "label": {"en": "ATC substances", "fa": "مواد ATC"},
+        "href": "/catalogue/atc/{slug}",
+        "why": {
+            "en": "Substance and class only — no dose or interaction",
+            "fa": "فقط ماده و طبقه — بدون دوز یا تداخل",
+        },
+    },
     "monograph": {
         "label": {"en": "Monographs", "fa": "جزوه‌ها"},
         "href": "/monographs/{slug}",
@@ -287,6 +303,68 @@ class UnifiedSearch:
                 )
             )
 
+    def _catalogue_hits(self, needle: str, hits: list[Hit], limit: int = 12) -> None:
+        """
+        Index hits, ranked below every curated collection.
+
+        A written record and a bare ICD title can both match "myocardial
+        infarction", but only one of them can be read. Curated hits are collected
+        first and this appends after them, so a catalogue row never displaces a
+        page that actually says something.
+        """
+        from app.core.catalogue import get_drug_catalogue, get_icd_catalogue
+
+        icd = get_icd_catalogue()
+        matched = 0
+        for code in icd.codes:
+            scored = _score_text(needle, code["title"])
+            if not scored:
+                continue
+            hits.append(
+                Hit(
+                    collection="icd_code",
+                    id=code["code"],
+                    slug=code["code"],
+                    title_en=code["title"],
+                    title_fa=code["title"],
+                    subtitle_en=f"ICD-10 {code['code']} · index only",
+                    subtitle_fa=f"ICD-10 {code['code']} · فقط نمایه",
+                    score=scored[0] - 30,
+                    match=scored[1],
+                    href=COLLECTION_META["icd_code"]["href"],
+                )
+            )
+            matched += 1
+            if matched >= limit:
+                break
+
+        drugs = get_drug_catalogue()
+        matched = 0
+        for substance in drugs.drugs:
+            name = substance["names"][0] if substance.get("names") else ""
+            if not name:
+                continue
+            scored = _score_text(needle, name)
+            if not scored:
+                continue
+            hits.append(
+                Hit(
+                    collection="atc_drug",
+                    id=substance["atc5"],
+                    slug=substance["atc5"],
+                    title_en=name,
+                    title_fa=name,
+                    subtitle_en=f"ATC {substance['atc5']} · {substance.get('atc4_name', '')}",
+                    subtitle_fa=f"ATC {substance['atc5']} · {substance.get('atc4_name', '')}",
+                    score=scored[0] - 30,
+                    match=scored[1],
+                    href=COLLECTION_META["atc_drug"]["href"],
+                )
+            )
+            matched += 1
+            if matched >= limit:
+                break
+
     def _procedure_hits(self, needle: str, hits: list[Hit]) -> None:
         for procedure in self.kb.procedures:
             scored = _score_text(needle, procedure.get("name_en", ""))
@@ -420,6 +498,10 @@ class UnifiedSearch:
         self._calculator_hits(needle, hits)
         self._graph_hits(needle, hits)
         self._evidence_hits(needle, hits)
+        # Last, and always: an index row must never outrank a page that can be
+        # read. These carry a lower score, but collection order is made explicit
+        # too so that a future weight change cannot silently invert it.
+        self._catalogue_hits(needle, hits)
 
         # Ties break on the shorter title: a query matching most of a short name
         # is a better hit than one matching part of a long sentence.
