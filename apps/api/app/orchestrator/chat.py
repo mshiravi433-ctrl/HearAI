@@ -37,6 +37,7 @@ from app.core.i18n import DISCLAIMER
 from app.core.knowledge import get_kb
 from app.engines import differential as diff_engine
 from app.engines import interactions as interaction_engine
+from app.orchestrator import extract as extract_mod
 from app.engines import labs as lab_engine
 from app.orchestrator import intent as intent_mod
 from app.orchestrator import plan as plan_mod
@@ -163,7 +164,38 @@ def _run_tool_steps(plan: plan_mod.Plan, question: str) -> dict[str, Any]:
                 result["unresolved_names"] = unresolved
                 payload = {"ok": True, "tool": "interactions", "result": result}
             elif step.tool == "labs":
-                payload = {"ok": True, "tool": "labs", "result": lab_engine.interpret([])}
+                # This was `interpret([])` — a hard-coded empty list. The tool was
+                # reachable, correct, and permanently empty: every creatinine in
+                # every message was read, shown and discarded before reaching it.
+                facts = extract_mod.extract(question)
+                if not facts.labs:
+                    failures.append({
+                        "tool": "labs",
+                        "reason_en": (
+                            "No laboratory value with a unit-bearing analyte name was "
+                            "found in the message, so there is nothing to interpret. "
+                            "Give the value and its name, for example "
+                            "'creatinine 2.4 mg/dL'."
+                        ),
+                        "reason_fa": (
+                            "هیچ مقدار آزمایشگاهی همراه با نام آنالیت در پیام پیدا نشد، "
+                            "پس چیزی برای تفسیر نیست. مقدار و نام آن را بنویسید، مثلاً "
+                            "«کراتینین ۲٫۴»."
+                        ),
+                    })
+                    step.result = {"ok": False}
+                    continue
+                payload = {
+                    "ok": True,
+                    "tool": "labs",
+                    "result": lab_engine.interpret(
+                        facts.labs,
+                        units=facts.units or None,
+                        age=facts.age,
+                        sex=facts.sex,
+                        lang=step.args.get("lang", "en") if step.args else "en",
+                    ),
+                }
             else:
                 payload = tools.run(step.tool, **step.args)
 
@@ -236,14 +268,72 @@ def _render_tool_result(
             lines.append(f"  _{note}_")
         return lines
 
-    if tool_id in {"labs", "egfr"}:
+    if tool_id == "labs":
+        summary = result.get("summary_fa" if fa else "summary_en")
+        if summary:
+            lines.append(f"- {summary}")
+        # The table is the point. A physician needs the value, its reference
+        # range and its flag; "3 abnormal of 3 analytes" without them is a
+        # headline with no article.
+        for f in result.get("findings") or []:
+            name = f.get("name_fa" if fa else "name_en") or f.get("analyte", "")
+            flag = f.get("flag", "")
+            unit = f.get("unit", "")
+            val = f.get("value")
+            lo, hi = f.get("reference_low"), f.get("reference_high")
+            ref = f" (ref {lo}–{hi})" if lo is not None and hi is not None else ""
+            marker = {"high": "↑", "low": "↓", "normal": "✓"}.get(flag, "")
+            state = {
+                "high": "بالا" if fa else "high",
+                "low": "پایین" if fa else "low",
+                "normal": "طبیعی" if fa else "normal",
+            }.get(flag, flag)
+            lines.append(f"  - {marker} **{name}** {val} {unit}{ref} — {state}")
+        for c in result.get("critical") or []:
+            name = c.get("name_fa" if fa else "name_en") or c.get("analyte", "")
+            lines.append(
+                "  - ⚠ "
+                + (
+                    f"**مقدار بحرانی — {name}**: نیازمند اقدام فوری"
+                    if fa
+                    else f"**CRITICAL — {name}**: needs immediate action"
+                )
+            )
+        for pat in (result.get("patterns") or [])[:4]:
+            if isinstance(pat, dict):
+                text = pat.get("description_fa" if fa else "description") or pat.get("name", "")
+            else:
+                text = str(pat)
+            if text:
+                lines.append(f"  - {'الگو' if fa else 'Pattern'}: {text}")
+        for corr in (result.get("drug_correlations") or [])[:4]:
+            if isinstance(corr, dict):
+                text = corr.get("note_fa" if fa else "note") or corr.get("note_en", "")
+            else:
+                text = str(corr)
+            if text:
+                lines.append(f"  - {'دارو' if fa else 'Drug'}: {text}")
+        for test in (result.get("recommended_tests") or [])[:4]:
+            if isinstance(test, dict):
+                text = test.get("name_fa" if fa else "name") or test.get("test", "")
+            else:
+                text = str(test)
+            if text:
+                lines.append(f"  - {'آزمایش پیشنهادی' if fa else 'Suggested test'}: {text}")
+        ref_note = result.get("reference_note")
+        if ref_note and not fa:
+            lines.append(f"  _{ref_note}_")
+        return lines
+
+    if tool_id == "egfr":
         summary = result.get("summary_en") or result.get("interpretation")
         if summary:
             lines.append(f"- {summary}")
-        for flag in (result.get("flags") or [])[:8]:
-            lines.append(f"  - {flag}")
-        if not summary and not result.get("flags"):
-            lines.append("- " + ("نتیجه‌ای برای تفسیر نیست" if fa else "Nothing to interpret"))
+        else:
+            val = result.get("egfr") or result.get("value")
+            stage = result.get("stage") or result.get("ckd_stage")
+            if val is not None:
+                lines.append(f"- eGFR {val} mL/min/1.73m²{' — ' + str(stage) if stage else ''}")
         return lines
 
     if tool_id == "differential":

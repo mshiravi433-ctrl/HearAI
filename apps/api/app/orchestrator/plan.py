@@ -376,6 +376,22 @@ def _plan_tools(
             )
         )
 
+    # Laboratory interpretation. Planned whenever the message actually contains
+    # a laboratory value; until now the tool existed, was offered as a candidate
+    # for `lab` intent, and never received a step, so it could not run at all.
+    if intent.intent in {"lab"} or _has_lab_values(question):
+        steps.append(
+            Step(
+                kind="tool",
+                label_en="Laboratory interpretation",
+                label_fa="تفسیر آزمایشگاه",
+                tool="labs",
+                args={"lang": intent.language},
+                why_en="The message contains laboratory values to interpret.",
+                why_fa="پیام مقادیر آزمایشگاهی برای تفسیر دارد.",
+            )
+        )
+
     # Differential for case-shaped questions.
     if intent.intent in {"differential", "case"}:
         steps.append(
@@ -391,6 +407,17 @@ def _plan_tools(
         )
 
     return steps
+
+
+
+def _has_lab_values(question: str) -> bool:
+    """True when the message carries at least one analysable laboratory value."""
+    try:
+        from app.orchestrator.extract import extract
+
+        return bool(extract(question).labs)
+    except Exception:  # noqa: BLE001 - planning must never fail a turn
+        return False
 
 
 def _args_for(
