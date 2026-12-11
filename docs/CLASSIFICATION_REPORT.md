@@ -9,8 +9,8 @@ not from a feature checklist written in advance.
 the row says tested, by the named test file. Test counts are from a clean run of
 the suites at commit `056dae8`:
 
-- API: **544 passed, 1 skipped** (`cd apps/api && .venv/bin/python -m pytest`)
-- Web: **59 passed, 0 failed** (`cd apps/web && node --test lib/*.test.mjs`)
+- API: **635 passed, 3 skipped** (`cd apps/api && .venv/bin/python -m pytest`)
+- Web: **62 passed, 0 failed** (`cd apps/web && node --test lib/*.test.mjs`)
 
 **Deployment.** Both services are live at `056dae8`'s predecessor line:
 `https://cardioai-api.vercel.app` (API) and `https://cardioai-omega.vercel.app`
@@ -83,7 +83,7 @@ registry size.
 | C4 | Knowledge graph and exploration | **IMPLEMENTED AND TESTED** | `core/knowledge_graph.py` (894 lines, 33 functions), `test_knowledge_graph.py` (26). |
 | C5 | Corpus breadth suitable for a universal assistant | **IMPLEMENTED BUT NOT FULLY VALIDATED** | 19 diseases. Three are non-cardiac. Treat as a demonstration of the architecture, not a general medical reference. |
 | C6 | Complete ICD-10 index addressable | **IMPLEMENTED AND TESTED** | `data/seed/icd10-catalog.json` (WHO ICD-10 2019, CC0): 22 chapters, 274 blocks, 12,246 codes. `core/catalogue.py`, `routers/catalogue.py`, `test_catalogue.py` (21). Every row reports `depth`, so an index entry cannot be read as an explanation. |
-| C7 | Persian titles for ICD-10 codes | **INTEGRATION READY** | `data/seed/icd10-names-fa.json` (Wikidata P494, CC0): 1,108 titles, 9.0% of codes. Searchable via `core/search.py`; `test_catalogue_persian.py` (9). The other 91% have no Persian title and the API returns `null` rather than falling back silently. An importer exists (`scripts/import_wikidata_names_fa.py`) but the bulk query is unreachable from the build network. |
+| C7 | Persian titles for ICD-10 codes | **INTEGRATION READY** | `data/seed/icd10-names-fa.json`: **1,497 Persian titles, 12.2% of the 12,246 codes** (1,477 Wikidata P494, CC0; 20 from exact-title Wikipedia interlanguage links, CC BY-SA). Searchable via `core/search.py`; guarded by `test_catalogue_persian.py` (9), `test_icd_persian_synonyms.py` (13) and `test_catalogue.py`. A further 15 codes have only a hand-written synonym. **The remaining 10,734 codes have no Persian name and the API returns `null` rather than a silent English fallback** — no machine translation is used anywhere. Importers: `scripts/import_wikidata_names_fa.py`, `scripts/catalogue_wikidata.py`. |
 
 ## D. Pharmacology
 
