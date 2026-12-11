@@ -47,6 +47,24 @@ CATALOGUE_NOTE_FA = (
 )
 
 
+def _iran_status() -> dict[str, Any]:
+    from app.core.iran_brands import get_iran_brands_atc
+
+    return get_iran_brands_atc().status()
+
+
+def _iran_brands(atc5: str) -> list[dict[str, Any]]:
+    from app.core.iran_brands import get_iran_brands_atc
+
+    return get_iran_brands_atc().for_atc5(atc5)
+
+
+def _iran_name_fa(atc5: str) -> str | None:
+    from app.core.iran_brands import get_iran_brands_atc
+
+    return get_iran_brands_atc().name_fa(atc5)
+
+
 def _curated_for_code(kb, code: str) -> dict[str, Any] | None:
     """
     The written record a code belongs to, if any.
@@ -93,6 +111,7 @@ def catalogue_summary() -> dict[str, Any]:
         "drugs": {
             **drugs.counts,
             "curated_records": len(kb.drugs),
+            "iran_brands": _iran_status(),
             "source": DRUG_SOURCE,
         },
         "depth_note_en": CATALOGUE_NOTE_EN,
@@ -273,6 +292,8 @@ def atc_drugs(
         items.append(
             {
                 **row,
+                "name_fa": _iran_name_fa(row["atc5"]),
+                "iran_brands": len(_iran_brands(row["atc5"])),
                 "depth": "curated" if record else "catalogue",
                 "curated_slug": record["slug"] if record else None,
                 "curated_name_fa": record.get("name_fa") if record else None,
@@ -301,6 +322,9 @@ def atc_drug(code: str) -> dict[str, Any]:
             detail={"error": "atc_code_not_found", "code": code},
         )
 
+    from app.core.iran_brands import get_iran_brands_atc
+
+    iran_atc = get_iran_brands_atc()
     kb = get_kb()
     record = None
     for name in row.get("names", []):
@@ -327,6 +351,20 @@ def atc_drug(code: str) -> dict[str, Any]:
             }
             if record
             else None
+        ),
+        # Persian generic name and Iranian trade names, keyed by ATC5 so they
+        # exist for the whole catalogue and not only for the 81 written pages.
+        "name_fa": iran_atc.name_fa(row["atc5"]),
+        "iran_brands": iran_atc.for_atc5(row["atc5"]),
+        "iran_brands_note_en": (
+            "Trade names registered in Iran for this substance, as printed by the "
+            "Iranian source. A brand may appear under more than one ATC code when it "
+            "is sold in both a plain and a combined form."
+        ),
+        "iran_brands_note_fa": (
+            "نام‌های تجاری ثبت‌شده در ایران برای این ماده، همان‌گونه که منبع ایرانی "
+            "چاپ کرده است. یک برند ممکن است زیر بیش از یک کد ATC بیاید، چون هم شکل "
+            "خالص و هم ترکیبی‌اش عرضه می‌شود."
         ),
         "ddd_note_en": (
             "A defined daily dose is a statistical unit for drug-utilisation "

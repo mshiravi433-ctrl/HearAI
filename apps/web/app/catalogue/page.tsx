@@ -104,12 +104,27 @@ export default function CataloguePage() {
       />
 
       {summary && (
-        <section className="glass mb-4 grid grid-cols-2 gap-3 p-4 sm:grid-cols-4">
-          <Stat label={fa ? "کد بیماری" : "Disease codes"} value={summary.diseases.codes} />
-          <Stat label={fa ? "فصل" : "Chapters"} value={summary.diseases.chapters} />
-          <Stat label={fa ? "مادهٔ دارویی" : "Drug substances"} value={summary.drugs.substances} />
-          <Stat label={fa ? "گروه درمانی" : "Therapeutic groups"} value={summary.drugs.groups} />
-        </section>
+        <>
+          <section className="glass mb-3 grid grid-cols-2 gap-3 p-4 sm:grid-cols-4">
+            <Stat label={fa ? "کد بیماری" : "Disease codes"} value={summary.diseases.codes} />
+            <Stat label={fa ? "با عنوان فارسی" : "With Persian title"} value={summary.diseases.persian_titles} />
+            <Stat label={fa ? "مادهٔ دارویی" : "Drug substances"} value={summary.drugs.substances} />
+            <Stat
+              label={fa ? "نام تجاری ایرانی" : "Iranian brands"}
+              value={summary.drugs.iran_brands.brands_listed}
+            />
+          </section>
+          <div className="glass mb-4 p-3">
+            <p className="text-[11.5px] leading-relaxed text-slate-400">
+              {fa ? summary.drugs.iran_brands.coverage.note_fa : summary.drugs.iran_brands.coverage.note_en}
+            </p>
+            <p className="mt-1 text-[10.5px] text-slate-500">
+              {fa
+                ? `${summary.drugs.iran_brands.atc5_covered.toLocaleString()} ماده، نام تجاری ایرانی ثبت‌شده دارد.`
+                : `${summary.drugs.iran_brands.atc5_covered.toLocaleString()} substances have a registered Iranian trade name.`}
+            </p>
+          </div>
+        </>
       )}
 
       {note && (
@@ -247,11 +262,12 @@ export default function CataloguePage() {
                   </code>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13px] capitalize text-fg-strong">
-                      {d.names.join(", ")}
+                      {fa && d.name_fa ? d.name_fa : d.names.join(", ")}
                     </span>
                     <span className="mt-0.5 block truncate text-[10.5px] text-slate-500">
                       {d.atc4_name}
                       {d.ddd ? ` · DDD ${d.ddd}${d.ddd_unit ?? ""}` : ""}
+                      {d.iran_brands ? ` · ${d.iran_brands} ${fa ? "نام تجاری ایرانی" : "Iranian brands"}` : ""}
                     </span>
                   </span>
                   {d.depth === "curated" && (

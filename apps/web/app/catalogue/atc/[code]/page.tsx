@@ -60,7 +60,11 @@ export default function AtcDrugPage() {
           { label: data.atc5 },
         ]}
         eyebrow={`ATC · ${data.atc5}`}
-        title={data.names.map((n) => n[0]?.toUpperCase() + n.slice(1)).join(", ")}
+        title={
+          fa && data.name_fa
+            ? data.name_fa
+            : data.names.map((n) => n[0]?.toUpperCase() + n.slice(1)).join(", ")
+        }
         description={data.atc4_name ? `${data.atc4} — ${data.atc4_name}` : undefined}
       />
 
@@ -97,6 +101,39 @@ export default function AtcDrugPage() {
       )}
 
       <section className="glass p-4">
+        <h2 className="mb-1 text-[12px] font-semibold uppercase tracking-wide text-slate-400">
+          {fa ? "نام‌های تجاری در ایران" : "Iranian trade names"}
+        </h2>
+        {data.iran_brands.length === 0 ? (
+          <p className="mt-2 text-[12px] text-slate-500">
+            {fa
+              ? "هیچ نام تجاری ایرانی برای این ماده در فهرست واردشده نیست."
+              : "No Iranian trade name for this substance is in the imported list."}
+          </p>
+        ) : (
+          <>
+            <p className="mb-2 text-[11px] leading-relaxed text-slate-500">
+              {fa ? data.iran_brands_note_fa : data.iran_brands_note_en}
+            </p>
+            <ul className="flex flex-wrap gap-1.5">
+              {data.iran_brands.map((b) => (
+                <li
+                  key={b.brand_fa}
+                  className="rounded-lg border border-teal-400/25 bg-teal-400/[0.07] px-2.5 py-1 text-[12.5px] text-teal-200"
+                  title={`${b.generic.join(", ")}${b.companies.length ? ` · ${b.companies[0]}` : ""}`}
+                >
+                  {b.brand_fa}
+                  {b.products > 1 && (
+                    <span className="ms-1 text-[10px] text-teal-400/60">×{b.products}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+
+      <section className="glass mt-3 p-4">
         <h2 className="mb-2 text-[12px] font-semibold uppercase tracking-wide text-slate-400">
           {fa ? "طبقه‌بندی" : "Classification"}
         </h2>

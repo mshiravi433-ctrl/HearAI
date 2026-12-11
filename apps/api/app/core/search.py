@@ -157,16 +157,37 @@ def _norm(text: str) -> str:
     return re.sub(r"[\s_\-]+", " ", folded).strip()
 
 
+# Persian long vowels are written with و and ی, and Iranian sources are
+# inconsistent about how they transliterate: the Iranian drug file writes
+# «لواتیروکسین» for levothyroxine while a user types «لووتیروکسین»; «آسیکلوویر»
+# appears against «آسیکلووییر»; «نیتروفورانتوین» against «نیتروفورانتوئین».
+# A cluster of و/ی carries one vowel no matter how many letters are in it, so the
+# whole cluster collapses to a single و. Consonants are untouched.
+# A cluster collapses to a single placeholder rather than to a real letter: if it
+# collapsed to و, then «آسیکلوویر» would turn that و into the vowel and swallow
+# the following ا, and two spellings that differ only in length would stop
+# matching. The placeholder is outside the Persian block precisely so it cannot
+# collide with a letter that is genuinely next.
+_VOWEL_CLUSTER = re.compile(r"[\u0648\u06cc\u0627\u0623\u0626]+")
+_VOWEL_MARK = "\u2400"
+
+
+def _collapse_vowels(text: str) -> str:
+    return _VOWEL_CLUSTER.sub(_VOWEL_MARK, text)
+
+
 def _variants(needle: str) -> list[str]:
     """
     Spellings of one query that must all be matched.
 
-    "تست لوزار", "تست‌لوزار" and "تستلوزار" are one brand written three ways.
-    The variant without spaces catches the spaced query; the original catches
-    everything else.
+    Three kinds of variance, and all of them are real: a brand written with and
+    without a space ("تست لوزار" / "تستلوزار"), a long vowel printed once or twice
+    ("لواتیروکسین" / "لووتیروکسین"), and the two stacked on top of each other.
     """
-    compact = needle.replace(" ", "")
-    return [needle] if compact == needle else [needle, compact]
+    forms = {needle}
+    forms.add(_collapse_vowels(needle))
+    forms.update(f.replace(" ", "") for f in list(forms))
+    return sorted(forms, key=len, reverse=True)
 
 
 @dataclass
@@ -227,7 +248,15 @@ def _score_one(needle: str, haystack: str) -> tuple[int, str] | None:
     """
     if not haystack:
         return None
+    # Normalise first, collapse second. Collapsing before folding meant the
+    # query carried a آ that the haystack had already folded to ا, and two
+    # equal words compared unequal.
+    needle = _norm(needle)
+    if _is_persian(needle):
+        needle = _collapse_vowels(needle)
     hay = _norm(haystack)
+    if _is_persian(hay):
+        hay = _collapse_vowels(hay)
     if hay == needle:
         return FIELD_WEIGHTS["exact"], "exact"
     if hay.startswith(needle):
@@ -360,12 +389,26 @@ class UnifiedSearch:
                 break
 
         drugs = get_drug_catalogue()
+        # The Iranian book gives every substance a Persian generic name and a set
+        # of trade names. Searching «لوسار» must reach losartan, so those strings
+        # are scored alongside the English generic rather than instead of it.
+        from app.core.iran_brands import get_iran_brands_atc
+
+        iran = get_iran_brands_atc()
         matched = 0
         for substance in drugs.drugs:
             name = substance["names"][0] if substance.get("names") else ""
             if not name:
                 continue
             scored = _score_text(needle, name)
+            if not scored and _is_persian(needle):
+                name_fa = iran.name_fa(substance["atc5"])
+                scored = _score_text(needle, name_fa) if name_fa else None
+                if not scored:
+                    for brand in iran.for_atc5(substance["atc5"]):
+                        scored = _score_text(needle, brand["brand_fa"])
+                        if scored:
+                            break
             if not scored:
                 continue
             hits.append(
@@ -374,7 +417,7 @@ class UnifiedSearch:
                     id=substance["atc5"],
                     slug=substance["atc5"],
                     title_en=name,
-                    title_fa=name,
+                    title_fa=iran.name_fa(substance["atc5"]) or name,
                     subtitle_en=f"ATC {substance['atc5']} · {substance.get('atc4_name', '')}",
                     subtitle_fa=f"ATC {substance['atc5']} · {substance.get('atc4_name', '')}",
                     score=scored[0] - 30,

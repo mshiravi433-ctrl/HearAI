@@ -910,11 +910,25 @@ export type AtcGroup = {
   substances: number;
 };
 
+export type IranBrand = {
+  brand_fa: string;
+  atc5: string[];
+  generic: string[];
+  products: number;
+  irc: string[];
+  forms: string[];
+  companies: string[];
+};
+
 export type AtcDrug = {
   atc5: string;
   atc4: string;
   atc4_name: string;
   names: string[];
+  /** Persian generic name from the Iranian source, or absent. */
+  name_fa?: string | null;
+  /** How many Iranian trade names are registered for this substance. */
+  iran_brands?: number;
   ddd: string | null;
   ddd_unit: string | null;
   route: string | null;
@@ -925,6 +939,10 @@ export type AtcDrug = {
 };
 
 export type AtcDrugDetail = AtcDrug & {
+  name_fa: string | null;
+  iran_brands: IranBrand[];
+  iran_brands_note_en: string;
+  iran_brands_note_fa: string;
   curated: { slug: string; name_fa: string; href: string } | null;
   ddd_note_en: string;
   ddd_note_fa: string;
@@ -947,6 +965,13 @@ export type CatalogueSummary = {
     substances: number;
     groups: number;
     with_ddd: number;
+    iran_brands: {
+      populated: boolean;
+      brands_listed: number;
+      atc5_covered: number;
+      coverage: { note_en: string; note_fa: string; generics_mapped_to_atc: number; generics_in_source: number };
+      source: { title: string; via: string; licence: string };
+    };
     curated_records: number;
     source: { title: string; version: string; licence: string; via: string };
   };
