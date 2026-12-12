@@ -28,6 +28,7 @@ from app.routers import (
     pharmacology,
     precision,
     prognosis,
+    providers,
     reasoning,
     orchestrator,
     reports,
@@ -77,6 +78,7 @@ app.state.audit = AuditLog(enabled=settings.audit_log_enabled)
 
 app.include_router(knowledge.router, prefix=settings.api_prefix)
 app.include_router(dermatology.router, prefix=settings.api_prefix)
+app.include_router(providers.router, prefix=settings.api_prefix)
 app.include_router(catalogue.router, prefix=settings.api_prefix)
 app.include_router(clinical.router, prefix=settings.api_prefix)
 app.include_router(cases.router, prefix=settings.api_prefix)

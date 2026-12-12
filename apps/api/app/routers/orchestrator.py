@@ -85,6 +85,7 @@ class ChatResponse(BaseModel):
     # empty" are different facts and the UI shows them differently.
     disease: dict[str, Any] | None = None
     dossier: dict[str, Any] | None = None
+    dossier_route: dict[str, Any] | None = None
     model: dict[str, Any]
     latency_ms: int
     disclaimer: dict[str, str]

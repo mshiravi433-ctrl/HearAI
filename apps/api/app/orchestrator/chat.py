@@ -579,6 +579,7 @@ def respond(
     # seven clinical sections underneath it would bury it.
     dossier: dict[str, Any] | None = None
     disease_match: dict[str, Any] | None = None
+    dossier_route: dict[str, Any] | None = None
     if question and not plan.safety.emergency:
         try:
             match = disease_detect.detect(question, lang=use_lang)
@@ -587,11 +588,26 @@ def respond(
         if match is not None:
             disease_match = match.as_dict()
             try:
-                from app.integrations.disease_dossier import build_dossier
+                # The routed build, not the bare one: it records which providers
+                # were asked for which section and verifies that every credited
+                # source is actually connected. A chat turn is exactly where a
+                # reader is entitled to ask "where did this come from", so the
+                # route travels with the answer.
+                from app.integrations.disease_router import build_routed
 
-                dossier = build_dossier(match.identifier, live=True)
+                routed = build_routed(
+                    match.identifier,
+                    live=True,
+                    specialty=plan.intent.specialty_id or None,
+                )
+                if routed is not None:
+                    dossier = routed.dossier
+                    dossier_route = routed.as_dict()["route"]
+                else:
+                    dossier_route = None
             except Exception as exc:  # noqa: BLE001 - a dossier failure must not fail the turn
                 dossier = None
+                dossier_route = None
                 disease_match["dossier_error"] = f"{type(exc).__name__}: {exc}"[:160]
 
     # Synthesis.
@@ -674,6 +690,9 @@ def respond(
         # it named none. Rendered as structure, never as generated prose.
         "disease": disease_match,
         "dossier": dossier,
+        # Which sources were asked, which answered, and which sections they
+        # filled. Present only when a dossier was built.
+        "dossier_route": dossier_route,
         "model": model_provenance,
         "latency_ms": elapsed,
         "conversation_id": conversation_id,

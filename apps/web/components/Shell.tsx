@@ -145,6 +145,21 @@ const SUBJECTS: Subject[] = [
     ],
   },
   {
+    // Its own group because it is *not* a dermatology page: it describes the
+    // sources that serve all thirty specialties, and filing it under dermatology
+    // would contradict the change that made it cross-specialty.
+    href: "/providers",
+    key: "resources",
+    fa: "همهٔ تخصص‌ها",
+    en: "All specialties",
+    hintFa: "ثبت منابع یکپارچه: چه منبعی برای کدام بخش در کدام تخصص متصل است",
+    hintEn: "Universal provider registry: which source serves which section in which specialty",
+    Icon: IconHeart,
+    members: [
+      { href: "/providers", fa: "ثبت منابع", en: "Provider registry" },
+    ],
+  },
+  {
     href: "/settings",
     key: "settings",
     fa: "تنظیمات",

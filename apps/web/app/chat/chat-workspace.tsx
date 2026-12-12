@@ -33,6 +33,7 @@ import {
   IconPlus,
   IconX,
 } from "@/components/Icons";
+import { DossierRoutePanel } from "@/components/DossierRoutePanel";
 import { DossierSections } from "@/components/DossierSections";
 import { chatApi } from "@/lib/api";
 import type {
@@ -682,6 +683,7 @@ function AssistantTurn({
             )}
           </div>
           <DossierSections dossier={r.dossier} lang={lang} />
+          {r.dossier_route && <DossierRoutePanel route={r.dossier_route} lang={lang} />}
         </div>
       )}
 

@@ -822,6 +822,8 @@ export interface ChatResponse {
   disease?: ChatDiseaseMatch | null;
   /** The seven-section dossier for that disease, or null when none was named. */
   dossier?: ChatDossier | null;
+  /** How the dossier was built: which providers were asked and what each step did. */
+  dossier_route?: DossierRoute | null;
   model: { provider?: string; model?: string; ok?: boolean; error?: string | null; latency_ms?: number };
   latency_ms: number;
   disclaimer: { en: string; fa: string };
@@ -893,6 +895,88 @@ export interface ChatDossier {
   policy_fa: string;
   disclaimer_en: string;
   disclaimer_fa: string;
+}
+
+export interface DossierRouteStep {
+  n: number;
+  key: string;
+  ran: boolean;
+  detail_en: string;
+  detail_fa: string;
+  elapsed_ms: number;
+}
+
+export interface DossierRoute {
+  specialty: string | null;
+  steps: DossierRouteStep[];
+  steps_ran: string[];
+  providers_asked: string[];
+  providers_succeeded: string[];
+  providers_failed: string[];
+  warnings: string[];
+}
+
+export type ProviderStatus =
+  | "CONNECTED"
+  | "AVAILABLE"
+  | "REQUIRES_API_KEY"
+  | "REQUIRES_SUBSCRIPTION"
+  | "WEB_ONLY"
+  | "LICENSE_RESTRICTED"
+  | "UNAVAILABLE"
+  | "ERROR";
+
+export interface Provider {
+  id: string;
+  name: string;
+  layer: string;
+  layer_name_en: string;
+  layer_name_fa: string;
+  status: ProviderStatus;
+  sections: string[];
+  specialties: string[];
+  endpoint: string | null;
+  auth: string;
+  licence: string;
+  commercial_use: string;
+  rate_limit: string;
+  freshness: string;
+  last_sync: string | null;
+  error_monitoring: string;
+  note_en: string;
+  note_fa: string;
+  adapter: boolean;
+  meta: Record<string, unknown>;
+}
+
+export interface ProviderRegistry {
+  count: number;
+  providers: Provider[];
+  summary: {
+    total: number;
+    verified_on: string | null;
+    by_status: Record<string, number>;
+    by_layer: Record<string, { name_en: string; name_fa: string; providers: number; connected: number }>;
+    sections: string[];
+    statuses: string[];
+  };
+  note_en: string;
+  note_fa: string;
+}
+
+export interface ProviderCoverage {
+  sections: Record<
+    string,
+    {
+      providers_by_status: Record<string, string[]>;
+      connected_count: number;
+      usable_count: number;
+      verdict: "sourced" | "partial" | "not_available";
+    }
+  >;
+  section_order: string[];
+  note_en: string;
+  note_fa: string;
 }
 
 export interface ConversationSummary {

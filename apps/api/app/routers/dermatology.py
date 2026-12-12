@@ -983,6 +983,35 @@ def dossier_sections() -> dict[str, Any]:
     return dossier.section_index()
 
 
+@router.get("/dossier/route/{identifier:path}")
+def dossier_route(
+    identifier: str,
+    response: Response,
+    live: bool = Query(False),
+    specialty: str | None = Query(None),
+) -> dict[str, Any]:
+    """The seven sections *and the route that produced them*.
+
+    `/dossier/{identifier}` answers "what are the sections". This answers "how did
+    you get them, and which sources did you actually ask" — the difference
+    matters when a section is empty, because the route says whether the source
+    failed or was never applicable.
+
+    Kept beside the dossier routes rather than in `/providers` because it is a
+    disease question, not a registry question; the registry is *consulted* here,
+    not served.
+    """
+    from app.integrations import disease_router
+
+    result = disease_router.build_routed(identifier, live=live, specialty=specialty)
+    if result is None:
+        raise HTTPException(404, f"no disease resolves from {identifier!r}")
+    # Same reasoning as the dossier route above: a cached live response carries a
+    # `retrieved_at` that predates the deploy, which misrepresents freshness.
+    response.headers["Cache-Control"] = "no-store" if live else "public, max-age=300"
+    return result.as_dict()
+
+
 @router.get("/dossier/{identifier:path}")
 def dossier_for_disease(
     request: Request,
