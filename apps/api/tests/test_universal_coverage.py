@@ -186,8 +186,11 @@ def test_a_disease_with_no_authored_profile_fills_the_literature_sections(
     empty = [k for k in asserting if by_key[k]["status"] == "not_available"]
     assert empty == [], f"{code}: these sections stayed empty despite live sources: {empty}"
 
-    assert by_key["summary"]["status"] == "not_available"
-    assert by_key["summary"]["reason"]["code"] == "no_curated_content"
+    # `summary` is `partial`, not `not_available`: with no authored prose it
+    # falls back to the classification row, which is true of the code but is not
+    # a summary. It must never claim `sourced` on that basis alone.
+    assert by_key["summary"]["status"] == "partial", by_key["summary"]["status"]
+    assert by_key["summary"]["curated"][0]["provenance"] == "classification"
 
 
 def test_the_persian_title_is_never_invented() -> None:
@@ -443,3 +446,112 @@ def test_query_cleaning_never_invents_a_word() -> None:
             assert norm(word) in title_words, (
                 f"{code}: {word!r} is not in the title {title!r}"
             )
+
+
+# --------------------------------------------------------------------------- #
+# The classification floor
+# --------------------------------------------------------------------------- #
+#
+# When no live source answers, a catalogue disease used to show seven empty
+# sections. Every one of them correctly stated a reason, and the page still read
+# as broken. The classification row gives the reader something true to orient by
+# — and, crucially, it is a fact about the *code*, not a claim about the disease.
+
+def test_every_code_can_state_its_place_in_the_classification() -> None:
+    """All 12,246. This is the only statement true of every code."""
+    missing: list[str] = []
+    for entry in _CATALOGUE:
+        code = str(entry["code"])
+        row = dd.classification_row(dd.resolve(code))
+        if row is None:
+            missing.append(code)
+            continue
+        assert row["provenance"] == "classification", code
+        assert row["source"], code
+        assert row["text_en"], code
+    assert missing == [], f"{len(missing)} codes have no classification row: {missing[:10]}"
+
+
+def test_the_classification_row_is_composed_only_of_catalogue_strings() -> None:
+    """The guard against the obvious temptation.
+
+    It would be easy to let this row drift into a summary — add a symptom, a
+    prognosis, a treatment. Then 12,246 diseases would appear to have authored
+    content and the product would be lying at scale.
+
+    Checking the finished text for clinical vocabulary does not work: the WHO's
+    own block titles contain "symptomatic", "drug-induced" and "without
+    complication", and a guard that fires on the source's words would have to be
+    weakened until it guarded nothing. So the check is structural instead —
+    every fragment of the row must come from the catalogue verbatim. If a later
+    change adds a sentence about symptoms, it cannot survive this.
+    """
+    raw = json.loads((_SEED / "icd10-catalog.json").read_text(encoding="utf-8"))
+    # Titles and codes both, because the row quotes the block range (`E10-E14`)
+    # as well as its title, and both are catalogue strings rather than prose.
+    catalogue_text = " ".join(
+        [str(c.get("title", "")) for c in _CATALOGUE]
+        + [str(c.get("block", "")) for c in _CATALOGUE]
+        + [str(c.get("code", "")) for c in raw.get("blocks", [])]
+        + [str(c.get("title", "")) for c in raw.get("blocks", [])]
+        + [str(c.get("title", "")) for c in raw.get("chapters", [])]
+        # The roman numeral is the chapter's own identifier, quoted as-is.
+        + [str(c.get("roman", "")) for c in raw.get("chapters", [])]
+    ).lower()
+
+    for entry in _CATALOGUE[::29]:
+        code = str(entry["code"])
+        row = dd.classification_row(dd.resolve(code))
+        assert row is not None
+
+        # Drop the structural scaffolding the builder supplies — the code, the
+        # labels "Chapter"/"block", and the separators — and every remaining
+        # fragment must be a catalogue string.
+        text = row["text_en"]
+        fragments = (
+            text.replace("Chapter ", "|").replace("block ", "|")
+            .replace(" — ", "|").replace("; ", "|").replace(" · ", "|")
+            .split("|")
+        )
+        for frag in fragments:
+            frag = frag.strip().lower()
+            if not frag or frag == code.lower():
+                continue
+            assert frag in catalogue_text, (
+                f"{code}: the classification row contains text that is not in the "
+                f"catalogue: {frag!r}"
+            )
+
+
+def test_the_classification_row_names_the_official_hierarchy() -> None:
+    """The row must match the catalogue, not a paraphrase of it."""
+    row = dd.classification_row(dd.resolve("E11"))
+    assert row is not None
+    assert "Chapter IV" in row["text_en"]
+    assert "E10-E14" in row["text_en"]
+    assert "Diabetes mellitus" in row["text_en"]
+
+
+def test_an_offline_catalogue_disease_is_no_longer_entirely_empty() -> None:
+    """The regression this fixes: 99.8% of sections were empty offline."""
+    filled = 0
+    for entry in _CATALOGUE[::61]:
+        code = str(entry["code"])
+        d = dd.build_dossier(code, live=False)
+        assert d is not None
+        if any(s["status"] != "not_available" for s in d["sections"]):
+            filled += 1
+    total = len(_CATALOGUE[::61])
+    assert filled == total, f"only {filled}/{total} have any content offline"
+
+
+def test_the_offline_summary_is_marked_partial_not_sourced() -> None:
+    """One classification row is not a summary, so the section says `partial`."""
+    d = dd.build_dossier("E11", live=False)
+    by_key = {s["key"]: s for s in d["sections"]}
+    assert by_key["summary"]["status"] == "partial"
+    assert by_key["summary"]["curated"][0]["provenance"] == "classification"
+    # And it must explain itself, because a reader would otherwise take it for
+    # an authored summary.
+    assert by_key["summary"]["note_fa"]
+    assert by_key["summary"]["note_en"]

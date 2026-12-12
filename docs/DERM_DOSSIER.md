@@ -331,3 +331,76 @@ stubbed so the assertion is about routing rather than about the network.
 
 `summary` stays `not_available` for a catalogue-only disease by design: it is
 authored prose, and a paper title is not a summary.
+
+---
+
+## Every disease, every category (2026-12-11)
+
+«برای همه بیماری‌های همه کتگوری‌ها این ۷ بخش باشد.»
+
+Checked properly rather than assumed. Three findings, in order of how much they
+mattered.
+
+### What was already true
+
+All 12,246 catalogue codes resolve, and every one returns the seven sections in
+contract order. `tests/test_universal_coverage.py` asserts this exhaustively —
+all 12,246 codes, all 22 chapters, no sampling — plus that every empty section
+carries a reason code in both languages. A per-chapter parametrisation means a
+failure names the chapter it broke.
+
+Structurally true is not what a physician means, though. Measured against what a
+user actually sees, **99.8% of sections were `not_available`**.
+
+### Three real causes
+
+**1. The one source that answers every disease was barely used.** StatPearls
+chapters carry `## Heading` markers written for exactly these sections —
+Epidemiology, Treatment/Management, Evaluation, Pathophysiology. Only `laboratory`
+and `images` read them; the other five went looking for papers. The mapping is
+now explicit in `reference_sections.py`, and a typical internal-medicine chapter
+fills **six of seven** sections from a single fetch. `images` has no heading on
+purpose: a paragraph about pathophysiology is not a licensed photograph.
+
+**2. The search term made real evidence look absent.** `E11.9` is "Type 2
+diabetes mellitus without complications". Sent verbatim to Europe PMC that
+matches nothing, and the UI reports `no_matching_literature` — a fact about our
+string presented as a fact about the world. **1,352 titles** carried a
+`with`/`without` tail. Two regex rewrites made it worse (the third version still
+kept "without complications" *and* still kept ", unspecified"), so it is a split
+on the first qualifier now — readable, and pinned by a test that walks the whole
+catalogue asserting no cleaned name contains a qualifier at all. A companion test
+proves cleaning never invents a word: every token must appear in the source title.
+
+**3. `U07.1` — COVID — could not be typed.** The code pattern was
+`[A-TV-Z][0-9]{2}`, which excludes `U`, which is where ICD-10 puts COVID and the
+special-purpose codes. The one code most likely to be on a 2020s chart was the
+one the detector could not read.
+
+### The classification floor
+
+With no live source answering, a catalogue disease showed seven empty sections.
+Each one correctly stated a reason, and the page still read as broken. `summary`
+now publishes the disease's place in the WHO ICD-10 hierarchy — chapter, block,
+official titles, all quoted from `icd10-catalog.json` — marked `partial`, never
+`sourced`, with a note saying in both languages that this is a classification
+position and not a clinical summary.
+
+The guard against drift is structural, not lexical. Checking the finished row for
+clinical vocabulary does not work: the WHO's own block titles contain
+"symptomatic", "drug-induced" and "without complication", so a vocabulary guard
+would have to be weakened until it guarded nothing. Instead every fragment of the
+row must match a catalogue string verbatim. A future change that adds a sentence
+about symptoms cannot survive that.
+
+Result offline: 0% → 14% for every code in the catalogue. With live sources
+answering, 71%+.
+
+### What is still honestly missing
+
+Content depends on a live source. With sources unreachable the sections say
+`source_unreachable`, which is the contract — filling them from anything else
+would be the invention the whole design forbids. `images` is empty for most
+diseases because only one connected provider carries licensed figures with
+attribution. Both are stated per section in both languages rather than smoothed
+over.

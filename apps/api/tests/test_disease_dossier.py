@@ -711,12 +711,13 @@ def test_a_disease_outside_dermatology_gets_the_same_seven_sections(
     assert d["catalogue_only"] is True
 
     # With literature answering, the sections that read literature carry content.
-    # `summary` is the exception by design: it is authored prose only, and a
-    # catalogue disease has none, so it must still say so rather than fill itself
-    # from a paper title.
+    # `summary` is the exception by design: it is never filled from a paper
+    # title. A catalogue disease gets the classification row instead — its place
+    # in the WHO hierarchy — which is true of the code but is not a summary, so
+    # the section is `partial` and says so.
     by_key = {s["key"]: s for s in d["sections"]}
-    assert by_key["summary"]["status"] == "not_available"
-    assert by_key["summary"]["reason"]["code"] == "no_curated_content"
+    assert by_key["summary"]["status"] == "partial"
+    assert by_key["summary"]["curated"][0]["provenance"] == "classification"
     for key in ("epidemiology", "treatment", "histopathology", "laboratory"):
         assert by_key[key]["status"] != "not_available", f"{key} stayed empty for {identifier}"
     assert d["completeness"]["percent"] > 0

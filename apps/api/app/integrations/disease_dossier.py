@@ -937,6 +937,77 @@ def _curated_rows(deep: dict[str, Any], group: str) -> list[dict[str, Any]]:
     return out
 
 
+def classification_row(p: dict[str, Any]) -> dict[str, Any] | None:
+    """Where the disease sits in the official ICD-10 hierarchy.
+
+    This is the only thing that can be said about *every* one of the 12,246
+    codes without inventing anything, because it is a fact about the
+    classification rather than a claim about the disease.
+
+    It exists because the alternative was worse. When no live source answers, a
+    catalogue disease used to show seven empty sections and nothing else, which
+    reads as a broken product even though every section was correctly stating a
+    gap. Publishing the chapter and block — both from the WHO hierarchy carried
+    in `icd10-catalog.json` — gives the reader something true to orient by and
+    makes the seven gaps legible as *gaps in sourcing* rather than holes.
+
+    What it is not: a summary of the disease. The row says "this code belongs to
+    Chapter IV, Endocrine, nutritional and metabolic diseases, block E10–E14,
+    Diabetes mellitus" and nothing about symptoms, prognosis or treatment. It is
+    labelled `provenance: classification` so the UI can distinguish it from
+    authored prose and from live reference text.
+    """
+    code = str(p.get("icd10") or "").strip()
+    if not code:
+        return None
+    flat = code.upper().replace(".", "")
+    entry = _icd_catalog().get(flat)
+    if entry is None:
+        return None
+
+    block_code = str(entry.get("block") or "")
+    block = _blocks().get(block_code)
+    chapter = _chapters().get(str(entry.get("chapter") or ""))
+
+    parts_en: list[str] = []
+    parts_fa: list[str] = []
+    if chapter:
+        parts_en.append(f"Chapter {chapter.get('roman')} — {chapter.get('title')}")
+        parts_fa.append(f"فصل {chapter.get('roman')} — {chapter.get('title_fa') or chapter.get('title')}")
+    if block:
+        parts_en.append(f"block {block_code} — {block.get('title')}")
+        parts_fa.append(f"بلوک {block_code} — {block.get('title_fa') or block.get('title')}")
+
+    if not parts_en:
+        return None
+
+    return {
+        "label_en": "Classification",
+        "label_fa": "جایگاه در طبقه‌بندی",
+        "text_en": f"{code} · {entry.get('title')} — " + "; ".join(parts_en),
+        "text_fa": (
+            (f"{code} · {p.get('name_fa')} — " if p.get("name_fa") else "")
+            + "; ".join(parts_fa)
+            if p.get("name_fa")
+            else ""
+        ),
+        "source": "WHO ICD-10 hierarchy (as carried in this repository)",
+        "provenance": "classification",
+    }
+
+
+@lru_cache(maxsize=1)
+def _blocks() -> dict[str, dict[str, Any]]:
+    raw = _load("icd10-catalog.json") or {}
+    return {str(b.get("code")): b for b in (raw.get("blocks") or [])}
+
+
+@lru_cache(maxsize=1)
+def _chapters() -> dict[str, dict[str, Any]]:
+    raw = _load("icd10-catalog.json") or {}
+    return {str(c.get("roman")): c for c in (raw.get("chapters") or [])}
+
+
 def build_summary(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
                   ctx: "LiveContext | None" = None) -> Section:
     """خلاصه بیماری — the profile's authored summary, plus MedlinePlus by ICD code."""
@@ -985,7 +1056,26 @@ def build_summary(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
             live_items.append(ref)
             sources.append("ncbi_statpearls")
 
+    # Nothing authored and no live source: publish the classification rather
+    # than an empty box. This is a fact about the code, not about the disease,
+    # and it is labelled as such.
     if not curated and not live_items:
+        cls = classification_row(p)
+        if cls is not None:
+            return Section(
+                key="summary",
+                status="partial",
+                curated=[cls],
+                sources=["icd10_classification"],
+                retrieved_at=_now(),
+                note_en=("This is the disease's place in the WHO ICD-10 hierarchy, not a "
+                         "clinical summary. No authored summary or live reference text was "
+                         "available for this code, so the section states what is known for "
+                         "certain and nothing more."),
+                note_fa=("این جایگاه بیماری در طبقه‌بندی ICD-10 سازمان جهانی بهداشت است، نه یک "
+                         "خلاصهٔ بالینی. برای این کد نه خلاصهٔ تألیف‌شده و نه متن مرجع زنده در "
+                         "دسترس بود، بنابراین بخش فقط چیزی را می‌گوید که قطعی است."),
+            )
         return Section(key="summary", status="not_available",
                        reason=_reason("no_curated_content"), sources=sources)
 
