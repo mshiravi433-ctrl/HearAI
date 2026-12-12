@@ -74,6 +74,11 @@ function Row({ row, lang }: { row: Record<string, unknown>; lang: Lang }) {
 
   const source = str(row, "source");
   const url = str(row, "url") || str(row, "chapter_url");
+  // Reference chapters are English. A Persian reader must be told, not handed
+  // English silently inside a Persian page.
+  const langOfRow = str(row, "language");
+  const isEnglishText = langOfRow === "en" && fa;
+  const heading = str(row, "heading");
   const year = str(row, "year");
   const population = fa ? str(row, "population_fa") : str(row, "population_en");
   const isIran = row["kind"] === "iran";
@@ -97,6 +102,16 @@ function Row({ row, lang }: { row: Record<string, unknown>; lang: Lang }) {
         {verified === false && (
           <span className="rounded border border-amber-500/30 px-1 py-px text-[9px] text-amber-600 dark:text-amber-400">
             {fa ? "تأییدنشده" : "unverified"}
+          </span>
+        )}
+        {heading && (
+          <span className="rounded border border-black/10 px-1 py-px text-[9px] opacity-50 dark:border-white/15">
+            {heading}
+          </span>
+        )}
+        {isEnglishText && (
+          <span className="rounded border border-sky-500/30 bg-sky-500/10 px-1 py-px text-[9px] text-sky-700 dark:text-sky-400">
+            متن انگلیسی
           </span>
         )}
       </div>

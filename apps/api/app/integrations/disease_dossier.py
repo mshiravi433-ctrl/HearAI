@@ -618,13 +618,44 @@ def fetch_statpearls_sections(accession: str) -> dict[str, Any]:
 
 #: Qualifiers that make an ICD title a bad literature search term. "Chronic
 #: kidney disease, stage 3" searches badly; "chronic kidney disease" searches well.
-_TITLE_QUALIFIER = re.compile(
-    r"\s*(?:,|;|:)?\s*\b(?:stage\s+[\dIVX]+|unspecified|other specified|type\s+\d+|"
-    r"due to [^,;.]+|in (?:diseases|conditions) classified elsewhere|"
-    r"without (?:acute|specified)[^,;.]*|with (?:acute|specified)[^,;.]*)\b.*$",
-    re.I,
+#: Everything after a structural qualifier is dropped from a search term.
+#:
+#: The earlier version only matched "without (acute|specified)" and "with
+#: (acute|specified)", so "Type 2 diabetes mellitus *without complications*" kept
+#: its tail and 1,352 catalogue titles went to the literature index carrying
+#: "with …" or "without …". An index cannot match that phrase, so those diseases
+#: reported `no_matching_literature` for a reason that was our own doing: the
+#: query was wrong, not the evidence. The qualifier list now covers the actual
+#: patterns ICD-10 uses.
+#: Cut points for turning an ICD-10 title into something a literature index can
+#: actually match.
+#:
+#: ICD-10 titles are coding strings, not phrases: "Type 2 diabetes mellitus
+#: without complications", "Pneumonia, unspecified", "Malignant neoplasm: Breast,
+#: unspecified". Everything after the first qualifier is a coding nuance that an
+#: index treats as noise, and a query carrying it returns nothing.
+#:
+#: This was a single regex, and patching it twice made it worse rather than
+#: better — the third version still kept "without complications" and still kept
+#: ", unspecified". It is a split on the first marker now, which is easy to read
+#: and easy to test, and `test_a_query_name_is_matchable` walks the whole
+#: catalogue asserting the result contains no qualifier at all.
+_QUALIFIER_MARKERS = re.compile(
+    r"""
+    ,\s*unspecified\b |
+    ,\s*other\b |
+    ,\s*multiple\b |
+    \s+unspecified\b |
+    \s+without\b |
+    \s+with\b |
+    \s+due\s+to\b |
+    \s+in\s+(?:diseases|conditions)\s+classified\s+elsewhere |
+    \s+not\s+elsewhere\s+classified |
+    \s+stage\s+[\dIVX]+\b |
+    \s+type\s+\d+\b
+    """,
+    re.I | re.X,
 )
-
 
 def _query_name(p: dict[str, Any]) -> str:
     """The shortest faithful search term for a disease.
@@ -632,12 +663,23 @@ def _query_name(p: dict[str, Any]) -> str:
     Authored profiles already hold a clean name. Catalogue titles are long
     clinical strings, so they are cut at the first structural qualifier — the
     remaining phrase is what a literature index actually matches on.
+
+    The cut keeps the disease and drops the coding nuance: "Type 2 diabetes
+    mellitus without complications" becomes "Type 2 diabetes mellitus", which an
+    index matches, rather than the full title, which it does not.
     """
     name = str(p.get("name_en") or "").strip()
     if not p.get("_catalogue"):
         return name
-    short = _TITLE_QUALIFIER.sub("", name)
-    short = re.sub(r"\s*\([^)]*\)\s*$", "", short).strip(" ,;:")
+
+    short = _QUALIFIER_MARKERS.split(name, maxsplit=1)[0]
+    # "Malignant neoplasm: Breast" -> "Breast neoplasm" is not a mechanical
+    # transformation worth guessing, so the colon is simply turned into a space
+    # and the index decides. No word order is invented.
+    short = short.replace(":", " ")
+    # Parenthetical codes and trailing punctuation are not part of the name.
+    short = re.sub(r"\s*\([^)]*\)\s*$", "", short)
+    short = re.sub(r"\s+", " ", short).strip(" ,;:")
     return short if len(short) >= 4 else name
 
 
@@ -930,6 +972,19 @@ def build_summary(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
             live_items.extend(mplus["entries"])
             sources.append("medlineplus_connect")
 
+    # The chapter's own introduction, when there is no authored summary.
+    # This is what makes `summary` reachable for the other 12,238 diseases: the
+    # section was previously authored-prose-only, so a catalogue disease reported
+    # `no_curated_content` even when its reference chapter was sitting right
+    # there with an Introduction written for it.
+    if live and not curated:
+        from app.integrations.reference_sections import fill_section
+
+        ref = fill_section("summary", ctx, p=p)
+        if ref:
+            live_items.append(ref)
+            sources.append("ncbi_statpearls")
+
     if not curated and not live_items:
         return Section(key="summary", status="not_available",
                        reason=_reason("no_curated_content"), sources=sources)
@@ -960,6 +1015,16 @@ def build_epidemiology(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
     curated = _curated_rows(deep, "epidemiology")
     live_items: list[dict[str, Any]] = []
     sources = ["curated_dossier"] if curated else []
+
+    # The chapter has an Epidemiology heading written for this disease, which is
+    # closer to the question than a paper titled "…epidemiology". Ask it first.
+    if live:
+        from app.integrations.reference_sections import fill_section
+
+        ref = fill_section("epidemiology", ctx, p=p)
+        if ref:
+            live_items.append({**ref, "kind": "epidemiology"})
+            sources.append("ncbi_statpearls")
 
     if live:
         name = _query_name(p)
@@ -1007,6 +1072,14 @@ def build_treatment(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
     sources = ["curated_dossier"] if curated else []
 
     if live:
+        from app.integrations.reference_sections import fill_section
+
+        ref = fill_section("treatment", ctx, p=p)
+        if ref:
+            live_items.append({**ref, "kind": "protocol"})
+            sources.append("ncbi_statpearls")
+
+    if live:
         lit = _lit(_LIT_TEMPLATES["treatment"].format(name=_query_name(p)), page_size=4)
         if lit.get("ok"):
             sources.append("europepmc")
@@ -1038,6 +1111,14 @@ def build_histopathology(p: dict[str, Any], deep: dict[str, Any], *, live: bool,
     curated = _curated_rows(deep, "histopathology")
     live_items: list[dict[str, Any]] = []
     sources = ["curated_dossier"] if curated else []
+
+    if live:
+        from app.integrations.reference_sections import fill_section
+
+        ref = fill_section("histopathology", ctx, p=p)
+        if ref:
+            live_items.append({**ref, "kind": "pathology"})
+            sources.append("ncbi_statpearls")
 
     if live:
         lit = _lit(_LIT_TEMPLATES["histopathology"].format(name=_query_name(p)),
@@ -1167,6 +1248,20 @@ def build_special_populations(p: dict[str, Any], deep: dict[str, Any], *, live: 
             live_items.append({**paper, "population": "lactation",
                                "population_en": "Lactation", "population_fa": "شیردهی"})
         sources.append("europepmc")
+
+    # The chapter's "Special Considerations" / "Complications" / "Prognosis"
+    # heading, when the population queries found nothing. A disease can be absent
+    # from the pregnancy literature and still have a paragraph written about
+    # exactly that, and reporting `no_matching_literature` while the paragraph
+    # exists would be wrong.
+    if not live_items:
+        from app.integrations.reference_sections import fill_section
+
+        ref = fill_section("special_populations", ctx, p=p)
+        if ref:
+            live_items.append({**ref, "population": "general",
+                               "population_en": "All patients", "population_fa": "همهٔ بیماران"})
+            sources.append("ncbi_statpearls")
 
     if not live_items:
         code = "source_unreachable" if failures == len(groups) else "no_matching_literature"

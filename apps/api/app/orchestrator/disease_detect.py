@@ -306,7 +306,11 @@ def detect(question: str, *, lang: str = "en") -> DiseaseMatch | None:
 
     # An explicit ICD-10 code in the text is the strongest possible signal: the
     # user has already named the disease unambiguously.
-    for token in re.findall(r"\b([A-TV-Z][0-9]{2}(?:\.[0-9]{1,2})?)\b", question.upper()):
+    # `A-TV-Z` excluded U, which is where ICD-10 puts COVID (`U07.1`) and the
+    # special-purpose codes. A patient chart with `U07.1` on it matched nothing,
+    # so the one code most likely to appear in a 2020s chart was the one the
+    # pattern could not read.
+    for token in re.findall(r"\b([A-Z][0-9]{2}(?:\.[0-9]{1,2})?)\b", question.upper()):
         entry = _by_icd().get(token.replace(".", ""))
         if entry is not None:
             return DiseaseMatch(
