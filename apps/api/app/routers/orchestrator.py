@@ -80,6 +80,11 @@ class ChatResponse(BaseModel):
     clarify_en: str
     clarify_fa: str
     not_available: list[dict[str, str]]
+    # The disease this turn named and its seven sections. `None` rather than an
+    # empty list, because "no disease named" and "disease named but every section
+    # empty" are different facts and the UI shows them differently.
+    disease: dict[str, Any] | None = None
+    dossier: dict[str, Any] | None = None
     model: dict[str, Any]
     latency_ms: int
     disclaimer: dict[str, str]

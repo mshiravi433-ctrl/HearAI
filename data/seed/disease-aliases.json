@@ -1,0 +1,1348 @@
+{
+ "version": "2026-12-11",
+ "purpose_en": "Explicit, hand-checked search terms that map what a clinician types to a real ICD-10 code. Used by the chat disease detector and the dossier search. Every entry names a code that exists in icd10-catalog.json; nothing here invents a disease or a code.",
+ "purpose_fa": "اصطلاحات جست‌وجوی دستی و بازبینی‌شده که آنچه پزشک تایپ می‌کند را به یک کد واقعی ICD-10 وصل می‌کند. هر مدخل کدی را نام می‌برد که در icd10-catalog.json وجود دارد؛ هیچ‌چیز اینجا بیماری یا کد نمی‌سازد.",
+ "why_this_exists_en": "ICD-10 is a coding system, not a clinical vocabulary. It has no bare entry for 'diabetes' (only Type 1 and Type 2), none for 'COPD' as words, and none for 'anaemia' without a subtype. A clinician typing 'diabetes' or 'copd' therefore matched nothing. This file closes that gap explicitly, one reviewed line at a time, rather than by letting a substring scan guess.",
+ "why_this_exists_fa": "ICD-10 یک سیستم کدگذاری است، نه واژگان بالینی. مدخل خالی برای «دیابت» ندارد (فقط نوع ۱ و ۲)، برای «COPD» به‌صورت واژه ندارد، و برای «کم‌خونی» بدون زیرگروه ندارد. بنابراین پزشکی که «دیابت» یا «copd» تایپ می‌کرد چیزی نمی‌یافت. این فایل آن شکاف را صریح می‌بندد، خط‌به‌خط و بازبینی‌شده، نه با حدسِ جست‌وجوی زیررشته‌ای.",
+ "coverage_note_en": "This is a starter set across the major specialties, not an exhaustive crosswalk. A missing alias is reported as a miss, never guessed.",
+ "coverage_note_fa": "این یک مجموعهٔ آغازین در تخصص‌های اصلی است، نه یک نقشهٔ کامل. نام مستعار غایب به‌عنوان «نیافت» گزارش می‌شود، هرگز حدس زده نمی‌شود.",
+ "aliases": [
+  {
+   "code": "E11",
+   "terms_en": [
+    "diabetes",
+    "type 2 diabetes",
+    "t2dm",
+    "dm2"
+   ],
+   "terms_fa": [
+    "دیابت",
+    "دیابت نوع ۲",
+    "دیابت نوع دو"
+   ],
+   "specialty": "endocrinology"
+  },
+  {
+   "code": "E10",
+   "terms_en": [
+    "type 1 diabetes",
+    "t1dm",
+    "dm1",
+    "insulin dependent diabetes"
+   ],
+   "terms_fa": [
+    "دیابت نوع ۱",
+    "دیابت نوع یک"
+   ],
+   "specialty": "endocrinology"
+  },
+  {
+   "code": "E03",
+   "terms_en": [
+    "hypothyroidism",
+    "underactive thyroid",
+    "myxoedema"
+   ],
+   "terms_fa": [
+    "کم‌کاری تیروئید",
+    "هیپوتیروئیدی"
+   ],
+   "specialty": "endocrinology"
+  },
+  {
+   "code": "E05",
+   "terms_en": [
+    "hyperthyroidism",
+    "thyrotoxicosis",
+    "overactive thyroid",
+    "graves"
+   ],
+   "terms_fa": [
+    "پرکاری تیروئید",
+    "هیپرتیروئیدی",
+    "گریوز"
+   ],
+   "specialty": "endocrinology"
+  },
+  {
+   "code": "E66",
+   "terms_en": [
+    "obesity"
+   ],
+   "terms_fa": [
+    "چاقی"
+   ],
+   "specialty": "endocrinology"
+  },
+  {
+   "code": "E78.5",
+   "terms_en": [
+    "hyperlipidaemia",
+    "hyperlipidemia",
+    "high cholesterol",
+    "dyslipidaemia",
+    "dyslipidemia"
+   ],
+   "terms_fa": [
+    "هیپرلیپیدمی",
+    "کلسترول بالا",
+    "دیس‌لیپیدمی"
+   ],
+   "specialty": "endocrinology"
+  },
+  {
+   "code": "E24",
+   "terms_en": [
+    "cushing",
+    "cushing syndrome",
+    "cushing's"
+   ],
+   "terms_fa": [
+    "کوشینگ",
+    "سندرم کوشینگ"
+   ],
+   "specialty": "endocrinology"
+  },
+  {
+   "code": "E28.2",
+   "terms_en": [
+    "pcos",
+    "polycystic ovary",
+    "polycystic ovarian syndrome"
+   ],
+   "terms_fa": [
+    "تخمدان پلی‌کیستیک",
+    "پی‌سی‌او‌اس"
+   ],
+   "specialty": "endocrinology"
+  },
+  {
+   "code": "I10",
+   "terms_en": [
+    "hypertension",
+    "high blood pressure",
+    "htn"
+   ],
+   "terms_fa": [
+    "فشار خون بالا",
+    "پرفشاری خون",
+    "هیپرتانسیون"
+   ],
+   "specialty": "cardiology"
+  },
+  {
+   "code": "I50",
+   "terms_en": [
+    "heart failure",
+    "congestive heart failure",
+    "chf"
+   ],
+   "terms_fa": [
+    "نارسایی قلب",
+    "نارسایی قلبی"
+   ],
+   "specialty": "cardiology"
+  },
+  {
+   "code": "I21",
+   "terms_en": [
+    "myocardial infarction",
+    "heart attack",
+    "stemi",
+    "nstemi"
+   ],
+   "terms_fa": [
+    "سکته قلبی",
+    "انفارکتوس میوکارد"
+   ],
+   "specialty": "cardiology"
+  },
+  {
+   "code": "I48",
+   "terms_en": [
+    "atrial fibrillation",
+    "afib"
+   ],
+   "terms_fa": [
+    "فیبریلاسیون دهلیزی",
+    "فیبریلاسیون"
+   ],
+   "specialty": "cardiology"
+  },
+  {
+   "code": "I64",
+   "terms_en": [
+    "stroke",
+    "cva",
+    "cerebral infarction"
+   ],
+   "terms_fa": [
+    "سکته مغزی"
+   ],
+   "specialty": "neurology"
+  },
+  {
+   "code": "I25",
+   "terms_en": [
+    "coronary artery disease",
+    "cad",
+    "ischaemic heart disease",
+    "ischemic heart disease",
+    "angina"
+   ],
+   "terms_fa": [
+    "بیماری عروق کرونر",
+    "آنژین"
+   ],
+   "specialty": "cardiology"
+  },
+  {
+   "code": "I26",
+   "terms_en": [
+    "pulmonary embolism"
+   ],
+   "terms_fa": [
+    "آمبولی ریه",
+    "لخته ریه"
+   ],
+   "specialty": "cardiology"
+  },
+  {
+   "code": "J45",
+   "terms_en": [
+    "asthma",
+    "bronchial asthma"
+   ],
+   "terms_fa": [
+    "آسم"
+   ],
+   "specialty": "pulmonology"
+  },
+  {
+   "code": "J44",
+   "terms_en": [
+    "copd",
+    "chronic obstructive pulmonary disease",
+    "emphysema",
+    "chronic bronchitis"
+   ],
+   "terms_fa": [
+    "بیماری انسدادی مزمن ریه",
+    "سی‌او‌پی‌دی"
+   ],
+   "specialty": "pulmonology"
+  },
+  {
+   "code": "J18",
+   "terms_en": [
+    "pneumonia",
+    "community acquired pneumonia",
+    "cap"
+   ],
+   "terms_fa": [
+    "پنومونی",
+    "سینه‌پهلو"
+   ],
+   "specialty": "pulmonology"
+  },
+  {
+   "code": "J18.9",
+   "terms_en": [
+    "lower respiratory infection",
+    "lrti"
+   ],
+   "terms_fa": [
+    "عفونت دستگاه تنفسی تحتانی"
+   ],
+   "specialty": "pulmonology"
+  },
+  {
+   "code": "J06.9",
+   "terms_en": [
+    "upper respiratory infection",
+    "uri",
+    "common cold"
+   ],
+   "terms_fa": [
+    "سرماخوردگی",
+    "عفونت تنفسی فوقانی"
+   ],
+   "specialty": "pulmonology"
+  },
+  {
+   "code": "N18",
+   "terms_en": [
+    "chronic kidney disease",
+    "ckd",
+    "renal failure",
+    "kidney failure"
+   ],
+   "terms_fa": [
+    "نارسایی کلیه",
+    "بیماری مزمن کلیه"
+   ],
+   "specialty": "nephrology"
+  },
+  {
+   "code": "N17",
+   "terms_en": [
+    "acute kidney injury",
+    "aki",
+    "acute renal failure"
+   ],
+   "terms_fa": [
+    "نارسایی حاد کلیه"
+   ],
+   "specialty": "nephrology"
+  },
+  {
+   "code": "N39.0",
+   "terms_en": [
+    "urinary tract infection",
+    "uti",
+    "cystitis"
+   ],
+   "terms_fa": [
+    "عفونت ادراری",
+    "سیستیت"
+   ],
+   "specialty": "urology"
+  },
+  {
+   "code": "N20",
+   "terms_en": [
+    "kidney stone",
+    "renal stone",
+    "nephrolithiasis",
+    "urolithiasis"
+   ],
+   "terms_fa": [
+    "سنگ کلیه"
+   ],
+   "specialty": "urology"
+  },
+  {
+   "code": "N40",
+   "terms_en": [
+    "bph",
+    "benign prostatic hyperplasia",
+    "prostate enlargement"
+   ],
+   "terms_fa": [
+    "بزرگی پروستات"
+   ],
+   "specialty": "urology"
+  },
+  {
+   "code": "K29",
+   "terms_en": [
+    "gastritis",
+    "dyspepsia"
+   ],
+   "terms_fa": [
+    "گاستریت",
+    "سوءهاضمه"
+   ],
+   "specialty": "gastroenterology"
+  },
+  {
+   "code": "K21",
+   "terms_en": [
+    "gord",
+    "gerd",
+    "acid reflux",
+    "gastro-oesophageal reflux",
+    "gastroesophageal reflux"
+   ],
+   "terms_fa": [
+    "ریفلاکس",
+    "بازگشت اسید"
+   ],
+   "specialty": "gastroenterology"
+  },
+  {
+   "code": "K35",
+   "terms_en": [
+    "appendicitis"
+   ],
+   "terms_fa": [
+    "آپاندیسیت"
+   ],
+   "specialty": "gastroenterology"
+  },
+  {
+   "code": "K74",
+   "terms_en": [
+    "cirrhosis",
+    "liver cirrhosis"
+   ],
+   "terms_fa": [
+    "سیروز کبدی",
+    "سیروز"
+   ],
+   "specialty": "hepatology"
+  },
+  {
+   "code": "K76.0",
+   "terms_en": [
+    "fatty liver",
+    "nafld",
+    "steatosis"
+   ],
+   "terms_fa": [
+    "کبد چرب"
+   ],
+   "specialty": "hepatology"
+  },
+  {
+   "code": "K85",
+   "terms_en": [
+    "pancreatitis",
+    "acute pancreatitis"
+   ],
+   "terms_fa": [
+    "پانکراتیت",
+    "التهاب پانکراس"
+   ],
+   "specialty": "gastroenterology"
+  },
+  {
+   "code": "K51",
+   "terms_en": [
+    "ulcerative colitis",
+    "ibd"
+   ],
+   "terms_fa": [
+    "کولیت اولسراتیو",
+    "بیماری التهابی روده"
+   ],
+   "specialty": "gastroenterology"
+  },
+  {
+   "code": "K50",
+   "terms_en": [
+    "crohn",
+    "crohn disease",
+    "crohn's disease"
+   ],
+   "terms_fa": [
+    "کرون",
+    "بیماری کرون"
+   ],
+   "specialty": "gastroenterology"
+  },
+  {
+   "code": "K57",
+   "terms_en": [
+    "diverticulitis",
+    "diverticular disease"
+   ],
+   "terms_fa": [
+    "دیورتیکولیت"
+   ],
+   "specialty": "gastroenterology"
+  },
+  {
+   "code": "K80",
+   "terms_en": [
+    "gallstones",
+    "cholelithiasis",
+    "cholecystitis"
+   ],
+   "terms_fa": [
+    "سنگ کیسه صفرا",
+    "کوله‌سیستیت"
+   ],
+   "specialty": "gastroenterology"
+  },
+  {
+   "code": "G40",
+   "terms_en": [
+    "epilepsy",
+    "seizure disorder"
+   ],
+   "terms_fa": [
+    "صرع"
+   ],
+   "specialty": "neurology"
+  },
+  {
+   "code": "G43",
+   "terms_en": [
+    "migraine"
+   ],
+   "terms_fa": [
+    "میگرن"
+   ],
+   "specialty": "neurology"
+  },
+  {
+   "code": "G20",
+   "terms_en": [
+    "parkinson",
+    "parkinson disease",
+    "parkinson's disease"
+   ],
+   "terms_fa": [
+    "پارکینسون"
+   ],
+   "specialty": "neurology"
+  },
+  {
+   "code": "G30",
+   "terms_en": [
+    "alzheimer",
+    "alzheimer disease",
+    "alzheimer's disease"
+   ],
+   "terms_fa": [
+    "آلزایمر"
+   ],
+   "specialty": "neurology"
+  },
+  {
+   "code": "G35",
+   "terms_en": [
+    "multiple sclerosis"
+   ],
+   "terms_fa": [
+    "مولتیپل اسکلروزیس",
+    "ام‌اس"
+   ],
+   "specialty": "neurology"
+  },
+  {
+   "code": "G62.9",
+   "terms_en": [
+    "peripheral neuropathy",
+    "neuropathy"
+   ],
+   "terms_fa": [
+    "نوروپاتی محیطی",
+    "نوروپاتی"
+   ],
+   "specialty": "neurology"
+  },
+  {
+   "code": "G47.3",
+   "terms_en": [
+    "sleep apnoea",
+    "sleep apnea",
+    "osa"
+   ],
+   "terms_fa": [
+    "آپنه خواب"
+   ],
+   "specialty": "pulmonology"
+  },
+  {
+   "code": "F32",
+   "terms_en": [
+    "depression",
+    "major depressive disorder",
+    "mdd"
+   ],
+   "terms_fa": [
+    "افسردگی"
+   ],
+   "specialty": "psychiatry"
+  },
+  {
+   "code": "F41",
+   "terms_en": [
+    "anxiety",
+    "anxiety disorder",
+    "gad",
+    "panic"
+   ],
+   "terms_fa": [
+    "اضطراب",
+    "اختلال اضطرابی"
+   ],
+   "specialty": "psychiatry"
+  },
+  {
+   "code": "F20",
+   "terms_en": [
+    "schizophrenia"
+   ],
+   "terms_fa": [
+    "اسکیزوفرنی"
+   ],
+   "specialty": "psychiatry"
+  },
+  {
+   "code": "F31",
+   "terms_en": [
+    "bipolar",
+    "bipolar disorder",
+    "manic depression"
+   ],
+   "terms_fa": [
+    "دوقطبی",
+    "اختلال دوقطبی"
+   ],
+   "specialty": "psychiatry"
+  },
+  {
+   "code": "F10",
+   "terms_en": [
+    "alcohol use disorder",
+    "alcoholism",
+    "alcohol withdrawal"
+   ],
+   "terms_fa": [
+    "اعتیاد به الکل"
+   ],
+   "specialty": "psychiatry"
+  },
+  {
+   "code": "M05",
+   "terms_en": [
+    "rheumatoid arthritis"
+   ],
+   "terms_fa": [
+    "آرتریت روماتوئید",
+    "روماتیسم مفصلی"
+   ],
+   "specialty": "rheumatology"
+  },
+  {
+   "code": "M32",
+   "terms_en": [
+    "sle",
+    "systemic lupus",
+    "lupus"
+   ],
+   "terms_fa": [
+    "لوپوس",
+    "لوپوس اریتماتوز سیستمیک"
+   ],
+   "specialty": "rheumatology"
+  },
+  {
+   "code": "M10",
+   "terms_en": [
+    "gout",
+    "hyperuricaemia",
+    "hyperuricemia"
+   ],
+   "terms_fa": [
+    "نقرس"
+   ],
+   "specialty": "rheumatology"
+  },
+  {
+   "code": "M79.7",
+   "terms_en": [
+    "fibromyalgia"
+   ],
+   "terms_fa": [
+    "فیبرومیالژی"
+   ],
+   "specialty": "rheumatology"
+  },
+  {
+   "code": "M80",
+   "terms_en": [
+    "osteoporosis"
+   ],
+   "terms_fa": [
+    "پوکی استخوان",
+    "استئوپروز"
+   ],
+   "specialty": "rheumatology"
+  },
+  {
+   "code": "M54",
+   "terms_en": [
+    "back pain",
+    "low back pain",
+    "lumbago"
+   ],
+   "terms_fa": [
+    "کمردرد"
+   ],
+   "specialty": "orthopaedics"
+  },
+  {
+   "code": "M17",
+   "terms_en": [
+    "knee osteoarthritis",
+    "osteoarthritis"
+   ],
+   "terms_fa": [
+    "آرتروز زانو",
+    "استئوآرتریت"
+   ],
+   "specialty": "orthopaedics"
+  },
+  {
+   "code": "M75",
+   "terms_en": [
+    "shoulder pain",
+    "rotator cuff",
+    "frozen shoulder"
+   ],
+   "terms_fa": [
+    "درد شانه",
+    "شانه یخ‌زده"
+   ],
+   "specialty": "orthopaedics"
+  },
+  {
+   "code": "D50",
+   "terms_en": [
+    "iron deficiency anaemia",
+    "iron deficiency anemia"
+   ],
+   "terms_fa": [
+    "کم‌خونی فقر آهن"
+   ],
+   "specialty": "haematology"
+  },
+  {
+   "code": "D64.9",
+   "terms_en": [
+    "anaemia",
+    "anemia"
+   ],
+   "terms_fa": [
+    "کم‌خونی",
+    "آنمی"
+   ],
+   "specialty": "haematology"
+  },
+  {
+   "code": "D69.6",
+   "terms_en": [
+    "thrombocytopenia",
+    "low platelets"
+   ],
+   "terms_fa": [
+    "کمبود پلاکت",
+    "ترومبوسیتوپنی"
+   ],
+   "specialty": "haematology"
+  },
+  {
+   "code": "D68.9",
+   "terms_en": [
+    "coagulopathy",
+    "bleeding disorder"
+   ],
+   "terms_fa": [
+    "اختلال انعقادی"
+   ],
+   "specialty": "haematology"
+  },
+  {
+   "code": "C50",
+   "terms_en": [
+    "breast cancer",
+    "breast carcinoma"
+   ],
+   "terms_fa": [
+    "سرطان سینه",
+    "سرطان پستان"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C61",
+   "terms_en": [
+    "prostate cancer"
+   ],
+   "terms_fa": [
+    "سرطان پروستات"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C18",
+   "terms_en": [
+    "colon cancer",
+    "colorectal cancer",
+    "bowel cancer"
+   ],
+   "terms_fa": [
+    "سرطان روده بزرگ",
+    "سرطان کولورکتال"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C34",
+   "terms_en": [
+    "lung cancer",
+    "bronchogenic carcinoma"
+   ],
+   "terms_fa": [
+    "سرطان ریه"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C43",
+   "terms_en": [
+    "melanoma",
+    "malignant melanoma"
+   ],
+   "terms_fa": [
+    "ملانوما"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C81",
+   "terms_en": [
+    "hodgkin lymphoma",
+    "lymphoma"
+   ],
+   "terms_fa": [
+    "لنفوم هاجکین",
+    "لنفوم"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C91",
+   "terms_en": [
+    "leukaemia",
+    "leukemia"
+   ],
+   "terms_fa": [
+    "لوسمی",
+    "سرطان خون"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C53",
+   "terms_en": [
+    "cervical cancer"
+   ],
+   "terms_fa": [
+    "سرطان دهانه رحم"
+   ],
+   "specialty": "gynaecology"
+  },
+  {
+   "code": "A15",
+   "terms_en": [
+    "tuberculosis"
+   ],
+   "terms_fa": [
+    "سل"
+   ],
+   "specialty": "infectious_disease"
+  },
+  {
+   "code": "A09",
+   "terms_en": [
+    "gastroenteritis",
+    "diarrhoea",
+    "diarrhea"
+   ],
+   "terms_fa": [
+    "اسهال",
+    "گاستروانتریت"
+   ],
+   "specialty": "infectious_disease"
+  },
+  {
+   "code": "B50",
+   "terms_en": [
+    "malaria"
+   ],
+   "terms_fa": [
+    "مالاریا"
+   ],
+   "specialty": "infectious_disease"
+  },
+  {
+   "code": "A41",
+   "terms_en": [
+    "sepsis",
+    "septicaemia",
+    "septicemia",
+    "septic shock"
+   ],
+   "terms_fa": [
+    "سپسیس",
+    "شوک سپتیک"
+   ],
+   "specialty": "infectious_disease"
+  },
+  {
+   "code": "B19",
+   "terms_en": [
+    "hepatitis",
+    "viral hepatitis"
+   ],
+   "terms_fa": [
+    "هپاتیت"
+   ],
+   "specialty": "hepatology"
+  },
+  {
+   "code": "A97",
+   "terms_en": [
+    "dengue",
+    "dengue fever"
+   ],
+   "terms_fa": [
+    "تب دنگی"
+   ],
+   "specialty": "infectious_disease"
+  },
+  {
+   "code": "U07.1",
+   "terms_en": [
+    "covid",
+    "covid-19",
+    "sars-cov-2"
+   ],
+   "terms_fa": [
+    "کرونا",
+    "کووید"
+   ],
+   "specialty": "infectious_disease"
+  },
+  {
+   "code": "B34.9",
+   "terms_en": [
+    "viral infection",
+    "influenza",
+    "flu"
+   ],
+   "terms_fa": [
+    "آنفولانزا",
+    "عفونت ویروسی"
+   ],
+   "specialty": "infectious_disease"
+  },
+  {
+   "code": "H40",
+   "terms_en": [
+    "glaucoma"
+   ],
+   "terms_fa": [
+    "آب سیاه",
+    "گلوکوم"
+   ],
+   "specialty": "ophthalmology"
+  },
+  {
+   "code": "H25",
+   "terms_en": [
+    "cataract"
+   ],
+   "terms_fa": [
+    "آب مروارید",
+    "کاتاراکت"
+   ],
+   "specialty": "ophthalmology"
+  },
+  {
+   "code": "H53",
+   "terms_en": [
+    "visual impairment",
+    "blindness",
+    "vision loss"
+   ],
+   "terms_fa": [
+    "اختلال بینایی",
+    "نابینایی"
+   ],
+   "specialty": "ophthalmology"
+  },
+  {
+   "code": "H10",
+   "terms_en": [
+    "conjunctivitis",
+    "pink eye"
+   ],
+   "terms_fa": [
+    "ورم ملتحمه",
+    "قرمزی چشم"
+   ],
+   "specialty": "ophthalmology"
+  },
+  {
+   "code": "H66",
+   "terms_en": [
+    "otitis media",
+    "middle ear infection",
+    "ear infection"
+   ],
+   "terms_fa": [
+    "عفونت گوش میانی"
+   ],
+   "specialty": "ent"
+  },
+  {
+   "code": "J32",
+   "terms_en": [
+    "sinusitis",
+    "rhinosinusitis"
+   ],
+   "terms_fa": [
+    "سینوزیت"
+   ],
+   "specialty": "ent"
+  },
+  {
+   "code": "J35",
+   "terms_en": [
+    "tonsillitis",
+    "sore throat",
+    "pharyngitis"
+   ],
+   "terms_fa": [
+    "گلودرد",
+    "لوزه"
+   ],
+   "specialty": "ent"
+  },
+  {
+   "code": "H81",
+   "terms_en": [
+    "vertigo",
+    "bppv"
+   ],
+   "terms_fa": [
+    "سرگیجه",
+    "ورتیگو"
+   ],
+   "specialty": "ent"
+  },
+  {
+   "code": "O80",
+   "terms_en": [
+    "normal delivery",
+    "childbirth"
+   ],
+   "terms_fa": [
+    "زایمان طبیعی"
+   ],
+   "specialty": "obstetrics"
+  },
+  {
+   "code": "O14",
+   "terms_en": [
+    "pre-eclampsia",
+    "preeclampsia"
+   ],
+   "terms_fa": [
+    "پره‌اکلامپسی"
+   ],
+   "specialty": "obstetrics"
+  },
+  {
+   "code": "O24",
+   "terms_en": [
+    "gestational diabetes"
+   ],
+   "terms_fa": [
+    "دیابت بارداری"
+   ],
+   "specialty": "obstetrics"
+  },
+  {
+   "code": "N80",
+   "terms_en": [
+    "endometriosis"
+   ],
+   "terms_fa": [
+    "اندومتریوز"
+   ],
+   "specialty": "gynaecology"
+  },
+  {
+   "code": "N92",
+   "terms_en": [
+    "menorrhagia",
+    "heavy menstrual bleeding"
+   ],
+   "terms_fa": [
+    "خونریزی شدید قاعدگی"
+   ],
+   "specialty": "gynaecology"
+  },
+  {
+   "code": "P07",
+   "terms_en": [
+    "preterm birth",
+    "prematurity",
+    "low birth weight"
+   ],
+   "terms_fa": [
+    "زایمان زودرس",
+    "نوزاد نارس"
+   ],
+   "specialty": "paediatrics"
+  },
+  {
+   "code": "J06.9",
+   "terms_en": [
+    "croup",
+    "laryngotracheitis"
+   ],
+   "terms_fa": [
+    "کروپ"
+   ],
+   "specialty": "paediatrics"
+  },
+  {
+   "code": "J21",
+   "terms_en": [
+    "bronchiolitis",
+    "rsv"
+   ],
+   "terms_fa": [
+    "برونشیولیت"
+   ],
+   "specialty": "paediatrics"
+  },
+  {
+   "code": "A46",
+   "terms_en": [
+    "erysipelas",
+    "cellulitis",
+    "skin infection"
+   ],
+   "terms_fa": [
+    "سلولیت",
+    "عفونت پوست"
+   ],
+   "specialty": "dermatology"
+  },
+  {
+   "code": "L40",
+   "terms_en": [
+    "psoriasis"
+   ],
+   "terms_fa": [
+    "پسوریازیس",
+    "صدف"
+   ],
+   "specialty": "dermatology"
+  },
+  {
+   "code": "L20",
+   "terms_en": [
+    "eczema",
+    "atopic dermatitis",
+    "atopic eczema"
+   ],
+   "terms_fa": [
+    "اگزما",
+    "درماتیت آتوپیک"
+   ],
+   "specialty": "dermatology"
+  },
+  {
+   "code": "L50",
+   "terms_en": [
+    "urticaria",
+    "hives"
+   ],
+   "terms_fa": [
+    "کهیر",
+    "اورتیکاریا"
+   ],
+   "specialty": "dermatology"
+  },
+  {
+   "code": "L21",
+   "terms_en": [
+    "seborrheic dermatitis",
+    "seborrhoeic dermatitis",
+    "dandruff"
+   ],
+   "terms_fa": [
+    "درماتیت سبورئیک",
+    "شوره سر"
+   ],
+   "specialty": "dermatology"
+  },
+  {
+   "code": "B86",
+   "terms_en": [
+    "scabies"
+   ],
+   "terms_fa": [
+    "جرب",
+    "گال"
+   ],
+   "specialty": "dermatology"
+  },
+  {
+   "code": "L30.9",
+   "terms_en": [
+    "dermatitis",
+    "contact dermatitis"
+   ],
+   "terms_fa": [
+    "درماتیت",
+    "درماتیت تماسی"
+   ],
+   "specialty": "dermatology"
+  },
+  {
+   "code": "T78.4",
+   "terms_en": [
+    "allergy",
+    "allergic reaction",
+    "anaphylaxis"
+   ],
+   "terms_fa": [
+    "آلرژی",
+    "آنافیلاکسی"
+   ],
+   "specialty": "allergy"
+  },
+  {
+   "code": "K52.2",
+   "terms_en": [
+    "food allergy",
+    "food intolerance"
+   ],
+   "terms_fa": [
+    "حساسیت غذایی"
+   ],
+   "specialty": "allergy"
+  },
+  {
+   "code": "R51",
+   "terms_en": [
+    "headache"
+   ],
+   "terms_fa": [
+    "سردرد"
+   ],
+   "specialty": "neurology"
+  },
+  {
+   "code": "R10.4",
+   "terms_en": [
+    "abdominal pain",
+    "colic"
+   ],
+   "terms_fa": [
+    "درد شکم"
+   ],
+   "specialty": "gastroenterology"
+  },
+  {
+   "code": "R07.4",
+   "terms_en": [
+    "chest pain"
+   ],
+   "terms_fa": [
+    "درد قفسه سینه"
+   ],
+   "specialty": "cardiology"
+  },
+  {
+   "code": "R50",
+   "terms_en": [
+    "fever",
+    "pyrexia"
+   ],
+   "terms_fa": [
+    "تب"
+   ],
+   "specialty": "general_medicine"
+  },
+  {
+   "code": "R05",
+   "terms_en": [
+    "cough"
+   ],
+   "terms_fa": [
+    "سرفه"
+   ],
+   "specialty": "pulmonology"
+  },
+  {
+   "code": "R42",
+   "terms_en": [
+    "dizziness"
+   ],
+   "terms_fa": [
+    "گیجی"
+   ],
+   "specialty": "neurology"
+  },
+  {
+   "code": "R53",
+   "terms_en": [
+    "fatigue",
+    "tiredness",
+    "malaise"
+   ],
+   "terms_fa": [
+    "خستگی"
+   ],
+   "specialty": "general_medicine"
+  },
+  {
+   "code": "M25.5",
+   "terms_en": [
+    "joint pain",
+    "arthralgia"
+   ],
+   "terms_fa": [
+    "درد مفصل"
+   ],
+   "specialty": "rheumatology"
+  },
+  {
+   "code": "R11",
+   "terms_en": [
+    "nausea",
+    "vomiting"
+   ],
+   "terms_fa": [
+    "تهوع",
+    "استفراغ"
+   ],
+   "specialty": "gastroenterology"
+  },
+  {
+   "code": "R63.4",
+   "terms_en": [
+    "weight loss",
+    "unintentional weight loss"
+   ],
+   "terms_fa": [
+    "کاهش وزن"
+   ],
+   "specialty": "general_medicine"
+  },
+  {
+   "code": "R00.2",
+   "terms_en": [
+    "palpitations"
+   ],
+   "terms_fa": [
+    "تپش قلب"
+   ],
+   "specialty": "cardiology"
+  },
+  {
+   "code": "R06.0",
+   "terms_en": [
+    "shortness of breath",
+    "dyspnoea",
+    "dyspnea"
+   ],
+   "terms_fa": [
+    "تنگی نفس"
+   ],
+   "specialty": "pulmonology"
+  }
+ ]
+}

@@ -649,3 +649,83 @@ def test_a_live_dossier_is_not_cached_and_a_curated_one_is() -> None:
     assert curated.status_code == 200
     assert "max-age" in curated.headers.get("cache-control", ""), \
         "the deterministic curated variant may be cached briefly"
+
+
+# --------------------------------------------------------------------------- #
+# Beyond dermatology
+# --------------------------------------------------------------------------- #
+#
+# The seven sections are a contract about *diseases*, not about a specialty. The
+# builders were written against the eight authored dermatology profiles, so the
+# tests here pin the property that they are driven by the catalogue entry and by
+# the live sources, and a disease with no authored profile at all still produces
+# the same seven sections in the same order.
+
+def _stub_literature(monkeypatch) -> None:
+    """Answer every Europe PMC query with one paper, offline."""
+    def fake_lit(query, *, page_size=5):
+        return {
+            "source": "europepmc",
+            "ok": True,
+            "hit_count": 1,
+            "papers": [{
+                "title": f"Study for {query[:40]}",
+                "url": "https://europepmc.org/article/MED/1",
+                "year": "2026",
+                "source": "europepmc",
+            }],
+            "fetched_at": "2026-12-11T00:00:00Z",
+        }
+
+    monkeypatch.setattr(dd, "_lit", fake_lit)
+    monkeypatch.setattr(dd, "_lit_many", lambda queries, *, page_size=4: {
+        k: fake_lit(k, page_size=page_size) for k in queries
+    })
+
+
+@pytest.mark.parametrize(
+    "identifier",
+    [
+        "E11",      # type 2 diabetes — endocrinology
+        "I50",      # heart failure — cardiology
+        "J45",      # asthma — pulmonology
+        "N18",      # chronic kidney disease — nephrology
+        "G40",      # epilepsy — neurology
+        "F32",      # depression — psychiatry
+        "C50",      # breast cancer — oncology
+        "M05",      # rheumatoid arthritis — rheumatology
+    ],
+)
+def test_a_disease_outside_dermatology_gets_the_same_seven_sections(
+    identifier: str, monkeypatch
+) -> None:
+    """Any catalogue disease yields the contract; no specialty gate exists."""
+    _stub_literature(monkeypatch)
+    monkeypatch.setattr(dd, "_fetch_json", lambda *a, **kw: (False, {}, "offline", 1))
+    monkeypatch.setattr(dd, "_fetch_text", lambda *a, **kw: (False, "", "offline", 1))
+
+    d = dd.build_dossier(identifier, live=True)
+    assert d is not None, f"{identifier} did not resolve"
+    assert [s["key"] for s in d["sections"]] == SEVEN
+    assert [s["order"] for s in d["sections"]] == [1, 2, 3, 4, 5, 6, 7]
+    assert d["catalogue_only"] is True
+
+    # With literature answering, the sections that read literature carry content.
+    # `summary` is the exception by design: it is authored prose only, and a
+    # catalogue disease has none, so it must still say so rather than fill itself
+    # from a paper title.
+    by_key = {s["key"]: s for s in d["sections"]}
+    assert by_key["summary"]["status"] == "not_available"
+    assert by_key["summary"]["reason"]["code"] == "no_curated_content"
+    for key in ("epidemiology", "treatment", "histopathology", "laboratory"):
+        assert by_key[key]["status"] != "not_available", f"{key} stayed empty for {identifier}"
+    assert d["completeness"]["percent"] > 0
+
+
+def test_a_non_dermatology_query_name_is_cleaned_for_the_index() -> None:
+    """The literature query for a catalogue code is a readable phrase, not the code."""
+    p = dd.resolve("E11")
+    name = dd._query_name(p)
+    assert "E11" not in name
+    assert name.lower().startswith("type 2 diabetes")
+    assert len(name) < 60

@@ -818,11 +818,81 @@ export interface ChatResponse {
   clarify_en: string;
   clarify_fa: string;
   not_available: ChatNotAvailable[];
+  /** The disease this turn named, if any. */
+  disease?: ChatDiseaseMatch | null;
+  /** The seven-section dossier for that disease, or null when none was named. */
+  dossier?: ChatDossier | null;
   model: { provider?: string; model?: string; ok?: boolean; error?: string | null; latency_ms?: number };
   latency_ms: number;
   disclaimer: { en: string; fa: string };
   note_en: string;
   note_fa: string;
+}
+
+export interface ChatDiseaseMatch {
+  identifier: string;
+  name_en: string;
+  name_fa: string | null;
+  icd10: string | null;
+  matched_term: string;
+  /** "authored" carries curated content; "alias"/"catalogue" are live-only. */
+  source: "authored" | "alias" | "catalogue";
+  dossier_error?: string;
+}
+
+export interface DossierReason {
+  code: string;
+  en: string;
+  fa: string;
+}
+
+export interface DossierSection {
+  key:
+    | "summary"
+    | "epidemiology"
+    | "treatment"
+    | "histopathology"
+    | "laboratory"
+    | "special_populations"
+    | "images";
+  order: number;
+  title_fa: string;
+  title_en: string;
+  icon: string;
+  status: "sourced" | "partial" | "not_available";
+  sources: string[];
+  retrieved_at: string;
+  curated: Record<string, unknown>[];
+  live: Record<string, unknown>[];
+  rows: Record<string, unknown>[];
+  images?: Record<string, unknown>[];
+  reason?: DossierReason;
+  note_en?: string;
+  note_fa?: string;
+  item_count: number;
+}
+
+export interface ChatDossier {
+  slug: string;
+  name_en: string;
+  name_fa: string | null;
+  icd10: string | null;
+  catalogue_only: boolean;
+  live: boolean;
+  sections: DossierSection[];
+  completeness: {
+    sourced: number;
+    partial: number;
+    not_available: number;
+    sections_total: number;
+    percent: number;
+  };
+  gaps: { section: string; title_fa: string; reason: DossierReason | null }[];
+  generated_at: string;
+  policy_en: string;
+  policy_fa: string;
+  disclaimer_en: string;
+  disclaimer_fa: string;
 }
 
 export interface ConversationSummary {

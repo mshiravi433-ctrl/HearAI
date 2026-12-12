@@ -33,6 +33,7 @@ import {
   IconPlus,
   IconX,
 } from "@/components/Icons";
+import { DossierSections } from "@/components/DossierSections";
 import { chatApi } from "@/lib/api";
 import type {
   ChatResponse,
@@ -665,6 +666,43 @@ function AssistantTurn({
           </p>
         )}
       </div>
+
+      {/* The seven sections. Rendered from structure, not from the model's prose,
+          so a section's status and its sources reach the reader unchanged. */}
+      {r.dossier && (
+        <div className="rounded-xl border border-black/10 bg-white p-2.5 dark:border-white/10 dark:bg-neutral-900">
+          <div className="mb-1.5 flex items-center justify-between">
+            <p className="text-[10px] font-semibold tracking-wider uppercase opacity-50">
+              {rtl ? "هفت بخش بیماری" : "Disease — seven sections"}
+            </p>
+            {r.disease && (
+              <span className="font-mono text-[9px] opacity-35">
+                {r.disease.matched_term} → {r.disease.identifier}
+              </span>
+            )}
+          </div>
+          <DossierSections dossier={r.dossier} lang={lang} />
+        </div>
+      )}
+
+      {/* The disease was recognised but its dossier could not be built. The turn
+          still answers; this says which part is missing rather than hiding it. */}
+      {r.disease && !r.dossier && (
+        <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-2 text-[11px]">
+          <p className="font-medium text-amber-700 dark:text-amber-300">
+            {rtl
+              ? "بخش‌های هفت‌گانه برای این بیماری ساخته نشد"
+              : "The seven sections could not be built for this disease"}
+          </p>
+          <p className="mt-0.5 opacity-60">
+            {r.disease.dossier_error
+              ? r.disease.dossier_error
+              : rtl
+                ? "شناسهٔ بیماری یافت شد اما پرونده ساخته نشد."
+                : "The disease was identified but the dossier did not build."}
+          </p>
+        </div>
+      )}
 
       {/* What could not run. Always visible; never collapsed into a tooltip. */}
       {r.not_available.length > 0 && (

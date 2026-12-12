@@ -417,3 +417,79 @@ def test_persian_query_retrieves_the_right_drug():
         assert hits[0]["title"] == expected, (
             f"{query} ranked {hits[0]['title']} first, expected {expected}"
         )
+
+
+# ------------------------------------------------- the seven sections in the chat
+#
+# «تغییرات باید در چت بیاید» — the dossier must arrive on the chat turn itself,
+# as structure, not as prose the model could paraphrase. These tests pin that the
+# field is present, absent, and non-fatal in each of the three cases.
+
+def test_a_disease_question_carries_the_seven_sections():
+    """A named disease puts the dossier on the chat response."""
+    r = _chat("What is the treatment protocol for atopic dermatitis?", persist=False)
+    assert r.status_code == 200
+    d = r.json()
+
+    assert d["disease"] is not None
+    assert d["disease"]["identifier"] == "atopic-dermatitis"
+
+    dossier = d["dossier"]
+    assert dossier is not None, "a named disease must carry its dossier"
+    keys = [s["key"] for s in dossier["sections"]]
+    assert keys == [
+        "summary", "epidemiology", "treatment", "histopathology",
+        "laboratory", "special_populations", "images",
+    ], "the seven sections must arrive in the fixed order"
+    for s in dossier["sections"]:
+        assert s["status"] in ("sourced", "partial", "not_available")
+        assert s["title_fa"]
+        if s["status"] == "not_available":
+            assert s["reason"] and s["reason"]["code"], "an empty section must say why"
+
+
+def test_a_question_without_a_disease_carries_no_dossier():
+    """No disease named means no sections — the detector is not a keyword trap."""
+    r = _chat("What is the dose of amoxicillin?", persist=False)
+    assert r.status_code == 200
+    d = r.json()
+    assert d["disease"] is None
+    assert d["dossier"] is None
+    assert d["answer_markdown"].strip(), "the turn must still answer"
+
+
+def test_the_dossier_is_persian_titled_even_for_an_english_question():
+    """The seven headings are Persian in the contract, whatever the answer language."""
+    r = _chat("atopic dermatitis", language="en", persist=False)
+    d = r.json()
+    if d.get("dossier"):
+        titles = [s["title_fa"] for s in d["dossier"]["sections"]]
+        assert titles[0] == "خلاصه بیماری"
+        assert titles[6] == "عکس"
+
+
+def test_a_dossier_failure_does_not_fail_the_turn(monkeypatch):
+    """The answer is the product; the dossier is additive and must never 500."""
+    from app.orchestrator import chat as chat_mod
+    from app.integrations import disease_dossier
+
+    def boom(*a, **kw):
+        raise RuntimeError("simulated builder crash")
+
+    monkeypatch.setattr(disease_dossier, "build_dossier", boom)
+    r = _chat("atopic dermatitis", persist=False)
+    assert r.status_code == 200
+    d = r.json()
+    assert d["answer_markdown"].strip()
+    assert d["disease"] is not None
+    assert d["disease"].get("dossier_error")
+    assert d["dossier"] is None
+
+
+def test_an_emergency_does_not_carry_seven_sections_under_the_escalation():
+    """Nothing may bury the emergency banner."""
+    r = _chat("crushing chest pain and I am sweating, what should I do", persist=False)
+    assert r.status_code == 200
+    d = r.json()
+    assert d["safety"]["emergency"] is True
+    assert d["dossier"] is None, "sections must not sit under an emergency escalation"

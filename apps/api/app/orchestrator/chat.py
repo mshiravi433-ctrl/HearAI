@@ -37,6 +37,7 @@ from app.core.i18n import DISCLAIMER
 from app.core.knowledge import get_kb
 from app.engines import differential as diff_engine
 from app.engines import interactions as interaction_engine
+from app.orchestrator import disease_detect
 from app.orchestrator import extract as extract_mod
 from app.engines import labs as lab_engine
 from app.orchestrator import intent as intent_mod
@@ -566,6 +567,33 @@ def respond(
                 "note_fa": "متون بیرونی جستجو نشد؛ پاسخ فقط بر پیکرهٔ مدون محلی تکیه دارد.",
             }
 
+    # The seven-section dossier, when the turn names a disease.
+    #
+    # This is the answer to «برای هر بیماری، هفت بخش». It is attached as a
+    # *structured* field, not as prose, for the same reason the safety escalation
+    # is: a section's status, its sources and its retrieval time are facts the UI
+    # must render exactly, and a model that paraphrases them can turn
+    # `not_available` into a sentence that reads like an answer.
+    #
+    # It is skipped during an emergency: the escalation is the answer then, and
+    # seven clinical sections underneath it would bury it.
+    dossier: dict[str, Any] | None = None
+    disease_match: dict[str, Any] | None = None
+    if question and not plan.safety.emergency:
+        try:
+            match = disease_detect.detect(question, lang=use_lang)
+        except Exception:  # noqa: BLE001 - detection is additive, never fatal
+            match = None
+        if match is not None:
+            disease_match = match.as_dict()
+            try:
+                from app.integrations.disease_dossier import build_dossier
+
+                dossier = build_dossier(match.identifier, live=True)
+            except Exception as exc:  # noqa: BLE001 - a dossier failure must not fail the turn
+                dossier = None
+                disease_match["dossier_error"] = f"{type(exc).__name__}: {exc}"[:160]
+
     # Synthesis.
     engine = "deterministic"
     model_provenance: dict[str, Any] = {}
@@ -642,6 +670,10 @@ def respond(
         "clarify_en": plan.clarify_en,
         "clarify_fa": plan.clarify_fa,
         "not_available": not_available,
+        # The seven-section dossier for the disease this turn named, or None when
+        # it named none. Rendered as structure, never as generated prose.
+        "disease": disease_match,
+        "dossier": dossier,
         "model": model_provenance,
         "latency_ms": elapsed,
         "conversation_id": conversation_id,
