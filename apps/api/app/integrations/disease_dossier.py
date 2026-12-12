@@ -338,6 +338,30 @@ def _icd_fa() -> dict[str, str]:
     return names if isinstance(names, dict) else (raw if isinstance(raw, dict) else {})
 
 
+@lru_cache(maxsize=1)
+def _alias_fa_index() -> dict[str, str]:
+    """code → first Persian term, from the reviewed alias file.
+
+    Only used when the translation file has no entry. Each term here was written
+    against a specific code, so it is a name for that code and not a guess.
+    """
+    raw = _load("disease-aliases.json") or {}
+    out: dict[str, str] = {}
+    for alias in raw.get("aliases") or []:
+        code = str(alias.get("code") or "").upper()
+        if not code or code in out:
+            continue
+        terms = [t for t in (alias.get("terms_fa") or []) if t]
+        if terms:
+            out[code] = terms[0]
+    return out
+
+
+def _alias_fa(code: str) -> str | None:
+    idx = _alias_fa_index()
+    return idx.get(str(code).upper().replace(".", ""))
+
+
 def profile_from_icd(code: str) -> dict[str, Any] | None:
     """Build a minimal profile from an ICD-10 catalogue code.
 
@@ -355,6 +379,15 @@ def profile_from_icd(code: str) -> dict[str, Any] | None:
         return None
     # Exact key first; the translation file may use either the dotted or flat form.
     fa = _icd_fa().get(entry["code"]) or _icd_fa().get(flat)
+    # The reviewed alias file carries Persian names for diseases a reader asks
+    # about by their common name ("سرطان کبد", "سرطان تیروئید"). Those were
+    # already in the repository and never reached the profile, so a question in
+    # Persian was answered with a Latin title even though a checked Persian name
+    # existed one file away. The translation file stays the first choice: it is
+    # keyed to the exact code, while an alias term describes the disease as it is
+    # commonly named.
+    if not fa:
+        fa = _alias_fa(entry["code"]) or _alias_fa(flat)
     return {
         "slug": f"icd-{flat.lower()}",
         "name_en": entry["title"],

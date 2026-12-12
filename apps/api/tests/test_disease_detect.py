@@ -190,3 +190,100 @@ def test_the_match_serialises_for_the_api() -> None:
     d = m.as_dict()
     assert set(d) == {"identifier", "name_en", "name_fa", "icd10", "matched_term", "source"}
     assert d["name_fa"], "a matched disease must carry its Persian name when one exists"
+
+
+# --------------------------------------------------------------------------- #
+# The spoken name of a coded neoplasm
+# --------------------------------------------------------------------------- #
+#
+# ICD-10 codes cancers as "Malignant neoplasm of X". Nobody says that. Eleven
+# common cancers matched nothing because the catalogue held the coding form
+# only, and a patient chart saying "thyroid cancer" produced no dossier at all.
+
+@pytest.mark.parametrize(
+    "question,expected",
+    [
+        ("thyroid cancer", "C73"),
+        ("stomach cancer", "C16"),
+        ("liver cancer", "C22"),
+        ("kidney cancer", "C64"),
+        ("bladder cancer", "C67"),
+        ("ovarian cancer", "C56"),
+        ("pancreatic cancer", "C25"),
+        ("skin cancer", "C44"),
+        ("cervical cancer", "C53"),
+        ("oral cancer", "C06"),
+        ("bone cancer", "C40"),
+        ("brain tumour", "C71"),
+        ("anal cancer", "C21"),
+    ],
+)
+def test_the_spoken_form_of_a_cancer_resolves(question: str, expected: str) -> None:
+    m = dd.detect(question)
+    assert m is not None, question
+    assert m.identifier.upper().startswith(expected), (question, m.identifier)
+
+
+def test_a_bare_category_is_not_a_disease() -> None:
+    """ "Carcinoma in situ" and "malignant neoplasm" are containers, not diseases.
+
+    Indexing either made every `in situ` question resolve to whichever code
+    sorted first — "carcinoma in situ of cervix" produced D00.0, the lip. The
+    head of a colon-qualified title names a category, so it is never a term.
+    """
+    for question in ("cancer", "malignant neoplasm", "carcinoma in situ", "benign neoplasm"):
+        assert dd.detect(question) is None, question
+
+
+def test_a_cervical_carcinoma_in_situ_is_not_an_oral_one() -> None:
+    """The defect that made the category check necessary."""
+    m = dd.detect("carcinoma in situ of cervix")
+    assert m is not None
+    assert m.identifier.upper().startswith("D06"), (
+        f"resolved to {m.identifier} ({m.name_en}) — the lip, not the cervix"
+    )
+
+
+def test_the_reversal_does_not_invent_phrases_for_multi_site_titles() -> None:
+    """A title listing several sites is not reversed into a phrase nobody writes."""
+    terms = dd._catalogue_terms("Malignant neoplasm of liver and intrahepatic bile ducts")
+    assert "liver cancer" in terms
+    for term in terms:
+        assert "bile ducts cancer" not in term
+
+
+def test_a_question_about_cancer_in_general_still_gets_no_dossier() -> None:
+    for question in (
+        "cancer screening guidelines",
+        "my patient is worried about cancer",
+        "how to measure blood pressure",
+        "what is the dose of amoxicillin",
+    ):
+        assert dd.detect(question) is None, question
+
+
+def test_a_two_character_persian_disease_name_resolves() -> None:
+    """«سل» is tuberculosis. The three-character floor was a Latin rule.
+
+    It was applied to every script, so the Persian word for one of the most
+    common diseases in the world matched nothing while an English spelling of
+    the same disease worked.
+    """
+    m = dd.detect("سل")
+    assert m is not None
+    assert m.identifier.upper().startswith("A15"), m.identifier
+
+
+def test_the_latin_two_letter_rule_still_holds() -> None:
+    """The floor stays for Latin, where "mi", "ms" and "pe" are ordinary words."""
+    for question in ("mi", "ms", "pe", "af"):
+        assert dd.detect(question) is None, question
+
+
+def test_a_detected_cancer_carries_its_persian_name() -> None:
+    """A name held in the reviewed alias file must reach the match, not just the row."""
+    for question, expected in (("سرطان تیروئید", "C73"), ("سرطان کبد", "C22")):
+        m = dd.detect(question)
+        assert m is not None, question
+        assert m.identifier.upper().startswith(expected), m.identifier
+        assert m.name_fa, f"{question} matched {m.identifier} with no Persian name"

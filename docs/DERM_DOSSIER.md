@@ -404,3 +404,66 @@ would be the invention the whole design forbids. `images` is empty for most
 diseases because only one connected provider carries licensed figures with
 attribution. Both are stated per section in both languages rather than smoothed
 over.
+
+## The spoken name of a cancer (2026-12-11)
+
+A question that named a cancer by its common name produced no dossier at all.
+"thyroid cancer" matched nothing, and so did ten others: stomach, liver, kidney,
+bladder, ovarian, pancreatic, skin, cervical, bone, anal.
+
+**Cause.** ICD-10 stores cancers as "Malignant neoplasm of X". The keyword index
+was built from the catalogue titles, so it held the coding form and not the form
+anyone writes. The catalogue was complete; the index spoke the wrong language.
+
+**Fix, and what it deliberately is not.** `_reversed_terms()` reverses the exact
+prefix "Malignant neoplasm of " into "<site> cancer", with an explicit map
+(`_SITE_SPOKEN`) for sites whose spoken adjective differs from the anatomical
+noun: ovary→ovarian, pancreas→pancreatic, cervix uteri→cervix. This is a
+reversal of one known shape, not a permutation of 12,246 titles. A general
+shuffle would have generated tens of thousands of phrases nobody types and made
+the index both slower and more prone to false matches.
+
+**Two defects found on the way, both worse than the original miss:**
+
+1. `Carcinoma in situ: Lip, oral cavity and pharynx` (D00.0) registered the bare
+   head "carcinoma in situ" as a search term, because `_catalogue_terms` split on
+   the colon and kept the prefix. That phrase names a *category* spanning dozens
+   of codes, so any `in situ` question resolved to whichever code sorted first:
+   "carcinoma in situ of cervix" returned an oral-cavity dossier. Colon-qualified
+   titles no longer contribute a head at all, and `_is_site_less()` rejects any
+   head that is only a category ("carcinoma in situ", "malignant neoplasm").
+
+2. `C73` carried the Persian name «نئوپلاسم غدد درون‌ریز» — the *chapter's* name
+   (endocrine neoplasm), not the thyroid's. Eleven further seeded names were
+   wrong in the same family of ways. See below.
+
+## Persian names that were wrong (2026-12-11)
+
+Seventeen of the 1,497 Wikidata-sourced Persian labels did not name the disease
+the code names. They are removed, listed under `rejected` in
+`data/seed/icd10-names-fa.json` with the reason, and the code now falls back to
+its English title — visibly English — rather than to a confidently wrong Persian
+name.
+
+Three shapes, all of which had reached the chat:
+
+| Shape | Codes | What was shown |
+|---|---|---|
+| A brand instead of a disease | A63.0, B97.7, D06, N87, N89.3, N90.3, C51, C52, C53 | «گارداسیل» — an HPV vaccine |
+| A different organ | C20, C21 | «سرطان روده بزرگ» (colon) for rectum and anus |
+| A subtype as the whole code | C37, C40, C41, C49, C56, C73 | «دیس‌ژرمینوما» for ovarian cancer |
+
+`apps/api/tests/test_persian_names_are_true.py` checks all three shapes over
+every entry, so a re-harvest that reintroduces them fails the suite. Coverage
+dropped from 1,477 to 1,460 Wikidata labels plus 20 Wikipedia ones; that is the
+honest number and `docs/CATALOGUE_COVERAGE.md` states it.
+
+**A held name must reach the reader.** «سرطان کبد» was already in the reviewed
+alias file for C22, and a Persian question was answered with the Latin title
+anyway, because `profile_from_icd` read only the translation file. Both sources
+now feed the profile and the match, translation file first — it is keyed to the
+exact code, while an alias term names the disease as it is commonly asked for.
+
+**Short Persian names.** The three-character floor in `detect()` was a Latin
+rule ("mi", "ms", "pe" are ordinary words and units) applied to every script, so
+«سل» — tuberculosis — matched nothing. The floor now applies only to ASCII.

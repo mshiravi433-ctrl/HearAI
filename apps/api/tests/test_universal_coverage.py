@@ -205,7 +205,16 @@ def test_the_persian_title_is_never_invented() -> None:
         code = str(entry["code"])
         p = dd.resolve(code)
         assert p is not None
-        expected = fa.get(code) or fa.get(code.replace(".", ""))
+        # Two reviewed sources can supply a Persian name: the translation file,
+        # keyed to the exact code, and the alias file, where each term was
+        # written against a specific code. A name from either is a name we hold.
+        # Anything else — a generated string, a transliteration, a label
+        # borrowed from a neighbouring code — is invention.
+        expected = (
+            fa.get(code)
+            or fa.get(code.replace(".", ""))
+            or dd._alias_fa(code)
+        )
         if expected:
             assert p.get("name_fa") == expected, code
         else:

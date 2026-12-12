@@ -1343,6 +1343,181 @@
     "تنگی نفس"
    ],
    "specialty": "pulmonology"
+  },
+  {
+   "code": "D06",
+   "terms_en": [
+    "carcinoma in situ of cervix",
+    "cervical intraepithelial neoplasia",
+    "cin"
+   ],
+   "terms_fa": [
+    "کارسینوم درجای دهانه رحم"
+   ],
+   "specialty": "gynaecology"
+  },
+  {
+   "code": "D05",
+   "terms_en": [
+    "carcinoma in situ of breast",
+    "dcis"
+   ],
+   "terms_fa": [
+    "کارسینوم درجای پستان"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C06",
+   "terms_en": [
+    "oral cancer",
+    "mouth cancer"
+   ],
+   "terms_fa": [
+    "سرطان دهان"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C54",
+   "terms_en": [
+    "uterine cancer",
+    "endometrial cancer"
+   ],
+   "terms_fa": [
+    "سرطان رحم"
+   ],
+   "specialty": "gynaecology"
+  },
+  {
+   "code": "C73",
+   "terms_en": [
+    "thyroid cancer",
+    "thyroid carcinoma"
+   ],
+   "terms_fa": [
+    "سرطان تیروئید"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C25",
+   "terms_en": [
+    "pancreatic cancer"
+   ],
+   "terms_fa": [
+    "سرطان پانکراس"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C44",
+   "terms_en": [
+    "skin cancer",
+    "non-melanoma skin cancer"
+   ],
+   "terms_fa": [
+    "سرطان پوست"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C56",
+   "terms_en": [
+    "ovarian cancer"
+   ],
+   "terms_fa": [
+    "سرطان تخمدان"
+   ],
+   "specialty": "gynaecology"
+  },
+  {
+   "code": "C64",
+   "terms_en": [
+    "kidney cancer",
+    "renal cancer"
+   ],
+   "terms_fa": [
+    "سرطان کلیه"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C22",
+   "terms_en": [
+    "liver cancer",
+    "hepatocellular carcinoma",
+    "hcc"
+   ],
+   "terms_fa": [
+    "سرطان کبد"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C67",
+   "terms_en": [
+    "bladder cancer"
+   ],
+   "terms_fa": [
+    "سرطان مثانه"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C16",
+   "terms_en": [
+    "stomach cancer",
+    "gastric cancer"
+   ],
+   "terms_fa": [
+    "سرطان معده"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C15",
+   "terms_en": [
+    "oesophageal cancer",
+    "esophageal cancer"
+   ],
+   "terms_fa": [
+    "سرطان مری"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C21",
+   "terms_en": [
+    "anal cancer"
+   ],
+   "terms_fa": [
+    "سرطان مقعد"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C40",
+   "terms_en": [
+    "bone cancer",
+    "bone sarcoma"
+   ],
+   "terms_fa": [
+    "سرطان استخوان"
+   ],
+   "specialty": "oncology"
+  },
+  {
+   "code": "C71",
+   "terms_en": [
+    "brain tumour",
+    "brain tumor",
+    "glioblastoma"
+   ],
+   "terms_fa": [
+    "تومور مغزی"
+   ],
+   "specialty": "oncology"
   }
  ]
 }

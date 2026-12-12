@@ -26,7 +26,7 @@ thing. Every screen shows which of the two it is showing. That is enforced by
 | Dataset | Licence | Size | Vendored as |
 |---|---|---|---|
 | WHO ICD-10 (2019) | CC0-1.0 | 22 chapters, 274 blocks, 12,246 codes | `data/seed/icd10-catalog.json` |
-| Wikidata ICD-10 Persian labels (P494) | CC0-1.0 | 1,477 titles | `data/seed/icd10-names-fa.json` |
+| Wikidata ICD-10 Persian labels (P494) | CC0-1.0 | 1,460 titles, 17 rejected | `data/seed/icd10-names-fa.json` |
 | English Wikipedia fa-langlinks | CC BY-SA 4.0 | 20 more titles | same file |
 | WHO ATC/DDD Index, 2026 snapshot | WHOCC index | 5,678 substances | merged into `drug-catalog.json` |
 | FDA NDC Directory 2020-06-17 | US Govt work | 1,896 substances, 469,166 products | merged into `drug-catalog.json` |
@@ -77,14 +77,38 @@ The app distinguishes them, because flattening them would be a lie:
 
 | Source | Count | What it is | API field |
 |---|---:|---|---|
-| Wikidata label for the code | 1,477 | a sourced name for that exact code | `title_fa_source: "wikidata"` |
+| Wikidata label for the code | 1,460 | a sourced name for that exact code | `title_fa_source: "wikidata"` |
 | English Wikipedia → Persian article | 20 | the fa Wikipedia title of the same article | also `"wikidata"` |
 | Hand-written common name | 15 | what people say, may differ from the label | `title_fa_source: "synonym"` |
-| No Persian name | 10,734 | falls back to English, visibly | `title_fa_source: "none"` |
+| Rejected — label named a different thing | 17 |
+| No Persian name | 10,751 | falls back to English, visibly | `title_fa_source: "none"` |
 
 Wikidata calls schizophrenia «روان‌گسیختگی»; every Iranian says «اسکیزوفرنی».
 Search matches both. The display shows the label, the alias is listed beneath it,
 and the hand-written ones carry a visible mark. Nothing is machine-translated.
+
+### Rejected labels (17)
+
+The Wikidata harvest attached 17 labels to codes the label does not describe.
+They are listed in the seed under `rejected` with the reason, and are not
+rendered in either language — the code falls back to its English title, which is
+visibly English, rather than to a Persian name that is confidently wrong.
+
+The failures were not typos. Three shapes:
+
+* **A brand instead of a disease.** `A63.0`, `B97.7`, `D06`, `N87`, `N89.3`,
+  `N90.3`, `C51`, `C52`, `C53` all carried «گارداسیل» — the name of an HPV
+  vaccine. A question about cervical cancer was answered with the name of a
+  vaccine.
+* **A different organ.** `C20` (rectum) and `C21` (anus) carried «سرطان روده
+  بزرگ» (colon cancer).
+* **A subtype masquerading as the whole code.** `C56` (ovary) carried
+  «دیس‌ژرمینوما», `C40`/`C41` «استئوسارکوما», `C49` «همانژیوپریسیتوما», `C37`
+  «کارسینوم تیموس», `C73` «نئوپلاسم غدد درون‌ریز» (the chapter's name, not the
+  gland's).
+
+`apps/api/tests/test_persian_names_are_true.py` re-checks all three shapes over
+every entry, so a re-harvest that reintroduces them fails the suite.
 
 ## What is deliberately missing
 

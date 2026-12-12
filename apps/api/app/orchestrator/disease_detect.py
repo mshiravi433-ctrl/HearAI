@@ -127,6 +127,24 @@ def _icd_fa() -> dict[str, str]:
     return names if isinstance(names, dict) else {}
 
 
+@lru_cache(maxsize=1)
+def _alias_fa_map() -> dict[str, str]:
+    """code → first reviewed Persian term. Used when the translation file has none."""
+    out: dict[str, str] = {}
+    for alias in _aliases():
+        code = str(alias.get("code") or "").upper()
+        if not code or code in out:
+            continue
+        terms = [t for t in (alias.get("terms_fa") or []) if t]
+        if terms:
+            out[code] = terms[0]
+    return out
+
+
+def _alias_fa(code: str) -> str | None:
+    return _alias_fa_map().get(str(code).upper().replace(".", ""))
+
+
 def _allowed_length(term: str) -> bool:
     """Is this term long enough to be a disease name rather than noise?
 
@@ -175,7 +193,12 @@ def _keyword_index() -> list[tuple[str, dict[str, Any], str]]:
         target = {
             "identifier": str(entry["code"]),
             "name_en": entry.get("title"),
-            "name_fa": _icd_fa().get(str(entry["code"])),
+            # Same two reviewed sources as `detect`: the translation file first,
+            # then the alias file.
+            "name_fa": (
+                _icd_fa().get(str(entry["code"]))
+                or _alias_fa(str(entry["code"]))
+            ),
             "icd10": str(entry["code"]),
         }
         for term in list(alias.get("terms_en") or []) + list(alias.get("terms_fa") or []):
@@ -204,7 +227,7 @@ def _keyword_index() -> list[tuple[str, dict[str, Any], str]]:
         target = {
             "identifier": flat,
             "name_en": title,
-            "name_fa": _icd_fa().get(flat),
+            "name_fa": _icd_fa().get(flat) or _alias_fa(flat),
             "icd10": flat,
         }
         for term in _catalogue_terms(title):
@@ -245,6 +268,132 @@ def _profile_terms(p: dict[str, Any]) -> list[str]:
     return [t for t in dict.fromkeys(terms) if _allowed_length(t)]
 
 
+#: Titles of the form "Malignant neoplasm of X" are how ICD-10 codes cancers,
+#: but nobody says "malignant neoplasm of thyroid gland" — they say "thyroid
+#: cancer". Eleven common cancers matched nothing because the catalogue holds
+#: the coding form only: thyroid, stomach, liver, kidney, bladder, ovary,
+#: pancreas, bone, skin, brain.
+#:
+#: This is an explicit reversal, not a word-shuffle: it fires only on the exact
+#: prefix, and only produces forms a clinician actually types. A general
+#: permutation rule over 12,246 titles would generate tens of thousands of
+#: phrases nobody says and make the index both slower and more prone to
+#: false matches.
+_REVERSED_FORMS = (
+    # "Other malignant neoplasms of skin" is the entry for skin cancer. The
+    # leading quantifier names the code's position in the block, not a
+    # different disease, so it is stripped before the site is read.
+    ("other malignant neoplasms of ", ("cancer",)),
+    ("other malignant neoplasm of ", ("cancer",)),
+    ("malignant neoplasm of ", ("cancer", "carcinoma", "tumour", "tumor")),
+    ("neoplasm of uncertain behaviour of ", ("tumour", "tumor")),
+    ("benign neoplasm of ", ("adenoma", "benign tumour")),
+    # Deliberately no reversed form for "carcinoma in situ of X": the bare
+    # phrase "carcinoma in situ" is a category covering every site, so indexing
+    # it would make "carcinoma in situ of cervix" resolve to whichever `in situ`
+    # code sorted first — D00.0, oral cavity — instead of the cervix. The full
+    # coding title stays searchable; the ambiguous shorthand does not.
+)
+
+
+#: Site names whose spoken form differs from the anatomical form in the title.
+#: Explicit, because the alternative is guessing at English. "Ovarian cancer",
+#: never "ovary cancer"; "thyroid cancer", not "thyroid gland cancer"; "bone
+#: cancer" while the codes are organised by limb.
+_SITE_SPOKEN = {
+    "thyroid gland": "thyroid",
+    "ovary": "ovarian",
+    "parotid gland": "parotid",
+    "adrenal gland": "adrenal",
+    "pituitary gland": "pituitary",
+    "pineal gland": "pineal",
+    "prostate gland": "prostate",
+    "gallbladder": "gallbladder",
+    "oesophagus": "oesophageal",
+    "esophagus": "esophageal",
+    "rectum": "rectal",
+    "colon": "colon",
+    "anus and anal canal": "anal",
+    "pancreas": "pancreatic",
+    "skin": "skin",
+    # ICD-10 uses the anatomical Latin for some sites; clinicians do not.
+    "cervix uteri": "cervix",
+    "corpus uteri": "uterine",
+    "uterus": "uterine",
+    "trachea": "tracheal",
+    "bronchus and lung": "lung",
+    "lip, oral cavity and pharynx": "oral",
+}
+
+
+#: Phrases that name a category of disease rather than a disease. A title
+#: consisting only of these plus a qualifier describes a container code.
+_GENERIC_PREFIXES = (
+    "carcinoma in situ",
+    "malignant neoplasm",
+    "benign neoplasm",
+    "neoplasm of uncertain",
+    "neoplasm of unspecified",
+    "other malignant neoplasms",
+    "secondary malignant neoplasm",
+)
+
+
+def _is_site_less(term: str) -> bool:
+    """True when the term is only a category name, with no site in it."""
+    low = term.lower()
+    for prefix in _GENERIC_PREFIXES:
+        if low == prefix or low.startswith(prefix + " ") or low.startswith(prefix + ","):
+            rest = low[len(prefix):].strip(" ,;:")
+            # "carcinoma in situ of cervix" carries a site; "carcinoma in situ,
+            # unspecified" and bare "carcinoma in situ" do not.
+            if not rest or rest in ("unspecified", "other", "other and unspecified sites"):
+                return True
+    return False
+
+
+def _reversed_terms(title: str) -> list[str]:
+    """The spoken form of an ICD-coded neoplasm title, or [].
+
+    Still an explicit reversal rather than a word-shuffle: it fires only on the
+    exact prefixes in `_REVERSED_FORMS`, drops a conjunction at the end, and
+    consults `_SITE_SPOKEN` for the sites whose adjective differs from the noun.
+    """
+    low = title.lower()
+    out: list[str] = []
+    for prefix, suffixes in _REVERSED_FORMS:
+        if not low.startswith(prefix):
+            continue
+
+        site = low[len(prefix):].strip()
+        if not site:
+            return []
+
+        # "Malignant neoplasm of kidney, except renal pelvis" -> "kidney".
+        site = site.split(",")[0].strip()
+        # A conjunct that is the *spoken* name wins over the first one: "anus
+        # and anal canal" is "anal cancer", not "anus cancer". The map is
+        # checked on the full phrase before the conjunction is split, so a
+        # phrase that has its own spoken form keeps it.
+        spoken = _SITE_SPOKEN.get(site)
+        if spoken:
+            site = spoken
+        else:
+            # "Malignant neoplasm of liver and intrahepatic bile ducts" ->
+            # "liver". Taking the first conjunct is the part a clinician names;
+            # leaving the whole phrase in would produce "liver and intrahepatic
+            # bile ducts cancer", which nobody writes and an index will not match.
+            site = site.split(" and ")[0].strip()
+            site = _SITE_SPOKEN.get(site, site)
+
+        if len(site) < 3:
+            return []
+        for suffix in suffixes:
+            out.append(f"{site} {suffix}")
+        break
+    return out
+
+
 def _catalogue_terms(title: str) -> list[str]:
     """Search terms for one ICD title.
 
@@ -256,9 +405,34 @@ def _catalogue_terms(title: str) -> list[str]:
     if not full:
         return []
     out = [full]
-    head = _normalise(re.sub(r"\s*(,|;|:|\bwithout\b|\bwith\b|\bdue to\b|\bunspecified\b|\bstage\b).*$", "", title))
-    if head and head != full and len(head) >= _MIN_TERM:
-        out.append(head)
+    out.extend(_reversed_terms(title))
+
+    # "Carcinoma in situ: Lip, oral cavity and pharynx" must NOT register the
+    # bare prefix "carcinoma in situ" as a search term. That prefix names a whole
+    # category — every `in situ` code in the catalogue — so indexing it makes any
+    # `in situ` question resolve to whichever code happened to sort first (D00.0,
+    # the lip), which is how "carcinoma in situ of cervix" produced an oral
+    # cavity dossier.
+    #
+    # The head is therefore only kept when the qualifier that follows is a
+    # coding nuance (`unspecified`, `without complications`). When it is a site
+    # list introduced by a colon, the head is a category and is dropped.
+    if ":" in title:
+        out = [t for t in out if ":" not in t]
+    else:
+        head = _normalise(re.sub(
+            r"\s*(,|;|\bwithout\b|\bwith\b|\bdue to\b|\bunspecified\b|\bstage\b).*$",
+            "", title,
+        ))
+        # A head that names no site is a category, not a disease. "Carcinoma in
+        # situ" (D09.9, "…, unspecified") and "Malignant neoplasm" are containers
+        # for dozens of codes; indexing either makes every question that
+        # mentions the phrase land on the container instead of on the site the
+        # question named. The check is whether the tail being dropped actually
+        # said where — if the whole title is just the generic phrase, drop it.
+        generic_head = head and _is_site_less(head)
+        if head and head != full and len(head) >= _MIN_TERM and not generic_head:
+            out.append(head)
 
     # There is deliberately no "strip the leading type marker" variant here.
     # It was tried, and it turned "Encounter for pregnancy test" (Z32.0) into the
@@ -301,7 +475,15 @@ def detect(question: str, *, lang: str = "en") -> DiseaseMatch | None:
     match wins and the rest is left to the existing tools.
     """
     text = _normalise(question)
-    if not text or len(text) < 3:
+    if not text:
+        return None
+    # The three-character floor was set for Latin text, where the shortest
+    # meaningful abbreviation ("mi", "ms") collides with ordinary words and
+    # units. In Persian the short names are whole words: «سل» (tuberculosis)
+    # and «تب» (fever) are two characters and cannot be mistaken for anything
+    # else. Applying the Latin floor to them dropped tuberculosis — one of the
+    # most common questions a Persian speaker types.
+    if len(text) < 3 and text.isascii():
         return None
 
     # An explicit ICD-10 code in the text is the strongest possible signal: the
@@ -316,7 +498,13 @@ def detect(question: str, *, lang: str = "en") -> DiseaseMatch | None:
             return DiseaseMatch(
                 identifier=str(entry["code"]),
                 name_en=str(entry.get("title")),
-                name_fa=_icd_fa().get(str(entry["code"])),
+                # The translation file is keyed to the code; the reviewed alias
+                # file names the disease as a reader asks for it. Either is a
+                # name we hold; neither is generated.
+                name_fa=(
+                    _icd_fa().get(str(entry["code"]))
+                    or _alias_fa(str(entry["code"]))
+                ),
                 icd10=str(entry["code"]),
                 matched_term=token,
                 source="catalogue",
