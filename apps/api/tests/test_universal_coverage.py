@@ -555,3 +555,55 @@ def test_the_offline_summary_is_marked_partial_not_sourced() -> None:
     # an authored summary.
     assert by_key["summary"]["note_fa"]
     assert by_key["summary"]["note_en"]
+
+
+def test_the_persian_row_does_not_machine_translate_official_titles() -> None:
+    """The Persian classification row says what it is, and no more.
+
+    It assembles the code, the translated disease name, and the *structure*
+    ("فصل IV، بلوک E10-E14"). The WHO's chapter and block titles are not
+    translated in this repository, so the row labels them "(انگلیسی)" and quotes
+    them as-is. Inventing Persian for them would be a fabricated clinical
+    statement at catalogue scale.
+    """
+    row = dd.classification_row(dd.resolve("E11"))
+    assert row is not None
+    fa = row["text_fa"]
+    assert "دیابت نوع ۲" in fa, "the translated disease name is missing"
+    assert "فصل IV" in fa and "بلوک E10-E14" in fa, "the structure is missing"
+    assert "عنوان رسمی (انگلیسی)" in fa, "the English disclosure is missing"
+    # The official title appears verbatim, not translated.
+    assert "Diabetes mellitus" in fa
+
+
+def test_a_code_without_a_persian_name_gets_no_fabricated_persian_row() -> None:
+    """An empty Persian field is honest; a made-up one is not."""
+    fa_map = dd._icd_fa()
+    untranslated = [
+        str(c["code"]) for c in _CATALOGUE if not fa_map.get(str(c["code"]))
+    ]
+    assert untranslated, "fixture assumption broken: every code has a Persian title"
+    code = untranslated[0]
+    row = dd.classification_row(dd.resolve(code))
+    assert row is not None
+    assert row["text_fa"] == ""
+    assert row["text_en"], "the English row must still be present"
+
+
+def test_the_persian_row_never_contains_an_english_sentence_unlabelled() -> None:
+    """Every Latin-script run in the Persian row must sit after the label."""
+    import re
+
+    row = dd.classification_row(dd.resolve("C50"))
+    assert row is not None
+    fa = row["text_fa"]
+    marker = "عنوان رسمی (انگلیسی)"
+    assert marker in fa
+    before, _sep, after = fa.partition(marker)
+    # Before the label: only the code, the Persian name, and the acronym "ICD-10"
+    # itself. Any other Latin run would be English prose a Persian reader was
+    # not warned about.
+    latin_before = [w for w in re.findall(r"[A-Za-z]{3,}", before) if w not in ("ICD",)]
+    assert latin_before == [], (
+        f"unlabelled English before the disclosure marker: {latin_before}"
+    )

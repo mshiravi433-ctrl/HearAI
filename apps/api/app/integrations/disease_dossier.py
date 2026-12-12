@@ -981,19 +981,45 @@ def classification_row(p: dict[str, Any]) -> dict[str, Any] | None:
     if not parts_en:
         return None
 
-    return {
+    row: dict[str, Any] = {
         "label_en": "Classification",
         "label_fa": "جایگاه در طبقه‌بندی",
         "text_en": f"{code} · {entry.get('title')} — " + "; ".join(parts_en),
-        "text_fa": (
-            (f"{code} · {p.get('name_fa')} — " if p.get("name_fa") else "")
-            + "; ".join(parts_fa)
-            if p.get("name_fa")
-            else ""
-        ),
         "source": "WHO ICD-10 hierarchy (as carried in this repository)",
         "provenance": "classification",
     }
+
+    # The Persian variant assembles only what is actually Persian here: the code,
+    # the translated disease name, and the *structure* (which chapter, which
+    # block) — never a machine translation of the WHO titles, which are not
+    # translated in this repository and which inventing would be the exact
+    # failure this product forbids.
+    #
+    # So it reads: "کد E11 — دیابت نوع ۲؛ در طبقه‌بندی ICD-10: فصل IV، بلوک
+    # E10-E14" and then, in a second line, says the official titles are English.
+    if p.get("name_fa"):
+        fa_lines = [f"{code} — {p['name_fa']}"]
+        where: list[str] = []
+        if chapter:
+            where.append(f"فصل {chapter.get('roman')}")
+        if block:
+            where.append(f"بلوک {block_code}")
+        if where:
+            fa_lines.append("در طبقه‌بندی ICD-10: " + "، ".join(where))
+        official: list[str] = []
+        if chapter:
+            official.append(str(chapter.get("title")))
+        if block:
+            official.append(str(block.get("title")))
+        if official:
+            fa_lines.append("عنوان رسمی (انگلیسی): " + "; ".join(official))
+        row["text_fa"] = "؛ ".join(fa_lines)
+    else:
+        # No Persian name either: an empty Persian field is honest, a fabricated
+        # one is not. The UI falls back to the English text and labels it.
+        row["text_fa"] = ""
+
+    return row
 
 
 @lru_cache(maxsize=1)
