@@ -1,0 +1,4581 @@
+[
+ {
+  "id": "dr001",
+  "slug": "aspirin",
+  "generic_name": "Aspirin",
+  "name_fa": "آسپرین",
+  "brand_names": [
+   "Bayer",
+   "Ecotrin",
+   "Cardiprin"
+  ],
+  "drug_class": "Antiplatelet — NSAID (irreversible COX-1 inhibitor)",
+  "mechanism_en": "Irreversibly acetylates platelet cyclo-oxygenase-1, blocking thromboxane A2 synthesis for the platelet's lifespan (7–10 days).",
+  "mechanism_fa": "استیلاسیون برگشت‌ناپذیر COX-1 پلاکتی و مهار سنتز ترومبوکسان A2 تا پایان عمر پلاکت (۷ تا ۱۰ روز).",
+  "indications": [
+   "Secondary prevention after MI/stroke/PAD",
+   "Acute coronary syndrome loading",
+   "Post-PCI DAPT",
+   "Low-dose primary prevention in selected high-risk patients"
+  ],
+  "contraindications": [
+   "Active peptic ulcer or GI bleeding",
+   "Aspirin-exacerbated respiratory disease",
+   "Severe thrombocytopenia",
+   "Children with viral illness (Reye syndrome)"
+  ],
+  "adult_dosage_en": "ACS/PCI loading 162–325 mg chewed; maintenance 75–100 mg once daily. Analgesic 325–650 mg q4–6h.",
+  "adult_dosage_fa": "دوز بارگیری در ACS/PCI: ۱۶۲ تا ۳۲۵ میلی‌گرم جویدنی؛ نگهدارنده ۷۵ تا ۱۰۰ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Not for routine use < 16 y (Reye syndrome); Kawasaki disease 80–100 mg/kg/day divided q6h during acute phase",
+  "renal_adjustment": "No dose adjustment; avoid in severe renal failure if bleeding risk high",
+  "hepatic_adjustment": "Avoid in severe hepatic impairment (bleeding risk)",
+  "adverse_effects": [
+   "GI upset, peptic ulcer, bleeding",
+   "Bronchospasm in AERD",
+   "Tinnitus at high dose",
+   "Renal impairment"
+  ],
+  "pregnancy": "Low-dose (75–100 mg) acceptable for pre-eclampsia prevention; avoid analgesic doses in 3rd trimester (ductus arteriosus)",
+  "monitoring": [
+   "Bleeding signs",
+   "Haemoglobin if chronic use",
+   "GI symptoms"
+  ],
+  "toxicity": "Salicylism: tinnitus, hyperventilation, mixed acid-base disturbance; severe overdose → seizures, coma",
+  "overdose": "Activated charcoal if recent; urinary alkalinisation; haemodialysis in severe toxicity",
+  "class_code": "antiplatelet",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C",
+  "otc": true
+ },
+ {
+  "id": "dr002",
+  "slug": "clopidogrel",
+  "generic_name": "Clopidogrel",
+  "name_fa": "کلوپیدوگرل",
+  "brand_names": [
+   "Plavix",
+   "Iscover"
+  ],
+  "drug_class": "Antiplatelet — P2Y12 inhibitor (prodrug)",
+  "mechanism_en": "Irreversible P2Y12 receptor antagonist after hepatic CYP2C19 activation, blocking ADP-mediated platelet aggregation.",
+  "mechanism_fa": "آنتاگونیست برگشت‌ناپذیر گیرنده P2Y12 پس از فعال‌سازی کبدی توسط CYP2C19؛ مهار تجمع پلاکتی وابسته به ADP.",
+  "indications": [
+   "DAPT after ACS/PCI",
+   "Secondary prevention after stroke/TIA",
+   "PAD"
+  ],
+  "contraindications": [
+   "Active pathological bleeding",
+   "Severe hepatic impairment"
+  ],
+  "adult_dosage_en": "Load 300–600 mg (ACS/PCI), then 75 mg once daily.",
+  "adult_dosage_fa": "بارگیری ۳۰۰ تا ۶۰۰ میلی‌گرم؛ سپس ۷۵ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Not established in children",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Caution in severe impairment",
+  "adverse_effects": [
+   "Bleeding",
+   "Rash",
+   "Thrombotic thrombocytopenic purpura (rare)",
+   "Dyspepsia"
+  ],
+  "pregnancy": "Use only if clearly needed; limited data",
+  "monitoring": [
+   "Bleeding",
+   "CBC if prolonged therapy"
+  ],
+  "toxicity": "Platelet transfusion does not fully reverse effect; consider desmopressin for urgent surgery",
+  "overdose": "Supportive; no specific antidote (platelet transfusion may help)",
+  "class_code": "antiplatelet",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr003",
+  "slug": "ticagrelor",
+  "generic_name": "Ticagrelor",
+  "name_fa": "تیکاگرلور",
+  "brand_names": [
+   "Brilinta",
+   "Brilique"
+  ],
+  "drug_class": "Antiplatelet — P2Y12 inhibitor (reversible, direct-acting)",
+  "mechanism_en": "Reversible, non-competitive P2Y12 antagonist with rapid onset and offset; additional adenosine reuptake inhibition.",
+  "mechanism_fa": "آنتاگونیست برگشت‌پذیر P2Y12 با شروع و پایان اثر سریع؛ مهار بازجذب آدنوزین.",
+  "indications": [
+   "ACS (preferred over clopidogrel unless high bleeding risk)",
+   "DAPT after PCI",
+   "Prior MI with high ischaemic risk"
+  ],
+  "contraindications": [
+   "Prior intracranial haemorrhage",
+   "Moderate-severe hepatic impairment",
+   "Strong CYP3A4 inhibitors/inducers",
+   "Active bleeding"
+  ],
+  "adult_dosage_en": "Load 180 mg, then 90 mg twice daily; after 12 months, 60 mg BID for extended therapy.",
+  "adult_dosage_fa": "بارگیری ۱۸۰ میلی‌گرم؛ سپس ۹۰ میلی‌گرم دو بار در روز.",
+  "pediatric_dosage": "Not established",
+  "renal_adjustment": "No adjustment (limited data in dialysis)",
+  "hepatic_adjustment": "Contraindicated in moderate-severe impairment",
+  "adverse_effects": [
+   "Bleeding",
+   "Dyspnoea (adenosine-mediated)",
+   "Bradyarrhythmia",
+   "Hyperuricaemia"
+  ],
+  "pregnancy": "Limited data; avoid unless clearly needed",
+  "monitoring": [
+   "Bleeding",
+   "Dyspnoea",
+   "Uric acid if gout"
+  ],
+  "toxicity": "Bleeding; no specific antidote",
+  "overdose": "Supportive care",
+  "class_code": "antiplatelet",
+  "high_alert": true,
+  "cost_tier": "high",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr004",
+  "slug": "warfarin",
+  "generic_name": "Warfarin",
+  "name_fa": "وارفارین",
+  "brand_names": [
+   "Coumadin",
+   "Jantoven"
+  ],
+  "drug_class": "Anticoagulant — vitamin K antagonist",
+  "mechanism_en": "Inhibits vitamin K epoxide reductase (VKORC1), reducing synthesis of factors II, VII, IX, X and proteins C and S; INR-guided dosing.",
+  "mechanism_fa": "مهار VKORC1 و کاهش سنتز فاکتورهای II، VII، IX، X و پروتئین C و S؛ دوز بر اساس INR.",
+  "indications": [
+   "Mechanical heart valves",
+   "Moderate-severe mitral stenosis with AF",
+   "Antiphospholipid syndrome",
+   "AF/DVT/PE when DOACs contraindicated"
+  ],
+  "contraindications": [
+   "Pregnancy (teratogenic)",
+   "Active bleeding",
+   "Recent major surgery with high bleeding risk",
+   "Poor adherence unable to monitor INR"
+  ],
+  "adult_dosage_en": "Individualised 2–10 mg daily; target INR 2.0–3.0 (2.5–3.5 for mechanical mitral valve).",
+  "adult_dosage_fa": "دوز فردی ۲ تا ۱۰ میلی‌گرم روزانه؛ هدف INR بین ۲ تا ۳ (برای دریچه مکانیکی میترال ۲.۵ تا ۳.۵).",
+  "pediatric_dosage": "Weight-based; specialist supervision",
+  "renal_adjustment": "No adjustment; bleeding risk increased in CKD",
+  "hepatic_adjustment": "Reduce dose in hepatic impairment (reduced factor synthesis)",
+  "adverse_effects": [
+   "Haemorrhage",
+   "Warfarin skin necrosis",
+   "Purple toe syndrome",
+   "Teratogenicity"
+  ],
+  "pregnancy": "Contraindicated (first-trimester embryopathy, fetal bleeding)",
+  "monitoring": [
+   "INR every 1–4 weeks when stable",
+   "Haemoglobin",
+   "Diet and drug interactions"
+  ],
+  "toxicity": "INR > 5 with bleeding: vitamin K 10 mg IV + 4-factor PCC; no bleeding: hold and adjust",
+  "overdose": "Vitamin K (phytonadione); PCC/FFP for major bleeding",
+  "class_code": "anticoagulant",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr005",
+  "slug": "apixaban",
+  "generic_name": "Apixaban",
+  "name_fa": "آپیکسابان",
+  "brand_names": [
+   "Eliquis"
+  ],
+  "drug_class": "Anticoagulant — direct factor Xa inhibitor (DOAC)",
+  "mechanism_en": "Selective direct factor Xa inhibitor; no routine INR monitoring. Substrate of CYP3A4 and P-gp.",
+  "mechanism_fa": "مهارکننده مستقیم و انتخابی فاکتور Xa؛ بدون نیاز به پایش روتین INR. سوبسترای CYP3A4 و P-gp.",
+  "indications": [
+   "Stroke prevention in non-valvular AF",
+   "DVT/PE treatment and prevention of recurrence"
+  ],
+  "contraindications": [
+   "Active bleeding",
+   "Mechanical heart valve",
+   "Severe hepatic impairment with coagulopathy"
+  ],
+  "adult_dosage_en": "AF 5 mg BID (reduce to 2.5 mg BID if ≥ 2 of: age ≥ 80, weight ≤ 60 kg, creatinine ≥ 1.5 mg/dL). VTE 10 mg BID × 7 days then 5 mg BID.",
+  "adult_dosage_fa": "AF: ۵ میلی‌گرم دو بار در روز (کاهش به ۲.۵ در صورت وجود دو مورد از سه معیار سن ≥ ۸۰، وزن ≤ ۶۰، کراتینین ≥ ۱.۵).",
+  "pediatric_dosage": "Approved for VTE in children ≥ 8 kg in some regions — specialist use",
+  "renal_adjustment": "CrCl 15–29: caution, lower dose may be needed; avoid in dialysis in Europe",
+  "hepatic_adjustment": "Avoid in Child-Pugh C",
+  "adverse_effects": [
+   "Bleeding",
+   "Anaemia",
+   "Nausea"
+  ],
+  "pregnancy": "Avoid; no data on fetal safety",
+  "monitoring": [
+   "Bleeding signs",
+   "Renal function annually (more often if CrCl < 60)",
+   "CBC"
+  ],
+  "toxicity": "Andexanet alfa (availability-dependent) or PCC for life-threatening bleeding",
+  "overdose": "Activated charcoal if recent; PCC/andexanet for bleeding",
+  "class_code": "anticoagulant",
+  "high_alert": true,
+  "cost_tier": "high",
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr006",
+  "slug": "rivaroxaban",
+  "generic_name": "Rivaroxaban",
+  "name_fa": "ریواروکسابان",
+  "brand_names": [
+   "Xarelto"
+  ],
+  "drug_class": "Anticoagulant — direct factor Xa inhibitor (DOAC)",
+  "mechanism_en": "Direct factor Xa inhibitor; once-daily dosing with food required for 15/20 mg doses.",
+  "mechanism_fa": "مهارکننده مستقیم فاکتور Xa؛ دوز یک‌بار در روز؛ مصرف ۱۵ و ۲۰ میلی‌گرم همراه غذا ضروری است.",
+  "indications": [
+   "Stroke prevention in AF",
+   "DVT/PE",
+   "Post-ACS (low dose, rarely used with DAPT)"
+  ],
+  "contraindications": [
+   "Active bleeding",
+   "Mechanical valve",
+   "Severe hepatic impairment with coagulopathy"
+  ],
+  "adult_dosage_en": "AF 20 mg once daily with food (15 mg if CrCl 15–49). VTE 15 mg BID × 21 days, then 20 mg daily.",
+  "adult_dosage_fa": "AF: ۲۰ میلی‌گرم روزانه همراه غذا (۱۵ میلی‌گرم اگر CrCl ۱۵ تا ۴۹).",
+  "pediatric_dosage": "Weight-based VTE treatment in children (specialist)",
+  "renal_adjustment": "Avoid if CrCl < 15",
+  "hepatic_adjustment": "Avoid in Child-Pugh B/C",
+  "adverse_effects": [
+   "Bleeding",
+   "Anaemia",
+   "Hepatotoxicity (rare)"
+  ],
+  "pregnancy": "Avoid",
+  "monitoring": [
+   "Bleeding",
+   "Renal and hepatic function"
+  ],
+  "toxicity": "PCC or andexanet for major bleeding",
+  "overdose": "Supportive; charcoal if recent",
+  "class_code": "anticoagulant",
+  "high_alert": true,
+  "cost_tier": "high",
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr007",
+  "slug": "dabigatran",
+  "generic_name": "Dabigatran etexilate",
+  "name_fa": "دابیگاتران",
+  "brand_names": [
+   "Pradaxa"
+  ],
+  "drug_class": "Anticoagulant — direct thrombin inhibitor (DOAC)",
+  "mechanism_en": "Prodrug converted to dabigatran, a direct reversible thrombin inhibitor; 80% renally cleared. P-gp substrate.",
+  "mechanism_fa": "پیش‌دارو تبدیل‌شده به دابیگاتران، مهارکننده مستقیم و برگشت‌پذیر ترومبین؛ ۸۰٪ دفع کلیوی. سوبسترای P-gp.",
+  "indications": [
+   "Stroke prevention in AF",
+   "DVT/PE treatment"
+  ],
+  "contraindications": [
+   "Active bleeding",
+   "Mechanical valve",
+   "Severe renal impairment (CrCl < 30 in many regions)"
+  ],
+  "adult_dosage_en": "AF 150 mg BID (110 mg BID in elderly/high bleeding risk if available). VTE 150 mg BID after parenteral lead-in.",
+  "adult_dosage_fa": "AF: ۱۵۰ میلی‌گرم دو بار در روز (۱۱۰ میلی‌گرم در سالمندان یا ریسک بالای خونریزی).",
+  "pediatric_dosage": "Weight-based for VTE (specialist)",
+  "renal_adjustment": "Contraindicated if CrCl < 30; reduce dose in CrCl 30–50",
+  "hepatic_adjustment": "Avoid in hepatic impairment with coagulopathy",
+  "adverse_effects": [
+   "Bleeding",
+   "Dyspepsia (higher than other DOACs)",
+   "Oesophagitis"
+  ],
+  "pregnancy": "Avoid",
+  "monitoring": [
+   "Renal function at least annually",
+   "Bleeding",
+   "GI symptoms"
+  ],
+  "toxicity": "Idarucizumab is the specific reversal agent",
+  "overdose": "Idarucizumab; dialysis (dialysable)",
+  "class_code": "anticoagulant",
+  "high_alert": true,
+  "cost_tier": "high",
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr008",
+  "slug": "amiodarone",
+  "generic_name": "Amiodarone",
+  "name_fa": "آمیودارون",
+  "brand_names": [
+   "Cordarone",
+   "Pacerone"
+  ],
+  "drug_class": "Antiarrhythmic — class III (multichannel blocker)",
+  "mechanism_en": "Blocks K+, Na+ and Ca2+ channels and beta-receptors, prolonging refractoriness. Iodine-rich with very long half-life (~40–55 days).",
+  "mechanism_fa": "مسدودکننده کانال‌های K، Na و Ca و گیرنده‌های بتا؛ افزایش دوره تحریک‌ناپذیری. غنی از ید با نیمه‌عمر بسیار طولانی.",
+  "indications": [
+   "Ventricular arrhythmia and VT storm",
+   "AF rhythm control (especially HFrEF)",
+   "Post-cardiac surgery AF prophylaxis"
+  ],
+  "contraindications": [
+   "Severe sinus node dysfunction without pacemaker",
+   "Second/third-degree AV block without pacemaker",
+   "Thyroid dysfunction",
+   "Iodine allergy (relative)"
+  ],
+  "adult_dosage_en": "Load 200 mg TID × 1 week, 200 mg BID × 1 week, then 200 mg daily; IV 150 mg over 10 min for VT then infusion.",
+  "adult_dosage_fa": "بارگیری ۲۰۰ میلی‌گرم سه بار در روز به مدت یک هفته، سپس دو بار در روز یک هفته، سپس ۲۰۰ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Specialist; loading 10–15 mg/kg/day",
+  "renal_adjustment": "No dose adjustment",
+  "hepatic_adjustment": "Reduce in severe hepatic impairment",
+  "adverse_effects": [
+   "Thyroid dysfunction (hypo/hyper)",
+   "Pulmonary toxicity/fibrosis",
+   "Hepatotoxicity",
+   "Corneal microdeposits",
+   "Photosensitivity",
+   "Bradycardia"
+  ],
+  "pregnancy": "Avoid — fetal thyroid and growth effects",
+  "monitoring": [
+   "TSH and free T4 every 6 months",
+   "LFTs every 6 months",
+   "CXR annually",
+   "PFT if symptoms",
+   "Ophthalmology annually",
+   "ECG/QTc"
+  ],
+  "toxicity": "Bradycardia, hypotension, hepatotoxicity; consider cholestyramine to increase elimination",
+  "overdose": "Supportive; dialysis ineffective",
+  "class_code": "antiarrhythmic",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "D"
+ },
+ {
+  "id": "dr009",
+  "slug": "metoprolol",
+  "generic_name": "Metoprolol succinate (ER)",
+  "name_fa": "متوپرولول",
+  "brand_names": [
+   "Toprol-XL",
+   "Betaloc",
+   "Lopressor (tartrate)"
+  ],
+  "drug_class": "Beta-blocker — beta-1 selective",
+  "mechanism_en": "Selective beta-1 adrenergic blockade reduces heart rate, contractility and renin release; proven mortality benefit in HFrEF (succinate ER).",
+  "mechanism_fa": "مسدودسازی انتخابی گیرنده بتا-۱؛ کاهش ضربان، قدرت انقباضی و ترشح رنین؛ کاهش مرگ‌ومیر در HFrEF (فرم سوکسینات).",
+  "indications": [
+   "HFrEF",
+   "Post-MI",
+   "Stable angina",
+   "Hypertension",
+   "AF rate control"
+  ],
+  "contraindications": [
+   "Cardiogenic shock",
+   "Severe bradycardia or high-grade AV block without pacemaker",
+   "Decompensated HF requiring inotropes",
+   "Severe asthma (relative)"
+  ],
+  "adult_dosage_en": "HF: 12.5–25 mg once daily (succinate ER), titrate every 2 weeks to target 200 mg. HTN: 50–100 mg daily.",
+  "adult_dosage_fa": "نارسایی قلبی: ۱۲.۵ تا ۲۵ میلی‌گرم روزانه، تیتراسیون هر دو هفته تا ۲۰۰ میلی‌گرم. فشار خون: ۵۰ تا ۱۰۰ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Specialist; 1–2 mg/kg/day for hypertension",
+  "renal_adjustment": "No dose adjustment",
+  "hepatic_adjustment": "Reduce dose in hepatic impairment",
+  "adverse_effects": [
+   "Bradycardia",
+   "Hypotension",
+   "Fatigue",
+   "Bronchospasm",
+   "Masking of hypoglycaemia",
+   "Depression"
+  ],
+  "pregnancy": "Metoprolol is one of the preferred beta-blockers in pregnancy; monitor fetal growth",
+  "monitoring": [
+   "Heart rate and BP",
+   "Signs of HF decompensation during titration"
+  ],
+  "toxicity": "Bradycardia, hypotension, bronchospasm, hypoglycaemia",
+  "overdose": "Glucagon, pacing, high-dose insulin-dextrose for refractory bradycardia/shock",
+  "class_code": "beta-blocker",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr010",
+  "slug": "bisoprolol",
+  "generic_name": "Bisoprolol fumarate",
+  "name_fa": "بیزوپرولول",
+  "brand_names": [
+   "Concor",
+   "Zebeta"
+  ],
+  "drug_class": "Beta-blocker — beta-1 selective",
+  "mechanism_en": "Highly beta-1 selective blocker; evidence-based in HFrEF (CIBIS-II).",
+  "mechanism_fa": "مسدودکننده بسیار انتخابی بتا-۱؛ دارای شواهد در HFrEF (CIBIS-II).",
+  "indications": [
+   "HFrEF",
+   "Stable angina",
+   "Hypertension",
+   "AF rate control"
+  ],
+  "contraindications": [
+   "Cardiogenic shock",
+   "Severe bradycardia/AV block",
+   "Decompensated HF"
+  ],
+  "adult_dosage_en": "HF: 1.25 mg daily, double every 1–2 weeks to target 10 mg.",
+  "adult_dosage_fa": "نارسایی قلبی: ۱.۲۵ میلی‌گرم روزانه، دو برابر کردن هر ۱ تا ۲ هفته تا ۱۰ میلی‌گرم.",
+  "pediatric_dosage": "Not established",
+  "renal_adjustment": "Max 10 mg/day in severe renal impairment",
+  "hepatic_adjustment": "Max 10 mg/day in severe hepatic impairment",
+  "adverse_effects": [
+   "Bradycardia",
+   "Fatigue",
+   "Hypotension",
+   "Bronchospasm (less than non-selective)"
+  ],
+  "pregnancy": "Use with monitoring; may cause fetal bradycardia",
+  "monitoring": [
+   "HR, BP, HF symptoms"
+  ],
+  "toxicity": "Bradycardia, hypotension",
+  "overdose": "Glucagon, pacing",
+  "class_code": "beta-blocker",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr011",
+  "slug": "carvedilol",
+  "generic_name": "Carvedilol",
+  "name_fa": "کارودیلول",
+  "brand_names": [
+   "Coreg",
+   "Dilatrend"
+  ],
+  "drug_class": "Beta-blocker — non-selective with alpha-1 blockade",
+  "mechanism_en": "Non-selective beta plus alpha-1 blockade; antioxidant properties. COPERNICUS and CAPRICORN evidence in HFrEF.",
+  "mechanism_fa": "مسدودکننده غیرانتخابی بتا و آلفا-۱؛ خواص آنتی‌اکسیدانی؛ شواهد HFrEF در COPERNICUS و CAPRICORN.",
+  "indications": [
+   "HFrEF",
+   "Post-MI LV dysfunction",
+   "Hypertension",
+   "Angina"
+  ],
+  "contraindications": [
+   "Decompensated HF",
+   "Severe asthma/COPD with bronchospasm",
+   "Severe bradycardia/AV block without pacemaker"
+  ],
+  "adult_dosage_en": "HF: 3.125 mg BID, double every 2 weeks to 25 mg BID (50 mg BID if > 85 kg).",
+  "adult_dosage_fa": "نارسایی قلبی: ۳.۱۲۵ میلی‌گرم دو بار در روز، دو برابر شدن هر ۲ هفته تا ۲۵ میلی‌گرم دو بار در روز.",
+  "pediatric_dosage": "Specialist (HF in children)",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Contraindicated in severe hepatic impairment",
+  "adverse_effects": [
+   "Dizziness/hypotension (alpha blockade)",
+   "Bradycardia",
+   "Fatigue",
+   "Bronchospasm",
+   "Weight gain"
+  ],
+  "pregnancy": "Avoid unless clearly needed",
+  "monitoring": [
+   "BP (orthostatic), HR, weight, HF symptoms"
+  ],
+  "toxicity": "Bradycardia, hypotension, bronchospasm",
+  "overdose": "Glucagon, vasopressors, pacing",
+  "class_code": "beta-blocker",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr012",
+  "slug": "sacubitril-valsartan",
+  "generic_name": "Sacubitril/valsartan",
+  "name_fa": "ساکوبیتریل/والسارتان",
+  "brand_names": [
+   "Entresto"
+  ],
+  "drug_class": "ARNI — neprilysin inhibitor + ARB",
+  "mechanism_en": "Sacubitril inhibits neprilysin, increasing natriuretic peptides; valsartan blocks angiotensin II AT1 receptors. Superior to enalapril in HFrEF (PARADIGM-HF).",
+  "mechanism_fa": "ساکوبیتریل مهارکننده نپریلیزین و افزایش پپتیدهای ناتریورتیک؛ والسارتان آنتاگونیست AT1. برتر از انالاپریل در HFrEF (PARADIGM-HF).",
+  "indications": [
+   "HFrEF (NYHA II-IV) as replacement for ACEi/ARB"
+  ],
+  "contraindications": [
+   "History of angioedema",
+   "Concomitant ACE inhibitor (36-h washout)",
+   "Pregnancy",
+   "Severe hepatic impairment"
+  ],
+  "adult_dosage_en": "Starting 24/26 mg or 49/51 mg BID depending on prior therapy; target 97/103 mg BID.",
+  "adult_dosage_fa": "شروع ۲۴/۲۶ یا ۴۹/۵۱ میلی‌گرم دو بار در روز بسته به درمان قبلی؛ هدف ۹۷/۱۰۳ میلی‌گرم دو بار در روز.",
+  "pediatric_dosage": "Approved ≥ 1 year in some regions — specialist",
+  "renal_adjustment": "Start low if eGFR < 30; not recommended if eGFR < 30",
+  "hepatic_adjustment": "Start low in Child-Pugh B; contraindicated in C",
+  "adverse_effects": [
+   "Hypotension",
+   "Hyperkalaemia",
+   "Renal impairment",
+   "Angioedema",
+   "Cough (less than ACEi)"
+  ],
+  "pregnancy": "Contraindicated",
+  "monitoring": [
+   "BP, K+, creatinine after initiation and titration"
+  ],
+  "toxicity": "Hypotension; no antidote",
+  "overdose": "Supportive",
+  "class_code": "arni",
+  "high_alert": true,
+  "cost_tier": "high",
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr013",
+  "slug": "spironolactone",
+  "generic_name": "Spironolactone",
+  "name_fa": "اسپیرونولاکتون",
+  "brand_names": [
+   "Aldactone"
+  ],
+  "drug_class": "Mineralocorticoid receptor antagonist (MRA)",
+  "mechanism_en": "Competitive aldosterone receptor blockade reduces myocardial fibrosis and natriuresis; mortality benefit in HFrEF (RALES) and post-MI HF (EPHESUS for eplerenone).",
+  "mechanism_fa": "مسدودسازی رقابتی گیرنده آلدوسترون؛ کاهش فیبروز میوکارد و ناتریورز؛ کاهش مرگ‌ومیر در HFrEF (RALES).",
+  "indications": [
+   "HFrEF",
+   "Resistant hypertension",
+   "Primary hyperaldosteronism",
+   "Cirrhotic ascites"
+  ],
+  "contraindications": [
+   "Hyperkalaemia (K+ > 5.0)",
+   "Severe renal impairment (eGFR < 30)",
+   "Addison disease"
+  ],
+  "adult_dosage_en": "HF: 12.5–25 mg daily, max 50 mg; monitor K+ and creatinine at 1 and 4 weeks.",
+  "adult_dosage_fa": "نارسایی قلبی: ۱۲.۵ تا ۲۵ میلی‌گرم روزانه، حداکثر ۵۰ میلی‌گرم؛ پایش K و کراتینین در هفته اول و چهارم.",
+  "pediatric_dosage": "Specialist (1–3 mg/kg/day)",
+  "renal_adjustment": "Avoid if eGFR < 30; reduce dose in CKD 3",
+  "hepatic_adjustment": "Caution; monitor closely in cirrhosis",
+  "adverse_effects": [
+   "Hyperkalaemia",
+   "Gynaecomastia",
+   "Menstrual irregularity",
+   "Renal impairment"
+  ],
+  "pregnancy": "Anti-androgenic effects; avoid",
+  "monitoring": [
+   "K+ and creatinine at 1 week, 4 weeks, then periodically",
+   "BP"
+  ],
+  "toxicity": "Hyperkalaemia",
+  "overdose": "Supportive; correct electrolytes",
+  "class_code": "mra",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr014",
+  "slug": "furosemide",
+  "generic_name": "Furosemide",
+  "name_fa": "فوروزماید",
+  "brand_names": [
+   "Lasix"
+  ],
+  "drug_class": "Loop diuretic",
+  "mechanism_en": "Inhibits Na-K-2Cl cotransporter in the thick ascending limb, producing potent diuresis and venodilation.",
+  "mechanism_fa": "مهار کوترانسپورتر Na-K-2Cl در شاخه ضخیم صعودی، ایجاد دیورز قوی و ونودیلاتاسیون.",
+  "indications": [
+   "Congestion in HF",
+   "Pulmonary oedema",
+   "Hypertension with CKD",
+   "Hypercalcaemia"
+  ],
+  "contraindications": [
+   "Anuria",
+   "Severe electrolyte depletion",
+   "Hepatic coma"
+  ],
+  "adult_dosage_en": "Oral 20–40 mg once to twice daily; IV 40 mg (or 2.5× oral dose) for acute congestion.",
+  "adult_dosage_fa": "خوراکی ۲۰ تا ۴۰ میلی‌گرم یک تا دو بار در روز؛ وریدی ۴۰ میلی‌گرم برای احتقان حاد.",
+  "pediatric_dosage": "1–2 mg/kg/dose",
+  "renal_adjustment": "Higher doses needed in CKD; monitor response",
+  "hepatic_adjustment": "Caution in cirrhosis (electrolyte disturbance)",
+  "adverse_effects": [
+   "Hypokalaemia",
+   "Hypomagnesaemia",
+   "Hyponatraemia",
+   "Ototoxicity (high IV doses)",
+   "Hyperuricaemia",
+   "Renal impairment"
+  ],
+  "pregnancy": "Use if needed (volume overload); monitor fetal growth",
+  "monitoring": [
+   "Electrolytes, renal function, weight, BP"
+  ],
+  "toxicity": "Dehydration, electrolyte depletion, ototoxicity",
+  "overdose": "Replace fluids and electrolytes",
+  "class_code": "diuretic",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr015",
+  "slug": "empagliflozin",
+  "generic_name": "Empagliflozin",
+  "name_fa": "امپاگلیفلوزین",
+  "brand_names": [
+   "Jardiance"
+  ],
+  "drug_class": "SGLT2 inhibitor",
+  "mechanism_en": "Inhibits SGLT2 in the proximal tubule, increasing glucosuria and natriuresis; reduces HF hospitalisation and CV death (EMPEROR-Reduced, EMPEROR-Preserved, EMPA-REG).",
+  "mechanism_fa": "مهار SGLT2 در توبول پروکسیمال؛ افزایش دفع گلوکز و سدیم؛ کاهش بستری نارسایی قلبی و مرگ قلبی-عروقی.",
+  "indications": [
+   "HFrEF and HFpEF",
+   "Type 2 diabetes with CV disease",
+   "CKD with albuminuria"
+  ],
+  "contraindications": [
+   "Type 1 diabetes (DKA risk)",
+   "Dialysis",
+   "Hypersensitivity"
+  ],
+  "adult_dosage_en": "10 mg once daily (25 mg for glycaemic control in T2DM).",
+  "adult_dosage_fa": "۱۰ میلی‌گرم یک بار در روز (۲۵ میلی‌گرم برای کنترل قند در دیابت نوع ۲).",
+  "pediatric_dosage": "Approved for T2DM ≥ 10 years in some regions",
+  "renal_adjustment": "Initiation eGFR ≥ 20 (varies by region); may continue below",
+  "hepatic_adjustment": "Max 10 mg in severe impairment",
+  "adverse_effects": [
+   "Genital mycotic infection",
+   "Volume depletion",
+   "Euglycaemic DKA (rare)",
+   "UTI",
+   "Fournier gangrene (very rare)"
+  ],
+  "pregnancy": "Avoid in 2nd/3rd trimester",
+  "monitoring": [
+   "Volume status",
+   "Renal function",
+   "Ketones if symptoms"
+  ],
+  "toxicity": "Volume depletion, DKA",
+  "overdose": "Supportive; glucose and fluid management",
+  "class_code": "sglt2i",
+  "high_alert": false,
+  "cost_tier": "high",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr016",
+  "slug": "dapagliflozin",
+  "generic_name": "Dapagliflozin",
+  "name_fa": "داپاگلیفلوزین",
+  "brand_names": [
+   "Forxiga",
+   "Farxiga"
+  ],
+  "drug_class": "SGLT2 inhibitor",
+  "mechanism_en": "Selective SGLT2 inhibition; reduces HF hospitalisation across the ejection fraction spectrum (DAPA-HF, DELIVER).",
+  "mechanism_fa": "مهار انتخابی SGLT2؛ کاهش بستری نارسایی قلبی در طیف کسر جهشی (DAPA-HF، DELIVER).",
+  "indications": [
+   "HF (all EF categories)",
+   "Type 2 diabetes",
+   "CKD"
+  ],
+  "contraindications": [
+   "Type 1 diabetes",
+   "Dialysis",
+   "Hypersensitivity"
+  ],
+  "adult_dosage_en": "10 mg once daily.",
+  "adult_dosage_fa": "۱۰ میلی‌گرم یک بار در روز.",
+  "pediatric_dosage": "T2DM ≥ 10 years in some regions",
+  "renal_adjustment": "Initiate eGFR ≥ 20",
+  "hepatic_adjustment": "Max 5 mg if Child-Pugh B, avoid C",
+  "adverse_effects": [
+   "Genital mycotic infection",
+   "Volume depletion",
+   "DKA (rare)"
+  ],
+  "pregnancy": "Avoid",
+  "monitoring": [
+   "Volume status, renal function"
+  ],
+  "toxicity": "Volume depletion, DKA",
+  "overdose": "Supportive",
+  "class_code": "sglt2i",
+  "high_alert": false,
+  "cost_tier": "high",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr017",
+  "slug": "atorvastatin",
+  "generic_name": "Atorvastatin",
+  "name_fa": "آتورواستاتین",
+  "brand_names": [
+   "Lipitor"
+  ],
+  "drug_class": "Statin — HMG-CoA reductase inhibitor",
+  "mechanism_en": "Competitively inhibits HMG-CoA reductase, reducing hepatic cholesterol synthesis and upregulating LDL receptors. CYP3A4 substrate.",
+  "mechanism_fa": "مهار رقابتی HMG-CoA ردوکتاز؛ کاهش سنتز کلسترول کبدی و افزایش گیرنده‌های LDL. سوبسترای CYP3A4.",
+  "indications": [
+   "ASCVD secondary prevention",
+   "Primary hypercholesterolaemia",
+   "Diabetes with elevated risk"
+  ],
+  "contraindications": [
+   "Active liver disease",
+   "Pregnancy and lactation",
+   "Unexplained persistent transaminase elevation"
+  ],
+  "adult_dosage_en": "High intensity 40–80 mg daily; moderate 10–20 mg daily.",
+  "adult_dosage_fa": "شدت بالا ۴۰ تا ۸۰ میلی‌گرم روزانه؛ متوسط ۱۰ تا ۲۰ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Familial hypercholesterolaemia ≥ 10 years in specialist care",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Contraindicated in active liver disease",
+  "adverse_effects": [
+   "Myalgia",
+   "Rhabdomyolysis (rare)",
+   "Transaminase elevation",
+   "New-onset diabetes (small)"
+  ],
+  "pregnancy": "Contraindicated",
+  "monitoring": [
+   "Lipid panel 4–12 weeks after start",
+   "Baseline ALT if risk factors",
+   "CK if symptoms"
+  ],
+  "toxicity": "Myopathy; stop if CK > 10× ULN or symptoms",
+  "overdose": "Supportive",
+  "class_code": "statin",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr018",
+  "slug": "digoxin",
+  "generic_name": "Digoxin",
+  "name_fa": "دیگوکسین",
+  "brand_names": [
+   "Lanoxin",
+   "Digitek"
+  ],
+  "drug_class": "Cardiac glycoside — inotrope + AV nodal blocker",
+  "mechanism_en": "Inhibits Na-K-ATPase, increasing intracellular Na and Ca; enhances vagal tone and AV nodal refractoriness.",
+  "mechanism_fa": "مهار Na-K-ATPase و افزایش کلسیم داخل‌سلولی؛ افزایش تون واگ و دوره تحریک‌ناپذیری گره AV.",
+  "indications": [
+   "AF rate control (add-on)",
+   "HFrEF symptom relief (rare in modern practice)"
+  ],
+  "contraindications": [
+   "Ventricular tachycardia/fibrillation",
+   "Wolff-Parkinson-White with AF",
+   "Second/third-degree AV block without pacemaker",
+   "Hypertrophic cardiomyopathy with obstruction"
+  ],
+  "adult_dosage_en": "AF: 0.125–0.25 mg daily; target serum level 0.5–0.9 ng/mL. Renal dose reduction essential.",
+  "adult_dosage_fa": "AF: ۰.۱۲۵ تا ۰.۲۵ میلی‌گرم روزانه؛ سطح خونی هدف ۰.۵ تا ۰.۹ نانوگرم بر میلی‌لیتر؛ کاهش دوز در نارسایی کلیه ضروری است.",
+  "pediatric_dosage": "Weight-based (specialist) — 8–10 µg/kg/day maintenance",
+  "renal_adjustment": "Reduce dose proportional to CrCl; 0.125 mg every other day in severe CKD",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Bradycardia/AV block",
+   "Nausea, vomiting",
+   "Visual disturbance (xanthopsia)",
+   "Confusion",
+   "Arrhythmias"
+  ],
+  "pregnancy": "Use with monitoring (may be used for fetal SVT)",
+  "monitoring": [
+   "Serum digoxin level (if toxicity suspected)",
+   "K+ and Mg2+",
+   "Renal function",
+   "HR"
+  ],
+  "toxicity": "Narrow therapeutic index; hypokalaemia, hypomagnesaemia, hypercalcaemia and renal impairment increase risk",
+  "overdose": "Digoxin-specific antibody fragments (Digibind); correct K+ and Mg2+; avoid cardioversion if possible",
+  "class_code": "glycoside",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr019",
+  "slug": "diltiazem",
+  "generic_name": "Diltiazem",
+  "name_fa": "دیلتیازم",
+  "brand_names": [
+   "Cardizem",
+   "Tiazac"
+  ],
+  "drug_class": "Non-dihydropyridine calcium channel blocker",
+  "mechanism_en": "Blocks L-type calcium channels, reducing SA/AV nodal conduction and myocardial contractility. CYP3A4 substrate and inhibitor.",
+  "mechanism_fa": "مسدودکننده کانال کلسیم نوع L؛ کاهش هدایت گره SA/AV و قدرت انقباضی میوکارد. سوبسترای CYP3A4.",
+  "indications": [
+   "AF/flutter rate control (if EF preserved)",
+   "Stable angina",
+   "Hypertension"
+  ],
+  "contraindications": [
+   "HFrEF",
+   "Wolff-Parkinson-White with AF",
+   "Second/third-degree AV block without pacemaker",
+   "Severe hypotension"
+  ],
+  "adult_dosage_en": "Rate control IV 0.25 mg/kg bolus then 5–15 mg/h; oral ER 120–360 mg daily.",
+  "adult_dosage_fa": "کنترل ضربان: بولوس وریدی ۰.۲۵ میلی‌گرم بر کیلوگرم، سپس ۵ تا ۱۵ میلی‌گرم در ساعت؛ خوراکی ۱۲۰ تا ۳۶۰ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Specialist",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Reduce dose in cirrhosis",
+  "adverse_effects": [
+   "Hypotension",
+   "Bradycardia",
+   "Constipation",
+   "Oedema",
+   "Worsening HF"
+  ],
+  "pregnancy": "Avoid unless clearly needed",
+  "monitoring": [
+   "HR, BP, ECG"
+  ],
+  "toxicity": "Bradycardia, AV block, hypotension",
+  "overdose": "Calcium chloride, glucagon, vasopressors, pacing",
+  "class_code": "ccb",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr020",
+  "slug": "amlodipine",
+  "generic_name": "Amlodipine",
+  "name_fa": "آملودیپین",
+  "brand_names": [
+   "Norvasc",
+   "Istin"
+  ],
+  "drug_class": "Dihydropyridine calcium channel blocker",
+  "mechanism_en": "Vascular L-type calcium channel blockade producing arterial vasodilation; safe in HFrEF.",
+  "mechanism_fa": "مسدودسازی کانال کلسیم L عروقی و وازودیلاتاسیون شریانی؛ بی‌خطر در HFrEF.",
+  "indications": [
+   "Hypertension",
+   "Stable angina",
+   "Vasospastic angina"
+  ],
+  "contraindications": [
+   "Severe hypotension",
+   "Shock"
+  ],
+  "adult_dosage_en": "5 mg once daily, max 10 mg.",
+  "adult_dosage_fa": "۵ میلی‌گرم یک بار در روز، حداکثر ۱۰ میلی‌گرم.",
+  "pediatric_dosage": "2.5–5 mg daily for hypertension ≥ 6 years",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Start 2.5 mg in hepatic impairment",
+  "adverse_effects": [
+   "Peripheral oedema",
+   "Flushing",
+   "Headache",
+   "Gingival hyperplasia"
+  ],
+  "pregnancy": "Use if needed (hypertension in pregnancy)",
+  "monitoring": [
+   "BP, oedema"
+  ],
+  "toxicity": "Hypotension, tachycardia",
+  "overdose": "Fluids, vasopressors, calcium",
+  "class_code": "ccb",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr021",
+  "slug": "ivabradine",
+  "generic_name": "Ivabradine",
+  "name_fa": "ایوابرادین",
+  "brand_names": [
+   "Procoralan",
+   "Corlanor"
+  ],
+  "drug_class": "Funny current (If) inhibitor",
+  "mechanism_en": "Selectively inhibits the If current in the SA node, lowering heart rate without negative inotropy. CYP3A4 substrate.",
+  "mechanism_fa": "مهار انتخابی جریان If در گره SA و کاهش ضربان بدون اثر اینوتروپ منفی.",
+  "indications": [
+   "HFrEF with sinus rhythm HR ≥ 70 on maximally tolerated beta-blocker",
+   "Inappropriate sinus tachycardia",
+   "Stable angina"
+  ],
+  "contraindications": [
+   "Sick sinus syndrome without pacemaker",
+   "Heart block ≥ 2nd degree",
+   "Atrial fibrillation",
+   "Severe hepatic impairment"
+  ],
+  "adult_dosage_en": "Start 5 mg BID; titrate to 7.5 mg BID based on HR; reduce to 2.5 mg if HR < 50.",
+  "adult_dosage_fa": "شروع ۵ میلی‌گرم دو بار در روز؛ تیتراسیون تا ۷.۵ میلی‌گرم؛ کاهش به ۲.۵ میلی‌گرم اگر HR < ۵۰.",
+  "pediatric_dosage": "Specialist (HF in children > 6 months in some regions)",
+  "renal_adjustment": "Start 2.5 mg BID if CrCl < 15",
+  "hepatic_adjustment": "Contraindicated in severe impairment",
+  "adverse_effects": [
+   "Bradycardia",
+   "Phosphenes (luminous phenomena)",
+   "AF",
+   "Hypertension (rare)"
+  ],
+  "pregnancy": "Avoid",
+  "monitoring": [
+   "HR",
+   "Rhythm (AF development)"
+  ],
+  "toxicity": "Bradycardia",
+  "overdose": "Supportive, pacing",
+  "class_code": "if-inhibitor",
+  "high_alert": false,
+  "cost_tier": "high",
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr022",
+  "slug": "nitroglycerin",
+  "generic_name": "Nitroglycerin (glyceryl trinitrate)",
+  "name_fa": "نیتروگلیسیرین",
+  "brand_names": [
+   "Nitrostat",
+   "Nitro-Dur",
+   "Minitran"
+  ],
+  "drug_class": "Organic nitrate — nitric oxide donor",
+  "mechanism_en": "Releases nitric oxide, activating guanylate cyclase and cGMP-mediated venodilation (predominant) and arterial dilation, reducing preload and myocardial oxygen demand.",
+  "mechanism_fa": "آزادسازی نیتریک اکساید و ونودیلاتاسیون؛ کاهش پره‌لود و نیاز اکسیژن میوکارد.",
+  "indications": [
+   "Angina pectoris",
+   "Acute pulmonary oedema",
+   "Hypertensive emergency (ACS)"
+  ],
+  "contraindications": [
+   "PDE5 inhibitors within 24–48 h (sildenafil/tadalafil) — severe hypotension",
+   "SBP < 90 mmHg",
+   "Right ventricular infarction",
+   "Severe aortic stenosis (caution)"
+  ],
+  "adult_dosage_en": "SL 0.3–0.6 mg q5min PRN (max 3 doses); infusion 5–200 µg/min titrated.",
+  "adult_dosage_fa": "زیرزبانی ۰.۳ تا ۰.۶ میلی‌گرم هر ۵ دقیقه؛ انفوزیون ۵ تا ۲۰۰ میکروگرم در دقیقه.",
+  "pediatric_dosage": "Specialist",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Headache",
+   "Hypotension",
+   "Reflex tachycardia",
+   "Tolerance with continuous use",
+   "Methaemoglobinaemia (rare)"
+  ],
+  "pregnancy": "Use with caution; no evidence of teratogenicity",
+  "monitoring": [
+   "BP, HR, headache"
+  ],
+  "toxicity": "Severe hypotension, methaemoglobinaemia",
+  "overdose": "Stop infusion, fluids, vasopressors, methylene blue for methaemoglobinaemia",
+  "class_code": "nitrate",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "C",
+  "otc": true
+ },
+ {
+  "id": "dr023",
+  "slug": "verapamil",
+  "generic_name": "Verapamil",
+  "name_fa": "وراپامیل",
+  "brand_names": [
+   "Isoptin",
+   "Calan"
+  ],
+  "drug_class": "Non-dihydropyridine calcium channel blocker",
+  "mechanism_en": "Blocks L-type calcium channels with greater myocardial and AV nodal effects than diltiazem.",
+  "mechanism_fa": "مسدودکننده کانال کلسیم L با اثرات میوکاردی و گره AV بیشتر از دیلتیازم.",
+  "indications": [
+   "Supraventricular tachycardia",
+   "AF rate control (EF preserved)",
+   "Hypertension",
+   "HCM (if beta-blocker intolerant)"
+  ],
+  "contraindications": [
+   "HFrEF",
+   "WPW with AF",
+   "AV block without pacemaker",
+   "Severe hypotension"
+  ],
+  "adult_dosage_en": "IV 5–10 mg over 2 min; oral 120–480 mg daily in divided doses.",
+  "adult_dosage_fa": "وریدی ۵ تا ۱۰ میلی‌گرم در ۲ دقیقه؛ خوراکی ۱۲۰ تا ۴۸۰ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Specialist",
+  "renal_adjustment": "Caution in severe impairment",
+  "hepatic_adjustment": "Reduce dose significantly in cirrhosis",
+  "adverse_effects": [
+   "Hypotension",
+   "Bradycardia",
+   "Constipation",
+   "Worsening HF"
+  ],
+  "pregnancy": "Use with caution",
+  "monitoring": [
+   "HR, BP, ECG, LV function"
+  ],
+  "toxicity": "Bradycardia, AV block, hypotension, cardiogenic shock",
+  "overdose": "Calcium, glucagon, vasopressors, pacing",
+  "class_code": "ccb",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr024",
+  "slug": "lidocaine",
+  "generic_name": "Lidocaine",
+  "name_fa": "لیدوکائین",
+  "brand_names": [
+   "Xylocaine"
+  ],
+  "drug_class": "Antiarrhythmic — class Ib (sodium channel blocker)",
+  "mechanism_en": "Blocks fast sodium channels preferentially in ischaemic tissue, suppressing ventricular ectopy.",
+  "mechanism_fa": "مسدودکننده کانال سریع سدیم در بافت ایسکمیک؛ مهار ضربانات زودرس بطنی.",
+  "indications": [
+   "Ventricular arrhythmias, especially post-MI",
+   "Local anaesthesia"
+  ],
+  "contraindications": [
+   "Severe SA/AV block without pacemaker",
+   "Hypersensitivity to amide local anaesthetics"
+  ],
+  "adult_dosage_en": "IV 1–1.5 mg/kg bolus; infusion 1–4 mg/min (reduce in HF/hepatic disease).",
+  "adult_dosage_fa": "بولوس ۱ تا ۱.۵ میلی‌گرم بر کیلوگرم؛ انفوزیون ۱ تا ۴ میلی‌گرم در دقیقه (کاهش در نارسایی قلبی/کبدی).",
+  "pediatric_dosage": "Specialist 1 mg/kg bolus",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Reduce infusion rate by 50%",
+  "adverse_effects": [
+   "Dizziness",
+   "Perioral numbness",
+   "Seizures (high levels)",
+   "Bradycardia",
+   "Cardiac arrest (high levels)"
+  ],
+  "pregnancy": "Category B — acceptable if needed",
+  "monitoring": [
+   "Neurological symptoms",
+   "ECG",
+   "Serum level if prolonged infusion"
+  ],
+  "toxicity": "CNS excitation then depression; cardiovascular collapse",
+  "overdose": "Supportive, sodium bicarbonate for cardiac toxicity, benzodiazepines for seizures",
+  "class_code": "antiarrhythmic",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr025",
+  "slug": "mexiletine",
+  "generic_name": "Mexiletine",
+  "name_fa": "مکزیلتین",
+  "brand_names": [
+   "Mexitil"
+  ],
+  "drug_class": "Antiarrhythmic — class Ib",
+  "mechanism_en": "Sodium channel blocker with use-dependent block; effective in LQT3 and ventricular arrhythmias.",
+  "mechanism_fa": "مسدودکننده کانال سدیم با بلوک وابسته به استفاده؛ مؤثر در LQT3 و آریتمی‌های بطنی.",
+  "indications": [
+   "LQT3",
+   "Ventricular arrhythmias",
+   "Myotonia"
+  ],
+  "contraindications": [
+   "Severe bradycardia/AV block",
+   "Cardiogenic shock",
+   "Severe hepatic impairment"
+  ],
+  "adult_dosage_en": "150–300 mg every 8 h",
+  "adult_dosage_fa": "۱۵۰ تا ۳۰۰ میلی‌گرم هر ۸ ساعت.",
+  "pediatric_dosage": "Specialist",
+  "renal_adjustment": "No adjustment (metabolised hepatically)",
+  "hepatic_adjustment": "Reduce dose",
+  "adverse_effects": [
+   "Nausea",
+   "Tremor",
+   "Dizziness",
+   "Pro-arrhythmia",
+   "Agranulocytosis (rare)"
+  ],
+  "pregnancy": "Use if clearly needed",
+  "monitoring": [
+   "ECG, LFTs, CBC"
+  ],
+  "toxicity": "CNS toxicity, pro-arrhythmia",
+  "overdose": "Sodium bicarbonate, supportive",
+  "class_code": "antiarrhythmic",
+  "high_alert": true,
+  "cost_tier": "medium",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr026",
+  "slug": "mavacamten",
+  "generic_name": "Mavacamten",
+  "name_fa": "ماواکامتن",
+  "brand_names": [
+   "Camzyos"
+  ],
+  "drug_class": "Cardiac myosin inhibitor",
+  "mechanism_en": "Selectively inhibits cardiac myosin ATPase, reducing hypercontractility and LVOT obstruction in obstructive HCM.",
+  "mechanism_fa": "مهار انتخابی ATPase میوزین قلبی؛ کاهش هیپرکنتراکتیلیتی و انسداد LVOT در HCM انسدادی.",
+  "indications": [
+   "Symptomatic obstructive HCM (NYHA II–III)"
+  ],
+  "contraindications": [
+   "Concomitant strong CYP2C19 inhibitors (e.g. omeprazole dose changes may alter exposure)",
+   "LVEF < 55%"
+  ],
+  "adult_dosage_en": "Start 2.5–5 mg once daily; titrate at 12 weeks with echo monitoring (LVEF ≥ 50–55%).",
+  "adult_dosage_fa": "شروع ۲.۵ تا ۵ میلی‌گرم روزانه؛ تیتراسیون در هفته ۱۲ با پایش اکو (LVEF ≥ ۵۰ تا ۵۵٪).",
+  "pediatric_dosage": "Not established",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Reduce dose in mild-moderate; avoid severe",
+  "adverse_effects": [
+   "LV systolic dysfunction/HF",
+   "Dizziness",
+   "Syncope"
+  ],
+  "pregnancy": "Avoid",
+  "monitoring": [
+   "LVEF by echo at baseline and every 12 weeks during titration",
+   "REM (Risk Evaluation and Mitigation) program in some regions"
+  ],
+  "toxicity": "Systolic dysfunction",
+  "overdose": "Stop permanently if LVEF < 50%",
+  "class_code": "myosin-inhibitor",
+  "high_alert": true,
+  "cost_tier": "high",
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr027",
+  "slug": "colchicine",
+  "generic_name": "Colchicine",
+  "name_fa": "کلشی‌سین",
+  "brand_names": [
+   "Colcrys",
+   "Mitigare"
+  ],
+  "drug_class": "Anti-inflammatory — microtubule inhibitor",
+  "mechanism_en": "Inhibits neutrophil microtubule assembly and chemotaxis; reduces pericarditis recurrence and CV events in CAD.",
+  "mechanism_fa": "مهار تجمع میکروتوبول و کموتاکسی نوتروفیل؛ کاهش عود پریکاردیت و رویدادهای قلبی-عروقی.",
+  "indications": [
+   "Acute/pericarditis and recurrence prevention",
+   "Gout",
+   "Post-MI secondary prevention (low-dose)"
+  ],
+  "contraindications": [
+   "Severe renal impairment with concomitant P-gp/CYP3A4 inhibitors",
+   "Blood dyscrasias",
+   "Severe hepatic impairment"
+  ],
+  "adult_dosage_en": "Pericarditis 0.5 mg BID (0.25–0.5 mg in < 70 kg); constrains duration 3 months.",
+  "adult_dosage_fa": "پریکاردیت: ۰.۵ میلی‌گرم دو بار در روز (۰.۲۵ تا ۰.۵ در وزن < ۷۰ کیلوگرم).",
+  "pediatric_dosage": "Specialist",
+  "renal_adjustment": "Reduce dose if CrCl < 30; avoid in severe impairment",
+  "hepatic_adjustment": "Reduce dose; avoid severe impairment",
+  "adverse_effects": [
+   "Diarrhoea",
+   "Myopathy",
+   "Myelosuppression (toxicity)"
+  ],
+  "pregnancy": "Use if clearly needed",
+  "monitoring": [
+   "CBC, CK if muscle symptoms",
+   "Hepatic/renal function"
+  ],
+  "toxicity": "Pancytopenia, myopathy, multi-organ failure — often from drug interactions",
+  "overdose": "Supportive; no antidote; consider G-CSF for neutropenia",
+  "class_code": "anti-inflammatory",
+  "high_alert": true,
+  "cost_tier": "medium",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr028",
+  "slug": "ibuprofen",
+  "generic_name": "Ibuprofen",
+  "name_fa": "ایبوپروفن",
+  "brand_names": [
+   "Advil",
+   "Motrin",
+   "Brufen"
+  ],
+  "drug_class": "NSAID — non-selective COX inhibitor",
+  "mechanism_en": "Reversible inhibition of COX-1 and COX-2 reduces prostaglandin synthesis (analgesia, anti-inflammatory, antipyretic).",
+  "mechanism_fa": "مهار برگشت‌پذیر COX-1 و COX-2؛ کاهش سنتز پروستاگلاندین.",
+  "indications": [
+   "Pain and inflammation",
+   "Pericarditis",
+   "Fever"
+  ],
+  "contraindications": [
+   "HFrEF or decompensated HF",
+   "Active peptic ulcer",
+   "Severe renal impairment",
+   "Third trimester pregnancy",
+   "Post-CABG"
+  ],
+  "adult_dosage_en": "200–400 mg q6–8h with food (max 1200 mg/day OTC, 2400 mg/day prescribed).",
+  "adult_dosage_fa": "۲۰۰ تا ۴۰۰ میلی‌گرم هر ۶ تا ۸ ساعت همراه غذا.",
+  "pediatric_dosage": "5–10 mg/kg/dose q6–8h",
+  "renal_adjustment": "Avoid if eGFR < 30",
+  "hepatic_adjustment": "Reduce dose in severe impairment",
+  "adverse_effects": [
+   "GI bleeding",
+   "Renal impairment",
+   "Fluid retention/HF decompensation",
+   "Hypertension"
+  ],
+  "pregnancy": "Avoid in 3rd trimester (ductus arteriosus); first trimester associated with increased risk",
+  "monitoring": [
+   "BP, renal function, GI symptoms"
+  ],
+  "toxicity": "GI bleeding, acute kidney injury",
+  "overdose": "Supportive; GI decontamination if recent",
+  "class_code": "nsaid",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "D",
+  "otc": true
+ },
+ {
+  "id": "dr029",
+  "slug": "ceftriaxone",
+  "generic_name": "Ceftriaxone",
+  "name_fa": "سفتریاکسون",
+  "brand_names": [
+   "Rocephin"
+  ],
+  "drug_class": "Antibiotic — third-generation cephalosporin",
+  "mechanism_en": "Inhibits bacterial cell wall synthesis by binding penicillin-binding proteins.",
+  "mechanism_fa": "مهار سنتز دیواره سلولی باکتری با اتصال به پروتئین‌های اتصال‌دهنده پنی‌سیلین.",
+  "indications": [
+   "Infective endocarditis (with vancomycin until susceptibility)",
+   "Community-acquired pneumonia",
+   "Sepsis"
+  ],
+  "contraindications": [
+   "Cephalosporin anaphylaxis",
+   "Hyperbilirubinaemic neonates"
+  ],
+  "adult_dosage_en": "2 g IV once daily (IE streptococcal: 2 g daily); adjust for CNS involvement.",
+  "adult_dosage_fa": "۲ گرم وریدی روزانه (اندوکاردیت استرپتوکوکی).",
+  "pediatric_dosage": "50–100 mg/kg/day",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "No adjustment; caution with biliary sludging",
+  "adverse_effects": [
+   "Rash",
+   "Diarrhoea/C. difficile",
+   "Biliary sludge",
+   "Neutropenia"
+  ],
+  "pregnancy": "Safe (Category B)",
+  "monitoring": [
+   "Inflammatory response, renal/hepatic function"
+  ],
+  "toxicity": "Encephalopathy (rare), C. difficile",
+  "overdose": "Supportive",
+  "class_code": "antibiotic",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr030",
+  "slug": "vancomycin",
+  "generic_name": "Vancomycin",
+  "name_fa": "وانکومایسین",
+  "brand_names": [
+   "Vancocin"
+  ],
+  "drug_class": "Antibiotic — glycopeptide",
+  "mechanism_en": "Binds D-Ala-D-Ala peptidoglycan precursors, inhibiting cell wall synthesis; MRSA coverage.",
+  "mechanism_fa": "اتصال به پیش‌سازهای پپتیدوگلیکان و مهار سنتز دیواره سلولی؛ پوشش MRSA.",
+  "indications": [
+   "MRSA bloodstream infection and endocarditis",
+   "Prosthetic valve endocarditis (empiric)"
+  ],
+  "contraindications": [
+   "Hypersensitivity to vancomycin"
+  ],
+  "adult_dosage_en": "15–20 mg/kg IV q8–12h; target AUC24/MIC 400–600.",
+  "adult_dosage_fa": "۱۵ تا ۲۰ میلی‌گرم بر کیلوگرم وریدی هر ۸ تا ۱۲ ساعت؛ هدف AUC24/MIC ۴۰۰ تا ۶۰۰.",
+  "pediatric_dosage": "15 mg/kg/dose q6h",
+  "renal_adjustment": "Dose by CrCl and AUC monitoring",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Nephrotoxicity",
+   "Ototoxicity",
+   "Infusion reaction (red man syndrome)"
+  ],
+  "pregnancy": "May be used in pregnancy (Category C; monitor)",
+  "monitoring": [
+   "AUC-based therapeutic drug monitoring",
+   "Creatinine, urine output"
+  ],
+  "toxicity": "Nephrotoxicity; infusion-related reaction",
+  "overdose": "Supportive; dialysis for severe toxicity",
+  "class_code": "antibiotic",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr031",
+  "slug": "gentamicin",
+  "generic_name": "Gentamicin",
+  "name_fa": "جنتامایسین",
+  "brand_names": [
+   "Garamycin"
+  ],
+  "drug_class": "Antibiotic — aminoglycoside",
+  "mechanism_en": "Irreversibly binds the 30S ribosomal subunit, blocking protein synthesis.",
+  "mechanism_fa": "اتصال برگشت‌ناپذیر به زیرواحد ریبوزوم ۳۰S و مهار سنتز پروتئین.",
+  "indications": [
+   "Synergy in streptococcal/enterococcal endocarditis",
+   "Prosthetic valve endocarditis (with rifampicin)"
+  ],
+  "contraindications": [
+   "Myasthenia gravis",
+   "Severe renal impairment (unless monitored)",
+   "Aminoglycoside allergy"
+  ],
+  "adult_dosage_en": "Synergy dosing 1 mg/kg q8h (or single daily 3–5 mg/kg depending on protocol).",
+  "adult_dosage_fa": "دوز سینرژی ۱ میلی‌گرم بر کیلوگرم هر ۸ ساعت (یا روزانه یک‌بار ۳ تا ۵ میلی‌گرم بر کیلوگرم).",
+  "pediatric_dosage": "Specialist (7.5 mg/kg/day divided)",
+  "renal_adjustment": "Dose adjust based on levels and CrCl",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Nephrotoxicity",
+   "Ototoxicity",
+   "Neuromuscular blockade"
+  ],
+  "pregnancy": "Fetal ototoxicity — use only if benefit outweighs risk",
+  "monitoring": [
+   "Peak/trough levels",
+   "Creatinine",
+   "Audiometry if prolonged"
+  ],
+  "toxicity": "Vestibulotoxicity, cochlear toxicity, nephrotoxicity",
+  "overdose": "Dialysis",
+  "class_code": "antibiotic",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "D"
+ },
+ {
+  "id": "dr032",
+  "slug": "rifampicin",
+  "generic_name": "Rifampicin",
+  "name_fa": "ریفامپیسین",
+  "brand_names": [
+   "Rifadin"
+  ],
+  "drug_class": "Antibiotic — rifamycin",
+  "mechanism_en": "Inhibits bacterial DNA-dependent RNA polymerase; potent CYP3A4 and P-gp inducer.",
+  "mechanism_fa": "مهار RNA پلیمراز وابسته به DNA باکتری؛ القاکننده قوی CYP3A4 و P-gp.",
+  "indications": [
+   "Prosthetic valve endocarditis (intracellular pathogens)",
+   "Tuberculosis",
+   "MRSA adjunct"
+  ],
+  "contraindications": [
+   "Hypersensitivity",
+   "Acute porphyria"
+  ],
+  "adult_dosage_en": "IE: 300–600 mg q12h (with vancomycin/gentamicin); TB regimens according to weight.",
+  "adult_dosage_fa": "اندوکاردیت: ۳۰۰ تا ۶۰۰ میلی‌گرم هر ۱۲ ساعت.",
+  "pediatric_dosage": "10–20 mg/kg/day",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Reduce dose in severe impairment",
+  "adverse_effects": [
+   "Hepatotoxicity",
+   "Orange discolouration of body fluids",
+   "Drug interactions (induction)",
+   "Rash"
+  ],
+  "pregnancy": "Use with caution (fetal bleeding risk if combined with anticoagulants)",
+  "monitoring": [
+   "LFTs",
+   "CBC",
+   "Drug interactions (warfarin, DOACs, statins)"
+  ],
+  "toxicity": "Hepatitis; acute renal failure (intermittent dosing)",
+  "overdose": "Supportive",
+  "class_code": "antibiotic",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr033",
+  "slug": "enoxaparin",
+  "generic_name": "Enoxaparin",
+  "name_fa": "انوکساپارین",
+  "brand_names": [
+   "Clexane",
+   "Lovenox"
+  ],
+  "drug_class": "Anticoagulant — low-molecular-weight heparin",
+  "mechanism_en": "Binds antithrombin, accelerating inactivation of factor Xa (primarily) and thrombin.",
+  "mechanism_fa": "اتصال به آنتی‌ترومبین و تسریع غیرفعال‌سازی فاکتور Xa (اصلی) و ترومبین.",
+  "indications": [
+   "ACS",
+   "DVT/PE treatment",
+   "Prophylaxis (surgical/medical)"
+  ],
+  "contraindications": [
+   "Active bleeding",
+   "Heparin-induced thrombocytopenia history",
+   "Severe thrombocytopenia",
+   "Recent neuraxial procedure"
+  ],
+  "adult_dosage_en": "ACS 1 mg/kg SC q12h (0.75 mg/kg if combined with GP IIb/IIIa); VTE 1 mg/kg q12h.",
+  "adult_dosage_fa": "ACS: ۱ میلی‌گرم بر کیلوگرم زیرجلدی هر ۱۲ ساعت؛ DVT/PE: ۱ میلی‌گرم بر کیلوگرم هر ۱۲ ساعت.",
+  "pediatric_dosage": "Specialist (1 mg/kg q12h)",
+  "renal_adjustment": "1 mg/kg once daily if CrCl < 30",
+  "hepatic_adjustment": "No adjustment; monitor",
+  "adverse_effects": [
+   "Bleeding",
+   "Heparin-induced thrombocytopenia (less than UFH)",
+   "Injection-site haematoma"
+  ],
+  "pregnancy": "Preferred anticoagulant in pregnancy (does not cross placenta)",
+  "monitoring": [
+   "Anti-Xa activity if renal impairment/obesity",
+   "Platelets, renal function"
+  ],
+  "toxicity": "Bleeding",
+  "overdose": "Protamine (partially effective)",
+  "class_code": "anticoagulant",
+  "high_alert": true,
+  "cost_tier": "medium",
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr034",
+  "slug": "alteplase",
+  "generic_name": "Alteplase (rt-PA)",
+  "name_fa": "آلتیپلاز",
+  "brand_names": [
+   "Activase",
+   "Actilyse"
+  ],
+  "drug_class": "Thrombolytic — recombinant tissue plasminogen activator",
+  "mechanism_en": "Converts plasminogen to plasmin, dissolving fibrin thrombi; systemic fibrinogen depletion at high doses.",
+  "mechanism_fa": "تبدیل پلاسمینوژن به پلاسمین و حل لخته فیبرینی؛ کاهش فیبرینوژن سیستمیک در دوزهای بالا.",
+  "indications": [
+   "STEMI when PCI unavailable in time",
+   "Massive PE with shock",
+   "Ischaemic stroke (within 4.5 h)",
+   "Occluded catheters"
+  ],
+  "contraindications": [
+   "Prior intracranial haemorrhage",
+   "Recent stroke/neurosurgery within 3 months",
+   "Active internal bleeding",
+   "Aortic dissection",
+   "Severe uncontrolled hypertension"
+  ],
+  "adult_dosage_en": "STEMI: 15 mg bolus then 0.75 mg/kg over 30 min (max 50 mg), then 0.5 mg/kg over 60 min (max 35 mg). PE: 10 mg bolus then 90 mg over 2 h.",
+  "adult_dosage_fa": "STEMI: ۱۵ میلی‌گرم بولوس، سپس ۰.۷۵ میلی‌گرم بر کیلوگرم در ۳۰ دقیقه؛ PE: ۱۰ میلی‌گرم بولوس و ۹۰ میلی‌گرم در ۲ ساعت.",
+  "pediatric_dosage": "Specialist (catheter clearance)",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Relative contraindication if coagulopathy",
+  "adverse_effects": [
+   "Major bleeding",
+   "Intracranial haemorrhage",
+   "Reperfusion arrhythmias",
+   "Allergic reaction"
+  ],
+  "pregnancy": "Relative contraindication (postpartum haemorrhage risk)",
+  "monitoring": [
+   "Bleeding, neuro checks, ECG, fibrinogen/INR"
+  ],
+  "toxicity": "Intracranial and systemic haemorrhage",
+  "overdose": "Cryoprecipitate, tranexamic acid, FFP; neurosurgical consultation",
+  "class_code": "thrombolytic",
+  "high_alert": true,
+  "cost_tier": "high",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr035",
+  "slug": "morphine",
+  "generic_name": "Morphine",
+  "name_fa": "مورفین",
+  "brand_names": [
+   "MS Contin",
+   "Duramorph"
+  ],
+  "drug_class": "Opioid analgesic",
+  "mechanism_en": "Mu-opioid receptor agonist; analgesia and venodilation (reduces preload and sympathetic tone).",
+  "mechanism_fa": "آگونیست گیرنده مو-اوپیوئیدی؛ بی‌دردی و ونودیلاتاسیون.",
+  "indications": [
+   "Acute severe pain",
+   "ACS-related pain (controversial)",
+   "Palliative dyspnoea"
+  ],
+  "contraindications": [
+   "Respiratory depression",
+   "Paralytic ileus",
+   "Severe hypotension"
+  ],
+  "adult_dosage_en": "IV 2–5 mg every 5–15 min titrated.",
+  "adult_dosage_fa": "وریدی ۲ تا ۵ میلی‌گرم هر ۵ تا ۱۵ دقیقه با تیتراسیون.",
+  "pediatric_dosage": "0.05–0.1 mg/kg IV",
+  "renal_adjustment": "Reduce dose; active metabolites accumulate (M6G)",
+  "hepatic_adjustment": "Reduce dose",
+  "adverse_effects": [
+   "Respiratory depression",
+   "Hypotension",
+   "Nausea",
+   "Constipation",
+   "Delayed absorption in ACS"
+  ],
+  "pregnancy": "Neonatal opioid withdrawal if chronic use",
+  "monitoring": [
+   "Respiratory rate, sedation score, BP"
+  ],
+  "toxicity": "Respiratory depression, miosis, hypotension",
+  "overdose": "Naloxone titrated; supportive",
+  "class_code": "opioid",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr036",
+  "slug": "hydrogen-sulfide-donor",
+  "generic_name": "Sodium thiosulfate",
+  "name_fa": "سدیم تیوسولفات",
+  "brand_names": [
+   "Nithiodote"
+  ],
+  "drug_class": "Antidote — cyanide poisoning",
+  "mechanism_en": "Provides sulfur to rhodanese, converting cyanide to thiocyanate for renal excretion.",
+  "mechanism_fa": "تأمین گوگرد برای روداناز و تبدیل سیانید به تیوسیانات.",
+  "indications": [
+   "Cyanide toxicity (including sodium nitroprusside accumulation)"
+  ],
+  "contraindications": [
+   "Hypersensitivity"
+  ],
+  "adult_dosage_en": "12.5 g IV over 10 min; doses in standard cyanide kits.",
+  "adult_dosage_fa": "۱۲.۵ گرم وریدی در ۱۰ دقیقه.",
+  "pediatric_dosage": "Specialist 400 mg/kg",
+  "renal_adjustment": "Caution in renal failure",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Hypotension",
+   "Nausea",
+   "Thiocyanate toxicity with repeated doses"
+  ],
+  "pregnancy": "Use if life-threatening",
+  "monitoring": [
+   "BP",
+   "Smoke inhalation history"
+  ],
+  "toxicity": "Thiocyanate neurotoxicity",
+  "overdose": "Supportive",
+  "class_code": "antidote",
+  "high_alert": false,
+  "cost_tier": "medium",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr037",
+  "slug": "losartan",
+  "generic_name": "Losartan",
+  "name_fa": "لوسارتان",
+  "brand_names": [
+   "Cozaar"
+  ],
+  "drug_class": "ARB — angiotensin II receptor blocker",
+  "mechanism_en": "Selective AT1 receptor antagonist; reduces vasoconstriction, aldosterone release and cardiac remodelling.",
+  "mechanism_fa": "آنتاگونیست انتخابی گیرنده AT1؛ کاهش وازوکنستریکشن، آلدوسترون و بازسازی قلبی.",
+  "indications": [
+   "Hypertension",
+   "HFpEF (alternative to ARNI)",
+   "Diabetic nephropathy",
+   "Post-MI LV dysfunction"
+  ],
+  "contraindications": [
+   "Pregnancy",
+   "Bilateral renal artery stenosis",
+   "Prior angioedema with ARB"
+  ],
+  "adult_dosage_en": "50 mg once daily, range 25–100 mg.",
+  "adult_dosage_fa": "۵۰ میلی‌گرم روزانه، دامنه ۲۵ تا ۱۰۰.",
+  "pediatric_dosage": "0.7 mg/kg/day for hypertension ≥ 6 years",
+  "renal_adjustment": "No adjustment; monitor K+ and creatinine",
+  "hepatic_adjustment": "Start 25 mg in hepatic impairment",
+  "adverse_effects": [
+   "Hyperkalaemia",
+   "Hypotension",
+   "Renal impairment",
+   "Angioedema (rare)"
+  ],
+  "pregnancy": "Contraindicated (fetotoxicity)",
+  "monitoring": [
+   "K+, creatinine 1–2 weeks after start",
+   "BP"
+  ],
+  "toxicity": "Hypotension, hyperkalaemia",
+  "overdose": "Supportive",
+  "class_code": "arb",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "D"
+ },
+ {
+  "id": "dr038",
+  "slug": "heparin",
+  "generic_name": "Unfractionated Heparin (UFH)",
+  "name_fa": "هپارین",
+  "brand_names": [
+   "Heparin sodium"
+  ],
+  "drug_class": "Anticoagulant — indirect thrombin inhibitor",
+  "mechanism_en": "Activates antithrombin III, accelerating inactivation of thrombin and factor Xa; reversible with protamine.",
+  "mechanism_fa": "فعال‌سازی آنتی‌ترومبین III و تسریع غیرفعال‌سازی ترومبین و فاکتور Xa؛ برگشت‌پذیر با پروتامین.",
+  "indications": [
+   "ACS / PCI procedural anticoagulation",
+   "VTE treatment",
+   "Bridge therapy"
+  ],
+  "contraindications": [
+   "Active bleeding",
+   "Heparin-induced thrombocytopenia",
+   "Severe thrombocytopenia"
+  ],
+  "adult_dosage_en": "PCI: 70–100 IU/kg IV bolus; ACS infusion: 12 IU/kg/h titrated to aPTT 1.5–2.5× control.",
+  "adult_dosage_fa": "PCI: بولوس ۷۰ تا ۱۰۰ واحد/کیلوگرم؛ انفوزیون ACS: ۱۲ واحد/کیلوگرم/ساعت با هدف aPTT ۱.۵ تا ۲.۵ برابر.",
+  "pediatric_dosage": "Specialist weight-based",
+  "renal_adjustment": "No adjustment; monitor bleeding",
+  "hepatic_adjustment": "Caution in cirrhosis",
+  "adverse_effects": [
+   "Bleeding",
+   "Heparin-induced thrombocytopenia",
+   "Hyperkalaemia (long-term)"
+  ],
+  "pregnancy": "Does not cross placenta — preferred parenteral anticoagulant",
+  "monitoring": [
+   "aPTT/anti-Xa",
+   "Platelets (HIT screen)",
+   "CBC"
+  ],
+  "toxicity": "Bleeding",
+  "overdose": "Protamine sulfate 1 mg per 100 IU heparin",
+  "class_code": "anticoagulant",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr039",
+  "slug": "ranolazine",
+  "generic_name": "Ranolazine",
+  "name_fa": "رانولازین",
+  "brand_names": [
+   "Ranexa"
+  ],
+  "drug_class": "Anti-anginal — late sodium current inhibitor",
+  "mechanism_en": "Inhibits late inward sodium current, reducing intracellular calcium overload and diastolic wall tension; no rate/BP effect.",
+  "mechanism_fa": "مهار جریان دیررس سدیم، کاهش اضافه‌بار کلسیم و تنش دیاستولیک؛ بدون اثر بر ضربان و فشار خون.",
+  "indications": [
+   "Chronic stable angina refractory to first-line therapy"
+  ],
+  "contraindications": [
+   "QT prolongation",
+   "Severe hepatic impairment",
+   "Strong CYP3A4 inhibitors"
+  ],
+  "adult_dosage_en": "500 mg BID, titrate to 1000 mg BID.",
+  "adult_dosage_fa": "۵۰۰ میلی‌گرم دو بار در روز، تیتراسیون تا ۱۰۰۰.",
+  "pediatric_dosage": "Not established",
+  "renal_adjustment": "Max 500 mg BID if CrCl < 30",
+  "hepatic_adjustment": "Contraindicated in cirrhosis",
+  "adverse_effects": [
+   "Constipation",
+   "Dizziness",
+   "QT prolongation",
+   "Syncope"
+  ],
+  "pregnancy": "Limited data",
+  "monitoring": [
+   "ECG for QT",
+   "Renal/hepatic function",
+   "Drug interactions (CYP3A4)"
+  ],
+  "toxicity": "QT prolongation, syncope",
+  "overdose": "Supportive, ECG monitoring",
+  "class_code": "antianginal",
+  "high_alert": false,
+  "cost_tier": "high",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr040",
+  "slug": "dronedarone",
+  "generic_name": "Dronedarone",
+  "name_fa": "دروندارون",
+  "brand_names": [
+   "Multaq"
+  ],
+  "drug_class": "Antiarrhythmic — class III (amiodarone analogue)",
+  "mechanism_en": "Multichannel blocker without iodine; reduces AF recurrence but increases mortality in severe HF.",
+  "mechanism_fa": "مسدودکننده چندکاناله بدون ید؛ کاهش عود AF اما افزایش مرگ‌ومیر در نارسایی شدید قلبی.",
+  "indications": [
+   "Paroxysmal/persistent AF in patients without structural HF",
+   "Rhythm control to reduce hospitalisation"
+  ],
+  "contraindications": [
+   "NYHA III–IV HF or recent decompensation",
+   "Permanent AF",
+   "Severe hepatic impairment",
+   "QT prolongation"
+  ],
+  "adult_dosage_en": "400 mg BID with meals.",
+  "adult_dosage_fa": "۴۰۰ میلی‌گرم دو بار در روز همراه غذا.",
+  "pediatric_dosage": "Not established",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Contraindicated in severe impairment",
+  "adverse_effects": [
+   "Bradycardia",
+   "QT prolongation",
+   "Hepatotoxicity",
+   "HF worsening",
+   "GI upset"
+  ],
+  "pregnancy": "Avoid",
+  "monitoring": [
+   "LFTs, creatinine, ECG at baseline and periodically"
+  ],
+  "toxicity": "Hepatotoxicity, pro-arrhythmia",
+  "overdose": "Supportive",
+  "class_code": "antiarrhythmic",
+  "high_alert": true,
+  "cost_tier": "high",
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr041",
+  "slug": "magnesium-sulfate",
+  "generic_name": "Magnesium sulfate",
+  "name_fa": "سولفات منیزیم",
+  "brand_names": [
+   "MgSO4"
+  ],
+  "drug_class": "Electrolyte / antiarrhythmic adjunct",
+  "mechanism_en": "Stabilises the myocardial membrane and blocks calcium influx; first-line for torsades de pointes.",
+  "mechanism_fa": "تثبیت غشای میوکارد و مهار ورود کلسیم؛ خط اول تورساد دو پوئنت.",
+  "indications": [
+   "Torsades de pointes",
+   "Hypomagnesaemia",
+   "Eclampsia"
+  ],
+  "contraindications": [
+   "Severe renal failure without monitoring",
+   "Heart block (high dose)"
+  ],
+  "adult_dosage_en": "Torsades: 1–2 g IV over 1–2 min (repeat once); infusion 3–10 mg/min.",
+  "adult_dosage_fa": "تورساد: ۱ تا ۲ گرم وریدی در ۱ تا ۲ دقیقه؛ انفوزیون ۳ تا ۱۰ میلی‌گرم در دقیقه.",
+  "pediatric_dosage": "25–50 mg/kg (specialist)",
+  "renal_adjustment": "Reduce dose; monitor levels",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Hypotension",
+   "Flushing",
+   "Respiratory depression (high dose)",
+   "Loss of reflexes"
+  ],
+  "pregnancy": "Standard treatment for eclampsia",
+  "monitoring": [
+   "Reflexes, respiratory rate, urine output, Mg level"
+  ],
+  "toxicity": "Respiratory depression, cardiac arrest",
+  "overdose": "Calcium gluconate 1 g IV",
+  "class_code": "electrolyte",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "B",
+  "otc": true
+ },
+ {
+  "id": "dr042",
+  "slug": "sotalol",
+  "generic_name": "Sotalol",
+  "name_fa": "سوتالول",
+  "brand_names": [
+   "Betapace"
+  ],
+  "drug_class": "Antiarrhythmic — class III + beta-blocker",
+  "mechanism_en": "Blocks beta-receptors and rapid delayed-rectifier potassium current (IKr), prolonging repolarisation.",
+  "mechanism_fa": "مسدودکننده گیرنده‌های بتا و جریان پتاسیمی IKr؛ طولانی‌کردن ریپلاریزاسیون.",
+  "indications": [
+   "Ventricular arrhythmias",
+   "AF rhythm control (selected)"
+  ],
+  "contraindications": [
+   "QTc > 450 ms",
+   "Hypokalaemia",
+   "Severe renal impairment (CrCl < 40)",
+   "Asthma"
+  ],
+  "adult_dosage_en": "AF: 80 mg BID, titrate; renal dosing essential. Hospital initiation for arrhythmia indications.",
+  "adult_dosage_fa": "AF: ۸۰ میلی‌گرم دو بار در روز؛ تنظیم دوز کلیوی ضروری است.",
+  "pediatric_dosage": "Specialist",
+  "renal_adjustment": "Interval extension by CrCl — do not exceed thresholds",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "QT prolongation",
+   "Torsades",
+   "Bradycardia",
+   "Fatigue",
+   "Bronchospasm"
+  ],
+  "pregnancy": "Use with caution",
+  "monitoring": [
+   "ECG/ QTc",
+   "K+, Mg2+",
+   "Renal function"
+  ],
+  "toxicity": "Torsades de pointes",
+  "overdose": "Supportive; correct electrolytes; consider pacing",
+  "class_code": "antiarrhythmic",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr043",
+  "slug": "atropine",
+  "generic_name": "Atropine sulfate",
+  "name_fa": "آتروپین",
+  "brand_names": [
+   "AtroPen"
+  ],
+  "drug_class": "Anticholinergic — vagolytic",
+  "mechanism_en": "Competitive muscarinic antagonist increasing SA node automaticity and AV conduction at therapeutic doses.",
+  "mechanism_fa": "آنتاگونیست رقابتی موسکارینی؛ افزایش خودکاری گره SA و هدایت AV در دوزهای درمانی.",
+  "indications": [
+   "Symptomatic bradycardia (first line)",
+   "Organophosphate poisoning"
+  ],
+  "contraindications": [
+   "Glaucoma (ophthalmic use)",
+   "Tachyarrhythmia"
+  ],
+  "adult_dosage_en": "Bradycardia: 0.5 mg IV q3–5 min (max 3 mg).",
+  "adult_dosage_fa": "برادی‌کاردی: ۰.۵ میلی‌گرم وریدی هر ۳ تا ۵ دقیقه (حداکثر ۳ میلی‌گرم).",
+  "pediatric_dosage": "0.02 mg/kg IV",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Tachycardia",
+   "Dry mouth",
+   "Urinary retention",
+   "Confusion (elderly)"
+  ],
+  "pregnancy": "Generally safe",
+  "monitoring": [
+   "Heart rate, BP, ECG"
+  ],
+  "toxicity": "Anticholinergic toxidrome",
+  "overdose": "Physostigmine in selected cases",
+  "class_code": "anticholinergic",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr044",
+  "slug": "dopamine",
+  "generic_name": "Dopamine",
+  "name_fa": "دوپامین",
+  "brand_names": [
+   "Intropin"
+  ],
+  "drug_class": "Vasoactive — catecholamine",
+  "mechanism_en": "Dose-dependent D1/D2, beta-1 and alpha-1 agonism; increases cardiac output and blood pressure.",
+  "mechanism_fa": "آگونیسم وابسته به دوز گیرنده‌های دوپامین، بتا-۱ و آلفا-۱؛ افزایش برون‌ده قلبی و فشار خون.",
+  "indications": [
+   "Bradycardia unresponsive to atropine",
+   "Cardiogenic shock (with caution)"
+  ],
+  "contraindications": [
+   "Uncorrected hypovolaemia",
+   "Pheochromocytoma",
+   "Tachyarrhythmia"
+  ],
+  "adult_dosage_en": "Infusion 2–20 µg/kg/min titrated; use central access when possible.",
+  "adult_dosage_fa": "انفوزیون ۲ تا ۲۰ میکروگرم/کیلوگرم/دقیقه؛ در صورت امکان دسترسی مرکزی.",
+  "pediatric_dosage": "5–20 µg/kg/min",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Tachyarrhythmia",
+   "Hypertension",
+   "Extravasation injury",
+   "Ischaemia"
+  ],
+  "pregnancy": "Use if life-saving",
+  "monitoring": [
+   "Continuous ECG, arterial line preferred, urine output"
+  ],
+  "toxicity": "Arrhythmia, excessive vasoconstriction",
+  "overdose": "Reduce/stop infusion; phentolamine for extravasation",
+  "class_code": "vasoactive",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr045",
+  "slug": "epinephrine",
+  "generic_name": "Epinephrine (adrenaline)",
+  "name_fa": "اپی‌نفرین",
+  "brand_names": [
+   "EpiPen",
+   "Adrenalin"
+  ],
+  "drug_class": "Vasoactive — catecholamine",
+  "mechanism_en": "Alpha and beta adrenergic agonist; increases heart rate, contractility, vascular tone and bronchodilation.",
+  "mechanism_fa": "آگونیست آلفا و بتا آدرنرژیک؛ افزایش ضربان، قدرت انقباضی، تون عروقی و گشاد کردن برونش.",
+  "indications": [
+   "Cardiac arrest (ACLS)",
+   "Anaphylaxis",
+   "Severe bradycardia / shock"
+  ],
+  "contraindications": [
+   "No absolute contraindication in cardiac arrest"
+  ],
+  "adult_dosage_en": "Cardiac arrest: 1 mg IV/IO q3–5 min. Anaphylaxis: 0.5 mg IM anterolateral thigh. Infusion 0.05–0.5 µg/kg/min.",
+  "adult_dosage_fa": "ایست قلبی: ۱ میلی‌گرم وریدی هر ۳ تا ۵ دقیقه؛ آنافیلاکسی: ۰.۵ میلی‌گرم عضلانی.",
+  "pediatric_dosage": "0.01 mg/kg IV",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Tachyarrhythmia",
+   "Hypertension",
+   "Myocardial ischaemia",
+   "Hyperglycaemia"
+  ],
+  "pregnancy": "Use in life-threatening emergencies",
+  "monitoring": [
+   "Continuous ECG, BP, lactate"
+  ],
+  "toxicity": "Hypertensive crisis, arrhythmia",
+  "overdose": "Supportive; short half-life",
+  "class_code": "vasoactive",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr046",
+  "slug": "disopyramide",
+  "generic_name": "Disopyramide",
+  "name_fa": "دیسوپیرامید",
+  "brand_names": [
+   "Norpace"
+  ],
+  "drug_class": "Antiarrhythmic — class Ia",
+  "mechanism_en": "Sodium channel blockade with anticholinergic effects; negative inotrope that reduces LVOT obstruction in HCM.",
+  "mechanism_fa": "مسدودسازی کانال سدیم با اثرات آنتی‌کولینرژیک؛ اینوتروپ منفی که انسداد LVOT در HCM را کاهش می‌دهد.",
+  "indications": [
+   "Symptomatic obstructive HCM (adjunct)",
+   "Ventricular arrhythmias"
+  ],
+  "contraindications": [
+   "HFrEF",
+   "QT prolongation",
+   "Prostate obstruction / glaucoma",
+   "Cardiogenic shock"
+  ],
+  "adult_dosage_en": "100–200 mg every 6–8 h (modified release available).",
+  "adult_dosage_fa": "۱۰۰ تا ۲۰۰ میلی‌گرم هر ۶ تا ۸ ساعت.",
+  "pediatric_dosage": "Specialist 10–15 mg/kg/day",
+  "renal_adjustment": "Reduce dose by > 50% in CKD",
+  "hepatic_adjustment": "Reduce dose",
+  "adverse_effects": [
+   "Anticholinergic effects",
+   "QT prolongation",
+   "HF exacerbation",
+   "Hypoglycaemia"
+  ],
+  "pregnancy": "Limited data; use if needed",
+  "monitoring": [
+   "ECG/ QTc",
+   "LVEF",
+   "Renal function",
+   "Glucose"
+  ],
+  "toxicity": "Pro-arrhythmia, anticholinergic crisis",
+  "overdose": "Sodium bicarbonate for QRS widening; supportive",
+  "class_code": "antiarrhythmic",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr047",
+  "slug": "labetalol",
+  "generic_name": "Labetalol",
+  "name_fa": "لابِتالول",
+  "brand_names": [
+   "Trandate",
+   "Normodyne"
+  ],
+  "drug_class": "Beta-blocker — alpha/beta (mixed)",
+  "mechanism_en": "Combined alpha-1 and non-selective beta blockade; lowers BP without reflex tachycardia.",
+  "mechanism_fa": "مسدودسازی ترکیبی آلفا-۱ و بتا غیرانتخابی؛ کاهش فشار خون بدون تاکی‌کاردی رفلکسی.",
+  "indications": [
+   "Hypertensive emergency",
+   "Aortic dissection (BP control)",
+   "Hypertension in pregnancy"
+  ],
+  "contraindications": [
+   "Asthma",
+   "Heart block",
+   "Cardiogenic shock"
+  ],
+  "adult_dosage_en": "IV 10–20 mg boluses or 0.5–2 mg/min infusion; oral 100 mg BID titrated.",
+  "adult_dosage_fa": "وریدی ۱۰ تا ۲۰ میلی‌گرم بولوس یا انفوزیون ۰.۵ تا ۲ میلی‌گرم/دقیقه؛ خوراکی ۱۰۰ میلی‌گرم دو بار در روز.",
+  "pediatric_dosage": "Specialist 1–3 mg/kg/day",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Reduce dose in cirrhosis",
+  "adverse_effects": [
+   "Bradycardia",
+   "Bronchospasm",
+   "Scalp tingling",
+   "Hypotension"
+  ],
+  "pregnancy": "First-line for severe hypertension in pregnancy",
+  "monitoring": [
+   "HR, BP, ECG"
+  ],
+  "toxicity": "Bradycardia, hypotension",
+  "overdose": "Glucagon, vasopressors, pacing",
+  "class_code": "beta-blocker",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr048",
+  "slug": "nitroprusside",
+  "generic_name": "Sodium nitroprusside",
+  "name_fa": "نیتروپروساید سدیم",
+  "brand_names": [
+   "Nipride"
+  ],
+  "drug_class": "Vasodilator — nitric oxide donor",
+  "mechanism_en": "Direct arterial and venous dilation via nitric oxide; extremely rapid onset and offset. Metabolised to cyanide.",
+  "mechanism_fa": "گشادکننده مستقیم شریانی و وریدی از طریق نیتریک اکساید؛ شروع و پایان بسیار سریع. متابولیزه به سیانید.",
+  "indications": [
+   "Hypertensive emergency",
+   "Acute pulmonary oedema (afterload reduction)",
+   "Aortic dissection (with beta-blockade)"
+  ],
+  "contraindications": [
+   "Compensatory hypertension (coarctation)",
+   "Severe hepatic failure (cyanide)"
+  ],
+  "adult_dosage_en": "0.3–10 µg/kg/min IV with arterial line; limit duration and dose (cyanide/thiocyanate risk).",
+  "adult_dosage_fa": "۰.۳ تا ۱۰ میکروگرم/کیلوگرم/دقیقه با خط شریانی؛ محدودیت دوز و مدت (خطر سیانید).",
+  "pediatric_dosage": "0.5–8 µg/kg/min",
+  "renal_adjustment": "Caution: thiocyanate accumulates in renal failure",
+  "hepatic_adjustment": "Caution: cyanide clearance impaired",
+  "adverse_effects": [
+   "Hypotension",
+   "Cyanide toxicity",
+   "Methaemoglobinaemia",
+   "Rebound hypertension"
+  ],
+  "pregnancy": "Use only if life-saving",
+  "monitoring": [
+   "Arterial line",
+   "Acid-base status, lactate",
+   "Methaemoglobin"
+  ],
+  "toxicity": "Cyanide poisoning (lactic acidosis, confusion)",
+  "overdose": "Stop; sodium thiosulfate ± hydroxocobalamin",
+  "class_code": "vasodilator",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr049",
+  "slug": "nicardipine",
+  "generic_name": "Nicardipine",
+  "name_fa": "نیکاردیپین",
+  "brand_names": [
+   "Cardene"
+  ],
+  "drug_class": "Dihydropyridine calcium channel blocker (IV)",
+  "mechanism_en": "Arterial-selective dihydropyridine causing vasodilation with minimal negative inotropy.",
+  "mechanism_fa": "دی‌هیدروپیریدین انتخابی شریانی؛ وازودیلاتاسیون با اثر اینوتروپ منفی اندک.",
+  "indications": [
+   "Hypertensive emergency",
+   "Aortic dissection (adjunct)",
+   "Post-operative hypertension"
+  ],
+  "contraindications": [
+   "Severe aortic stenosis",
+   "Advanced aortic dissection (relative)"
+  ],
+  "adult_dosage_en": "Infusion 5 mg/h, up to 15 mg/h titrated.",
+  "adult_dosage_fa": "انفوزیون ۵ میلی‌گرم در ساعت تا ۱۵ میلی‌گرم.",
+  "pediatric_dosage": "Specialist",
+  "renal_adjustment": "No adjustment; monitor",
+  "hepatic_adjustment": "Reduce in hepatic impairment (metabolised CYP3A4)",
+  "adverse_effects": [
+   "Hypotension",
+   "Tachycardia",
+   "Headache",
+   "Oedema"
+  ],
+  "pregnancy": "Can be used in pregnancy-induced hypertension",
+  "monitoring": [
+   "BP, HR"
+  ],
+  "toxicity": "Hypotension",
+  "overdose": "Stop, fluids, vasopressors",
+  "class_code": "ccb",
+  "high_alert": true,
+  "cost_tier": "medium",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr050",
+  "slug": "nadolol",
+  "generic_name": "Nadolol",
+  "name_fa": "نادولول",
+  "brand_names": [
+   "Corgard"
+  ],
+  "drug_class": "Beta-blocker — non-selective",
+  "mechanism_en": "Long-acting non-selective beta blockade; proven benefit in LQT1/LQT2.",
+  "mechanism_fa": "مسدودکننده غیرانتخابی و طولانی‌اثر بتا؛ دارای شواهد در LQT1 و LQT2.",
+  "indications": [
+   "Long QT syndrome (especially LQT1/LQT2)",
+   "Hypertension",
+   "Angina"
+  ],
+  "contraindications": [
+   "Asthma",
+   "Bradycardia/AV block",
+   "Decompensated HF"
+  ],
+  "adult_dosage_en": "LQTS: 0.5–1 mg/kg/day titrated; hypertension 40–80 mg daily.",
+  "adult_dosage_fa": "LQTS: ۰.۵ تا ۱ میلی‌گرم/کیلوگرم/روز؛ فشار خون ۴۰ تا ۸۰ میلی‌گرم.",
+  "pediatric_dosage": "Specialist 0.5–1 mg/kg/day",
+  "renal_adjustment": "Dose by CrCl — accumulate in renal impairment",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Bradycardia",
+   "Fatigue",
+   "Bronchospasm",
+   "Depression"
+  ],
+  "pregnancy": "Use with monitoring",
+  "monitoring": [
+   "HR, BP, QTc"
+  ],
+  "toxicity": "Bradycardia, hypotension",
+  "overdose": "Glucagon, pacing",
+  "class_code": "beta-blocker",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr051",
+  "slug": "ondansetron",
+  "generic_name": "Ondansetron",
+  "name_fa": "اندانسترون",
+  "brand_names": [
+   "Zofran"
+  ],
+  "drug_class": "Antiemetic — 5-HT3 antagonist",
+  "mechanism_en": "Blocks central and peripheral 5-HT3 receptors; has modest QT-prolonging effect.",
+  "mechanism_fa": "مسدودکننده گیرنده‌های ۵-HT3 مرکزی و محیطی؛ اثر متوسط در طولانی‌کردن QT.",
+  "indications": [
+   "Nausea and vomiting",
+   "Post-operative nausea"
+  ],
+  "contraindications": [
+   "With apomorphine",
+   "Congenital long QT syndrome",
+   "Concomitant QT-prolonging drugs (caution)"
+  ],
+  "adult_dosage_en": "4–8 mg IV/PO every 8–12 h.",
+  "adult_dosage_fa": "۴ تا ۸ میلی‌گرم وریدی/خوراکی هر ۸ تا ۱۲ ساعت.",
+  "pediatric_dosage": "0.1–0.15 mg/kg/dose",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Max 8 mg/day in severe impairment",
+  "adverse_effects": [
+   "Headache",
+   "QT prolongation",
+   "Constipation"
+  ],
+  "pregnancy": "Commonly used; monitor QT if other drugs",
+  "monitoring": [
+   "ECG in cardiac/QT-risk patients",
+   "Electrolytes"
+  ],
+  "toxicity": "Serotonin syndrome (with other serotonergic drugs)",
+  "overdose": "Supportive, ECG monitoring",
+  "class_code": "antiemetic",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr052",
+  "slug": "enalapril",
+  "generic_name": "Enalapril",
+  "name_fa": "انالاپریل",
+  "brand_names": [
+   "Vasotec",
+   "Renitec"
+  ],
+  "drug_class": "ACE inhibitor",
+  "mechanism_en": "Inhibits ACE, reducing angiotensin II and aldosterone; reduces mortality in HFrEF (CONSENSUS/SOLVD).",
+  "mechanism_fa": "مهار ACE و کاهش آنژیوتانسین II و آلدوسترون؛ کاهش مرگ‌ومیر در HFrEF.",
+  "indications": [
+   "HFrEF (if ARNI unavailable)",
+   "Hypertension",
+   "Post-MI LV dysfunction",
+   "Diabetic nephropathy"
+  ],
+  "contraindications": [
+   "Pregnancy",
+   "History of angioedema",
+   "Bilateral renal artery stenosis",
+   "Hyperkalaemia"
+  ],
+  "adult_dosage_en": "HF: 2.5 mg BID, titrate to 10–20 mg BID. Hypertension 5–20 mg daily.",
+  "adult_dosage_fa": "نارسایی قلبی: ۲.۵ میلی‌گرم دو بار در روز تا ۱۰ تا ۲۰ میلی‌گرم.",
+  "pediatric_dosage": "0.1 mg/kg/day",
+  "renal_adjustment": "Start low if eGFR < 30; monitor K+/creatinine",
+  "hepatic_adjustment": "Start low; monitor",
+  "adverse_effects": [
+   "Cough",
+   "Hyperkalaemia",
+   "Hypotension",
+   "Renal impairment",
+   "Angioedema"
+  ],
+  "pregnancy": "Contraindicated",
+  "monitoring": [
+   "K+, creatinine 1–2 weeks after start",
+   "BP",
+   "Cough"
+  ],
+  "toxicity": "Hypotension, hyperkalaemia, angioedema",
+  "overdose": "Supportive; fluids for hypotension",
+  "class_code": "acei",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "D"
+ },
+ {
+  "id": "dr053",
+  "slug": "norepinephrine",
+  "generic_name": "Norepinephrine (noradrenaline)",
+  "name_fa": "نوراپی‌نفرین",
+  "brand_names": [
+   "Levophed"
+  ],
+  "drug_class": "Vasoactive — alpha/beta agonist",
+  "mechanism_en": "Predominantly alpha-1 mediated vasoconstriction with modest beta-1 inotropy; first-line vasopressor in septic/cardiogenic shock.",
+  "mechanism_fa": "وازوکنستریکشن عمدتاً آلفا-۱ با اینوتروپی متوسط بتا-۱؛ وازوپرسور خط اول در شوک.",
+  "indications": [
+   "Septic shock",
+   "Cardiogenic shock",
+   "Neurogenic shock"
+  ],
+  "contraindications": [
+   "Uncorrected hypovolaemia",
+   "Peripheral ischemia (relative)"
+  ],
+  "adult_dosage_en": "Infusion 0.02–1 µg/kg/min titrated to MAP ≥ 65 mmHg via central line.",
+  "adult_dosage_fa": "انفوزیون ۰.۰۲ تا ۱ میکروگرم/کیلوگرم/دقیقه با هدف MAP ≥ ۶۵ از طریق خط مرکزی.",
+  "pediatric_dosage": "0.05–0.3 µg/kg/min",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "No adjustment",
+  "adverse_effects": [
+   "Peripheral ischaemia",
+   "Arrhythmia",
+   "Hypertension",
+   "Extravasation necrosis"
+  ],
+  "pregnancy": "Use if life-saving (preferred vasopressor if needed)",
+  "monitoring": [
+   "Continuous arterial pressure",
+   "Perfusion, lactate, urine output"
+  ],
+  "toxicity": "Severe vasoconstriction, ischaemia",
+  "overdose": "Reduce infusion; phentolamine for extravasation",
+  "class_code": "vasoactive",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr054",
+  "slug": "omeprazole",
+  "generic_name": "Omeprazole",
+  "name_fa": "امپرازول",
+  "brand_names": [
+   "Prilosec",
+   "Losec"
+  ],
+  "drug_class": "PPI — proton pump inhibitor",
+  "mechanism_en": "Irreversible inhibition of gastric H+/K+-ATPase; potent CYP2C19 inhibitor.",
+  "mechanism_fa": "مهار برگشت‌ناپذیر پمپ پروتون معده؛ مهارکننده قوی CYP2C19.",
+  "indications": [
+   "Gastroprotection with antiplatelets/NSAIDs",
+   "GERD",
+   "Peptic ulcer"
+  ],
+  "contraindications": [
+   "Hypersensitivity",
+   "Concomitant nelfinavir"
+  ],
+  "adult_dosage_en": "20–40 mg once daily before meals.",
+  "adult_dosage_fa": "۲۰ تا ۴۰ میلی‌گرم روزانه پیش از غذا.",
+  "pediatric_dosage": "1 mg/kg/day",
+  "renal_adjustment": "No adjustment",
+  "hepatic_adjustment": "Max 20 mg/day in severe impairment",
+  "adverse_effects": [
+   "Headache",
+   "Diarrhoea",
+   "Hypomagnesaemia",
+   "C. difficile",
+   "Interstitial nephritis (rare)"
+  ],
+  "pregnancy": "Considered safe",
+  "monitoring": [
+   "Magnesium with long-term use",
+   "Clopidogrel interaction"
+  ],
+  "toxicity": "Generally low",
+  "overdose": "Supportive",
+  "class_code": "ppi",
+  "high_alert": false,
+  "cost_tier": "low",
+  "pregnancy_risk": "C",
+  "otc": true
+ },
+ {
+  "id": "dr055",
+  "slug": "sildenafil",
+  "generic_name": "Sildenafil",
+  "name_fa": "سیلدنافیل",
+  "brand_names": [
+   "Viagra",
+   "Revatio"
+  ],
+  "drug_class": "PDE5 inhibitor",
+  "mechanism_en": "Inhibits cGMP-specific PDE5, prolonging nitric-oxide-mediated smooth muscle relaxation.",
+  "mechanism_fa": "مهار PDE5 و طولانی‌تر کردن شل‌شدن عضله صاف به‌واسطه نیتریک اکساید.",
+  "indications": [
+   "Erectile dysfunction",
+   "Pulmonary arterial hypertension"
+  ],
+  "contraindications": [
+   "Concurrent nitrates (absolute)",
+   "Severe hypotension",
+   "Recent stroke/MI"
+  ],
+  "adult_dosage_en": "ED 25–100 mg PRN; PAH 20 mg TID.",
+  "adult_dosage_fa": "اختلال نعوظ ۲۵ تا ۱۰۰ میلی‌گرم؛ فشار شریان ریوی ۲۰ میلی‌گرم سه بار در روز.",
+  "pediatric_dosage": "PAH specialist dosing",
+  "renal_adjustment": "Start 25 mg in severe impairment",
+  "hepatic_adjustment": "Reduce dose in cirrhosis",
+  "adverse_effects": [
+   "Headache",
+   "Flushing",
+   "Dyspepsia",
+   "Visual disturbance",
+   "Hearing loss (rare)"
+  ],
+  "pregnancy": "Not for use in pregnancy",
+  "monitoring": [
+   "BP",
+   "Visual symptoms"
+  ],
+  "toxicity": "Severe hypotension with nitrates",
+  "overdose": "Supportive; treat hypotension",
+  "class_code": "pde5",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr056",
+  "slug": "tadalafil",
+  "generic_name": "Tadalafil",
+  "name_fa": "تادالافیل",
+  "brand_names": [
+   "Cialis",
+   "Adcirca"
+  ],
+  "drug_class": "PDE5 inhibitor (long-acting)",
+  "mechanism_en": "Long-acting PDE5 inhibitor with a 17.5-hour half-life; approved for PAH and ED.",
+  "mechanism_fa": "مهارکننده طولانی‌اثر PDE5 با نیمه‌عمر ۱۷.۵ ساعت؛ تأییدشده برای PAH و اختلال نعوظ.",
+  "indications": [
+   "Erectile dysfunction",
+   "Pulmonary arterial hypertension",
+   "BPH symptoms"
+  ],
+  "contraindications": [
+   "Concurrent nitrates (absolute)",
+   "Severe hypotension"
+  ],
+  "adult_dosage_en": "ED 10 mg PRN (max 20 mg); PAH 40 mg once daily.",
+  "adult_dosage_fa": "اختلال نعوظ ۱۰ میلی‌گرم؛ PAH ۴۰ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Not established",
+  "renal_adjustment": "Max 10 mg if CrCl < 30",
+  "hepatic_adjustment": "Avoid in severe impairment",
+  "adverse_effects": [
+   "Headache",
+   "Back pain",
+   "Myalgia",
+   "Flushing"
+  ],
+  "pregnancy": "Not for use in pregnancy",
+  "monitoring": [
+   "BP"
+  ],
+  "toxicity": "Severe hypotension with nitrates",
+  "overdose": "Supportive",
+  "class_code": "pde5",
+  "high_alert": true,
+  "cost_tier": "low",
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr057",
+  "slug": "clarithromycin",
+  "generic_name": "Clarithromycin",
+  "name_fa": "کلاریترومایسین",
+  "brand_names": [
+   "Biaxin",
+   "Klacid"
+  ],
+  "drug_class": "Antibiotic — macrolide",
+  "mechanism_en": "Binds the 50S ribosomal subunit; strong CYP3A4 and P-gp inhibitor.",
+  "mechanism_fa": "اتصال به زیرواحد ریبوزوم ۵۰S؛ مهارکننده قوی CYP3A4 و P-gp.",
+  "indications": [
+   "Respiratory infections",
+   "H. pylori regimens",
+   "Atypical mycobacteria"
+  ],
+  "contraindications": [
+   "Concurrent colchicine",
+   "QT prolongation",
+   "Severe hepatic impairment",
+   "With simvastatin"
+  ],
+  "adult_dosage_en": "250–500 mg BID for 7–14 days.",
+  "adult_dosage_fa": "۲۵۰ تا ۵۰۰ میلی‌گرم دو بار در روز به مدت ۷ تا ۱۴ روز.",
+  "pediatric_dosage": "7.5 mg/kg BID",
+  "renal_adjustment": "Halve dose if CrCl < 30",
+  "hepatic_adjustment": "Caution; hepatotoxic",
+  "adverse_effects": [
+   "GI upset",
+   "QT prolongation",
+   "Hepatotoxicity",
+   "Drug interactions"
+  ],
+  "pregnancy": "Avoid in first trimester",
+  "monitoring": [
+   "ECG/QTc",
+   "LFTs",
+   "Drug interactions"
+  ],
+  "toxicity": "QT prolongation, hepatotoxicity",
+  "overdose": "Supportive, ECG monitoring",
+  "class_code": "antibiotic",
+  "high_alert": true,
+  "cost_tier": "medium",
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr058",
+  "slug": "torsemide",
+  "generic_name": "Torasemide",
+  "name_fa": "تورمزامید",
+  "brand_names": [
+   "Demadex",
+   "Soaanz"
+  ],
+  "drug_class": "Loop diuretic",
+  "mechanism_en": "Inhibits NKCC2 in the thick ascending limb, increasing sodium and water excretion; longer half-life and higher oral bioavailability than furosemide.",
+  "mechanism_fa": "مهار NKCC2 در بخش صعودی ضخیم هنله؛ افزایش دفع سدیم و آب؛ نیمه‌عمر و فراهمی زیستی خوراکی بیشتر از فوروزماید.",
+  "indications": [
+   "Volume overload in heart failure",
+   "Resistant oedema",
+   "Hypertension"
+  ],
+  "contraindications": [
+   "Anuria",
+   "Severe electrolyte depletion",
+   "Hepatic coma",
+   "Sulfonamide hypersensitivity"
+  ],
+  "adult_dosage_en": "HF oedema: 10–20 mg once daily, may double to 200 mg/day. Hypertension: 5–10 mg daily.",
+  "adult_dosage_fa": "ادم نارسایی قلبی: ۱۰ تا ۲۰ میلی‌گرم روزانه، قابل افزایش تا ۲۰۰ میلی‌گرم. فشار خون: ۵ تا ۱۰ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Not first-line; 1–2 mg/kg/dose for oedema per specialist advice.",
+  "renal_adjustment": "Generally no adjustment; monitor closely in eGFR < 30.",
+  "hepatic_adjustment": "Reduce dose in cirrhosis; avoid in hepatic coma.",
+  "adverse_effects": [
+   "Hypokalaemia, hypomagnesaemia",
+   "Volume depletion, hypotension",
+   "Hyperuricaemia",
+   "Ototoxicity at high IV doses"
+  ],
+  "pregnancy": "Crosses placenta; use only if benefit outweighs risk. Monitor fetal growth.",
+  "monitoring": [
+   "Weight",
+   "Electrolytes, creatinine",
+   "Blood pressure",
+   "Urine output"
+  ],
+  "toxicity": "Ototoxicity, dehydration and arrhythmia from electrolyte loss.",
+  "overdose": "Supportive care; replace electrolytes; monitor ECG.",
+  "class_code": "loop-diuretic",
+  "high_alert": false,
+  "cost_tier": "low",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr059",
+  "slug": "metolazone",
+  "generic_name": "Metolazone",
+  "name_fa": "متولازون",
+  "brand_names": [
+   "Zaroxolyn",
+   "Mykrox"
+  ],
+  "drug_class": "Thiazide-like diuretic",
+  "mechanism_en": "Blocks the Na+/Cl- cotransporter in the distal convoluted tubule; used sequentially with loop diuretics for diuretic resistance.",
+  "mechanism_fa": "مسدود کردن هم‌انتقال‌گر Na+/Cl- در توبول پیچیده دور؛ استفاده متوالی با دیورتیک لوپ برای مقاومت دیورتیک.",
+  "indications": [
+   "Diuretic resistance in HF (add-on)",
+   "Oedema with renal impairment",
+   "Hypertension"
+  ],
+  "contraindications": [
+   "Anuria",
+   "Severe electrolyte depletion",
+   "Hepatic coma",
+   "Gout flare"
+  ],
+  "adult_dosage_en": "2.5–5 mg once daily; max 20 mg/day. Check electrolytes 3–7 days after starting.",
+  "adult_dosage_fa": "۲٫۵ تا ۵ میلی‌گرم روزانه؛ حداکثر ۲۰ میلی‌گرم. بررسی الکترولیت‌ها ۳ تا ۷ روز پس از شروع.",
+  "pediatric_dosage": "0.2–0.4 mg/kg/day; specialist supervision.",
+  "renal_adjustment": "No dose change but effect reduced; monitor K+ aggressively.",
+  "hepatic_adjustment": "Avoid in severe impairment.",
+  "adverse_effects": [
+   "Profound hypokalaemia/hyponatraemia",
+   "Volume depletion",
+   "Hyperglycaemia",
+   "Photosensitivity"
+  ],
+  "pregnancy": "Avoid in pregnancy except with specialist advice.",
+  "monitoring": [
+   "Electrolytes, magnesium",
+   "Renal function",
+   "Weight, blood pressure"
+  ],
+  "toxicity": "Severe electrolyte disturbances, especially when combined with a loop diuretic.",
+  "overdose": "Discontinue; replace electrolytes; monitor cardiac rhythm.",
+  "class_code": "thiazide-diuretic",
+  "high_alert": false,
+  "cost_tier": "low",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr060",
+  "slug": "eplerenone",
+  "generic_name": "Eplerenone",
+  "name_fa": "اپلرنون",
+  "brand_names": [
+   "Inspra"
+  ],
+  "drug_class": "Selective mineralocorticoid receptor antagonist",
+  "mechanism_en": "Selective MRA without the sex-hormone side effects of spironolactone; reduces fibrosis and mortality after MI with LV dysfunction.",
+  "mechanism_fa": "آنتاگونیست انتخابی رسپتور مینرالوکورتیکوئید بدون عوارض جنسی اسپیرونولاکتون؛ کاهش فیبروز و مرگ‌ومیر در پس از MI با اختلال عملکرد بطن چپ.",
+  "indications": [
+   "Post-MI LV dysfunction (LVEF ≤ 40%) with HF",
+   "Chronic HFrEF",
+   "Resistant hypertension"
+  ],
+  "contraindications": [
+   "Serum K+ > 5.0 mmol/L",
+   "eGFR < 30",
+   "Concurrent strong CYP3A4 inhibitors",
+   "Addison disease"
+  ],
+  "adult_dosage_en": "25 mg once daily; increase to 50 mg after 4 weeks if K+ ≤ 5.0 mmol/L.",
+  "adult_dosage_fa": "۲۵ میلی‌گرم روزانه؛ افزایش به ۵۰ میلی‌گرم پس از ۴ هفته در صورت K+ ≤ ۵.",
+  "pediatric_dosage": "Not established; not recommended.",
+  "renal_adjustment": "Contraindicated in eGFR < 30; use 25 mg alternate days in eGFR 30–49.",
+  "hepatic_adjustment": "Avoid in severe hepatic impairment (Child-Pugh C).",
+  "adverse_effects": [
+   "Hyperkalaemia",
+   "Hyponatraemia",
+   "Dizziness"
+  ],
+  "pregnancy": "Avoid in pregnancy.",
+  "monitoring": [
+   "Potassium and creatinine at 1 week, 1 month, then periodically",
+   "Blood pressure"
+  ],
+  "toxicity": "Hyperkalaemia, especially with ACEi/ARB/ARNI or CKD.",
+  "overdose": "Stop and treat hyperkalaemia per protocol.",
+  "class_code": "mra",
+  "high_alert": true,
+  "cost_tier": "medium",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr061",
+  "slug": "vericiguat",
+  "generic_name": "Vericiguat",
+  "name_fa": "وریسیگوات",
+  "brand_names": [
+   "Verquvo"
+  ],
+  "drug_class": "Soluble guanylate cyclase stimulator",
+  "mechanism_en": "Stimulates sGC independently of NO, increasing cGMP and restoring the NO–sGC–cGMP pathway that is suppressed in heart failure.",
+  "mechanism_fa": "تحریک مستقیم sGC مستقل از NO؛ افزایش cGMP و بازیابی مسیر NO–sGC–cGMP که در نارسایی قلبی مهار شده است.",
+  "indications": [
+   "Recent HFrEF decompensation (LVEF < 45%)"
+  ],
+  "contraindications": [
+   "Concurrent nitrates or NO donors",
+   "Pregnancy",
+   "Hypersensitivity"
+  ],
+  "adult_dosage_en": "Start 2.5 mg once daily, double every 2 weeks to a target of 10 mg daily.",
+  "adult_dosage_fa": "۲٫۵ میلی‌گرم روزانه؛ دو برابر کردن هر ۲ هفته تا هدف ۱۰ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Not established.",
+  "renal_adjustment": "No specific adjustment; no data in severe impairment.",
+  "hepatic_adjustment": "No adjustment for Child-Pugh A/B; not studied in C.",
+  "adverse_effects": [
+   "Hypotension",
+   "Anaemia",
+   "Headache"
+  ],
+  "pregnancy": "Contraindicated in pregnancy (animal data).",
+  "monitoring": [
+   "Blood pressure",
+   "Haemoglobin",
+   "Signs of hypotension"
+  ],
+  "toxicity": "Excessive hypotension with nitrates (contraindicated combination).",
+  "overdose": "Dose reduction or discontinuation; supportive care.",
+  "class_code": "sGC-stimulator",
+  "high_alert": false,
+  "cost_tier": "high",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr062",
+  "slug": "ivabradine-2",
+  "generic_name": "Ivabradine (chronic use)",
+  "name_fa": "ایوابرادین (مصرف مزمن)",
+  "brand_names": [
+   "Corlanor",
+   "Procoralan"
+  ],
+  "drug_class": "If-channel inhibitor",
+  "mechanism_en": "Selective inhibition of the funny current (If) in the SA node, slowing the heart rate without affecting conduction or contractility.",
+  "mechanism_fa": "مهار انتخابی جریان If در گره SA؛ کاهش ضربان قلب بدون تأثیر بر هدایت یا انقباض.",
+  "indications": [
+   "HFrEF with sinus rhythm and HR ≥ 70 on maximally tolerated beta-blocker",
+   "Inappropriate sinus tachycardia"
+  ],
+  "contraindications": [
+   "Heart rate < 60 bpm",
+   "Sick sinus syndrome",
+   "Second- or third-degree AV block",
+   "Atrial fibrillation (for HF indication)"
+  ],
+  "adult_dosage_en": "5 mg twice daily with food; titrate to 7.5 mg twice daily if resting HR > 60.",
+  "adult_dosage_fa": "۵ میلی‌گرم دو بار در روز همراه غذا؛ افزایش به ۷٫۵ میلی‌گرم در صورت ضربان استراحت بالای ۶۰.",
+  "pediatric_dosage": "Not established.",
+  "renal_adjustment": "No specific adjustment; use with caution.",
+  "hepatic_adjustment": "No change in Child-Pugh A; 2.5 mg twice daily in B/C.",
+  "adverse_effects": [
+   "Phosphenes (luminous phenomena)",
+   "Bradycardia",
+   "Atrial fibrillation",
+   "Headache"
+  ],
+  "pregnancy": "Contraindicated in pregnancy.",
+  "monitoring": [
+   "Heart rate",
+   "ECG (bradycardia, AV block)",
+   "Signs of AF"
+  ],
+  "toxicity": "Bradycardia, syncope, AV block.",
+  "overdose": "Supportive; treat bradycardia if symptomatic.",
+  "class_code": "if-inhibitor",
+  "high_alert": false,
+  "cost_tier": "high",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr063",
+  "slug": "apixaban-low",
+  "generic_name": "Apixaban (low-dose prophylactic)",
+  "name_fa": "آپیکسابان (دوز پیشگیری)",
+  "brand_names": [
+   "Eliquis 2.5"
+  ],
+  "drug_class": "Factor Xa inhibitor (prophylactic)",
+  "mechanism_en": "Direct reversible inhibition of factor Xa; prophylactic regimen reduces thrombotic events at lower bleeding risk.",
+  "mechanism_fa": "مهار مستقیم و برگشت‌پذیر فاکتور Xa؛ رژیم پیشگیری ترومboembolism با خطر خونریزی کمتر.",
+  "indications": [
+   "VTE prophylaxis after major orthopaedic surgery"
+  ],
+  "contraindications": [
+   "Active bleeding",
+   "Severe hepatic impairment",
+   "Mechanical valve",
+   "Pregnancy"
+  ],
+  "adult_dosage_en": "2.5 mg twice daily starting 12–24 h after surgery; usually 12–35 days.",
+  "adult_dosage_fa": "۲٫۵ میلی‌گرم دو بار در روز، ۱۲ تا ۲۴ ساعت پس از جراحی؛ معمولاً ۱۲ تا ۳۵ روز.",
+  "pediatric_dosage": "Not recommended in children outside studies.",
+  "renal_adjustment": "Use with caution in eGFR < 30.",
+  "hepatic_adjustment": "Contraindicated in severe (Child-Pugh C) hepatic disease.",
+  "adverse_effects": [
+   "Bleeding",
+   "Anaemia",
+   "Nausea"
+  ],
+  "pregnancy": "Contraindicated in pregnancy.",
+  "monitoring": [
+   "Haemoglobin",
+   "Renal function",
+   "Signs of bleeding"
+  ],
+  "toxicity": "Bleeding; no specific antidote widely available — andexanet alfa where licensed.",
+  "overdose": "Stop drug; consider prothrombin complex concentrate; supportive care.",
+  "class_code": "doac",
+  "high_alert": true,
+  "cost_tier": "high",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr064",
+  "slug": "insulin-glulisine",
+  "generic_name": "Insulin glulisine",
+  "name_fa": "انسولین گلولیزین",
+  "brand_names": [
+   "Apidra"
+  ],
+  "drug_class": "Rapid-acting insulin",
+  "mechanism_en": "Rapid-acting human insulin analogue; binds insulin receptors to promote glucose uptake and inhibit hepatic gluconeogenesis.",
+  "mechanism_fa": "آنالوگ سریع‌الاثر انسولین انسانی؛ اتصال به رسپتور انسولین، افزایش برداشت گلوکز و مهار گلوکونئوژنز کبدی.",
+  "indications": [
+   "Diabetes with cardiovascular disease",
+   "Hyperkalaemia (with glucose)"
+  ],
+  "contraindications": [
+   "Hypoglycaemia",
+   "Hypersensitivity"
+  ],
+  "adult_dosage_en": "Individualised; commonly 0.1 U/kg per meal or 5–10% of total daily dose per meal.",
+  "adult_dosage_fa": "فردی؛ معمولاً ۰٫۱ واحد/کیلوگرم در هر وعده یا ۵ تا ۱۰ درصد دوز روزانه برای هر وعده.",
+  "pediatric_dosage": "Weight-based under specialist care.",
+  "renal_adjustment": "Dose reduction in CKD (insulin clearance reduced).",
+  "hepatic_adjustment": "Monitor closely in hepatic impairment (reduced gluconeogenesis).",
+  "adverse_effects": [
+   "Hypoglycaemia",
+   "Weight gain",
+   "Injection-site reactions",
+   "Hypokalaemia"
+  ],
+  "pregnancy": "Safe in pregnancy; insulin is the preferred antihyperglycaemic agent.",
+  "monitoring": [
+   "Blood glucose",
+   "HbA1c",
+   "Potassium during hyperkalaemia treatment"
+  ],
+  "toxicity": "Severe hypoglycaemia; rebound hyperkalaemia if used for K+ shift.",
+  "overdose": "Glucose (oral or IV); glucagon if severe; monitor electrolytes.",
+  "class_code": "insulin",
+  "high_alert": true,
+  "cost_tier": "medium",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr065",
+  "slug": "digitalis-purpurea",
+  "generic_name": "Digitalis purpurea leaf extract",
+  "name_fa": "عصارهٔ برگ دیژیتالیس پورپورا",
+  "brand_names": [
+   "Digoxin leaf (Digitalis purpurea)",
+   "Foxglove leaf"
+  ],
+  "drug_class": "Herbal cardiac glycoside (traditional)",
+  "mechanism_en": "Contains cardiac glycosides (digitoxin-like) that inhibit Na+/K+-ATPase, increasing intracellular calcium and contractility while slowing AV conduction.",
+  "mechanism_fa": "حاوی گلیکوزیدهای قلبی (شبیه دیژیتوکسین) که Na+/K+-ATPase را مهار می‌کنند؛ افزایش کلسیم داخل‌سلولی و قدرت انقباض همراه با کاهش هدایت AV.",
+  "indications": [
+   "Traditional use for dropsy (historical)",
+   "NOT a modern therapy — superseded by standardised digoxin"
+  ],
+  "contraindications": [
+   "Any concurrent digitalis or diuretic treatment",
+   "Hypokalaemia",
+   "Sick sinus syndrome",
+   "Ventricular arrhythmias"
+  ],
+  "adult_dosage_en": "Do not prescribe. Unstandardised plant extract — potency varies by plant, season and preparation.",
+  "adult_dosage_fa": "تجویز نشود. عصاره گیاهی استاندارد‌نشده؛ قدرت آن بر اساس گیاه، فصل و روش تهیه متفاوت است.",
+  "pediatric_dosage": "Not applicable.",
+  "renal_adjustment": "Extreme hazard in renal impairment (accumulation).",
+  "hepatic_adjustment": "Avoid entirely in hepatic disease.",
+  "adverse_effects": [
+   "Digitalis toxicity: nausea, visual halos, arrhythmia",
+   "Bradycardia",
+   "Hyperkalaemia in acute toxicity"
+  ],
+  "pregnancy": "Contraindicated in pregnancy.",
+  "monitoring": [
+   "Serum digitalis levels if poisoning suspected",
+   "Potassium",
+   "ECG"
+  ],
+  "toxicity": "Narrow therapeutic window; deaths from leaf tea are documented.",
+  "overdose": "Digoxin-specific antibody fragments may be considered; correct hyperkalaemia; continuous ECG.",
+  "class_code": "herbal-cardiac-glycoside",
+  "high_alert": true,
+  "cost_tier": "low",
+  "origin": "herbal",
+  "otc": false,
+  "pregnancy_risk": "X",
+  "herbal_name": "Foxglove / گل انگشتانه"
+ },
+ {
+  "id": "dr066",
+  "slug": "orthosiphon",
+  "generic_name": "Orthosiphon aristatus (Java tea)",
+  "name_fa": "چای جاوه (اورتوسیفون)",
+  "brand_names": [
+   "Java tea",
+   "Kumis kucing"
+  ],
+  "drug_class": "Herbal diuretic (traditional)",
+  "mechanism_en": "Traditionally used as a mild diuretic; contains orthosiphonin and flavones. Diuretic effect is modest and not a substitute for loop diuretics.",
+  "mechanism_fa": "کاربرد سنتی به‌عنوان دیورتیک خفیف؛ حاوی ارتوسیفونین و فلاون‌ها. اثر دیورتیک متوسط است و جایگزین دیورتیک لوپ نیست.",
+  "indications": [
+   "Traditional adjunct for mild fluid retention",
+   "NOT a substitute for guideline diuretics in heart failure"
+  ],
+  "contraindications": [
+   "Established heart failure requiring loop diuretics",
+   "Electrolyte disorders",
+   "Renal failure"
+  ],
+  "adult_dosage_en": "Traditionally 1–2 g dried leaf as an infusion; evidence for cardiovascular outcomes is absent.",
+  "adult_dosage_fa": "به‌صورت سنتی ۱ تا ۲ گرم برگ خشک به‌صورت دمنوش؛ شواهدی برای پیامدهای قلبی‌عروقی وجود ندارد.",
+  "pediatric_dosage": "Not for children.",
+  "renal_adjustment": "Avoid in significant renal impairment.",
+  "hepatic_adjustment": "Avoid in severe hepatic impairment.",
+  "adverse_effects": [
+   "Hypokalaemia",
+   "Hypotension",
+   "Allergic reactions"
+  ],
+  "pregnancy": "Avoid in pregnancy (insufficient data).",
+  "monitoring": [
+   "Electrolytes",
+   "Blood pressure"
+  ],
+  "toxicity": "Electrolyte depletion if overused.",
+  "overdose": "Discontinue; replace electrolytes.",
+  "class_code": "herbal-diuretic",
+  "high_alert": false,
+  "cost_tier": "low",
+  "origin": "herbal",
+  "otc": false,
+  "pregnancy_risk": "C",
+  "herbal_name": "Orthosiphon aristatus / دمنوش کلیه"
+ },
+ {
+  "id": "dr067",
+  "slug": "berberine",
+  "generic_name": "Berberine",
+  "name_fa": "بربرین",
+  "brand_names": [
+   "Berberine HCl",
+   "Goldenseal extract"
+  ],
+  "drug_class": "Herbal alkaloid (glucose-lowering)",
+  "mechanism_en": "Activates AMPK, improves insulin sensitivity and modestly lowers LDL; inhibits CYP3A4 and CYP2D6 and can raise digoxin levels.",
+  "mechanism_fa": "فعال‌سازی AMPK، بهبود حساسیت به انسولین و کاهش متوسط LDL؛ مهار CYP3A4 و CYP2D6 و افزایش سطح دیگوکسین.",
+  "indications": [
+   "Traditional use for diarrhoea",
+   "Adjunct (unproven) for dyslipidaemia and glycaemia"
+  ],
+  "contraindications": [
+   "Pregnancy",
+   "Concurrent digoxin (raised levels)",
+   "Neonates (kernicterus risk)"
+  ],
+  "adult_dosage_en": "Evidence is insufficient to recommend a cardiovascular dose. Typical supplement 500 mg 2–3 times daily.",
+  "adult_dosage_fa": "شواهد برای توصیه دوز قلبی‌عروقی کافی نیست. مکمل معمول ۵۰۰ میلی‌گرم ۲ تا ۳ بار در روز.",
+  "pediatric_dosage": "Contraindicated in neonates and infants.",
+  "renal_adjustment": "No dose adjustment established; avoid in severe CKD.",
+  "hepatic_adjustment": "Avoid in hepatic impairment.",
+  "adverse_effects": [
+   "GI upset, constipation",
+   "Raised digoxin levels",
+   "Hypoglycaemia with antidiabetics"
+  ],
+  "pregnancy": "Contraindicated in pregnancy and breastfeeding.",
+  "monitoring": [
+   "If on digoxin: serum digoxin level",
+   "Blood glucose"
+  ],
+  "toxicity": "Digoxin toxicity via P-gp/CYP interaction.",
+  "overdose": "Supportive; monitor digoxin level and ECG.",
+  "class_code": "herbal-alkaloid",
+  "high_alert": false,
+  "cost_tier": "low",
+  "origin": "herbal",
+  "otc": false,
+  "pregnancy_risk": "X",
+  "herbal_name": "Berberis / زرشک (بربرین)"
+ },
+ {
+  "id": "dr068",
+  "slug": "hawthorn",
+  "generic_name": "Crataegus monogyna extract",
+  "name_fa": "عصارهٔ زالزالک",
+  "brand_names": [
+   "Hawthorn",
+   "Crataegus extract WS 1442"
+  ],
+  "drug_class": "Herbal (crataegus)",
+  "mechanism_en": "Oligomeric procyanidins increase coronary flow and have mild positive inotropy; antiplatelet effect may add to antiplatelet drugs.",
+  "mechanism_fa": "پروآنتوسیانیدین‌های الیگومریک، جریان کرونر را افزایش می‌دهند و اثر اینوتروپیک خفیف دارند؛ اثر ضدپلاکتی ممکن است با داروهای ضدپلاکت جمع شود.",
+  "indications": [
+   "Traditional use for mild heart failure symptoms",
+   "Traditional use for palpitations"
+  ],
+  "contraindications": [
+   "Established heart failure needing GDMT (not a substitute)",
+   "Concurrent antiplatelets/anticoagulants (additive bleeding)"
+  ],
+  "adult_dosage_en": "Standardised extract 160–900 mg/day in divided doses; evidence does not support replacing GDMT.",
+  "adult_dosage_fa": "عصاره استاندارد ۱۶۰ تا ۹۰۰ میلی‌گرم در روز؛ شواهد جایگزینی GDMT را تأیید نمی‌کند.",
+  "pediatric_dosage": "Not recommended under 12 years.",
+  "renal_adjustment": "No data; use cautiously.",
+  "hepatic_adjustment": "Use with caution in hepatic impairment.",
+  "adverse_effects": [
+   "Nausea",
+   "Palpitations",
+   "Additive antiplatelet effect"
+  ],
+  "pregnancy": "Avoid in pregnancy unless supervised.",
+  "monitoring": [
+   "Symptoms, blood pressure",
+   "Bleeding signs if on antithrombotics"
+  ],
+  "toxicity": "Bleeding risk when combined with antithrombotics.",
+  "overdose": "Discontinue; supportive care.",
+  "class_code": "herbal-crataegus",
+  "high_alert": false,
+  "cost_tier": "low",
+  "origin": "herbal",
+  "otc": false,
+  "pregnancy_risk": "C",
+  "herbal_name": "Hawthorn / زالزالک"
+ },
+ {
+  "id": "dr069",
+  "slug": "ginkgo",
+  "generic_name": "Ginkgo biloba extract",
+  "name_fa": "عصارهٔ ژینکو بیلوبا",
+  "brand_names": [
+   "Ginkgo",
+   "EGb 761",
+   "Tanakan"
+  ],
+  "drug_class": "Herbal (ginkgo)",
+  "mechanism_en": "Terpenoids and flavonoids improve microcirculation and reduce platelet aggregation; induces CYP2C19 and affects CYP3A4.",
+  "mechanism_fa": "ترپنوئیدها و فلاونوئیدها میکروسیرکولاسیون را بهبود می‌دهند و تجمع پلاکتی را کاهش می‌دهند؛ CYP2C19 را القا و CYP3A4 را تحت تأثیر قرار می‌دهند.",
+  "indications": [
+   "Traditional use for peripheral vascular disease and memory"
+  ],
+  "contraindications": [
+   "Bleeding disorders",
+   "Concurrent warfarin/DOAC/antiplatelets",
+   "Pre-operative use (stop ≥ 2 weeks before surgery)"
+  ],
+  "adult_dosage_en": "Standardised extract 120–240 mg/day. Evidence in cardiovascular disease is weak.",
+  "adult_dosage_fa": "عصاره استاندارد ۱۲۰ تا ۲۴۰ میلی‌گرم روزانه. شواهد در بیماری قلبی‌عروقی ضعیف است.",
+  "pediatric_dosage": "Not recommended in children.",
+  "renal_adjustment": "No data; avoid in severe CKD.",
+  "hepatic_adjustment": "Avoid in severe hepatic disease.",
+  "adverse_effects": [
+   "Bleeding",
+   "Headache",
+   "GI upset",
+   "Dizziness"
+  ],
+  "pregnancy": "Avoid in pregnancy and breastfeeding.",
+  "monitoring": [
+   "Bleeding signs",
+   "If anticoagulated: INR/clinical review"
+  ],
+  "toxicity": "Bleeding, especially with antithrombotics.",
+  "overdose": "Discontinue; supportive care.",
+  "class_code": "herbal-ginkgo",
+  "high_alert": false,
+  "cost_tier": "low",
+  "origin": "herbal",
+  "otc": false,
+  "pregnancy_risk": "C",
+  "herbal_name": "Ginkgo biloba / ژینکو"
+ },
+ {
+  "id": "dr070",
+  "slug": "licorice",
+  "generic_name": "Glycyrrhiza glabra root",
+  "name_fa": "ریشهٔ شیرین‌بیان",
+  "brand_names": [
+   "Licorice root",
+   "DGL (deglycyrrhizinated)"
+  ],
+  "drug_class": "Herbal (glycyrrhizin)",
+  "mechanism_en": "Glycyrrhizin inhibits 11β-HSD2, mimicking mineralocorticoid excess: sodium retention, hypertension and hypokalaemia.",
+  "mechanism_fa": "گلیسیریزین 11β-HSD2 را مهار می‌کند و باعث مسمومیت کاذب مینرالوکورتیکوئید می‌شود: احتباس سدیم، فشار خون و هیپوکالمی.",
+  "indications": [
+   "Traditional use for gastritis and cough",
+   "WARNING: relevant mainly as a cause of pseudo-hyperaldosteronism"
+  ],
+  "contraindications": [
+   "Hypertension",
+   "Heart failure",
+   "Concurrent diuretics/MRA/digoxin",
+   "Hypokalaemia"
+  ],
+  "adult_dosage_en": "NOT recommended in cardiovascular patients. Can precipitate arrhythmia and worsen hypertension.",
+  "adult_dosage_fa": "در بیماران قلبی‌عروقی توصیه نمی‌شود. می‌تواند آریتمی ایجاد کند و فشار خون را بدتر کند.",
+  "pediatric_dosage": "Avoid in children (hypertension, hypokalaemia).",
+  "renal_adjustment": "Avoid in renal impairment.",
+  "hepatic_adjustment": "Avoid in hepatic impairment.",
+  "adverse_effects": [
+   "Pseudo-hyperaldosteronism",
+   "Hypokalaemia, arrhythmia",
+   "Hypertension, oedema",
+   "Rhabdomyolysis (case reports)"
+  ],
+  "pregnancy": "Avoid in pregnancy (associated with preterm birth).",
+  "monitoring": [
+   "Potassium, blood pressure, renin/aldosterone if suspected"
+  ],
+  "toxicity": "Hypokalaemia-induced arrhythmia and torsades de pointes.",
+  "overdose": "Stop licorice; replace potassium; monitor ECG.",
+  "class_code": "herbal-licorice",
+  "high_alert": false,
+  "cost_tier": "low",
+  "origin": "herbal",
+  "otc": false,
+  "pregnancy_risk": "X",
+  "herbal_name": "Licorice / شیرین‌بیان"
+ },
+ {
+  "id": "dr071",
+  "slug": "garlic",
+  "generic_name": "Allium sativum extract",
+  "name_fa": "عصارهٔ سیر",
+  "brand_names": [
+   "Garlic",
+   "Kwai",
+   "allicin-rich extract"
+  ],
+  "drug_class": "Herbal (garlic)",
+  "mechanism_en": "Allicin has mild antiplatelet and lipid-lowering effects; significant interaction with antithrombotics and saquinavir.",
+  "mechanism_fa": "آلیسین اثر ضدپلاکتی و کاهش لیپید خفیف دارد؛ تداخل مهم با داروهای ضدترومبوتیک و ساکوئیناویر.",
+  "indications": [
+   "Traditional use for hypertension and dyslipidaemia"
+  ],
+  "contraindications": [
+   "Active bleeding",
+   "Upcoming surgery",
+   "HIV protease inhibitor therapy"
+  ],
+  "adult_dosage_en": [
+   "Raw garlic 2–4 g/day or extract 300–1000 mg/day; effects modest."
+  ],
+  "adult_dosage_fa": "سیر خام ۲ تا ۴ گرم در روز یا عصاره ۳۰۰ تا ۱۰۰۰ میلی‌گرم؛ اثر متوسط.",
+  "pediatric_dosage": "Not recommended as therapy.",
+  "renal_adjustment": "Avoid in severe CKD.",
+  "hepatic_adjustment": "Avoid in hepatic impairment.",
+  "adverse_effects": [
+   "GI upset, halitosis",
+   "Bleeding",
+   "Reduced saquinavir levels"
+  ],
+  "pregnancy": "Avoid medicinal doses in pregnancy.",
+  "monitoring": [
+   "Bleeding signs",
+   "Blood pressure"
+  ],
+  "toxicity": "Bleeding risk with antithrombotics.",
+  "overdose": "Discontinue; supportive care.",
+  "class_code": "herbal-garlic",
+  "high_alert": false,
+  "cost_tier": "low",
+  "origin": "herbal",
+  "otc": false,
+  "pregnancy_risk": "C",
+  "herbal_name": "Garlic / سیر"
+ },
+ {
+  "id": "dr072",
+  "slug": "ginseng",
+  "generic_name": "Panax ginseng root",
+  "name_fa": "ریشهٔ جینسینگ",
+  "brand_names": [
+   "Korean ginseng",
+   "Ginsana"
+  ],
+  "drug_class": "Herbal (ginsenosides)",
+  "mechanism_en": "Ginsenosides have mixed sympathomimetic and NO-mediated effects; may reduce warfarin effect and interfere with antidiabetics.",
+  "mechanism_fa": "جینسنوزیدها اثرات مختلط سمپاتومیمتیک و وابسته به NO دارند؛ ممکن است اثر وارفارین را کاهش دهند.",
+  "indications": [
+   "Traditional use for fatigue",
+   "Traditional use for erectile dysfunction"
+  ],
+  "contraindications": [
+   "Insomnia, mania, uncontrolled hypertension",
+   "Concurrent warfarin (reduced INR)",
+   "Oestrogen-sensitive conditions"
+  ],
+  "adult_dosage_en": "200–400 mg/day of standardised extract; cardiovascular outcome evidence absent.",
+  "adult_dosage_fa": "۲۰۰ تا ۴۰۰ میلی‌گرم عصاره استاندارد روزانه؛ شواهد پیامد قلبی‌عروقی وجود ندارد.",
+  "pediatric_dosage": "Not recommended in children.",
+  "renal_adjustment": "No data.",
+  "hepatic_adjustment": "Avoid in hepatic impairment.",
+  "adverse_effects": [
+   "Insomnia, anxiety",
+   "Hypertension",
+   "Reduced warfarin effect",
+   "Mastalgia"
+  ],
+  "pregnancy": "Avoid in pregnancy.",
+  "monitoring": [
+   "INR if on warfarin",
+   "Blood pressure"
+  ],
+  "toxicity": "Reduced anticoagulation effect; hypertensive crisis case reports.",
+  "overdose": "Discontinue; monitor blood pressure and INR.",
+  "class_code": "herbal-ginseng",
+  "high_alert": false,
+  "cost_tier": "medium",
+  "origin": "herbal",
+  "otc": false,
+  "pregnancy_risk": "C",
+  "herbal_name": "Ginseng / جینسینگ"
+ },
+ {
+  "id": "dr073",
+  "slug": "st-johns-wort",
+  "generic_name": "Hypericum perforatum extract",
+  "name_fa": "عصارهٔ گل راعی (هایپریکوم)",
+  "brand_names": [
+   "St John's wort",
+   "Kira"
+  ],
+  "drug_class": "Herbal (hypericin)",
+  "mechanism_en": "Potent inducer of CYP2C9, CYP3A4 and P-glycoprotein; markedly reduces concentrations of many cardiovascular drugs including warfarin, DOACs and carvedilol.",
+  "mechanism_fa": "القای قوی CYP2C9، CYP3A4 و P-gp؛ کاهش شدید غلظت بسیاری از داروهای قلبی از جمله وارفارین، DOAC و کارودیلول.",
+  "indications": [
+   "Traditional use for mild-to-moderate depression"
+  ],
+  "contraindications": [
+   "Concurrent warfarin, DOAC, cyclosporine, digoxin",
+   "Concurrent tacrolimus",
+   "Pregnancy"
+  ],
+  "adult_dosage_en": "DO NOT combine with cardiovascular therapy. If used, stop ≥ 2 weeks before surgery.",
+  "adult_dosage_fa": "با درمان قلبی‌عروقی ترکیب نشود. در صورت مصرف، قطع حداقل ۲ هفته قبل از جراحی.",
+  "pediatric_dosage": "Not for children.",
+  "renal_adjustment": "No data.",
+  "hepatic_adjustment": "Rare hepatotoxicity.",
+  "adverse_effects": [
+   "Photosensitivity",
+   "Serotonin syndrome with serotonergic drugs",
+   "Failure of anticoagulation"
+  ],
+  "pregnancy": "Avoid in pregnancy.",
+  "monitoring": [
+   "INR if warfarin",
+   "DOAC efficacy review",
+   "Mood"
+  ],
+  "toxicity": "Anticoagulation failure and drug-induced syndrome.",
+  "overdose": "Stop; anticipate 1–2 weeks of enzyme induction to resolve.",
+  "class_code": "herbal-hypericum",
+  "high_alert": true,
+  "cost_tier": "low",
+  "origin": "herbal",
+  "otc": false,
+  "pregnancy_risk": "X",
+  "herbal_name": "St John's wort / گل راعی"
+ },
+ {
+  "id": "dr074",
+  "slug": "coenzyme-q10",
+  "generic_name": "Coenzyme Q10 (ubidecarenone)",
+  "name_fa": "کوآنزیم Q۱۰",
+  "brand_names": [
+   "CoQ10",
+   "Ubiquinol",
+   "Bio-Quinone"
+  ],
+  "drug_class": "Supplement (antioxidant, mitochondrial cofactor)",
+  "mechanism_en": "Electron carrier in the mitochondrial respiratory chain; may reduce statin-associated myopathy and is used in HF adjunctively.",
+  "mechanism_fa": "حامل الکترون در زنجیره تنفسی میتوکندری؛ ممکن است میوپاتی مرتبط با استاتین را کاهش دهد.",
+  "indications": [
+   "Adjunctive in heart failure",
+   "Statin-associated muscle symptoms (weak evidence)"
+  ],
+  "contraindications": [
+   "Concurrent warfarin (reduces INR)",
+   "Hypersensitivity"
+  ],
+  "adult_dosage_en": "100–300 mg/day with meals; usually 100 mg three times daily in HF.",
+  "adult_dosage_fa": "۱۰۰ تا ۳۰۰ میلی‌گرم روزانه با غذا؛ در نارسایی قلبی معمولاً ۱۰۰ میلی‌گرم سه بار در روز.",
+  "pediatric_dosage": "Not established.",
+  "renal_adjustment": "No adjustment.",
+  "hepatic_adjustment": "No adjustment.",
+  "adverse_effects": [
+   "GI upset",
+   "Reduced warfarin effect",
+   "Insomnia"
+  ],
+  "pregnancy": "Generally considered low risk; consult before use.",
+  "monitoring": [
+   "INR if on warfarin",
+   "Symptoms"
+  ],
+  "toxicity": "Reduced anticoagulant effect.",
+  "overdose": "Discontinue; monitor INR.",
+  "class_code": "supplement-coq10",
+  "high_alert": false,
+  "cost_tier": "medium",
+  "origin": "supplement",
+  "otc": false,
+  "pregnancy_risk": "C",
+  "herbal_name": "Coenzyme Q10 / کوانزیم Q10"
+ },
+ {
+  "id": "dr075",
+  "slug": "semaglutide",
+  "generic_name": "Semaglutide",
+  "name_fa": "سماگلوتاید",
+  "brand_names": [
+   "Ozempic (diabetes)",
+   "Wegovy (obesity)",
+   "Rybelsus (oral)"
+  ],
+  "drug_class": "GLP-1 receptor agonist",
+  "mechanism_en": "GLP-1 receptor agonist that increases insulin secretion, reduces glucagon, slows gastric emptying and reduces appetite; reduces MACE in type 2 diabetes and in obesity.",
+  "mechanism_fa": "آگونیست رسپتور GLP-1؛ افزایش ترشح انسولین، کاهش گلوکاگون، تأخیر تخلیه معده و کاهش اشتها؛ کاهش MACE در دیابت نوع ۲ و چاقی.",
+  "indications": [
+   "Type 2 diabetes with high cardiovascular risk",
+   "Obesity (weight management)",
+   "Reduction of MACE"
+  ],
+  "contraindications": [
+   "Personal or family history of MTC",
+   "MEN2",
+   "Pancreatitis history",
+   "Pregnancy"
+  ],
+  "adult_dosage_en": "Weekly SC: 0.25 mg week 1–4, then 0.5 mg, up to 2.0 mg; oral: 3 mg → 7 mg → 14 mg daily.",
+  "adult_dosage_fa": "زیرجلدی هفتگی: ۰٫۲۵ میلی‌گرم هفته ۱ تا ۴، سپس ۰٫۵ و تا ۲ میلی‌گرم؛ خوراکی: ۳ → ۷ → ۱۴ میلی‌گرم روزانه.",
+  "pediatric_dosage": "Not established in children for CV indications.",
+  "renal_adjustment": "No dose change; monitor for dehydration.",
+  "hepatic_adjustment": "No adjustment.",
+  "adverse_effects": [
+   "Nausea, vomiting",
+   "Gallstones",
+   "Pancreatitis (rare)",
+   "Reduced insulin/SU dose needed"
+  ],
+  "pregnancy": "Contraindicated in pregnancy; stop before conception.",
+  "monitoring": [
+   "Weight",
+   "Blood glucose/HbA1c",
+   "Pancreatic symptoms"
+  ],
+  "toxicity": "Pancreatitis; hypoglycaemia with insulin/SU.",
+  "overdose": "Supportive care; reduce concurrent insulin/SU.",
+  "class_code": "glp1-agonist",
+  "high_alert": false,
+  "cost_tier": "high",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr076",
+  "slug": "finrenone",
+  "generic_name": "Finerenone",
+  "name_fa": "فینرنون",
+  "brand_names": [
+   "Kerendia"
+  ],
+  "drug_class": "Non-steroidal MRA",
+  "mechanism_en": "Non-steroidal mineralocorticoid receptor antagonist with high selectivity; reduces CKD progression and cardiovascular events in T2D with CKD.",
+  "mechanism_fa": "آنتاگونیست غیراستروئیدی رسپتور مینرالوکورتیکوئید با انتخاب‌پذیری بالا؛ کاهش پیشرفت CKD و رخداد قلبی‌عروقی در دیابت نوع ۲ با CKD.",
+  "indications": [
+   "CKD with type 2 diabetes",
+   "Albuminuria reduction"
+  ],
+  "contraindications": [
+   "Hyperkalaemia",
+   "eGFR < 25",
+   "Adrenal insufficiency",
+   "Concurrent strong CYP3A4 inhibitors"
+  ],
+  "adult_dosage_en": "10 or 20 mg once daily based on eGFR and potassium.",
+  "adult_dosage_fa": "۱۰ یا ۲۰ میلی‌گرم روزانه بر اساس eGFR و پتاسیم.",
+  "pediatric_dosage": "Not established.",
+  "renal_adjustment": "10 mg if eGFR 25–59; 20 mg if eGFR ≥ 60.",
+  "hepatic_adjustment": "No adjustment in mild–moderate; avoid in severe.",
+  "adverse_effects": [
+   "Hyperkalaemia",
+   "Hyponatraemia",
+   "Hypotension"
+  ],
+  "pregnancy": "Avoid in pregnancy.",
+  "monitoring": [
+   "Potassium, creatinine at 4 weeks and periodically",
+   "Blood pressure"
+  ],
+  "toxicity": "Hyperkalaemia.",
+  "overdose": "Stop; treat hyperkalaemia.",
+  "class_code": "mra-nonsteroidal",
+  "high_alert": true,
+  "cost_tier": "high",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "X"
+ },
+ {
+  "id": "dr077",
+  "slug": "dapagliflozin-hf",
+  "generic_name": "Dapagliflozin (HF indication)",
+  "name_fa": "داپاگلیفلوزین (اندیکاسیون نارسایی قلبی)",
+  "brand_names": [
+   "Forxiga HF",
+   "Farxiga HF"
+  ],
+  "drug_class": "SGLT2 inhibitor (HF indication)",
+  "mechanism_en": "SGLT2 inhibitor with proven mortality reduction in HFrEF and HFpEF regardless of diabetes status; effect independent of glucose lowering.",
+  "mechanism_fa": "مهارکننده SGLT2 با کاهش اثبات‌شده مرگ‌ومیر در HFrEF و HFpEF مستقل از دیابت.",
+  "indications": [
+   "Symptomatic HFrEF (LVEF ≤ 40%)",
+   "HFpEF (LVEF > 40%)",
+   "CKD with albuminuria"
+  ],
+  "contraindications": [
+   "Type 1 diabetes",
+   "Dialysis",
+   "Hypersensitivity",
+   "Recurrent genital infection"
+  ],
+  "adult_dosage_en": "10 mg once daily.",
+  "adult_dosage_fa": "۱۰ میلی‌گرم یک بار در روز.",
+  "pediatric_dosage": "Not established.",
+  "renal_adjustment": "No dose change; avoid in dialysis.",
+  "hepatic_adjustment": "No adjustment.",
+  "adverse_effects": [
+   "Genital mycotic infection",
+   "Volume depletion",
+   "Euglycaemic DKA (rare)",
+   "UTI"
+  ],
+  "pregnancy": "Avoid in 2nd/3rd trimester.",
+  "monitoring": [
+   "Volume status, weight",
+   "Renal function",
+   "Ketones if symptomatic"
+  ],
+  "toxicity": "Euglycaemic DKA; volume depletion.",
+  "overdose": "Stop and treat hypovolaemia; check ketones.",
+  "class_code": "sglt2-hf",
+  "high_alert": false,
+  "cost_tier": "medium",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "C"
+ },
+ {
+  "id": "dr078",
+  "slug": "inclisiran",
+  "generic_name": "Inclisiran",
+  "name_fa": "اینکلیسیران",
+  "brand_names": [
+   "Leqvio"
+  ],
+  "drug_class": "siRNA PCSK9 inhibitor",
+  "mechanism_en": "Small interfering RNA that prevents hepatic synthesis of PCSK9, increasing LDL-receptor recycling and lowering LDL-C ~50%.",
+  "mechanism_fa": "siRNA که سنتز کبدی PCSK9 را مهار می‌کند؛ افزایش بازیافت رسپتور LDL و کاهش LDL حدود ۵۰٪.",
+  "indications": [
+   "Primary hypercholesterolaemia",
+   "Mixed dyslipidaemia",
+   "Statin intolerance"
+  ],
+  "contraindications": [
+   "Hypersensitivity",
+   "Pregnancy"
+  ],
+  "adult_dosage_en": "284 mg SC at day 0, month 3, then every 6 months.",
+  "adult_dosage_fa": "۲۸۴ میلی‌گرم زیرجلدی در روز صفر، ماه ۳ و سپس هر ۶ ماه.",
+  "pediatric_dosage": "Not established.",
+  "renal_adjustment": "No adjustment.",
+  "hepatic_adjustment": "No adjustment.",
+  "adverse_effects": [
+   "Injection-site reactions",
+   "Arthralgia",
+   "Urinary tract infection"
+  ],
+  "pregnancy": "Avoid in pregnancy (limited data).",
+  "monitoring": [
+   "LDL-C at 3 months",
+   "Liver enzymes (baseline)"
+  ],
+  "toxicity": "Low; injections-site reactions most common.",
+  "overdose": "Symptomatic care.",
+  "class_code": "pcsk9-sirna",
+  "high_alert": false,
+  "cost_tier": "high",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr079",
+  "slug": "bempedoic-acid",
+  "generic_name": "Bempedoic acid",
+  "name_fa": "بمپدوییک اسید",
+  "brand_names": [
+   "Nexletol",
+   "Nilemdo"
+  ],
+  "drug_class": "ATP-citrate lyase inhibitor",
+  "mechanism_en": "Inhibits ATP-citrate lyase upstream of HMG-CoA reductase, lowering LDL-C; activated only in liver, so less muscle exposure.",
+  "mechanism_fa": "مهار ATP-citrate lyase در بالادست HMG-CoA ردوکتاز؛ کاهش LDL؛ فقط در کبد فعال می‌شود و مواجهه عضلانی کمتر است.",
+  "indications": [
+   "Statins intolerance with elevated LDL",
+   "Add-on to statin therapy"
+  ],
+  "contraindications": [
+   "Unexplained muscle pain on statin (evaluate first)",
+   "Tendon disorders",
+   "Pregnancy"
+  ],
+  "adult_dosage_en": "180 mg once daily, alone or with a statin.",
+  "adult_dosage_fa": "۱۸۰ میلی‌گرم یک بار در روز، تنها یا همراه استاتین.",
+  "pediatric_dosage": "Not established.",
+  "renal_adjustment": "No adjustment; monitor uric acid.",
+  "hepatic_adjustment": "No adjustment.",
+  "adverse_effects": [
+   "Hyperuricaemia/gout",
+   "Tendon rupture (rare)",
+   "Upper respiratory infection"
+  ],
+  "pregnancy": "Avoid in pregnancy.",
+  "monitoring": [
+   "LDL-C",
+   "Uric acid",
+   "Muscle symptoms and tendon pain"
+  ],
+  "toxicity": "Gout; tendon rupture.",
+  "overdose": "Supportive; treat gout.",
+  "class_code": "acl-inhibitor",
+  "high_alert": false,
+  "cost_tier": "high",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr080",
+  "slug": "trimethoprim",
+  "generic_name": "Trimethoprim",
+  "name_fa": "تری‌متوپریم",
+  "brand_names": [
+   "Proloprim",
+   "Monotrim"
+  ],
+  "drug_class": "Antibiotic (dihydrofolate reductase inhibitor)",
+  "mechanism_en": "Inhibits bacterial dihydrofolate reductase; also inhibits renal tubular creatinine secretion, raising serum creatinine without reducing GFR.",
+  "mechanism_fa": "مهار دی‌هیدروفولات ردوکتاز باکتری؛ همچنین ترشح توبولی کراتینین را مهار می‌کند و کراتینین سرم را بدون کاهش GFR بالا می‌برد.",
+  "indications": [
+   "Urinary tract infection",
+   "Prophylaxis in recurrent UTI"
+  ],
+  "contraindications": [
+   "Pregnancy (folate antagonist)",
+   "Megaloblastic anaemia",
+   "Severe renal failure"
+  ],
+  "adult_dosage_en": "100 mg twice daily; adjust in renal impairment.",
+  "adult_dosage_fa": "۱۰۰ میلی‌گرم دو بار در روز؛ تنظیم در نارسایی کلیه.",
+  "pediatric_dosage": "Not recommended under 6 weeks.",
+  "renal_adjustment": "Halve dose if eGFR 15–30; avoid below 15.",
+  "hepatic_adjustment": "Use with caution.",
+  "adverse_effects": [
+   "Rash",
+   "Hyperkalaemia",
+   "Raised creatinine (not AKI)",
+   "Bone marrow suppression"
+  ],
+  "pregnancy": "Contraindicated in pregnancy (folate antagonist).",
+  "monitoring": [
+   "Creatinine (may rise without AKI)",
+   "Potassium",
+   "Blood counts if prolonged"
+  ],
+  "toxicity": "Hyperkalaemia and marrow suppression in high-dose use.",
+  "overdose": "Stop; treat hyperkalaemia; folinic acid in severe cases.",
+  "class_code": "antibiotic-dhfr",
+  "high_alert": false,
+  "cost_tier": "low",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "D"
+ },
+ {
+  "id": "dr081",
+  "slug": "aprepitant",
+  "generic_name": "Aprepitant",
+  "name_fa": "آپره‌پیتانت",
+  "brand_names": [
+   "Emend"
+  ],
+  "drug_class": "NK1 receptor antagonist",
+  "mechanism_en": "Central NK1 receptor antagonist used for chemotherapy-induced nausea; moderately inhibits CYP3A4 and can raise DOAC and statin exposure.",
+  "mechanism_fa": "آنتاگونیست مرکزی NK1 برای تهوع ناشی از شیمی‌درمانی؛ مهار متوسط CYP3A4 و افزایش مواجهه با DOAC و استاتین.",
+  "indications": [
+   "Chemotherapy-induced nausea and vomiting (add-on)"
+  ],
+  "contraindications": [
+   "Concurrent pimozide",
+   "Hypersensitivity"
+  ],
+  "adult_dosage_en": "125 mg day 1, then 80 mg on days 2–3.",
+  "adult_dosage_fa": "۱۲۵ میلی‌گرم روز ۱، سپس ۸۰ میلی‌گرم روز ۲ تا ۳.",
+  "pediatric_dosage": "Not established.",
+  "renal_adjustment": "No adjustment.",
+  "hepatic_adjustment": "No adjustment in mild–moderate; caution in severe.",
+  "adverse_effects": [
+   "Headache",
+   "Fatigue",
+   "Constipation",
+   "Raised DOAC levels"
+  ],
+  "pregnancy": "Avoid in pregnancy (limited data).",
+  "monitoring": [
+   "Nausea/vomiting score",
+   "Signs of DOAC toxicity"
+  ],
+  "toxicity": "CYP3A4 interaction leading to raised anticoagulant levels.",
+  "overdose": "Supportive; reassess anticoagulation.",
+  "class_code": "nk1-antagonist",
+  "high_alert": false,
+  "cost_tier": "high",
+  "origin": "synthetic",
+  "otc": false,
+  "pregnancy_risk": "B"
+ },
+ {
+  "id": "dr082",
+  "slug": "hydrocortisone",
+  "generic_name": "Hydrocortisone",
+  "name_fa": "هیدروکورتیزون",
+  "drug_class": "Topical corticosteroid — low potency (class 7)",
+  "class_code": "D07AA02",
+  "brand_names": [
+   "Cortizone-10",
+   "Locoid"
+  ],
+  "indications": [
+   "Mild atopic dermatitis",
+   "Facial and intertriginous eczema",
+   "Contact dermatitis on thin skin"
+  ],
+  "adult_dosage_en": "Thin film to affected skin once or twice daily; fingertip unit dosing by body site.",
+  "adult_dosage_fa": "لایهٔ نازک روی پوست درگیر، یک یا دو بار در روز؛ دوز بر پایهٔ واحد نوک انگشت بر حسب ناحیهٔ بدن.",
+  "pediatric_dosage": "Use the lowest potency that controls the disease; short courses on the face.",
+  "mechanism_en": "Binds the glucocorticoid receptor, suppressing NF-κB signalling and reducing inflammatory cytokine transcription. Vasoconstriction reduces erythema and oedema.",
+  "mechanism_fa": "اتصال به گیرندهٔ گلوکوکورتیکوئید، مهار مسیر NF-κB و کاهش رونویسی سایتوکاین‌های التهابی.",
+  "contraindications": [
+   "Untreated bacterial, viral or fungal skin infection at the site",
+   "Known hypersensitivity to the preparation"
+  ],
+  "adverse_effects": [
+   "Skin atrophy with prolonged use",
+   "Striae",
+   "Telangiectasia",
+   "Hypopigmentation",
+   "Tachyphylaxis"
+  ],
+  "renal_adjustment": "None — negligible systemic absorption from intact skin.",
+  "hepatic_adjustment": "None for topical use.",
+  "pregnancy": "Generally considered acceptable for short courses on limited areas; potent steroids over large areas should be avoided.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Skin thinning at the treated site",
+   "Response after 2 weeks"
+  ],
+  "high_alert": false,
+  "otc": true,
+  "cost_tier": "low",
+  "overdose": "Not applicable topically; oral overdose is out of scope here.",
+  "toxicity": "Local atrophy; systemic effects only with occlusion over large areas or in children."
+ },
+ {
+  "id": "dr083",
+  "slug": "mometasone",
+  "generic_name": "Mometasone furoate",
+  "name_fa": "مومتازون فوروات",
+  "drug_class": "Topical corticosteroid — medium potency (class 4)",
+  "class_code": "D07AC13",
+  "brand_names": [
+   "Elocon"
+  ],
+  "indications": [
+   "Moderate atopic dermatitis on trunk and limbs",
+   "Psoriasis plaques",
+   "Contact dermatitis"
+  ],
+  "adult_dosage_en": "Once daily thin film; limit continuous use to 2 weeks without review.",
+  "adult_dosage_fa": "یک بار در روز، لایهٔ نازک؛ مصرف مداوم بیش از ۲ هفته بدون بازبینی محدود شود.",
+  "pediatric_dosage": "Short courses; avoid occlusion in infants. Potency is relatively high for an infant's skin.",
+  "mechanism_en": "Glucocorticoid receptor agonist with high receptor affinity, suppressing phospholipase A2 and the arachidonic acid cascade.",
+  "mechanism_fa": "آگونیست گیرندهٔ گلوکوکورتیکوئید با affinity بالا، مهار فسفولیپاز A2 و آبشار آراشیدونیک.",
+  "contraindications": [
+   "Cutaneous infection at the site",
+   "Rosacea",
+   "Perioral dermatitis",
+   "Hypersensitivity"
+  ],
+  "adverse_effects": [
+   "Atrophy",
+   "Striae",
+   "Acneiform eruption",
+   "Perioral dermatitis",
+   "Hypothalamic-pituitary-adrenal suppression with large-area use in children"
+  ],
+  "renal_adjustment": "None topical.",
+  "hepatic_adjustment": "None topical.",
+  "pregnancy": "Topical use on limited areas is generally acceptable; avoid extensive use in the first trimester.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Skin atrophy",
+   "Growth in children on long-term extensive use"
+  ],
+  "high_alert": false,
+  "otc": false,
+  "cost_tier": "low",
+  "overdose": "Not applicable topically.",
+  "toxicity": "Local atrophy; systemic absorption is low but non-zero on large areas."
+ },
+ {
+  "id": "dr084",
+  "slug": "betamethasone-valerate",
+  "generic_name": "Betamethasone valerate",
+  "name_fa": "بتامتازون والرات",
+  "drug_class": "Topical corticosteroid — potent (class 3)",
+  "class_code": "D07AC01",
+  "brand_names": [
+   "Betnovate",
+   "Valisone"
+  ],
+  "indications": [
+   "Lichenified eczema on trunk and limbs",
+   "Nummular eczema",
+   "Psoriasis plaque (short course)",
+   "Dyshidrotic eczema under occlusion"
+  ],
+  "adult_dosage_en": "Once or twice daily for up to 2 weeks on limbs and trunk. Do NOT use on the face, neck, axillae or groin.",
+  "adult_dosage_fa": "یک یا دو بار در روز تا ۲ هفته روی تنه و اندام‌ها. روی صورت، گردن، زیر بغل یا کشالهٔ ران استفاده نشود.",
+  "pediatric_dosage": "Avoid in infants except under specialist supervision; limit to short courses on small areas.",
+  "mechanism_en": "Potent glucocorticoid receptor agonist; marked vasoconstriction and suppression of the inflammatory cascade.",
+  "mechanism_fa": "آگونیست قوی گیرندهٔ گلوکوکورتیکوئید؛ تنگی عروق مشخص و مهار آبشار التهابی.",
+  "contraindications": [
+   "Use on the face or intertriginous areas",
+   "Cutaneous infection",
+   "Rosacea",
+   "Perioral dermatitis",
+   "Leg ulcers"
+  ],
+  "adverse_effects": [
+   "Marked atrophy",
+   "Striae",
+   "Telangiectasia",
+   "Pituitary-adrenal suppression with extensive use",
+   "Rebound on abrupt cessation"
+  ],
+  "renal_adjustment": "None topical.",
+  "hepatic_adjustment": "None topical.",
+  "pregnancy": "Use limited areas for short periods; extensive use is best avoided.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Atrophy at treated site",
+   "Response after 2 weeks"
+  ],
+  "high_alert": false,
+  "otc": false,
+  "cost_tier": "low",
+  "overdose": "Not applicable topically.",
+  "toxicity": "Atrophy and striae; systemic effects with extensive use under occlusion."
+ },
+ {
+  "id": "dr085",
+  "slug": "tacrolimus-topical",
+  "generic_name": "Tacrolimus (topical)",
+  "name_fa": "تاکرولیموس موضعی",
+  "drug_class": "Topical calcineurin inhibitor (immunomodulator)",
+  "class_code": "D11AH01",
+  "brand_names": [
+   "Protopic"
+  ],
+  "indications": [
+   "Moderate-to-severe atopic dermatitis",
+   "Face and neck eczema where steroid atrophy is a risk",
+   "Eyelid dermatitis"
+  ],
+  "adult_dosage_en": "0.1% ointment twice daily until clear, then twice weekly maintenance on previously affected sites.",
+  "adult_dosage_fa": "پماد ۰٫۱٪ دو بار در روز تا پاک شدن، سپس دو بار در هفته به‌عنوان نگهدارنده.",
+  "pediatric_dosage": "0.03% ointment is used for children (strength differs from the adult 0.1%).",
+  "mechanism_en": "Binds FKBP-12, inhibiting calcineurin and thereby T-cell activation and cytokine release. No effect on collagen synthesis, so it does not cause atrophy.",
+  "mechanism_fa": "اتصال به FKBP-12 و مهار کلسی‌نورین، در نتیجه مهار فعال‌سازی سلول T. بر ساخت کلاژن اثر ندارد و آتروفی نمی‌دهد.",
+  "contraindications": [
+   "Active viral skin infection (herpes, varicella)",
+   "Netherton syndrome",
+   "Hypersensitivity to macrolides"
+  ],
+  "adverse_effects": [
+   "Burning and stinging on application (common, usually transient)",
+   "Local irritation",
+   "Alcohol intolerance with facial flushing",
+   "Theoretical infection risk"
+  ],
+  "renal_adjustment": "None topical.",
+  "hepatic_adjustment": "None topical.",
+  "pregnancy": "Limited data. Use only if clearly needed; not first-line in pregnancy.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Application-site reaction",
+   "Response at 2-4 weeks",
+   "Signs of viral infection"
+  ],
+  "high_alert": false,
+  "otc": false,
+  "cost_tier": "medium",
+  "overdose": "Not applicable topically.",
+  "toxicity": "Systemic absorption is minimal; no systemic immunosuppression at therapeutic topical doses."
+ },
+ {
+  "id": "dr086",
+  "slug": "pimecrolimus",
+  "generic_name": "Pimecrolimus",
+  "name_fa": "پیمکرولیموس",
+  "drug_class": "Topical calcineurin inhibitor",
+  "class_code": "D11AH02",
+  "brand_names": [
+   "Elidel"
+  ],
+  "indications": [
+   "Mild-to-moderate atopic dermatitis",
+   "Face and neck involvement"
+  ],
+  "adult_dosage_en": "1% cream twice daily until resolution; reassess if no improvement in 6 weeks.",
+  "adult_dosage_fa": "کرم ۱٪ دو بار در روز تا بهبود؛ در صورت عدم بهبود در ۶ هفته بازبینی شود.",
+  "pediatric_dosage": "Approved for use from 2 years of age in most jurisdictions.",
+  "mechanism_en": "Blocks calcineurin-dependent T-cell activation via FKBP binding; less potent than tacrolimus.",
+  "mechanism_fa": "مهار فعال‌سازی سلول T وابسته به کلسی‌نورین؛ کم‌قدرت‌تر از تاکرولیموس.",
+  "contraindications": [
+   "Active viral skin infection",
+   "Hypersensitivity to macrolides"
+  ],
+  "adverse_effects": [
+   "Local burning",
+   "Irritation",
+   "Headache (rare)"
+  ],
+  "renal_adjustment": "None topical.",
+  "hepatic_adjustment": "None topical.",
+  "pregnancy": "Limited data; use if clearly needed.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Application-site reaction",
+   "Response"
+  ],
+  "high_alert": false,
+  "otc": false,
+  "cost_tier": "medium",
+  "overdose": "Not applicable.",
+  "toxicity": "Negligible systemic absorption."
+ },
+ {
+  "id": "dr087",
+  "slug": "prednisolone",
+  "generic_name": "Prednisolone",
+  "name_fa": "پردنیزولون",
+  "drug_class": "Systemic corticosteroid (intermediate-acting)",
+  "class_code": "H02AB06",
+  "brand_names": [
+   "Millipred",
+   "Orapred"
+  ],
+  "indications": [
+   "Extensive contact dermatitis",
+   "Severe atopic dermatitis flare",
+   "Acute eczema with facial oedema",
+   "Dermatitis requiring short systemic course"
+  ],
+  "adult_dosage_en": "Short tapering course (commonly 0.5-1 mg/kg/day) for 5-7 days; take in the morning. Do not use a single depot injection for a flare.",
+  "adult_dosage_fa": "دورهٔ کوتاه با کاهش تدریجی (معمولاً ۰٫۵ تا ۱ میلی‌گرم بر کیلوگرم در روز) به مدت ۵ تا ۷ روز؛ صبح مصرف شود. برای حملهٔ حاد تزریق دیپو تک‌دوز استفاده نشود.",
+  "pediatric_dosage": "Weight-based; short courses only. Check varicella exposure before starting.",
+  "mechanism_en": "Glucocorticoid receptor agonist; suppresses NF-κB, phospholipase A2 and COX-2, reducing both vascular and cellular components of inflammation.",
+  "mechanism_fa": "آگونیست گیرندهٔ گلوکوکورتیکوئید؛ مهار NF-κB، فسفولیپاز A2 و COX-2.",
+  "contraindications": [
+   "Untreated systemic infection",
+   "Live vaccine administration during therapy",
+   "Hypersensitivity"
+  ],
+  "adverse_effects": [
+   "Hyperglycaemia",
+   "Insomnia and mood change",
+   "Fluid retention",
+   "Hypertension",
+   "Osteoporosis with long-term use",
+   "Adrenal suppression with prolonged courses",
+   "Rebound flare if stopped abruptly"
+  ],
+  "renal_adjustment": "No dose change needed for renal impairment.",
+  "hepatic_adjustment": "Use with caution in severe hepatic impairment; prednisolone (unlike prednisone) does not require hepatic conversion.",
+  "pregnancy": "Can be used when needed; monitor for gestational diabetes and hypertension.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Blood glucose",
+   "Blood pressure",
+   "Mood and sleep",
+   "Signs of infection",
+   "Taper to avoid rebound"
+  ],
+  "high_alert": true,
+  "otc": false,
+  "cost_tier": "low",
+  "overdose": "Acute overdose rarely life-threatening; manage Cushingoid effects.",
+  "toxicity": "Adrenal suppression with prolonged courses; requires taper."
+ },
+ {
+  "id": "dr088",
+  "slug": "ketoconazole",
+  "generic_name": "Ketoconazole",
+  "name_fa": "کتوکونازول",
+  "drug_class": "Azole antifungal — topical and shampoo",
+  "class_code": "D01AC08",
+  "brand_names": [
+   "Nizoral"
+  ],
+  "indications": [
+   "Seborrheic dermatitis of the scalp",
+   "Malassezia folliculitis",
+   "Tinea versicolor"
+  ],
+  "adult_dosage_en": "2% shampoo twice weekly for 4 weeks, then weekly maintenance; leave on 3-5 minutes before rinsing.",
+  "adult_dosage_fa": "شامپوی ۲٪ دو بار در هفته به مدت ۴ هفته، سپس هفتگی؛ ۳ تا ۵ دقیقه بماند و سپس شسته شود.",
+  "pediatric_dosage": "Topical use is generally acceptable in children over 12; younger children under supervision.",
+  "mechanism_en": "Inhibits fungal 14α-demethylase (CYP51), blocking ergosterol synthesis and disrupting the fungal membrane.",
+  "mechanism_fa": "مهار ۱۴-آلفا-دمتیلاز قارچی (CYP51)، مهار ساخت ارگوسترول و آسیب غشای قارچ.",
+  "contraindications": [
+   "Hypersensitivity to imidazoles",
+   "Not for ophthalmic use"
+  ],
+  "adverse_effects": [
+   "Local irritation",
+   "Dryness",
+   "Rare hair texture change",
+   "Rare contact dermatitis"
+  ],
+  "renal_adjustment": "None topical.",
+  "hepatic_adjustment": "None topical. Oral ketoconazole is hepatotoxic and restricted.",
+  "pregnancy": "Topical use is considered low risk; oral ketoconazole is contraindicated.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Response after 4 weeks",
+   "Local irritation"
+  ],
+  "high_alert": false,
+  "otc": false,
+  "cost_tier": "low",
+  "overdose": "Not applicable topically.",
+  "toxicity": "Oral ketoconazole carries serious hepatotoxicity and QT risk — not used for skin disease."
+ },
+ {
+  "id": "dr089",
+  "slug": "selenium-sulfide",
+  "generic_name": "Selenium sulfide",
+  "name_fa": "سولفید سلنیوم",
+  "drug_class": "Cytostatic antifungal — shampoo",
+  "class_code": "D01AE13",
+  "brand_names": [
+   "Selsun"
+  ],
+  "indications": [
+   "Seborrheic dermatitis",
+   "Dandruff",
+   "Tinea versicolor"
+  ],
+  "adult_dosage_en": "2.5% suspension twice weekly for 2 weeks; thoroughly rinse. Avoid contact with eyes and broken skin.",
+  "adult_dosage_fa": "سوسپانسیون ۲٫۵٪ دو بار در هفته به مدت ۲ هفته؛ کاملاً شسته شود. از تماس با چشم و پوست آسیب‌دیده پرهیز شود.",
+  "pediatric_dosage": "Not recommended under 5 years in most labelling.",
+  "mechanism_en": "Cytostatic effect on Malassezia and epidermal turnover; exact antifungal mechanism is not fully established.",
+  "mechanism_fa": "اثر سیتواستاتیک بر مالاسزیا و گردش اپیدرم؛ مکانیسم ضدهارچی دقیق آن کاملاً روشن نیست.",
+  "contraindications": [
+   "Broken or inflamed skin",
+   "Hypersensitivity",
+   "Avoid in infants"
+  ],
+  "adverse_effects": [
+   "Local irritation",
+   "Hair discolouration, especially on tinted or grey hair",
+   "Increased oiliness on discontinuation"
+  ],
+  "renal_adjustment": "None topical.",
+  "hepatic_adjustment": "None topical.",
+  "pregnancy": "Limited data; use if needed and avoid extensive application.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Local irritation",
+   "Response"
+  ],
+  "high_alert": false,
+  "otc": true,
+  "cost_tier": "low",
+  "overdose": "Not applicable topically.",
+  "toxicity": "Selenium poisoning does not occur at shampoo doses with intact skin."
+ },
+ {
+  "id": "dr090",
+  "slug": "dupilumab",
+  "generic_name": "Dupilumab",
+  "name_fa": "دوپیلوماب",
+  "drug_class": "Monoclonal antibody — IL-4 receptor alpha antagonist",
+  "class_code": "D11AH05",
+  "brand_names": [
+   "Dupixent"
+  ],
+  "indications": [
+   "Moderate-to-severe atopic dermatitis uncontrolled by topicals",
+   "Asthma with type 2 inflammation",
+   "Chronic rhinosinusitis with nasal polyps"
+  ],
+  "adult_dosage_en": "Subcutaneous injection per label; loading dose then maintenance every 2 weeks. Dosing is label-specific — confirm against the current product information.",
+  "adult_dosage_fa": "تزریق زیرجلدی بر اساس برگهٔ محصول؛ دوز بارگیری و سپس نگهدارنده هر ۲ هفته. دوز را با اطلاعات جاری محصول تأیید کنید.",
+  "pediatric_dosage": "Weight-banded paediatric dosing exists; consult the current label — do not extrapolate from adult doses.",
+  "mechanism_en": "Blocks the shared IL-4Rα subunit, inhibiting both IL-4 and IL-13 signalling — the central Th2 axis of atopic dermatitis.",
+  "mechanism_fa": "بلوک زیرواحد مشترک IL-4Rα و مهار هم‌زمان پیام‌رسانی IL-4 و IL-13.",
+  "contraindications": [
+   "Hypersensitivity to dupilumab or excipients"
+  ],
+  "adverse_effects": [
+   "Injection-site reactions",
+   "Conjunctivitis",
+   "Herpes simplex reactivation",
+   "Headache",
+   "Eosinophilia (usually transient)"
+  ],
+  "renal_adjustment": "No adjustment established; monoclonal antibodies are not renally cleared.",
+  "hepatic_adjustment": "No adjustment established.",
+  "pregnancy": "Data are limited; use when the benefit justifies the risk.",
+  "pregnancy_risk": "B",
+  "monitoring": [
+   "Injection-site reaction",
+   "Ocular symptoms (conjunctivitis)",
+   "Eczema improvement (EASI)",
+   "Signs of infection"
+  ],
+  "high_alert": false,
+  "otc": false,
+  "cost_tier": "high",
+  "overdose": "No specific antidote; monitor.",
+  "toxicity": "No dose-limiting organ toxicity established."
+ },
+ {
+  "id": "dr091",
+  "slug": "ciclosporin",
+  "generic_name": "Ciclosporin",
+  "name_fa": "سیکلوسپورین",
+  "drug_class": "Calcineurin inhibitor — systemic immunosuppressant",
+  "class_code": "L04AD01",
+  "brand_names": [
+   "Neoral",
+   "Sandimmune"
+  ],
+  "indications": [
+   "Severe atopic dermatitis refractory to topicals",
+   "Severe psoriasis (short-term)",
+   "Other immune-mediated dermatoses"
+  ],
+  "adult_dosage_en": "Specialist-initiated, weight-based, with dose titration by response. Short-term courses are preferred to minimise nephrotoxicity.",
+  "adult_dosage_fa": "شروع توسط متخصص، وزن‌محور و با تیتراسیون بر اساس پاسخ. دوره‌های کوتاه‌مدت برای کمینه‌کردن نفروتوکسیسیتی ترجیح دارند.",
+  "pediatric_dosage": "Specialist only; weight-based, with close renal monitoring.",
+  "mechanism_en": "Binds cyclophilin, inhibiting calcineurin and IL-2 transcription, thereby blocking T-cell activation.",
+  "mechanism_fa": "اتصال به سیکلوفیلین و مهار کلسی‌نورین و رونویسی IL-2، در نتیجه مهار فعال‌سازی سلول T.",
+  "contraindications": [
+   "Uncontrolled hypertension",
+   "Malignancy",
+   "Severe renal impairment",
+   "Concurrent live vaccines",
+   "Concomitant St John's wort or grapefruit (CYP3A4 interactions)"
+  ],
+  "adverse_effects": [
+   "Nephrotoxicity",
+   "Hypertension",
+   "Tremor",
+   "Hypertrichosis",
+   "Gingival hyperplasia",
+   "Hyperkalaemia",
+   "Increased infection risk",
+   "Lymphoproliferative risk with long-term use"
+  ],
+  "renal_adjustment": "Contraindicated in significant renal impairment; reduce dose and monitor creatinine closely.",
+  "hepatic_adjustment": "Reduce dose in hepatic impairment; monitor levels.",
+  "pregnancy": "Used in some immune conditions under specialist supervision; risks include prematurity and growth restriction.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Serum creatinine and eGFR at baseline and every 2 weeks",
+   "Blood pressure",
+   "Potassium and magnesium",
+   "Ciclosporin trough level where available",
+   "Lipids"
+  ],
+  "high_alert": true,
+  "otc": false,
+  "cost_tier": "medium",
+  "overdose": "Supportive; monitor renal function and blood pressure.",
+  "toxicity": "Nephrotoxicity is the dose-limiting toxicity; hypertension and tremor are common."
+ },
+ {
+  "id": "dr092",
+  "slug": "calcipotriol",
+  "generic_name": "Calcipotriol",
+  "name_fa": "کلسی‌پوتریول",
+  "drug_class": "Topical vitamin D3 analogue",
+  "class_code": "D05AX02",
+  "brand_names": [
+   "Dovonex",
+   "Daivonex"
+  ],
+  "indications": [
+   "Plaque psoriasis",
+   "Used in combination with a topical corticosteroid"
+  ],
+  "adult_dosage_en": "Apply once or twice daily to plaques. Combination with betamethasone is more effective than either alone. Keep total weekly use within the label limit to avoid hypercalcaemia.",
+  "adult_dosage_fa": "یک یا دو بار در روز روی پلاک‌ها. ترکیب با بتامتازون مؤثرتر از هر یک به‌تنهایی است. مصرف هفتگی کل را در محدودهٔ برگهٔ محصول نگه دارید تا هیپرکلسمی رخ ندهد.",
+  "pediatric_dosage": "Used in older children under supervision; limit the treated area.",
+  "mechanism_en": "Binds the vitamin D receptor, inhibiting keratinocyte proliferation and promoting normal differentiation; also has immunomodulatory effects on T cells and dendritic cells.",
+  "mechanism_fa": "اتصال به گیرندهٔ ویتامین D، مهار تکثیر کراتینوسیت و ترویج تمایز طبیعی.",
+  "contraindications": [
+   "Hypercalcaemia",
+   "Severe renal impairment",
+   "Use on the face without supervision",
+   "Generalised pustular psoriasis (not for topical vitamin D alone)"
+  ],
+  "adverse_effects": [
+   "Local irritation and burning, especially on the face",
+   "Hypercalcaemia with excessive use",
+   "Photosensitivity"
+  ],
+  "renal_adjustment": "Caution in severe renal impairment; monitor calcium.",
+  "hepatic_adjustment": "No adjustment established.",
+  "pregnancy": "Limited data; use only if clearly needed.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Serum calcium if extensive use",
+   "Local irritation",
+   "PASI response"
+  ],
+  "high_alert": false,
+  "otc": false,
+  "cost_tier": "medium",
+  "overdose": "Excess topical use can raise serum calcium; stop and check calcium.",
+  "toxicity": "Hypercalcaemia with excessive application over large areas."
+ },
+ {
+  "id": "dr093",
+  "slug": "methotrexate",
+  "generic_name": "Methotrexate",
+  "name_fa": "متوترکسات",
+  "drug_class": "Antimetabolite — folate antagonist (low-dose immunosuppressant)",
+  "class_code": "L04AX03",
+  "brand_names": [
+   "Rheumatrex",
+   "Trexall"
+  ],
+  "indications": [
+   "Moderate-to-severe psoriasis",
+   "Psoriatic arthritis",
+   "Severe atopic dermatitis (off-label)",
+   "Rheumatoid arthritis"
+  ],
+  "adult_dosage_en": "Once WEEKLY, not daily. Weight-based starting dose titrated by response; folic acid is co-prescribed. Dosing is specialist-directed and label-specific.",
+  "adult_dosage_fa": "هفته‌ای یک بار، نه روزانه. دوز شروع وزن‌محور و با تیتراسیون پاسخ؛ اسید فولیک هم‌زمان تجویز می‌شود. دوز توسط متخصص و بر اساس برگهٔ محصول.",
+  "pediatric_dosage": "Specialist only; body-surface-area based.",
+  "mechanism_en": "At low dose, inhibits dihydrofolate reductase and thymidylate synthesis, and increases extracellular adenosine, producing anti-inflammatory and immunosuppressive effects.",
+  "mechanism_fa": "در دوز پایین، مهار دی‌هیدروفولات ردوکتاز و افزایش آدنوزین خارج‌سلولی با اثر ضدالتهابی و سرکوب ایمنی.",
+  "contraindications": [
+   "Pregnancy and breastfeeding",
+   "Severe hepatic impairment",
+   "Severe renal impairment",
+   "Blood dyscrasias",
+   "Active infection",
+   "Alcohol misuse"
+  ],
+  "adverse_effects": [
+   "Nausea and stomatitis",
+   "Hepatotoxicity and fibrosis",
+   "Bone marrow suppression",
+   "Pulmonary toxicity",
+   "Teratogenicity",
+   "Alopecia"
+  ],
+  "renal_adjustment": "Reduce dose in renal impairment; avoid if eGFR <30 mL/min/1.73m² without specialist input.",
+  "hepatic_adjustment": "Contraindicated in severe hepatic impairment; serial liver assessment is required.",
+  "pregnancy": "Contraindicated. Effective contraception is mandatory for men and women during and after therapy.",
+  "pregnancy_risk": "X",
+  "monitoring": [
+   "Full blood count",
+   "Liver enzymes",
+   "Renal function",
+   "Fibrosis risk (liver biopsy or non-invasive elastography in high-risk patients)",
+   "Folic acid supplementation"
+  ],
+  "high_alert": true,
+  "otc": false,
+  "cost_tier": "low",
+  "overdose": "Folinic acid (leucovorin) rescue is required for overdose — an emergency.",
+  "toxicity": "Bone marrow suppression and mucositis are the acute toxicities; hepatic fibrosis is the chronic one. WEEKLY dosing prevents accidental daily overdose, which is fatal."
+ },
+ {
+  "id": "dr094",
+  "slug": "adalimumab",
+  "generic_name": "Adalimumab",
+  "name_fa": "آدالیموماب",
+  "drug_class": "Monoclonal antibody — TNF-alpha inhibitor",
+  "class_code": "L04AB04",
+  "brand_names": [
+   "Humira",
+   "Amgevita"
+  ],
+  "indications": [
+   "Moderate-to-severe plaque psoriasis",
+   "Psoriatic arthritis",
+   "Rheumatoid arthritis",
+   "Crohn disease"
+  ],
+  "adult_dosage_en": "Subcutaneous injection per label, typically every 2 weeks after an initial loading dose. Confirm against current product information.",
+  "adult_dosage_fa": "تزریق زیرجلدی بر اساس برگهٔ محصول، معمولاً هر ۲ هفته پس از دوز بارگیری. با اطلاعات جاری محصول تأیید شود.",
+  "pediatric_dosage": "Weight-banded paediatric dosing exists for several indications; consult the label.",
+  "mechanism_en": "Binds soluble and membrane-bound TNF-alpha, preventing receptor activation and downstream NF-κB signalling.",
+  "mechanism_fa": "اتصال به TNF-آلفای محلول و غشایی و مهار فعال‌سازی گیرنده و پیام‌رسانی NF-κB.",
+  "contraindications": [
+   "Active serious infection",
+   "Latent tuberculosis without treatment",
+   "Moderate-to-severe heart failure",
+   "Malignancy (relative)",
+   "Live vaccines"
+  ],
+  "adverse_effects": [
+   "Injection-site reactions",
+   "Serious infections including reactivation of TB",
+   "Demyelinating disease",
+   "Lupus-like syndrome",
+   "Lymphoma (rare)",
+   "Hepatitis B reactivation"
+  ],
+  "renal_adjustment": "No adjustment established.",
+  "hepatic_adjustment": "No adjustment established; caution in severe impairment.",
+  "pregnancy": "Can be used when needed; TNF inhibitors are considered among the safer biologics in pregnancy.",
+  "pregnancy_risk": "B",
+  "monitoring": [
+   "Tuberculosis screening before starting",
+   "Hepatitis B screening",
+   "Signs of infection at every visit",
+   "Full blood count and liver enzymes periodically",
+   "Response (PASI)"
+  ],
+  "high_alert": true,
+  "otc": false,
+  "cost_tier": "high",
+  "overdose": "No specific antidote; monitor for infection.",
+  "toxicity": "Serious infection and TB reactivation are the principal toxicities; screening before starting is mandatory."
+ },
+ {
+  "id": "dr095",
+  "slug": "secukinumab",
+  "generic_name": "Secukinumab",
+  "name_fa": "سکوکینوماب",
+  "drug_class": "Monoclonal antibody — IL-17A inhibitor",
+  "class_code": "L04AC10",
+  "brand_names": [
+   "Cosentyx"
+  ],
+  "indications": [
+   "Moderate-to-severe plaque psoriasis",
+   "Psoriatic arthritis",
+   "Ankylosing spondylitis"
+  ],
+  "adult_dosage_en": "Subcutaneous injection per label, with loading doses in the first weeks then monthly maintenance. Confirm against current product information.",
+  "adult_dosage_fa": "تزریق زیرجلدی بر اساس برگهٔ محصول، با دوزهای بارگیری در هفته‌های اول و سپس نگهدارندهٔ ماهانه.",
+  "pediatric_dosage": "Approved for some paediatric indications; weight-banded. Consult the label.",
+  "mechanism_en": "Binds IL-17A, blocking its interaction with the IL-17 receptor and reducing keratinocyte activation and neutrophil recruitment.",
+  "mechanism_fa": "اتصال به IL-17A و مهار تعامل آن با گیرنده، کاهش فعال‌سازی کراتینوسیت و جذب نوتروفیل.",
+  "contraindications": [
+   "Active serious infection",
+   "Active inflammatory bowel disease (may worsen)",
+   "Hypersensitivity",
+   "Live vaccines"
+  ],
+  "adverse_effects": [
+   "Upper respiratory infection",
+   "Candidiasis",
+   "Injection-site reaction",
+   "Neutropenia (uncommon)",
+   "IBD flare"
+  ],
+  "renal_adjustment": "No adjustment established.",
+  "hepatic_adjustment": "No adjustment established.",
+  "pregnancy": "Limited data; use when the benefit justifies risk.",
+  "pregnancy_risk": "B",
+  "monitoring": [
+   "Signs of infection",
+   "Candida symptoms",
+   "IBD symptoms",
+   "Neutrophil count",
+   "PASI response"
+  ],
+  "high_alert": true,
+  "otc": false,
+  "cost_tier": "high",
+  "overdose": "No specific antidote.",
+  "toxicity": "Infection and candidiasis are the main risks."
+ },
+ {
+  "id": "dr096",
+  "slug": "ustekinumab",
+  "generic_name": "Ustekinumab",
+  "name_fa": "اوستکنیوماب",
+  "drug_class": "Monoclonal antibody — IL-12/23 p40 inhibitor",
+  "class_code": "L04AC05",
+  "brand_names": [
+   "Stelara"
+  ],
+  "indications": [
+   "Moderate-to-severe plaque psoriasis",
+   "Psoriatic arthritis",
+   "Crohn disease",
+   "Ulcerative colitis"
+  ],
+  "adult_dosage_en": "Subcutaneous injection per label, weight-banded, typically every 12 weeks after loading. Confirm against current product information.",
+  "adult_dosage_fa": "تزریق زیرجلدی بر اساس برگهٔ محصول، وزن‌محور، معمولاً هر ۱۲ هفته پس از بارگیری.",
+  "pediatric_dosage": "Approved for paediatric psoriasis above a weight threshold; consult the label.",
+  "mechanism_en": "Binds the p40 subunit shared by IL-12 and IL-23, blocking Th1 and Th17 differentiation.",
+  "mechanism_fa": "اتصال به زیرواحد p40 مشترک IL-12 و IL-23 و مهار تمایز Th1 و Th17.",
+  "contraindications": [
+   "Active serious infection",
+   "Hypersensitivity",
+   "Live vaccines"
+  ],
+  "adverse_effects": [
+   "Upper respiratory infection",
+   "Injection-site reaction",
+   "Headache",
+   "Rare serious infection"
+  ],
+  "renal_adjustment": "No adjustment established.",
+  "hepatic_adjustment": "No adjustment established.",
+  "pregnancy": "Limited data; use when the benefit justifies risk.",
+  "pregnancy_risk": "B",
+  "monitoring": [
+   "Signs of infection",
+   "Tuberculosis screening before starting",
+   "PASI response"
+  ],
+  "high_alert": true,
+  "otc": false,
+  "cost_tier": "high",
+  "overdose": "No specific antidote.",
+  "toxicity": "Infection risk; long-term malignancy data are reassuring but incomplete."
+ },
+ {
+  "id": "dr097",
+  "slug": "apremilast",
+  "generic_name": "Apremilast",
+  "name_fa": "آپرمیلاست",
+  "drug_class": "Oral PDE4 inhibitor — small molecule immunomodulator",
+  "class_code": "L04AA32",
+  "brand_names": [
+   "Otezla"
+  ],
+  "indications": [
+   "Moderate-to-severe plaque psoriasis",
+   "Psoriatic arthritis",
+   "Oral ulcers in Behçet disease"
+  ],
+  "adult_dosage_en": "Titrated from a low starting dose to a maintenance dose twice daily over the first week; food reduces GI upset. Confirm against current product information.",
+  "adult_dosage_fa": "تیتراسیون از دوز پایین در هفتهٔ اول به دوز نگهدارندهٔ دو بار در روز؛ مصرف با غذا ناراحتی گوارشی را کم می‌کند.",
+  "pediatric_dosage": "Not established for most paediatric indications.",
+  "mechanism_en": "Inhibits phosphodiesterase 4, raising intracellular cAMP and reducing TNF-alpha, IL-17 and IL-23 expression.",
+  "mechanism_fa": "مهار فسفودی‌استراز ۴، افزایش cAMP داخل‌سلولی و کاهش بیان TNF-آلفا، IL-17 و IL-23.",
+  "contraindications": [
+   "Hypersensitivity",
+   "Severe renal impairment requires dose reduction",
+   "History of depression (relative)"
+  ],
+  "adverse_effects": [
+   "Diarrhoea",
+   "Nausea",
+   "Headache",
+   "Weight loss",
+   "Depression and suicidal ideation (uncommon but serious)"
+  ],
+  "renal_adjustment": "Dose reduction required when eGFR <30 mL/min/1.73m².",
+  "hepatic_adjustment": "No adjustment established.",
+  "pregnancy": "Limited data; use only if clearly needed.",
+  "pregnancy_risk": "C",
+  "monitoring": [
+   "Weight",
+   "Mood and suicidality",
+   "GI tolerance",
+   "Renal function"
+  ],
+  "high_alert": false,
+  "otc": false,
+  "cost_tier": "high",
+  "overdose": "Supportive care.",
+  "toxicity": "GI intolerance and weight loss; monitor mood."
+ },
+ {
+  "id": "dr098",
+  "slug": "alitretinoin",
+  "generic_name": "Alitretinoin",
+  "name_fa": "آلیترتینوئین",
+  "drug_class": "Oral retinoid (9-cis retinoic acid)",
+  "class_code": "D11AH04",
+  "brand_names": [
+   "Toctino"
+  ],
+  "indications": [
+   "Severe chronic hand eczema refractory to potent topical steroids"
+  ],
+  "adult_dosage_en": "Once daily with a meal for a defined course; specialist-initiated with strict pregnancy prevention. Confirm against current product information.",
+  "adult_dosage_fa": "یک بار در روز همراه غذا برای دورهٔ مشخص؛ شروع توسط متخصص با پیشگیری سخت‌گیرانه از بارداری.",
+  "pediatric_dosage": "Not established.",
+  "mechanism_en": "Binds retinoic acid receptors, modulating keratinocyte differentiation and sebaceous gland activity; exact mechanism in hand eczema is not fully defined.",
+  "mechanism_fa": "اتصال به گیرنده‌های رتینوئیک اسید و تعدیل تمایز کراتینوسیت و فعالیت غدد سباسه.",
+  "contraindications": [
+   "Pregnancy",
+   "Breastfeeding",
+   "Severe hepatic impairment",
+   "Hyperlipidaemia",
+   "Hypothyroidism",
+   "Concurrent tetracyclines or vitamin A"
+  ],
+  "adverse_effects": [
+   "Headache",
+   "Hyperlipidaemia",
+   "Hypothyroidism",
+   "Teratogenicity",
+   "Dry skin and mucosa",
+   "Raised liver enzymes"
+  ],
+  "renal_adjustment": "No adjustment established.",
+  "hepatic_adjustment": "Contraindicated in severe hepatic impairment; monitor liver enzymes.",
+  "pregnancy": "Contraindicated — pregnancy prevention programme required.",
+  "pregnancy_risk": "X",
+  "monitoring": [
+   "Pregnancy test monthly",
+   "Lipids",
+   "Thyroid function",
+   "Liver enzymes",
+   "Mood"
+  ],
+  "high_alert": true,
+  "otc": false,
+  "cost_tier": "high",
+  "overdose": "Supportive; monitor lipids and liver.",
+  "toxicity": "Teratogenicity is the defining risk; hyperlipidaemia and hypothyroidism are the common ones."
+ },
+ {
+  "id": "dr099",
+  "slug": "cetirizine",
+  "generic_name": "Cetirizine",
+  "name_fa": "ستیریزین",
+  "drug_class": "Second-generation H1 antihistamine",
+  "class_code": "R06AE07",
+  "brand_names": [
+   "Zyrtec",
+   "Reactine"
+  ],
+  "indications": [
+   "Pruritus in urticaria and eczema",
+   "Allergic rhinitis",
+   "Adjunct in drug rash itch"
+  ],
+  "adult_dosage_en": "Once daily; a single oral dose per day for adults. Antihistamines control itch, not inflammation — they do not treat the eczema itself.",
+  "adult_dosage_fa": "یک بار در روز برای بزرگسالان. آنتی‌هیستامین‌ها خارش را کنترل می‌کنند نه التهاب را — خود اگزما را درمان نمی‌کنند.",
+  "pediatric_dosage": "Weight/age-banded; check label for the youngest age group.",
+  "mechanism_en": "Selective peripheral H1 receptor antagonist; reduces itch and urticaria via histamine blockade.",
+  "mechanism_fa": "آنتاگونیست انتخابی گیرندهٔ H1 محیطی؛ کاهش خارش از راه بلوک هیستامین.",
+  "contraindications": [
+   "Hypersensitivity",
+   "Severe renal impairment requires dose reduction"
+  ],
+  "adverse_effects": [
+   "Somnolence (less than first-generation agents)",
+   "Dry mouth",
+   "Headache",
+   "Fatigue"
+  ],
+  "renal_adjustment": "Reduce dose in renal impairment (eGFR <30).",
+  "hepatic_adjustment": "Reduce dose in significant hepatic impairment.",
+  "pregnancy": "Considered acceptable when needed.",
+  "pregnancy_risk": "B",
+  "monitoring": [
+   "Sedation",
+   "Renal function"
+  ],
+  "high_alert": false,
+  "otc": true,
+  "cost_tier": "low",
+  "overdose": "Sedation; supportive care.",
+  "toxicity": "Low toxicity; sedation and anticholinergic effects in overdose."
+ },
+ {
+  "id": "dr100",
+  "slug": "chlorphenamine",
+  "generic_name": "Chlorphenamine",
+  "name_fa": "کلرفنیرامین",
+  "drug_class": "First-generation H1 antihistamine (sedating)",
+  "class_code": "R06AB04",
+  "brand_names": [
+   "Chlor-Trimeton"
+  ],
+  "indications": [
+   "Nocturnal pruritus in eczema",
+   "Adjunct in acute itch"
+  ],
+  "adult_dosage_en": "Sedating antihistamine taken at night to reduce nocturnal itch.",
+  "adult_dosage_fa": "آنتی‌هیستامین خواب‌آور، شب مصرف شود تا خارش شبانه کاهش یابد.",
+  "pediatric_dosage": "Weight/age-banded; avoid in very young children except under supervision.",
+  "mechanism_en": "First-generation H1 antagonist that crosses the blood-brain barrier, producing sedation that helps nocturnal scratching.",
+  "mechanism_fa": "آنتاگونیست H1 نسل اول که از سد خونی-مغزی عبور می‌کند و خواب‌آوری می‌دهد.",
+  "contraindications": [
+   "Narrow-angle glaucoma",
+   "Prostatic hypertrophy",
+   "Severe liver disease",
+   "Concurrent MAO inhibitors"
+  ],
+  "adverse_effects": [
+   "Marked sedation",
+   "Dry mouth",
+   "Urinary retention",
+   "Confusion in the elderly",
+   "Paradoxical excitation in children"
+  ],
+  "renal_adjustment": "Use with caution in renal impairment.",
+  "hepatic_adjustment": "Reduce dose in hepatic impairment.",
+  "pregnancy": "Generally acceptable when needed.",
+  "pregnancy_risk": "B",
+  "monitoring": [
+   "Sedation",
+   "Anticholinergic effects",
+   "Falls in the elderly"
+  ],
+  "high_alert": false,
+  "otc": true,
+  "cost_tier": "low",
+  "overdose": "Anticholinergic toxidrome; supportive care.",
+  "toxicity": "Delirium and arrhythmia in overdose; avoid in the elderly."
+ }
+]

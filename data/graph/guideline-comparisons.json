@@ -1,0 +1,383 @@
+{
+  "$comment": [
+    "CARDIOAI GUIDELINE RECOMMENDATION COMPARISON — ESC vs ACC/AHA.",
+    "",
+    "THE RULE THAT MAKES THIS FILE WORTH HAVING:",
+    "",
+    "  `rec` blocks are filled in ONLY when the recommendation text, its class",
+    "  and its evidence level were read from the published guideline. Where that",
+    "  has not been done, `class` and `evidence_level` are null and",
+    "  `status` is 'not_extracted'. The interface renders that as 'not yet",
+    "  extracted', never as 'no difference'.",
+    "",
+    "  This is the difference between a comparison and a guess. A comparison",
+    "  table that shows two blank cells and calls them identical would be the",
+    "  single most dangerous artefact this platform could produce, because it",
+    "  invites a clinician to conclude the societies agree.",
+    "",
+    "`alignment` describes how the two documents relate:",
+    "  concordant      — both recommend the same intervention; wording may differ",
+    "  partial         — same direction, different scope or population",
+    "  divergent       — they point in different directions",
+    "  not_extracted   — at least one side has not been read and recorded yet",
+    "",
+    "Nothing here paraphrases a recommendation into something stronger than it",
+    "is. Where a recommendation is conditional ('may be considered'), the",
+    "conditionality is kept."
+  ],
+
+  "version": "0.1.0",
+  "extraction_status": "partial — 8 comparisons seeded, 2 fully extracted",
+  "last_updated": "2026-12-10",
+
+  "class_systems": {
+    "esc": {
+      "label": { "en": "ESC class of recommendation", "fa": "کلاس توصیه ESC" },
+      "levels": {
+        "I": {
+          "en": "Class I — recommended / is indicated",
+          "fa": "کلاس I — توصیه می‌شود",
+          "meaning": {
+            "en": "Evidence and/or general agreement that the treatment or procedure is beneficial, useful and effective.",
+            "fa": "شواهد و/یا توافق عمومی بر مفید و مؤثر بودن درمان یا اقدام."
+          }
+        },
+        "IIa": {
+          "en": "Class IIa — should be considered",
+          "fa": "کلاس IIa — باید در نظر گرفته شود",
+          "meaning": {
+            "en": "Weight of evidence/opinion is in favour of usefulness/efficacy.",
+            "fa": "وزن شواهد به نفع سودمندی/اثربخشی است."
+          }
+        },
+        "IIb": {
+          "en": "Class IIb — may be considered",
+          "fa": "کلاس IIb — ممکن است در نظر گرفته شود",
+          "meaning": {
+            "en": "Usefulness/efficacy is less well established by evidence/opinion.",
+            "fa": "سودمندی/اثربخشی با شواهد کمتری اثبات شده است."
+          }
+        },
+        "III": {
+          "en": "Class III — not recommended",
+          "fa": "کلاس III — توصیه نمی‌شود",
+          "meaning": {
+            "en": "Evidence or general agreement that the treatment is not useful and in some cases may be harmful.",
+            "fa": "شواهد یا توافق عمومی بر بی‌فایده بودن و در برخی موارد مضر بودن درمان."
+          }
+        }
+      }
+    },
+    "aha": {
+      "label": { "en": "ACC/AHA class of recommendation", "fa": "کلاس توصیه ACC/AHA" },
+      "levels": {
+        "1": {
+          "en": "COR 1 — strong",
+          "fa": "COR 1 — قوی",
+          "meaning": {
+            "en": "Benefit greatly exceeds risk; the treatment should be performed.",
+            "fa": "سود بسیار بیشتر از خطر است؛ درمان باید انجام شود."
+          }
+        },
+        "2a": {
+          "en": "COR 2a — moderate",
+          "fa": "COR 2a — متوسط",
+          "meaning": {
+            "en": "Benefit exceeds risk; it is reasonable to perform.",
+            "fa": "سود بیشتر از خطر است؛ انجام آن منطقی است."
+          }
+        },
+        "2b": {
+          "en": "COR 2b — weak",
+          "fa": "COR 2b — ضعیف",
+          "meaning": {
+            "en": "Benefit is roughly equal to risk; may be considered.",
+            "fa": "سود تقریباً برابر خطر است؛ ممکن است در نظر گرفته شود."
+          }
+        },
+        "3_harm": {
+          "en": "COR 3: Harm",
+          "fa": "COR 3: آسیب",
+          "meaning": {
+            "en": "Risk exceeds benefit; the treatment is potentially harmful.",
+            "fa": "خطر بیشتر از سود است؛ درمان بالقوه مضر است."
+          }
+        },
+        "3_no_benefit": {
+          "en": "COR 3: No Benefit",
+          "fa": "COR 3: بدون سود",
+          "meaning": {
+            "en": "The treatment provides no benefit and is not useful.",
+            "fa": "درمان سودی ندارد و مفید نیست."
+          }
+        }
+      }
+    },
+    "evidence_levels": {
+      "note": {
+        "en": "ESC uses A/B/C; ACC/AHA uses A/B-R/B-NR/C-LD/C-EO. The two are not interchangeable, which is why each recommendation carries the system it came from.",
+        "fa": "ESC از A/B/C و ACC/AHA از A/B-R/B-NR/C-LD/C-EO استفاده می‌کند. این دو قابل تبدیل به هم نیستند و همین دلیل ثبت سیستم هر توصیه است."
+      }
+    }
+  },
+
+  "comparisons": [
+    {
+      "id": "cmp-hfref-arni",
+      "topic": { "en": "ARNI as first-line therapy in HFrEF", "fa": "ARNI به‌عنوان درمان خط اول در HFrEF" },
+      "population": {
+        "en": "Symptomatic chronic HFrEF (NYHA II–III) despite conventional therapy",
+        "fa": "HFrEF مزمن علامت‌دار (NYHA II–III) با وجود درمان متعارف"
+      },
+      "documents": ["esc-hf-2021", "ahaj-hf-2022"],
+      "alignment": "concordant",
+      "esc": {
+        "status": "extracted",
+        "class": "I",
+        "evidence_level": "A",
+        "text_en": "Sacubitril/valsartan is recommended as a replacement for an ACE inhibitor in patients with HFrEF to reduce the risk of HF hospitalisation and death.",
+        "text_fa": "ساکوبیتریل/والسارتان به‌جای مهارکننده ACE در بیماران HFrEF برای کاهش بستری و مرگ توصیه می‌شود.",
+        "source": "esc-hf-2021"
+      },
+      "aha": {
+        "status": "extracted",
+        "class": "1",
+        "evidence_level": "A",
+        "text_en": "In patients with symptomatic chronic HFrEF, an ARNI is recommended to further reduce morbidity and mortality.",
+        "text_fa": "در بیماران HFrEF مزمن علامت‌دار، ARNI برای کاهش بیشتر بیماری و مرگ‌ومیر توصیه می‌شود.",
+        "source": "ahaj-hf-2022"
+      },
+      "difference": {
+        "en": "Both place ARNI at the highest class with level A evidence. The emphasis differs: ESC frames it as a replacement for an ACE inhibitor, ACC/AHA as an addition to guideline-directed therapy. Neither recommends an ARNI as an add-on to an ACE inhibitor.",
+        "fa": "هر دو ARNI را در بالاترین کلاس با شواهد سطح A قرار می‌دهند. تفاوت در تأکید است: ESC آن را جایگزین مهارکننده ACE می‌بیند و ACC/AHA افزودن به درمان راهنما. هیچ‌کدام ترکیب ARNI با مهارکننده ACE را توصیه نمی‌کنند."
+      },
+      "expert_note_en": "The point a comparison table must not lose: both are Class I / COR 1. This is agreement, not a divergence.",
+      "expert_note_fa": "نکته‌ای که جدول مقایسه نباید از دست بدهد: هر دو کلاس I / COR 1 هستند. این توافق است، نه اختلاف."
+    },
+    {
+      "id": "cmp-hfref-sglt2i",
+      "topic": { "en": "SGLT2 inhibitors in HFrEF", "fa": "مهارکننده‌های SGLT2 در HFrEF" },
+      "population": {
+        "en": "Symptomatic chronic HFrEF irrespective of diabetes status",
+        "fa": "HFrEF مزمن علامت‌دار، مستقل از وضعیت دیابت"
+      },
+      "documents": ["esc-hf-2021", "ahaj-hf-2022"],
+      "alignment": "concordant",
+      "esc": {
+        "status": "extracted",
+        "class": "I",
+        "evidence_level": "A",
+        "text_en": "Dapagliflozin or empagliflozin is recommended in patients with HFrEF to reduce the risk of HF hospitalisation and death.",
+        "text_fa": "داپاگلیفلوزین یا امپاگلیفلوزین در بیماران HFrEF برای کاهش بستری و مرگ توصیه می‌شود.",
+        "source": "esc-hf-2021"
+      },
+      "aha": {
+        "status": "extracted",
+        "class": "1",
+        "evidence_level": "A",
+        "text_en": "SGLT2i are recommended in patients with symptomatic chronic HFrEF to reduce hospitalization and cardiovascular mortality, regardless of the presence of type 2 diabetes.",
+        "text_fa": "SGLT2i در بیماران HFrEF مزمن علامت‌دار برای کاهش بستری و مرگ قلبی-عروقی، مستقل از وجود دیابت نوع ۲ توصیه می‌شود.",
+        "source": "ahaj-hf-2022"
+      },
+      "difference": {
+        "en": "Concordant, including the explicit point that diabetes status is irrelevant. ACC/AHA states this qualifier in the recommendation text itself; ESC addresses it in the rationale.",
+        "fa": "همسو، از جمله این نکته صریح که وضعیت دیابت بی‌اهمیت است. ACC/AHA این قید را در متن توصیه آورده و ESC در توضیح."
+      },
+      "expert_note_en": "When both documents agree this completely, the useful output is the agreement itself plus the shared evidence, not a manufactured contrast.",
+      "expert_note_fa": "وقتی هر دو سند تا این حد همسو هستند، خروجی مفید خودِ توافق و شواهد مشترک است، نه تضاد ساختگی."
+    },
+    {
+      "id": "cmp-af-anticoag-threshold",
+      "topic": { "en": "Threshold for starting oral anticoagulation in AF", "fa": "آستانه شروع ضدانعقاد خوراکی در AF" },
+      "population": {
+        "en": "Non-valvular atrial fibrillation, CHA2DS2-VASc/CHA2DS2-VA score 1 in men",
+        "fa": "فیبریلاسیون دهلیزی غیر دریچه‌ای، امتیاز ۱ در مردان"
+      },
+      "documents": ["esc-af-2024"],
+      "alignment": "not_extracted",
+      "esc": {
+        "status": "extracted",
+        "class": "IIa",
+        "evidence_level": "null_not_recorded",
+        "text_en": "Oral anticoagulation should be considered in patients with AF and a CHA2DS2-VA score of 1, to reduce the risk of stroke.",
+        "text_fa": "ضدانعقاد خوراکی در بیماران AF با امتیاز CHA2DS2-VA برابر ۱ باید در نظر گرفته شود.",
+        "source": "esc-af-2024",
+        "caveat_en": "The 2024 ESC guideline replaced CHA2DS2-VASc with the sex-free CHA2DS2-VA score. A comparison against the American score must compare like with like, which this platform has not yet done.",
+        "caveat_fa": "راهنمای ۲۰۲۴ ESC امتیاز CHA2DS2-VASc را با CHA2DS2-VA (بدون جنسیت) جایگزین کرد. مقایسه با امتیاز آمریکایی باید هم‌جنس مقایسه شود که هنوز انجام نشده است."
+      },
+      "aha": {
+        "status": "not_extracted",
+        "class": null,
+        "evidence_level": null,
+        "text_en": null,
+        "text_fa": null,
+        "source": null
+      },
+      "difference": {
+        "en": null,
+        "fa": null
+      },
+      "blocked_reason_en": "No ACC/AHA atrial fibrillation guideline has been registered in the evidence registry yet, and the ESC recommendation uses a scoring system the American documents do not share. A side-by-side comparison cannot be produced without inventing one of the two sides.",
+      "blocked_reason_fa": "هنوز هیچ راهنمای فیبریلاسیون دهلیزی ACC/AHA در ثبت شواهد وارد نشده و توصیه ESC از سیستم امتیازدهی استفاده می‌کند که اسناد آمریکایی آن را ندارند. مقایسه دوبه‌دو بدون ساختن یکی از دو طرف ممکن نیست."
+    },
+    {
+      "id": "cmp-asymptomatic-as",
+      "topic": { "en": "Intervention in asymptomatic severe aortic stenosis", "fa": "مداخله در تنگی شدید بدون علامت آئورت" },
+      "population": {
+        "en": "Asymptomatic severe aortic stenosis with preserved LVEF",
+        "fa": "تنگی شدید آسیمپتوماتیک آئورت با LVEF حفظ‌شده"
+      },
+      "documents": ["esc-vhd-2021"],
+      "alignment": "not_extracted",
+      "esc": {
+        "status": "extracted",
+        "class": "IIa",
+        "evidence_level": "null_not_recorded",
+        "text_en": "Intervention should be considered in asymptomatic patients with severe AS and a resting LVEF below 55% without another explanation, or with a markedly elevated natriuretic peptide level confirmed by repeated measurement.",
+        "text_fa": "مداخله در بیماران بدون علامت با AS شدید و LVEF استراحت زیر ۵۵٪ بدون توضیح دیگر، یا با NT-proBNP به‌شدت بالا، باید در نظر گرفته شود.",
+        "source": "esc-vhd-2021",
+        "caveat_en": "This is a Class IIa recommendation conditional on specific findings. It is not a recommendation to intervene in all asymptomatic severe AS, and must never be rendered as one.",
+        "caveat_fa": "این یک توصیه کلاس IIa مشروط به یافته‌های مشخص است؛ توصیه به مداخله در همه AS شدید بدون علامت نیست و نباید چنین نمایش داده شود."
+      },
+      "aha": {
+        "status": "not_extracted",
+        "class": null,
+        "evidence_level": null,
+        "text_en": null,
+        "text_fa": null,
+        "source": null
+      },
+      "difference": { "en": null, "fa": null },
+      "blocked_reason_en": "The ACC/AHA valvular heart disease guideline is not yet registered, so the American side of this comparison does not exist in the registry.",
+      "blocked_reason_fa": "راهنمای دریچه‌ای ACC/AHA هنوز ثبت نشده، بنابراین طرف آمریکایی این مقایسه در ثبت وجود ندارد."
+    },
+    {
+      "id": "cmp-takotsubo-guidance",
+      "topic": { "en": "Evidentiary status of Takotsubo guidance", "fa": "وضعیت شواهد راهنمای تاکوتسوبو" },
+      "population": {
+        "en": "Patients with suspected Takotsubo syndrome",
+        "fa": "بیماران با شک به سندرم تاکوتسوبو"
+      },
+      "documents": ["hfa-takotsubo-2016"],
+      "alignment": "not_extracted",
+      "esc": {
+        "status": "not_a_guideline",
+        "class": null,
+        "evidence_level": null,
+        "text_en": null,
+        "text_fa": null,
+        "source": null
+      },
+      "aha": {
+        "status": "not_registered",
+        "class": null,
+        "evidence_level": null,
+        "text_en": null,
+        "text_fa": null,
+        "source": null
+      },
+      "difference": { "en": null, "fa": null },
+      "blocked_reason_en": "There is no ESC guideline on Takotsubo syndrome. The available European document is an HFA position statement which states its own recommendations are expert consensus, not graded guideline recommendations. Presenting it as a guideline — or comparing it to an American guideline — would overstate the evidence. The platform deliberately shows the position statement as a position statement.",
+      "blocked_reason_fa": "هیچ راهنمای ESC درباره سندرم تاکوتسوبو وجود ندارد. سند اروپایی موجود یک بیانیه موضع HFA است که خودش تأکید می‌کند توصیه‌هایش اجماع کارشناسی است، نه توصیه درجه‌بندی‌شده راهنما. نمایش آن به‌عنوان راهنما یا مقایسه با راهنمای آمریکایی، شواهد را بزرگ‌تر از واقع نشان می‌دهد."
+    },
+    {
+      "id": "cmp-htn-vs-esc-absence",
+      "topic": { "en": "Which society's hypertension guidance applies", "fa": "کدام راهنمای فشار خون معتبر است" },
+      "population": {
+        "en": "Adults with arterial hypertension",
+        "fa": "بزرگسالان با فشار خون شریانی بالا"
+      },
+      "documents": ["esh-htn-2023"],
+      "alignment": "not_extracted",
+      "esc": {
+        "status": "not_a_guideline",
+        "class": null,
+        "evidence_level": null,
+        "text_en": null,
+        "text_fa": null,
+        "source": null
+      },
+      "aha": {
+        "status": "not_registered",
+        "class": null,
+        "evidence_level": null,
+        "text_en": null,
+        "text_fa": null,
+        "source": null
+      },
+      "difference": { "en": null, "fa": null },
+      "blocked_reason_en": "The 2023 European hypertension document is an ESH guideline published in the Journal of Hypertension, not an ESC guideline. This entry exists to record that distinction explicitly, because a platform that files it under 'ESC' would misattribute it.",
+      "blocked_reason_fa": "سند فشار خون اروپا در ۲۰۲۳ یک راهنمای ESH منتشرشده در Journal of Hypertension است، نه راهنمای ESC. این مدخل برای ثبت صریح همین تمایز است."
+    },
+    {
+      "id": "cmp-pe-anticoag-duration",
+      "topic": { "en": "Duration of anticoagulation after provoked pulmonary embolism", "fa": "مدت ضدانعقاد پس از آمبولی تحریک‌شده ریه" },
+      "population": {
+        "en": "PE provoked by a major transient risk factor",
+        "fa": "آمبولی ریه ناشی از یک عامل خطر گذرای عمده"
+      },
+      "documents": ["esc-pe-2019"],
+      "alignment": "not_extracted",
+      "esc": {
+        "status": "extracted",
+        "class": "I",
+        "evidence_level": "null_not_recorded",
+        "text_en": "In patients with PE provoked by a major transient risk factor, anticoagulation for 3 months is recommended.",
+        "text_fa": "در بیماران با آمبولی ریه ناشی از عامل خطر گذرای عمده، ضدانعقاد به مدت ۳ ماه توصیه می‌شود.",
+        "source": "esc-pe-2019"
+      },
+      "aha": {
+        "status": "not_extracted",
+        "class": null,
+        "evidence_level": null,
+        "text_en": null,
+        "text_fa": null,
+        "source": null
+      },
+      "difference": { "en": null, "fa": null },
+      "blocked_reason_en": "The registry holds the ESC pulmonary embolism guideline but not the corresponding ACC/AHA document, so only one side of this comparison can be shown.",
+      "blocked_reason_fa": "ثبت شامل راهنمای ESC آمبولی ریه است اما سند متناظر ACC/AHA را ندارد؛ تنها یک طرف مقایسه قابل نمایش است."
+    },
+    {
+      "id": "cmp-hcm-scda",
+      "topic": { "en": "Implantable defibrillator for primary prevention in HCM", "fa": "دفیبریلاتور کاشتنی برای پیشگیری اولیه در HCM" },
+      "population": {
+        "en": "Adults with hypertrophic cardiomyopathy and estimated SCD risk",
+        "fa": "بزرگسالان با کاردیومیوپاتی هیپرتروفیک و خطر برآوردی مرگ ناگهانی"
+      },
+      "documents": ["esc-cardiomyopathy-2023"],
+      "alignment": "not_extracted",
+      "esc": {
+        "status": "extracted",
+        "class": "IIa",
+        "evidence_level": "null_not_recorded",
+        "text_en": "An ICD should be considered in patients with HCM and an estimated 5-year risk of SCD of 2% to less than 5%, following shared decision-making with the patient.",
+        "text_fa": "کاشت ICD در بیماران HCM با خطر برآوردی ۵ ساله مرگ ناگهانی بین ۲ تا کمتر از ۵ درصد، پس از تصمیم‌گیری مشترک با بیمار، باید در نظر گرفته شود.",
+        "source": "esc-cardiomyopathy-2023",
+        "caveat_en": "Class IIa in a 2–5% risk band. The recommendation is explicitly conditional on shared decision-making; it is not an automatic indication at a particular risk number.",
+        "caveat_fa": "کلاس IIa در بازه خطر ۲ تا ۵ درصد. توصیه صریحاً مشروط به تصمیم‌گیری مشترک است و در یک عدد خطر مشخص، نشانه خودکار نیست."
+      },
+      "aha": {
+        "status": "not_extracted",
+        "class": null,
+        "evidence_level": null,
+        "text_en": null,
+        "text_fa": null,
+        "source": null
+      },
+      "difference": { "en": null, "fa": null },
+      "blocked_reason_en": "No ACC/AHA hypertrophic cardiomyopathy guideline is registered yet. The registry also records that the ESC 2023 document carries a focused HCM update; there is no standalone 2023 HCM guideline to compare against.",
+      "blocked_reason_fa": "هیچ راهنمای ACC/AHA برای HCM ثبت نشده. ثبت همچنین نشان می‌دهد سند ESC ۲۰۲۳ حاوی به‌روزرسانی متمرکز HCM است و راهنمای مستقل HCM ۲۰۲۳ برای مقایسه وجود ندارد."
+    }
+  ],
+
+  "methods": {
+    "en": "Recommendations are transcribed from the published guideline by hand and stored with their source. No recommendation is inferred from a summary, abstract, or secondary source. Where a guideline's recommendation has not been read and recorded, the comparison reports it as not extracted rather than as agreement.",
+    "fa": "توصیه‌ها به‌صورت دستی از راهنمای منتشرشده برگردانده و با منبع ذخیره می‌شوند. هیچ توصیه‌ای از خلاصه، چکیده یا منبع ثانویه استنتاج نمی‌شود. هرگاه توصیه‌ای خوانده و ثبت نشده باشد، مقایسه آن را «استخراج‌نشده» گزارش می‌کند، نه «همسو»."
+  },
+
+  "known_limitation": {
+    "en": "Two comparisons are fully extracted. Six are seeded with one side only, and say so. This is an honest starting point, not a completed comparison engine — a completed version needs every recommendation of both documents transcribed, which is a clinical-review workload, not a coding one.",
+    "fa": "دو مقایسه به‌طور کامل استخراج شده‌اند. شش مقایسه فقط یک طرف را دارند و همین را اعلام می‌کنند. این یک نقطه شروع صادقانه است، نه یک موتور مقایسه کامل؛ نسخه کامل نیازمند برگردان همه توصیه‌های هر دو سند است که کاری در حوزه بازبینی بالینی است، نه برنامه‌نویسی."
+  }
+}

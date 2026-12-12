@@ -1,0 +1,554 @@
+[
+  {
+    "id": "d020",
+    "slug": "atopic-dermatitis",
+    "name_en": "Atopic Dermatitis",
+    "name_fa": "درماتیت آتوپیک",
+    "category": "dermatology",
+    "specialties": ["dermatology", "pediatrics", "allergy-immunology"],
+    "icd10": "L20.9",
+    "summary_en": "A chronic, relapsing, pruritic inflammatory skin disease with a relapsing course, defined by itch plus characteristic morphology and distribution that vary with age. Approximately 60% of cases begin in the first year of life. It is a clinical diagnosis: no laboratory test confirms it, and no feature is pathognomonic.",
+    "summary_fa": "بیماری التهابی پوستی مزمن، عودکننده و خارش‌دار که با خارش به‌همراه مورفولوژی و توزیع مشخص تعریف می‌شود. حدود ۶۰٪ موارد در سال اول زندگی شروع می‌شود. تشخیص بالینی است: هیچ آزمایشی آن را تأیید نمی‌کند و هیچ یافته‌ای آسیب‌شناختیِ اختصاصی نیست.",
+    "pathophysiology_en": "Barrier failure (filaggrin loss-of-function in ~20-30%, reduced ceramides) permits allergen and irritant penetration, driving a Th2-predominant immune response with IL-4/IL-13 signalling. Chronic lesions shift toward Th1/Th22 with epidermal hyperplasia. Scratching sustains the itch-scratch cycle. Skin colonisation by Staphylococcus aureus is near-universal and correlates with severity.",
+    "symptoms": [
+      { "en": "Pruritus — the defining symptom; absent itch argues against this diagnosis", "fa": "خارش — علامت تعریف‌کننده؛ نبود خارش تشخیص را زیر سؤال می‌برد", "key": true },
+      { "en": "Infant: facial and extensor involvement, sparing the napkin area", "fa": "شیرخوار: درگیری صورت و سطوح اکستانسور، با حفظ ناحیهٔ کهنه" },
+      { "en": "Child/adult: flexural lichenified eczema (antecubital, popliteal, neck)", "fa": "کودک/بزرگسال: اگزمای لیکنیفیه‌شدهٔ فلکسورال (آرنج، زانو، گردن)", "key": true },
+      { "en": "Xerosis and generalised dry skin", "fa": "خشکی و زیروز پوست" },
+      { "en": "Personal or family history of atopy (asthma, allergic rhinitis)", "fa": "سابقهٔ شخصی یا خانوادگی آتوپی (آسم، رینیت آلرژیک)" },
+      { "en": "Possible Dennie–Morgan infraorbital fold, periorbital darkening, palmar hyperlinearity", "fa": "احتمال چین زیرچشمی دنی–مورگان، تیرگی دور چشم، خطوط کف دست" }
+    ],
+    "red_flags": [
+      "Eczema herpeticum: monomorphic punched-out vesicles or erosions with fever — ophthalmic emergency if periocular, requires systemic antiviral",
+      "Erythroderma (≥90% body surface) with temperature instability, dehydration or hypothermia — admit",
+      "Secondary bacterial infection with systemic signs (cellulitis, fever, spreading) rather than localised impetiginisation",
+      "Failure to thrive in an infant with severe generalised eczema — consider nutritional compromise and systemic disease"
+    ],
+    "diagnostics": [
+      { "test": "Clinical assessment — UK Working Party criteria (itching + ≥3 of: onset <2y, flexural involvement, xerosis, atopy history, visible flexural dermatitis)", "finding": "Sensitivity ~80-90%, specificity ~95% in reference standard cohorts. Diagnosis is made clinically; the criteria formalise it rather than replace judgement", "class": "I" },
+      { "test": "Distribution and age pattern review", "finding": "Infant facial/extensor vs child-adult flexural distribution is what separates atopic from other eczema phenotypes", "class": "I" },
+      { "test": "Bacterial swab — ONLY if infection is suspected", "finding": "S. aureus or beta-haemolytic Streptococcus. Not routine: colonisation is near-universal and does not establish infection", "class": "IIb" },
+      { "test": "Patch testing — when contact dermatitis is a plausible alternative", "finding": "Delayed-type hypersensitivity to a confirmed allergen, e.g. nickel, fragrance mix, methylisothiazolinone", "class": "I" },
+      { "test": "Serum total IgE and specific IgE", "finding": "NOT diagnostic and not required. Often raised but does not correlate with severity; a positive result alone does not indicate an allergen-driven eczema", "class": "IIb" },
+      { "test": "Skin biopsy", "finding": "Not indicated. Histology is non-specific spongiotic dermatitis and is used only to exclude another diagnosis", "class": "III" },
+      { "test": "KOH microscopy / scabies assessment", "finding": "When itch is nocturnal, generalised and burrows are present — scabies is the great mimic", "class": "IIa" }
+    ],
+    "treatment": [
+      { "line": "First-line — every patient, every visit", "items": [
+        "Emollients: liberal, twice daily and after bathing, fragrance-free; 250-500 g/week in active disease",
+        "Topical corticosteroid matched to site and severity — mild (hydrocortisone 1%) for face/flexures, moderate (mometasone) for trunk/limbs, potent (betamethasone valerate) for lichenified areas only",
+        "Avoid soap, fragrance, wool, and harsh detergents; lukewarm short baths",
+        "Treat to clear, then step down to twice-weekly proactive use on previously affected sites"
+      ] },
+      { "line": "Second-line — inadequate control after 4 weeks of correct first-line use", "items": [
+        "Topical calcineurin inhibitor (tacrolimus 0.1% or pimecrolimus) for face and neck, especially around the eyes where steroid atrophy is a risk",
+        "Wet-wrap therapy for severe localised disease",
+        "Consider flare triggers: S. aureus, contact allergen, irritant, food allergen only in selected infants"
+      ] },
+      { "line": "Third-line — moderate-to-severe, or failed second-line", "items": [
+        "Phototherapy (NB-UVB) — adults and older children; courses of 20-30 treatments",
+        "Systemic immunosuppressant: ciclosporin (short-term, monitored), methotrexate, azathioprine, or mycophenolate",
+        "Biologic: dupilumab (IL-4Rα) or tralokinumab (IL-13) in moderate-severe disease",
+        "JAK inhibitor: abrocitinib or upadacitinib — oral, moderate-severe, with boxed-warning review"
+      ] },
+      { "line": "Acute management", "items": [
+        "Acute flare: short course of potent topical steroid plus intensified emollient",
+        "Eczema herpeticum: IV aciclovir, urgent ophthalmology if periocular, admit",
+        "Generalised erythroderma: admit for fluid and temperature management"
+      ] },
+      { "line": "Non-pharmacological and prevention", "items": [
+        "Education and demonstration of how much steroid to use (fingertip unit); steroid phobia is a leading cause of treatment failure",
+        "Avoid food exclusion diets unless a confirmed immediate reaction exists — unnecessary elimination risks nutritional harm",
+        "Silk or cotton garments; keep nails short; humidifier in dry climates",
+        "No proven role for routine probiotics, although evidence in prevention is still emerging"
+      ] }
+    ],
+    "guidelines": [
+      { "source": "AAD — Atopic Dermatitis Clinical Practice Guideline (topical therapy, 2014; phototherapy/systemic, 2023-2024)", "year": 2024, "ref": "Topical corticosteroids first-line; proactive maintenance therapy; evidence graded" },
+      { "source": "NICE CG57 — Atopic eczema in under 12s", "year": 2007, "ref": "Last reviewed, statements still current. Emollient-first, step-up topical therapy, referral criteria" },
+      { "source": "NICE NG190 — Atopic eczema (eczema) — all ages", "year": 2022, "ref": "Stepwise management, topical calcineurin inhibitors for face/neck" },
+      { "source": "EADV/ETFAD position paper on atopic dermatitis management", "year": 2022, "ref": "European consensus on emollients, TCS, TCI and systemic agents" }
+    ],
+    "symptom_keys": ["pruritus", "itch", "dry_skin", "xerosis", "flexural_rash", "eczema", "atopy", "asthma", "allergic_rhinitis", "lichenification"],
+    "key_symptom_keys": ["pruritus", "flexural_rash"],
+    "related_drugs": ["hydrocortisone", "mometasone", "betamethasone-valerate", "tacrolimus-topical", "pimecrolimus", "dupilumab", "ciclosporin"],
+    "pearls": [
+      "Itch is obligatory. A non-itchy 'eczema' should redirect you to contact dermatitis, psoriasis, or mycosis fungoides.",
+      "The commonest reason for 'treatment failure' is not using enough steroid — quantify it in fingertip units.",
+      "Distribution changes with age: face/extensor in infancy, flexural from childhood, and hand/eyelid/nipple involvement in adults.",
+      "Atopic dermatitis does not affect the napkin area itself, because the skin is kept moist — napkin rash points elsewhere."
+    ],
+    "prognosis_en": "Most children improve by adolescence; 20-30% continue into adulthood. Severity tracks with early onset, filaggrin mutation and comorbid asthma. Disease is not curable but is controllable, and control correlates with adherence more than with drug choice."
+  },
+  {
+    "id": "d021",
+    "slug": "allergic-contact-dermatitis",
+    "name_en": "Allergic Contact Dermatitis",
+    "name_fa": "درماتیت تماسی آلرژیک",
+    "category": "dermatology",
+    "specialties": ["dermatology", "allergy-immunology", "occupational-medicine"],
+    "icd10": "L23.9",
+    "summary_en": "A delayed-type (type IV) hypersensitivity reaction to a contact allergen, appearing 24-72 hours after re-exposure in a previously sensitised person. It is sharply localised to the area of contact and does not respect the distribution of atopic dermatitis, which is the key bedside discriminator.",
+    "summary_fa": "واکنش بیش‌حساسیتی تأخیری نوع IV به یک آلرژن تماسی که در فرد قبلاً حساس‌شده، ۲۴ تا ۷۲ ساعت پس از تماس مجدد ظاهر می‌شود. به ناحیهٔ تماس محدود است و از توزیع درماتیت آتوپیک پیروی نمی‌کند؛ همین نکته کلید افتراق بالینی است.",
+    "pathophysiology_en": "A hapten penetrates the epidermis, binds carrier proteins, and is presented by Langerhans cells to naive T cells in the draining node — the sensitisation phase, taking 10-14 days. On re-exposure, memory T cells mount a Th1/cytotoxic response over 24-72 hours, producing spongiosis and a dense dermal lymphocytic infiltrate.",
+    "symptoms": [
+      { "en": "Well-demarcated erythema, vesicles or oedema confined to the contact site", "fa": "اریتم، وزیکول یا ادم با مرز مشخص و محدود به محل تماس", "key": true },
+      { "en": "Intense itch, sometimes burning", "fa": "خارش شدید، گاهی سوزش" },
+      { "en": "Geometric or linear streaks — the shape of the object that touched the skin", "fa": "خطوط هندسی یا خطی — شکل شیئی که با پوست تماس داشته", "key": true },
+      { "en": "Eyelid, face, hand or ear involvement matching a cosmetic, metal or glove exposure", "fa": "درگیری پلک، صورت، دست یا گوش متناسب با لوازم آرایشی، فلز یا دستکش" },
+      { "en": "Appearance 24-72 h after contact, not immediately", "fa": "ظهور ۲۴ تا ۷۲ ساعت پس از تماس، نه بلافاصله", "key": true },
+      { "en": "Previous uneventful exposure to the same substance — sensitisation precedes the reaction", "fa": "تماس قبلی و بی‌عارضه با همان ماده — حساس‌سازی پیش از واکنش رخ می‌دهد" }
+    ],
+    "red_flags": [
+      "Extensive vesiculobullous reaction or facial oedema — consider systemic steroid and specialist review",
+      "Occupational exposure with risk of chronic disability (hands in hairdressers, healthcare, construction) — early referral protects employment",
+      "Reaction after a topical medicament, including topical steroid allergy — requires patch testing, not more steroids"
+    ],
+    "diagnostics": [
+      { "test": "Patch testing — the reference standard", "finding": "Positive at 48 h and/or 72-96 h (delayed reading is essential; a single early reading misses 30%+ of reactions). Establish a relevant, current relevance with the patient's own products, not just the standard series", "class": "I" },
+      { "test": "Distribution mapping against use pattern", "finding": "Hands and forearms in hairdressers (p-phenylenediamine), dorsal feet in shoe dye, ears from nickel earrings, perioral from toothpaste or lip balm", "class": "I" },
+      { "test": "Own-product testing and ingredient label review", "finding": "Identifies the specific allergen when the standard series is negative", "class": "IIa" },
+      { "test": "Repeat open application test (ROAT) for cosmetics", "finding": "Twice daily application to a small area for 7-14 days", "class": "IIb" },
+      { "test": "Skin biopsy", "finding": "Not needed for diagnosis; spongiotic dermatitis indistinguishable from other eczema", "class": "III" }
+    ],
+    "treatment": [
+      { "line": "First-line — remove the allergen", "items": [
+        "Identify and avoid the allergen: this is the only definitive treatment",
+        "Substitute the product; protective gloves (nitrile, not latex) for wet work",
+        "Avoid 'hypoallergenic' marketing claims — they are unregulated"
+      ] },
+      { "line": "Second-line — calm the acute eruption", "items": [
+        "Potent topical corticosteroid for 1-2 weeks on the affected site (valerate on trunk/limbs, avoid potent on face)",
+        "Short tapering course of oral prednisolone (e.g. 0.5-1 mg/kg for 5-7 days) for extensive or facial disease — never a single depot injection, which risks a rebound",
+        "Emollients to restore barrier during healing"
+      ] },
+      { "line": "Third-line — chronic or occupational", "items": [
+        "Topical calcineurin inhibitor for face/eyelids",
+        "Referral to occupational dermatology and patch test clinic",
+        "Consider psychological and employment support for chronic hand eczema"
+      ] },
+      { "line": "Prevention", "items": [
+        "Barrier creams before exposure are adjuncts only; gloves and avoidance do the work",
+        "Education on reading ingredient lists, including nickel in phones, keys, jeans studs",
+        "Workplace risk assessment for occupational cases"
+      ] }
+    ],
+    "guidelines": [
+      { "source": "AAD — Contact Dermatitis clinical guideline", "year": 2015, "ref": "Patch testing for suspected allergic contact dermatitis; allergen avoidance as definitive therapy" },
+      { "source": "EACCI/ESCD — European baseline series and patch test recommendations", "year": 2021, "ref": "Extended baseline series, delayed readings at D2/D4" }
+    ],
+    "symptom_keys": ["contact_rash", "vesicles", "linear_rash", "geometric_rash", "localised_rash", "itch", "occupational_exposure", "nickel", "fragrance", "hand_eczema"],
+    "key_symptom_keys": ["contact_rash", "linear_rash"],
+    "related_drugs": ["betamethasone-valerate", "mometasone", "prednisolone", "tacrolimus-topical"],
+    "pearls": [
+      "The shape of the rash is the diagnosis: a streak or a rectangle points to an object, not a disease.",
+      "It needs prior exposure. A first-ever contact does not react in 24 hours.",
+      "Patch testing is read twice. One reading at 48 h misses a third of positives.",
+      "Do not mistake a topical-steroid allergy for steroid failure — that mistake escalates the very agent causing it."
+    ],
+    "prognosis_en": "Excellent with strict avoidance; the sensitisation is lifelong. Chronic occupational hand eczema carries significant disability and should trigger early intervention."
+  },
+  {
+    "id": "d022",
+    "slug": "irritant-contact-dermatitis",
+    "name_en": "Irritant Contact Dermatitis",
+    "name_fa": "درماتیت تماسی تحریکی",
+    "category": "dermatology",
+    "specialties": ["dermatology", "occupational-medicine"],
+    "icd10": "L24.9",
+    "summary_en": "A non-immunological, dose-dependent cytotoxic reaction of the skin to an irritant. Unlike allergic contact dermatitis, it requires no prior sensitisation, is confined to the area of exposure, and typically burns or stings more than it itches. It is the commonest cause of occupational hand dermatitis.",
+    "summary_fa": "واکنش سیتوتوکسیک غیرایمونولوژیک و وابسته به دوز پوست به یک محرک. برخلاف درماتیت تماسی آلرژیک، به حساس‌سازی قبلی نیاز ندارد، به ناحیهٔ تماس محدود است و معمولاً بیشتر می‌سوزاند تا بخارشاند. شایع‌ترین علت درماتیت دست شغلی است.",
+    "pathophysiology_en": "Direct damage to keratinocytes and the stratum corneum lipid barrier by surfactants, acids, alkalis and solvents. Barrier disruption triggers cytokine release (IL-1α, TNF-α) and transient inflammation without memory T cells. Cumulative irritant dermatitis arises from repeated sub-threshold insults with inadequate recovery time.",
+    "symptoms": [
+      { "en": "Burning or stinging more than itch", "fa": "سوزش بیشتر از خارش", "key": true },
+      { "en": "erythema, dryness, fissuring and scaling with sharply defined borders", "fa": "اریتم، خشکی، ترک و پوسته‌ریزی با مرزهای مشخص", "key": true },
+      { "en": "Symptoms beginning minutes to hours after exposure", "fa": "شروع علائم دقیقه‌ها تا ساعت‌ها پس از تماس", "key": true },
+      { "en": "No prior sensitisation required — can occur on the very first exposure", "fa": "نیاز به حساس‌سازی قبلی نیست — در نخستین تماس هم ممکن است", "key": true },
+      { "en": "Wet work, detergents, solvents, acids, alkalis, cutting fluids", "fa": "کار مرطوب، شوینده، حلال، اسید، قلیا، مایعات برش" },
+      { "en": "Cumulative pattern in hairdressers, cleaners, food handlers, healthcare workers", "fa": "الگوی تجمعی در آرایشگران، نظافتچی‌ها، کارکنان غذا و کادر درمان" }
+    ],
+    "red_flags": [
+      "Chemical burn from a strong acid or alkali — irrigate copiously and treat as a burn, not eczema",
+      "Occupational hand dermatitis causing work absence — refer early for occupational assessment",
+      "Secondary infection of fissures with cellulitis"
+    ],
+    "diagnostics": [
+      { "test": "Clinical history of exposure and timing", "finding": "Immediate relationship to the irritant, no latency, no sensitisation history", "class": "I" },
+      { "test": "Patch testing", "finding": "Negative in pure irritant disease. Performed when the two forms coexist or the history is ambiguous — which is common in chronic hand eczema", "class": "IIa" },
+      { "test": "Sodium lauryl sulfate irritation test / repeated open application", "finding": "Research or specialist tool; reduced irritant threshold supports the diagnosis", "class": "IIb" },
+      { "test": "Skin biopsy", "finding": "Not diagnostic; shows non-specific spongiosis or necrosis in severe cases", "class": "III" }
+    ],
+    "treatment": [
+      { "line": "First-line", "items": [
+        "Remove the irritant and reduce wet work; nitrile gloves with cotton liners",
+        "Emollients intensively — the primary therapy",
+        "Barrier creams as an adjunct, not a substitute for gloves"
+      ] },
+      { "line": "Second-line", "items": [
+        "Topical corticosteroid for active inflammation (mild to moderate, 1-2 weeks)",
+        "Avoid soap; use soap substitutes"
+      ] },
+      { "line": "Third-line", "items": [
+        "Topical calcineurin inhibitor for face or for steroid-sparing maintenance",
+        "Occupational dermatology referral and workplace modification"
+      ] },
+      { "line": "Prevention", "items": [
+        "Engineering controls and gloves at work; after-work emollient",
+        "Education on cumulative irritancy — it is the total daily exposure that matters"
+      ] }
+    ],
+    "guidelines": [
+      { "source": "AAD — Contact Dermatitis clinical guideline", "year": 2015, "ref": "Irritant vs allergic distinction; patch testing when allergic aetiology is suspected" },
+      { "source": "EADV — Occupational skin disease guidance", "year": 2020, "ref": "Early identification and workplace intervention" }
+    ],
+    "symptom_keys": ["contact_rash", "burning", "stinging", "dry_skin", "fissuring", "hand_eczema", "occupational_exposure", "wet_work", "irritant"],
+    "key_symptom_keys": ["burning", "contact_rash"],
+    "related_drugs": ["hydrocortisone", "mometasone", "tacrolimus-topical"],
+    "pearls": [
+      "Burning, not itching, and immediate onset — that is the irritant signature.",
+      "No sensitisation means it can happen on day one of a new job.",
+      "It and allergic contact dermatitis frequently coexist in chronic hand eczema; a negative patch test does not exclude an allergic component.",
+      "The commonest workplace irritants are water, soap and gloves themselves."
+    ],
+    "prognosis_en": "Good if exposure stops. Cumulative disease can become chronic and disabling when exposure continues, and hand eczema is a recognised cause of occupational change."
+  },
+  {
+    "id": "d023",
+    "slug": "seborrheic-dermatitis",
+    "name_en": "Seborrheic Dermatitis",
+    "name_fa": "درماتیت سبورئیک",
+    "category": "dermatology",
+    "specialties": ["dermatology"],
+    "icd10": "L21.9",
+    "summary_en": "A chronic, relapsing erythematous and scaling eruption in sebaceous-gland-rich areas — scalp, eyebrows, nasolabial folds, presternal and interscapular regions. Scale is greasy and yellow, not dry and white, and the distribution follows the sebaceous map rather than the flexures of atopic dermatitis.",
+    "summary_fa": "بثورات اریتماتوز و پوسته‌ریز مزمن و عودکننده در نواحی غنی از غدد سباسه — سر، ابرو، چین‌های نازولبیال، ناحیهٔ پیش‌جناغی و بین‌کتفی. پوسته چرب و زرد است نه خشک و سفید، و توزیع آن نقشهٔ سباسه را دنبال می‌کند نه فلکسورهای درماتیت آتوپیک.",
+    "pathophysiology_en": "Sebaceous gland activity plus colonisation by Malassezia yeast drives a host inflammatory response. Not an allergy to the yeast: both the organism and the sebum are normal. Disease activity fluctuates with stress, sleep deprivation, and immunosuppression, and is markedly more severe in HIV.",
+    "symptoms": [
+      { "en": "Greasy yellow scales on scalp, eyebrows, nasolabial folds, behind ears", "fa": "پوستهٔ چرب زردرنگ روی سر، ابرو، چین نازولبیال، پشت گوش", "key": true },
+      { "en": "Erythema with a fine greasy scale in the presternal area", "fa": "اریتم با پوستهٔ چرب ریز در ناحیهٔ پیش‌جناغی" },
+      { "en": "Mild itch, often absent", "fa": "خارش خفیف، اغلب غایب" },
+      { "en": "Recurrence in winter and with stress", "fa": "عود در زمستان و با استرس" },
+      { "en": "Blepharitis with scaling of the eyelid margins", "fa": "بلفاریت با پوسته‌ریزی حاشیهٔ پلک" }
+    ],
+    "red_flags": [
+      "Severe, treatment-resistant seborrheic dermatitis — test for HIV",
+      "Generalised erythroderma in an infant (Leiner disease pattern) — admit and investigate",
+      "Sudden onset in an adult with no history — consider Parkinson disease, which increases sebum and Malassezia carriage"
+    ],
+    "diagnostics": [
+      { "test": "Clinical distribution and morphology", "finding": "Sebaceous areas with greasy scale; the diagnosis is clinical", "class": "I" },
+      { "test": "Dermoscopy", "finding": "Non-specific; may show follicular scale and vascular dots", "class": "III" },
+      { "test": "HIV testing", "finding": "Indicated when severe, atypical, or sudden in onset", "class": "IIa" },
+      { "test": "KOH microscopy", "finding": "Malassezia spores and hyphae may be seen but are not diagnostic — the organism is commensal", "class": "III" }
+    ],
+    "treatment": [
+      { "line": "First-line", "items": [
+        "Antifungal shampoo: ketoconazole 2% or selenium sulfide 2.5%, twice weekly for 4 weeks then weekly",
+        "Mild topical corticosteroid (hydrocortisone 1%) for facial involvement for up to 1-2 weeks",
+        "Emollient for the face"
+      ] },
+      { "line": "Second-line", "items": [
+        "Ciclopirox olamine or zinc pyrithione shampoo",
+        "Topical calcineurin inhibitor for face and eyelids as steroid-sparing maintenance"
+      ] },
+      { "line": "Third-line", "items": [
+        "Short course of a mild-to-moderate topical steroid with antifungal for flares",
+        "Oral antifungal (itraconazole) in refractory cases — specialist use",
+        "Consider isotretinoin in severe refractory sebaceous disease — specialist only"
+      ] },
+      { "line": "Prevention", "items": [
+        "Weekly maintenance antifungal shampoo rather than treatment only at flares",
+        "Avoid occlusive cosmetics; manage stress and sleep where possible"
+      ] }
+    ],
+    "guidelines": [
+      { "source": "AAD — Seborrheic Dermatitis management guidance", "year": 2017, "ref": "Topical antifungals first-line, topical corticosteroids for inflammation" },
+      { "source": "EADV — Seborrhoeic dermatitis position statement", "year": 2019, "ref": "Malassezia-directed therapy and maintenance dosing" }
+    ],
+    "symptom_keys": ["scalp_scale", "greasy_scale", "dandruff", "eyebrow_scale", "nasolabial_erythema", "sebaceous", "blepharitis"],
+    "key_symptom_keys": ["greasy_scale", "scalp_scale"],
+    "related_drugs": ["ketoconazole", "hydrocortisone", "tacrolimus-topical", "selenium-sulfide"],
+    "pearls": [
+      "The scale is greasy and yellow; atopic eczema scale is dry and white.",
+      "It lives where sebaceous glands are dense, so the nasolabial fold and presternal area are characteristic — eczema does not favour them.",
+      "Refractory seborrheic dermatitis is a reason to test for HIV, not to escalate steroids.",
+      "It is not an allergy to Malassezia. Both the yeast and the sebum are normal; the response is what differs."
+    ],
+    "prognosis_en": "Chronic with relapses; controllable with maintenance antifungal therapy. Prognosis is excellent and it does not scar."
+  },
+  {
+    "id": "d024",
+    "slug": "nummular-eczema",
+    "name_en": "Nummular Eczema (Discoid Eczema)",
+    "name_fa": "اگزمای نومولار (دیسکوئید)",
+    "category": "dermatology",
+    "specialties": ["dermatology"],
+    "icd10": "L30.0",
+    "summary_en": "Coin-shaped, well-demarcated, intensely pruritic eczematous plaques, most often on the extensor surfaces of the limbs and lower legs, in middle-aged and older adults with dry skin. The discrete round morphology is what separates it from the ill-defined patches of atopic dermatitis.",
+    "summary_fa": "پلاک‌های اگزمایی سکه‌مانند با مرز مشخص و خارش شدید، بیشتر روی سطوح اکستانسور اندام‌ها و ساق پا، در بزرگسالان میانسال و سالمند با پوست خشک. مورفولوژی گرد و مجزا آن را از پلاک‌های بی‌مرز درماتیت آتوپیک جدا می‌کند.",
+    "pathophysiology_en": "Poorly understood; barrier dysfunction and xerosis with a predominantly Th2 response. Often secondary to chronic dryness, frequent bathing, or reduced skin lipid content in older age. Autoeczematisation may explain spread beyond the initial site.",
+    "symptoms": [
+      { "en": "Coin-shaped plaques 1-5 cm with sharp borders", "fa": "پلاک‌های سکه‌مانند ۱ تا ۵ سانتی‌متر با مرزهای واضح", "key": true },
+      { "en": "Intense pruritus, often worse at night", "fa": "خارش شدید، اغلب بدتر در شب", "key": true },
+      { "en": "Extensor limbs and lower legs", "fa": "سطوح اکستانسور اندام‌ها و ساق پا", "key": true },
+      { "en": "Weeping and crusting when acute; lichenification when chronic", "fa": "ترشح و دلمه در فاز حاد؛ لیکنیفیکاسیون در فاز مزمن" },
+      { "en": "Older age with generalised xerosis", "fa": "سن بالاتر با زیروز منتشر" }
+    ],
+    "red_flags": [
+      "A non-healing nummular plaque that does not respond to treatment — biopsy to exclude squamous cell carcinoma and, rarely, mycosis fungoides",
+      "Secondary bacterial infection with purulence and spreading erythema",
+      "Plaques in a patient with marked constitutional symptoms — investigate for an underlying cause"
+    ],
+    "diagnostics": [
+      { "test": "Clinical morphology — coin shape is the discriminator", "finding": "Discrete round plaques with sparing of the flexures", "class": "I" },
+      { "test": "Patch testing", "finding": "Consider if the distribution suggests contact allergy, which can mimic nummular eczema", "class": "IIa" },
+      { "test": "Skin biopsy", "finding": "When a plaque fails to heal or is atypical — to exclude malignancy and mycosis fungoides", "class": "IIa" },
+      { "test": "Bacterial swab", "finding": "If secondary infection is suspected", "class": "IIb" }
+    ],
+    "treatment": [
+      { "line": "First-line", "items": [
+        "Emollients intensively — xerosis is the substrate",
+        "Potent topical corticosteroid on the limbs for 2-4 weeks (valerate or similar)",
+        "Avoid frequent hot bathing and harsh soap"
+      ] },
+      { "line": "Second-line", "items": [
+        "Topical calcineurin inhibitor for maintenance on thinner skin",
+        "Wet wraps for stubborn plaques",
+        "Antibiotics if secondary infection is present"
+      ] },
+      { "line": "Third-line", "items": [
+        "Oral corticosteroid short course for extensive disease — taper",
+        "Phototherapy for chronic extensive disease",
+        "Biologic therapy only in refractory specialist cases"
+      ] },
+      { "line": "Prevention", "items": [
+        "Daily emollient and avoidance of drying irritants",
+        "Prompt treatment of new plaques to prevent spread"
+      ] }
+    ],
+    "guidelines": [
+      { "source": "AAD — Eczema and atopic dermatitis guideline (nummular phenotype addressed)", "year": 2024, "ref": "Emollient and topical corticosteroid first-line; biopsy for non-responsive plaques" },
+      { "source": "EADV — Eczema management consensus", "year": 2022, "ref": "Xerosis-directed therapy" }
+    ],
+    "symptom_keys": ["coin_plaques", "discrete_plaques", "extensor_rash", "pruritus", "dry_skin", "weeping_plaque", "lower_leg_rash"],
+    "key_symptom_keys": ["coin_plaques", "extensor_rash"],
+    "related_drugs": ["betamethasone-valerate", "mometasone", "tacrolimus-topical", "prednisolone"],
+    "pearls": [
+      "Coin-shaped and discrete. Atopic eczema is ill-defined and confluent.",
+      "A nummular plaque that will not heal is a biopsy indication — squamous cell carcinoma is the mimic to exclude.",
+      "It is a disease of dry skin, so emollient is treatment, not adjunct.",
+      "Lower-leg involvement is where the diagnosis is easiest and the mimic (stasis dermatitis) is closest."
+    ],
+    "prognosis_en": "Often chronic and relapsing over years, but responsive to emollient and topical steroid. Scarring is uncommon; post-inflammatory pigmentation is common in darker skin."
+  },
+  {
+    "id": "d025",
+    "slug": "dyshidrotic-eczema",
+    "name_en": "Dyshidrotic Eczema (Pompholyx)",
+    "name_fa": "اگزمای دیس‌هیدروتیک (پومفولیکس)",
+    "category": "dermatology",
+    "specialties": ["dermatology", "occupational-medicine"],
+    "icd10": "L30.1",
+    "summary_en": "Recurrent episodes of deeply seated, intensely itchy vesicles on the palms, soles and sides of the fingers, giving a 'tapioca pudding' appearance. The name is a misnomer: the lesions have nothing to do with sweat glands. It is often triggered by contact allergens (nickel, cobalt) or by atopy.",
+    "summary_fa": "وضعیت‌های عودکنندهٔ وزیکول‌های عمقی و خارش‌دار شدید روی کف دست، کف پا و کناره‌های انگشتان. نام آن نادرست است: ضایعات هیچ ارتباطی با غدد عرق ندارند. اغلب با آلرژن‌های تماسی (نیکل، کبالت) یا آتوپی تحریک می‌شود.",
+    "pathophysiology_en": "Spongiotic vesicle formation in the lower epidermis of acral skin, where the thick stratum corneum traps fluid and creates the deep-seated appearance. Associated with contact allergy to nickel and cobalt, atopy, and in some with foot dermatophyte infection (a distant-id reaction). The sweat-gland aetiology implied by the name has been disproven.",
+    "symptoms": [
+      { "en": "Deep-seated vesicles on palms, soles, and lateral fingers — 'tapioca' appearance", "fa": "وزیکول‌های عمقی روی کف دست، کف پا و کنارهٔ انگشتان — ظاهر «تاپیوکا»", "key": true },
+      { "en": "Intense itch, sometimes described as burning", "fa": "خارش شدید، گاهی توصیف‌شده به سوزش", "key": true },
+      { "en": "Recurrent, self-limiting episodes lasting 2-4 weeks", "fa": "حملات عودکننده و خودمحدود به مدت ۲ تا ۴ هفته" },
+      { "en": "Desquamation and painful fissuring as vesicles dry", "fa": "پوسته‌ریزی و ترک‌های دردناک با خشک‌شدن وزیکول‌ها" },
+      { "en": "Association with nickel/cobalt allergy, atopy, or foot dermatophyte", "fa": "ارتباط با آلرژی نیکل/کبالت، آتوپی یا درماتوفیت پا" }
+    ],
+    "red_flags": [
+      "Extensive secondary bacterial infection with pain and spreading erythema",
+      "Severe disabling episodes with nail dystrophy — refer to dermatology",
+      "Bullous impetigo or a herpetic whitlow mimic — swab or PCR if uncertain"
+    ],
+    "diagnostics": [
+      { "test": "Clinical morphology and distribution", "finding": "Acral, deep-seated vesicles with palmar/plantar involvement", "class": "I" },
+      { "test": "Patch testing", "finding": "Nickel and cobalt in the standard series; relevant in a large proportion of chronic cases", "class": "IIa" },
+      { "test": "Fungal skin scrapings (KOH/culture)", "finding": "Foot dermatophyte can provoke a palmar id reaction — treat the foot", "class": "IIa" },
+      { "test": "Skin biopsy", "finding": "Not usually needed; shows spongiosis and intraepidermal vesicles if performed", "class": "III" }
+    ],
+    "treatment": [
+      { "line": "First-line — acute episode", "items": [
+        "Potent topical corticosteroid under occlusion",
+        "Cool compresses, emollient",
+        "Drain large vesicles only if painful, using sterile technique"
+      ] },
+      { "line": "Second-line", "items": [
+        "Topical calcineurin inhibitor for maintenance",
+        "Avoid nickel and cobalt if patch testing is positive",
+        "Treat coexisting fungal foot infection"
+      ] },
+      { "line": "Third-line", "items": [
+        "Short oral corticosteroid course for severe episodes",
+        "Phototherapy (PUVA or NB-UVB) for chronic frequent episodes",
+        "Botulinum toxin A has evidence in refractory pompholyx — specialist use",
+        "Alitretinoin in severe chronic hand eczema"
+      ] },
+      { "line": "Prevention", "items": [
+        "Identify and avoid triggers; use gloves for wet work",
+        "Regular emollient to maintain the barrier between episodes"
+      ] }
+    ],
+    "guidelines": [
+      { "source": "AAD — Eczema and atopic dermatitis guideline (dyshidrotic phenotype)", "year": 2024, "ref": "Topical steroids; patch testing for chronic cases" },
+      { "source": "EADV — Chronic hand eczema guidance", "year": 2022, "ref": "Stepwise therapy; alitretinoin for severe refractory disease" }
+    ],
+    "symptom_keys": ["palmar_vesicles", "plantar_vesicles", "deep_vesicles", "tapioca", "hand_eczema", "foot_eczema", "fissuring", "pruritus"],
+    "key_symptom_keys": ["palmar_vesicles", "deep_vesicles"],
+    "related_drugs": ["betamethasone-valerate", "tacrolimus-topical", "prednisolone", "alitretinoin"],
+    "pearls": [
+      "The sweat-gland name is a historical error; the vesicles are spongiotic, not sweat-related.",
+      "Look at the feet: a dermatophyte there can drive the hand reaction.",
+      "Nickel is the commonest identifiable trigger — but avoidance alone rarely cures it.",
+      "Fissures are what makes it disabling — the itch is bad, the cracks are worse."
+    ],
+    "prognosis_en": "Self-limiting episodes but a relapsing lifetime course in many. Occupational disability is significant in hand-intensive trades."
+  },
+  {
+    "id": "d026",
+    "slug": "drug-induced-dermatitis",
+    "name_en": "Drug-Induced Dermatitis (Morbilliform Eruption)",
+    "name_fa": "درماتیت ناشی از دارو (بثورات موربیلی‌فرم)",
+    "category": "dermatology",
+    "specialties": ["dermatology", "allergy-immunology", "clinical-pharmacology"],
+    "icd10": "L27.0",
+    "summary_en": "A symmetric, widespread maculopapular eruption typically 4-14 days after starting a culprit drug, beginning on the trunk and spreading to the limbs, often with pruritus. The key question is not the morphology — it is whether this is a benign morbilliform reaction or the first sign of a severe cutaneous adverse reaction (SJS/TEN, DRESS, AGEP).",
+    "summary_fa": "بثورات ماکولوپاپولار متقارن و منتشر، معمولاً ۴ تا ۱۴ روز پس از شروع داروی مسبب، با شروع از تنه و انتشار به اندام‌ها، اغلب همراه خارش. پرسش اصلی مورفولوژی نیست — این است که آیا واکنش موربیلی‌فرم خوش‌خیم است یا نخستین نشانهٔ واکنش شدید پوستی (SJS/TEN، DRESS، AGEP).",
+    "pathophysiology_en": "T-cell-mediated delayed hypersensitivity to a drug or its metabolite. The latency of 4-14 days reflects the time needed for clonal expansion of drug-specific T cells. Viral co-infection (EBV, HHV-6) and drug-specific HLA associations (e.g. HLA-B*57:01 with abacavir, HLA-B*15:02 with carbamazepine) modify risk.",
+    "symptoms": [
+      { "en": "Symmetric maculopapular rash starting on the trunk, spreading centripetally to limbs", "fa": "بثورات ماکولوپاپولار متقارن با شروع از تنه و انتشار به اندام‌ها", "key": true },
+      { "en": "Onset 4-14 days after the culprit drug started", "fa": "شروع ۴ تا ۱۴ روز پس از آغاز داروی مسبب", "key": true },
+      { "en": "Pruritus, sometimes low-grade fever", "fa": "خارش، گاهی تب خفیف" },
+      { "en": "Recent new drug, especially beta-lactams, sulfonamides, allopurinol, AEDs, NSAIDs", "fa": "داروی جدید، به‌ویژه بتالاکتام‌ها، سولفونامیدها، آل‌پورینول، داروهای ضدصرع، NSAID" },
+      { "en": "No mucosal involvement, no blistering, no facial oedema in the benign form", "fa": "بدون درگیری مخاطی، بدون تاول و بدون ادم صورت در فرم خوش‌خیم" }
+    ],
+    "red_flags": [
+      "Mucosal involvement (oral, ocular, genital erosions) — SJS/TEN until proven otherwise; stop drug, admit, urgent dermatology",
+      "Blistering, Nikolsky-positive skin, or sheets of desquamation — TEN; burn-unit-level care",
+      "Facial oedema, eosinophilia, fever and internal organ involvement — DRESS; check LFT, renal function, full blood count",
+      "Neutropenia or thrombocytopenia with a rash — stop the drug and admit",
+      "Pustules in flexures with fever — AGEP; stop culprit drug"
+    ],
+    "diagnostics": [
+      { "test": "Alertness to severe cutaneous adverse reaction (SCAR) signatures: SCORTEN, mucous membranes, % BSA detachment", "finding": "This is the decisive test — a benign morbilliform rash and early SJS look identical on day 1", "class": "I" },
+      { "test": "Full blood count with eosinophils, LFT, renal function, and urinalysis", "finding": "Eosinophilia and transaminitis suggest DRESS; abnormalities indicate internal organ involvement", "class": "I" },
+      { "test": "Timeline reconstruction of all drugs started in the preceding 8 weeks", "finding": "Identifies the culprit and allows a structured withdrawal", "class": "I" },
+      { "test": "Skin biopsy", "finding": "Not usually needed for benign morbilliform; essential if SCAR is suspected (interface dermatitis, epidermal necrosis)", "class": "IIa" },
+      { "test": "HLA-B*57:01 / HLA-B*15:02 where relevant", "finding": "Pre-treatment screening for abacavir and carbamazepine respectively — prevention, not diagnosis", "class": "IIa" }
+    ],
+    "treatment": [
+      { "line": "First-line", "items": [
+        "Stop the culprit drug — the single most important intervention",
+        "Emollient and a mild topical corticosteroid for symptom control",
+        "Oral antihistamine for itch (sedating at night)"
+      ] },
+      { "line": "Second-line", "items": [
+        "Potent topical corticosteroid for more inflamed areas",
+        "Short oral prednisolone course (e.g. 0.5-1 mg/kg for 5-7 days) for extensive, symptomatic morbilliform eruptions — evidence is limited and it is not for SCARs"
+      ] },
+      { "line": "Third-line / SCAR", "items": [
+        "SJS/TEN: withdraw drug, supportive care in burns or ICU, ophthalmology review, IVIG or cyclosporine per specialist",
+        "DRESS: stop drug, systemic corticosteroid with slow taper over weeks, monitor organs",
+        "AGEP: stop drug, topical steroid, supportive care"
+      ] },
+      { "line": "Prevention", "items": [
+        "Document the reaction and the drug in the allergy record — with the reaction type, because 'rash' is not enough",
+        "Pre-treatment HLA screening where guidelines require it",
+        "Avoid re-challenge; cross-reactivity is drug-class dependent"
+      ] }
+    ],
+    "guidelines": [
+      { "source": "AAD — Drug-induced dermatoses guidance", "year": 2016, "ref": "SCAR recognition and immediate drug withdrawal" },
+      { "source": "BSACI guidance on drug allergy", "year": 2019, "ref": "Investigation and documentation of drug-induced reactions" },
+      { "source": "EAACI position paper — SJS/TEN and DRESS", "year": 2021, "ref": "Diagnostic criteria and acute management" }
+    ],
+    "symptom_keys": ["drug_rash", "maculopapular", "truncal_rash", "symmetrical_rash", "fever", "eosinophilia", "mucosal_erosions", "blistering", "recent_drug"],
+    "key_symptom_keys": ["drug_rash", "mucosal_erosions"],
+    "related_drugs": ["prednisolone", "hydrocortisone", "cetirizine", "chlorphenamine"],
+    "pearls": [
+      "The morphology is not the diagnosis; the question is whether a mucous membrane is involved.",
+      "Day 1 benign morbilliform and day 1 SJS are the same rash. Re-examine, do not reassure prematurely.",
+      "The 4-14 day latency is a clue, not a rule — DRESS can present at 6 weeks.",
+      "A rash is not an allergy. Document the reaction type or the record becomes useless and the patient loses a safe drug."
+    ],
+    "prognosis_en": "Benign morbilliform reactions resolve in 1-2 weeks after withdrawal. SCARs carry mortality of 5-10% (DRESS) to 30%+ (TEN) and require specialist care."
+  },
+  {
+    "id": "d027",
+    "slug": "plaque-psoriasis",
+    "name_en": "Plaque Psoriasis",
+    "name_fa": "پسوریازیس پلاکی",
+    "category": "dermatology",
+    "specialties": ["dermatology", "rheumatology"],
+    "icd10": "L40.0",
+    "summary_en": "Well-demarcated erythematous plaques with silvery-white scale on extensor surfaces, scalp and sacrum, with absent or minimal itch in most and often nail and joint involvement. Sharply demarcated plaques and nail changes are what separate it from eczema at the bedside.",
+    "summary_fa": "پلاک‌های اریتماتوز با مرز واضح و پوستهٔ سفید-نقره‌ای روی سطوح اکستانسور، سر و ساکروم، با خارش غایب یا خفیف در بیشتر موارد و اغلب درگیری ناخن و مفصل. پلاک‌های با مرز تیز و تغییرات ناخن آن را از اگزما جدا می‌کند.",
+    "pathophysiology_en": "IL-23/Th17-driven immune activation with TNF-α and IL-17 producing keratinocyte hyperproliferation, giving a 7-day instead of 28-day turnover. Associated with metabolic syndrome, cardiovascular disease, IBD and psoriatic arthritis. Koebner phenomenon means trauma produces new lesions.",
+    "symptoms": [
+      { "en": "Sharply demarcated plaques with silvery-white scale", "fa": "پلاک‌های با مرز تیز و پوستهٔ سفید-نقره‌ای", "key": true },
+      { "en": "Extensor surfaces — elbows, knees, scalp, sacrum", "fa": "سطوح اکستانسور — آرنج، زانو، سر، ساکروم", "key": true },
+      { "en": "Nail pitting, onycholysis, oil-drop sign", "fa": "گودی ناخن، آنیکولیز، نشانهٔ قطرهٔ روغن", "key": true },
+      { "en": "Auspitz sign — pinpoint bleeding on scale removal", "fa": "نشانهٔ آوسپیتز — خونریزی نقطه‌ای با برداشتن پوسته" },
+      { "en": "Joint pain and swelling — psoriatic arthritis", "fa": "درد و تورم مفصل — آرتریت پسوریاتیک" },
+      { "en": "Koebner phenomenon at sites of trauma", "fa": "پدیدهٔ کوبنر در محل ضربه" }
+    ],
+    "red_flags": [
+      "Generalised pustular psoriasis with fever and malaise — emergency, admit",
+      "Erythrodermic psoriasis — temperature dysregulation and high-output failure risk, admit",
+      "Psoriatic arthritis not treated early — irreversible joint damage",
+      "Suicidal ideation in severe disease — psoriasis carries a significant psychiatric burden"
+    ],
+    "diagnostics": [
+      { "test": "Clinical morphology and distribution", "finding": "Sharply demarcated plaques with scale on extensor surfaces; diagnosis is clinical", "class": "I" },
+      { "test": "PASI and BSA scoring", "finding": "Severity: BSA >10% or PASI >10 defines moderate-severe disease for systemic therapy", "class": "I" },
+      { "test": "Nail examination", "finding": "Pitting and onycholysis support psoriasis and predict arthritis", "class": "I" },
+      { "test": "Joint assessment ± imaging", "finding": "Psoriatic arthritis in up to 30%; CASPAR criteria used clinically", "class": "I" },
+      { "test": "Skin biopsy", "finding": "If the diagnosis is uncertain: parakeratosis, Munro microabscesses, regular acanthosis", "class": "IIa" },
+      { "test": "Metabolic screening — BMI, blood pressure, lipids, HbA1c", "finding": "Increased cardiovascular risk; part of comprehensive care", "class": "IIa" }
+    ],
+    "treatment": [
+      { "line": "First-line — limited disease", "items": [
+        "Topical corticosteroid (potent) and vitamin D analogue (calcipotriol) — combination is more effective than either alone",
+        "Emollient and scale reduction (salicylic acid 5-10% in petrolatum)",
+        "Coal tar or anthralin for scalp"
+      ] },
+      { "line": "Second-line", "items": [
+        "Phototherapy (NB-UVB) for widespread disease",
+        "Methotrexate for moderate-severe or joint disease",
+        "Acitretin — less effective but used in specific cases (avoid in pregnancy)"
+      ] },
+      { "line": "Third-line — moderate-severe, or failed second-line", "items": [
+        "Biologic: TNF inhibitors (adalimumab, etanercept), IL-17 inhibitors (secukinumab, ixekizumab), IL-23 inhibitors (risankizumab, guselkumab), IL-12/23 (ustekinumab)",
+        "Apremilast (PDE4 inhibitor) as an oral option",
+        "Small molecule: deucravacitinib (TYK2) — newer oral option"
+      ] },
+      { "line": "Acute/emergency", "items": [
+        "Pustular or erythrodermic psoriasis: admit, fluids, systemic therapy per specialist",
+        "Screen for infection and hypocalcaemia in generalised pustular psoriasis"
+      ] },
+      { "line": "Prevention and comorbidity", "items": [
+        "Weight management (obesity reduces biologic response), smoking cessation, alcohol reduction",
+        "Cardiovascular risk factor screening and treatment",
+        "Screen for depression and psoriatic arthritis at every review"
+      ] }
+    ],
+    "guidelines": [
+      { "source": "AAD-NPF — Psoriasis guidelines (topical, phototherapy, systemic, biologic)", "year": 2020, "ref": "Stepwise approach; PASI/BSA thresholds for systemic therapy" },
+      { "source": "EADV — Psoriasis vulgaris guideline", "year": 2020, "ref": "Combination topical therapy; biologic sequencing" },
+      { "source": "GRAPPA — Psoriatic arthritis recommendations", "year": 2021, "ref": "Early treatment of joint disease; domain-based therapy" }
+    ],
+    "symptom_keys": ["silvery_scale", "well_demarcated_plaques", "extensor_rash", "nail_pitting", "onycholysis", "auspitz", "koebner", "joint_pain", "scalp_plaque", "sacral_plaque"],
+    "key_symptom_keys": ["silvery_scale", "well_demarcated_plaques"],
+    "related_drugs": ["calcipotriol", "betamethasone-valerate", "methotrexate", "adalimumab", "secukinumab", "ustekinumab", "apremilast"],
+    "pearls": [
+      "Sharp borders and silvery scale. Eczema is ill-defined with a different scale.",
+      "Look at the nails — pitting and onycholysis are the most reliable bedside discriminator, and they predict arthritis.",
+      "Itch is often mild. Severe itch argues for eczema or a mixed picture.",
+      "Do not miss the joints. Skin disease is visible; joint damage is silent until it is irreversible."
+    ],
+    "prognosis_en": "Chronic, relapsing, not curable but highly controllable. Modern biologics achieve clear or almost-clear skin in the majority. Cardiovascular comorbidity reduces life expectancy more than the skin disease itself."
+  }
+]

@@ -1,0 +1,337 @@
+{
+  "$comment": [
+    "PROGNOSTIC AND RISK MODELS — a registry, not a calculator.",
+    "",
+    "The brief requires that every model expose its population, version, inputs,",
+    "calibration, discrimination and validation status. Each of those is a place",
+    "where a claim could be inflated, so each is recorded with the same",
+    "discipline as the evidence registry.",
+    "",
+    "  discrimination  — the c-statistic from the derivation or validation study,",
+    "                    with the cohort it came from. Never a single number in",
+    "                    isolation, because a c-statistic from the derivation",
+    "                    cohort is optimistic by construction.",
+    "  calibration     — reported as whatever the source actually reports. Where",
+    "                    a model's calibration has not been formally assessed,",
+    "                    that is stated rather than left blank, because a blank",
+    "                    reads as unremarkable.",
+    "  validation      — derivation_only, external, or multiple_external. A model",
+    "                    validated only in its derivation cohort is not a",
+    "                    validated model in the ordinary clinical sense.",
+    "",
+    "NO MODEL HERE IS IMPLEMENTED BY THIS PLATFORM FOR PROGNOSTICATION. This",
+    "registry exists so a clinician can see what a score's provenance is before",
+    "deciding whether to use it. Two of the calculators shipped elsewhere in the",
+    "platform are explicitly flagged demo-unvalidated, and the reason is visible",
+    "here.",
+    "",
+    "All figures below are as published. Where a number could not be confirmed",
+    "from the primary publication, the field says so instead of guessing."
+  ],
+
+  "version": "1.0.0",
+  "last_updated": "2026-12-10",
+
+  "models": [
+    {
+      "id": "cha2ds2-va",
+      "name_en": "CHA2DS2-VA",
+      "name_fa": "CHA2DS2-VA",
+      "purpose_en": "Stroke risk stratification in non-valvular atrial fibrillation, replacing the sex-dependent CHA2DS2-VASc in the 2024 ESC guideline.",
+      "purpose_fa": "طبقه‌بندی خطر سکته در فیبریلاسیون دهلیزی غیر دریچه‌ای؛ جایگزین CHA2DS2-VASc وابسته به جنسیت در راهنمای ۲۰۲۴ ESC.",
+      "outcome_en": "Ischaemic stroke or systemic embolism",
+      "outcome_fa": "سکته ایسکمیک یا آمبولی سیستمیک",
+      "population": {
+        "en": "Adults with non-valvular atrial fibrillation",
+        "fa": "بزرگسالان با فیبریلاسیون دهلیزی غیر دریچه‌ای",
+        "note_en": "Derived from cohorts that largely predate DOACs and the sex-free revision.",
+        "note_fa": "برگرفته از کوهورت‌هایی که عمدتاً پیش از DOACها و بازنگری بدون جنسیت هستند."
+      },
+      "version": "2024 ESC revision (sex removed)",
+      "inputs": ["heart_failure", "hypertension", "age_75", "age_65_74", "diabetes", "stroke_history", "vascular_disease"],
+      "discrimination": {
+        "c_statistic": null,
+        "cohort_en": "Not recorded. The raw c-statistic from the derivation cohorts was not confirmed from the primary source, so it is not stated here.",
+        "cohort_fa": "ثبت نشده. c-statistic خام از کوهورت‌های اشتقاق از منبع اصلی تأیید نشد و بنابراین اینجا ذکر نمی‌شود."
+      },
+      "calibration": {
+        "reported": false,
+        "note_en": "Calibration of this score is generally poor at the individual-patient level; it is used to decide whether anticoagulation is indicated, not to quantify an individual's absolute risk here.",
+        "note_fa": "کالیبراسیون این امتیاز در سطح بیمار منفرد عموماً ضعیف است؛ برای تصمیم درباره نشانه ضدانعقاد استفاده می‌شود، نه برای بیان کمّی خطر مطلق یک فرد در اینجا."
+      },
+      "validation_status": "external",
+      "validation_note_en": "Extensively applied and studied in external cohorts and embedded in successive guidelines.",
+      "validation_note_fa": "به‌طور گسترده در کوهورت‌های خارجی به‌کار رفته و مطالعه شده و در راهنماهای متوالی جای گرفته است.",
+      "source_documents": ["esc-af-2024"],
+      "implemented_in_platform": true,
+      "calculator_key": "cha2ds2-va",
+      "platform_review_status": "seeded — awaiting clinical sign-off"
+    },
+    {
+      "id": "cha2ds2-vasc",
+      "name_en": "CHA2DS2-VASc",
+      "name_fa": "CHA2DS2-VASc",
+      "purpose_en": "The predecessor stroke-risk score, still in use in many settings and retained in this platform for comparison.",
+      "purpose_fa": "امتیاز خطر سکته پیشین که هنوز در بسیاری از مراکز به‌کار می‌رود و در این پلتفرم برای مقایسه حفظ شده است.",
+      "outcome_en": "Ischaemic stroke or systemic embolism",
+      "outcome_fa": "سکته ایسکمیک یا آمبولی سیستمیک",
+      "population": {
+        "en": "Adults with non-valvular atrial fibrillation",
+        "fa": "بزرگسالان با فیبریلاسیون دهلیزی غیر دریچه‌ای"
+      },
+      "version": "original",
+      "inputs": ["heart_failure", "hypertension", "age_75", "age_65_74", "diabetes", "stroke_history", "vascular_disease", "sex_female"],
+      "discrimination": {
+        "c_statistic": null,
+        "cohort_en": "Not recorded here; see the source publication.",
+        "cohort_fa": "اینجا ثبت نشده؛ به منبع اصلی مراجعه کنید."
+      },
+      "calibration": {
+        "reported": false,
+        "note_en": "Poor individual-level calibration, as with CHA2DS2-VA.",
+        "note_fa": "کالیبراسیون ضعیف در سطح فرد، مانند CHA2DS2-VA."
+      },
+      "validation_status": "external",
+      "validation_note_en": "Superseded by CHA2DS2-VA in the 2024 ESC guideline but still widely used.",
+      "validation_note_fa": "در راهنمای ۲۰۲۴ ESC با CHA2DS2-VA جایگزین شد اما هنوز گسترده است.",
+      "source_documents": ["esc-af-2024"],
+      "implemented_in_platform": true,
+      "calculator_key": "cha2ds2-vasc",
+      "platform_review_status": "seeded — awaiting clinical sign-off"
+    },
+    {
+      "id": "has-bled",
+      "name_en": "HAS-BLED",
+      "name_fa": "HAS-BLED",
+      "purpose_en": "Bleeding risk in atrial fibrillation, intended to identify modifiable risk factors rather than to exclude patients from anticoagulation.",
+      "purpose_fa": "خطر خونریزی در فیبریلاسیون دهلیزی؛ با هدف شناسایی عوامل خطر قابل اصلاح، نه منع بیماران از ضدانعقاد.",
+      "outcome_en": "Major bleeding on anticoagulation",
+      "outcome_fa": "خونریزی عمده در حین ضدانعقاد",
+      "population": {
+        "en": "Adults with atrial fibrillation considered for anticoagulation",
+        "fa": "بزرگسالان با فیبریلاسیون دهلیزی که برای ضدانعقاد در نظر گرفته می‌شوند"
+      },
+      "version": "original",
+      "inputs": ["hypertension", "renal_dysfunction", "liver_dysfunction", "stroke_history", "bleeding_history", "labile_inr", "age_65", "drugs_alcohol"],
+      "discrimination": {
+        "c_statistic": null,
+        "cohort_en": "Modest discrimination, generally around 0.6–0.7 in external cohorts; not confirmed from primary source here.",
+        "cohort_fa": "تمایز متوسط، عموماً حدود ۰٫۶ تا ۰٫۷ در کوهورت‌های خارجی؛ اینجا از منبع اصلی تأیید نشده."
+      },
+      "calibration": {
+        "reported": false,
+        "note_en": "Limited. The score is a prompt to address modifiable risks, not a prediction of an individual's bleeding probability.",
+        "note_fa": "محدود. امتیاز یادآوری برای رفع خطرهای قابل اصلاح است، نه پیش‌بینی احتمال خونریزی فرد."
+      },
+      "validation_status": "external",
+      "validation_note_en": "A high score is not, by itself, a reason to withhold anticoagulation.",
+      "validation_note_fa": "امتیاز بالا به‌تنهایی دلیلی برای منع ضدانعقاد نیست.",
+      "source_documents": ["esc-af-2024"],
+      "implemented_in_platform": true,
+      "calculator_key": "has-bled",
+      "platform_review_status": "seeded — awaiting clinical sign-off"
+    },
+    {
+      "id": "heart-score",
+      "name_en": "HEART score",
+      "name_fa": "امتیاز HEART",
+      "purpose_en": "Short-term major adverse cardiac event risk in undifferentiated chest pain presenting to the emergency department.",
+      "purpose_fa": "خطر کوتاه‌مدت رویداد قلبی نامطلوب عمده در درد قفسه سینه تمایزنیافته در اورژانس.",
+      "outcome_en": "Major adverse cardiac events within 6 weeks",
+      "outcome_fa": "رویدادهای قلبی نامطلوب عمده در ۶ هفته",
+      "population": {
+        "en": "Adults with undifferentiated chest pain in the emergency department",
+        "fa": "بزرگسالان با درد قفسه سینه تمایزنیافته در اورژانس"
+      },
+      "version": "original",
+      "inputs": ["history", "ecg", "age", "risk_factors", "troponin"],
+      "discrimination": {
+        "c_statistic": 0.83,
+        "cohort_en": "Approximately 0.83 in the validation literature; a range is reported across studies rather than a single figure.",
+        "cohort_fa": "حدود ۰٫۸۳ در متون اعتبارسنجی؛ در مطالعات مختلف دامنه‌ای گزارش می‌شود نه یک عدد."
+      },
+      "calibration": {
+        "reported": true,
+        "note_en": "Has been assessed in external cohorts; low scores are associated with a very low event rate, which is the property that makes chest-pain pathways usable.",
+        "note_fa": "در کوهورت‌های خارجی ارزیابی شده؛ امتیاز پایین با نرخ رویداد بسیار کم همراه است و همین ویژگی مسیرهای درد قفسه سینه را کاربردی می‌کند."
+      },
+      "validation_status": "multiple_external",
+      "validation_note_en": "One of the better-validated chest pain scores, but it still does not replace serial troponin and clinical judgment.",
+      "validation_note_fa": "یکی از امتیازهای درد قفسه سینه با اعتبارسنجی بهتر، اما هنوز جایگزین تروپونین سریال و قضاوت بالینی نیست.",
+      "source_documents": ["esc-acs-2023"],
+      "implemented_in_platform": true,
+      "calculator_key": "heart",
+      "platform_review_status": "seeded — awaiting clinical sign-off"
+    },
+    {
+      "id": "grace",
+      "name_en": "GRACE 2.0",
+      "name_fa": "GRACE 2.0",
+      "purpose_en": "In-hospital and 6-month mortality risk in acute coronary syndrome.",
+      "purpose_fa": "خطر مرگ در بیمارستان و ۶ ماه در سندرم حاد کرونری.",
+      "outcome_en": "All-cause mortality",
+      "outcome_fa": "مرگ به هر علت",
+      "population": {
+        "en": "Adults with acute coronary syndrome",
+        "fa": "بزرگسالان با سندرم حاد کرونری"
+      },
+      "version": "2.0",
+      "inputs": ["age", "heart_rate", "systolic_bp", "creatinine", "killip_class", "cardiac_arrest", "st_deviation", "enzyme_elevation"],
+      "discrimination": {
+        "c_statistic": 0.82,
+        "cohort_en": "Approximately 0.82 in the GRACE registry for in-hospital mortality.",
+        "cohort_fa": "حدود ۰٫۸۲ در ثبت GRACE برای مرگ در بیمارستان."
+      },
+      "calibration": {
+        "reported": true,
+        "note_en": "Assessed in the derivation registry and in external cohorts.",
+        "note_fa": "در ثبت اشتقاق و کوهورت‌های خارجی ارزیابی شده."
+      },
+      "validation_status": "multiple_external",
+      "validation_note_en": "Well validated in ACS, but the platform's implementation is a demonstration and is flagged as unvalidated.",
+      "validation_note_fa": "در ACS به‌خوبی اعتبارسنجی شده، اما پیاده‌سازی پلتفرم نمایشی است و به‌عنوان اعتبارسنجی‌نشده برچسب خورده.",
+      "source_documents": ["esc-acs-2023"],
+      "implemented_in_platform": true,
+      "calculator_key": "grace",
+      "platform_implementation_status": "demo-unvalidated",
+      "platform_review_status": "seeded — awaiting clinical sign-off",
+      "platform_caveat_en": "The published model is well validated. This platform's implementation of it has not been checked against the original, so it is labelled demo-unvalidated and must not be relied on.",
+      "platform_caveat_fa": "مدل منتشرشده به‌خوبی اعتبارسنجی شده است. پیاده‌سازی این پلتفرم در برابر نسخه اصلی بررسی نشده و بنابراین اعتبارسنجی‌نشده برچسب خورده و نباید به آن اتکا کرد."
+    },
+    {
+      "id": "timi-nstemi",
+      "name_en": "TIMI risk score (NSTEMI/UA)",
+      "name_fa": "امتیاز خطر TIMI (NSTEMI/UA)",
+      "purpose_en": "14-day risk of death, myocardial infarction or urgent revascularisation in unstable angina / NSTEMI.",
+      "purpose_fa": "خطر ۱۴ روزه مرگ، انفارکتوس میوکارد یا بازگشایی عروق فوری در آنژین ناپایدار / NSTEMI.",
+      "outcome_en": "Death, MI or urgent revascularisation at 14 days",
+      "outcome_fa": "مرگ، MI یا بازگشایی عروق فوری در ۱۴ روز",
+      "population": {
+        "en": "Adults with unstable angina or NSTEMI",
+        "fa": "بزرگسالان با آنژین ناپایدار یا NSTEMI"
+      },
+      "version": "original",
+      "inputs": ["age_65", "risk_factors_3", "known_cad", "aspirin_7d", "severe_angina", "st_changes", "marker_elevation"],
+      "discrimination": {
+        "c_statistic": 0.65,
+        "cohort_en": "Modest, around 0.65 in the derivation cohort.",
+        "cohort_fa": "متوسط، حدود ۰٫۶۵ در کوهورت اشتقاق."
+      },
+      "calibration": {
+        "reported": false,
+        "note_en": "Limited; the score's value is in risk stratification for treatment intensity rather than individual prediction.",
+        "note_fa": "محدود؛ ارزش امتیاز در طبقه‌بندی خطر برای شدت درمان است، نه پیش‌بینی فرد."
+      },
+      "validation_status": "external",
+      "validation_note_en": "Partially superseded by troponin-based pathways and the GRACE score in contemporary practice.",
+      "validation_note_fa": "در عمل امروز تا حدی با مسیرهای مبتنی بر تروپونین و امتیاز GRACE جایگزین شده است.",
+      "source_documents": ["esc-acs-2023"],
+      "implemented_in_platform": true,
+      "calculator_key": "timi-nstemi",
+      "platform_implementation_status": "demo-unvalidated",
+      "platform_review_status": "seeded — awaiting clinical sign-off",
+      "platform_caveat_en": "As with GRACE, the published model is validated but this platform's implementation is not, and is labelled accordingly.",
+      "platform_caveat_fa": "مانند GRACE، مدل منتشرشده اعتبارسنجی شده اما پیاده‌سازی این پلتفرم نه، و همین‌گونه برچسب خورده است."
+    },
+    {
+      "id": "h2fpef",
+      "name_en": "H2FPEF score",
+      "name_fa": "امتیاز H2FPEF",
+      "purpose_en": "Probability that dyspnoea is due to heart failure with preserved ejection fraction, in patients with preserved LVEF.",
+      "purpose_fa": "احتمال اینکه تنگی نفس ناشی از نارسایی قلب با کسر جهشی حفظ‌شده باشد، در بیماران با LVEF حفظ‌شده.",
+      "outcome_en": "HFpEF as adjudicated by invasive haemodynamics",
+      "outcome_fa": "HFpEF تأییدشده با همودینامیک تهاجمی",
+      "population": {
+        "en": "Adults with unexplained dyspnoea and preserved ejection fraction",
+        "fa": "بزرگسالان با تنگی نفس نامشخص و کسر جهشی حفظ‌شده"
+      },
+      "version": "original",
+      "inputs": ["bmi", "af", "age", "pulmonary_hypertension", "lateral_e_prime", "filling_pressures"],
+      "discrimination": {
+        "c_statistic": 0.84,
+        "cohort_en": "Approximately 0.84 in the derivation cohort, which is optimistic; external performance is lower.",
+        "cohort_fa": "حدود ۰٫۸۴ در کوهورت اشتقاق که خوش‌بینانه است؛ عملکرد خارجی پایین‌تر است."
+      },
+      "calibration": {
+        "reported": true,
+        "note_en": "Assessed, with reasonable calibration across the score range in the derivation study.",
+        "note_fa": "ارزیابی شده، با کالیبراسیون قابل قبول در گستره امتیاز در مطالعه اشتقاق."
+      },
+      "validation_status": "external",
+      "validation_note_en": "External performance is modestly lower than derivation. It performs best as a rule-in tool at high scores and poorly at discriminating in the middle range.",
+      "validation_note_fa": "عملکرد خارجی به‌طور متوسط پایین‌تر از اشتقاق است. در امتیازهای بالا به‌عنوان ابزار تأیید بهتر عمل می‌کند و در میانه ضعیف است.",
+      "source_documents": ["esc-hf-2021", "ahaj-hf-2022"],
+      "implemented_in_platform": true,
+      "calculator_key": "h2fpef",
+      "platform_review_status": "seeded — awaiting clinical sign-off"
+    },
+    {
+      "id": "wells-pe",
+      "name_en": "Wells score for pulmonary embolism",
+      "name_fa": "امتیاز Wells برای آمبولی ریه",
+      "purpose_en": "Pre-test probability of pulmonary embolism, used to decide whether D-dimer or imaging is the next step.",
+      "purpose_fa": "احتمال پیش‌آزمون آمبولی ریه، برای تصمیم درباره گام بعدی: D-dimer یا تصویربرداری.",
+      "outcome_en": "Confirmed pulmonary embolism",
+      "outcome_fa": "آمبولی ریه تأییدشده",
+      "population": {
+        "en": "Adults with suspected pulmonary embolism",
+        "fa": "بزرگسالان با شک به آمبولی ریه"
+      },
+      "version": "original",
+      "inputs": ["dvt_signs", "pe_likely", "heart_rate", "immobilisation", "prior_vte", "haemoptysis", "malignancy"],
+      "discrimination": {
+        "c_statistic": 0.76,
+        "cohort_en": "Approximately 0.76 in validation studies.",
+        "cohort_fa": "حدود ۰٫۷۶ در مطالعات اعتبارسنجی."
+      },
+      "calibration": {
+        "reported": true,
+        "note_en": "Calibrated well enough to support the three-tier probability scheme in the validated pathways.",
+        "note_fa": "به‌اندازه کافی کالیبره است تا طرح احتمال سه‌سطحی در مسیرهای اعتبارسنجی‌شده را پشتیبانی کند."
+      },
+      "validation_status": "multiple_external",
+      "validation_note_en": "Valid in conjunction with D-dimer algorithms; using the score without its downstream algorithm loses most of its value.",
+      "validation_note_fa": "در همراهی با الگوریتم‌های D-dimer معتبر است؛ استفاده از امتیاز بدون الگوریتم پایین‌دستی بیشتر ارزش آن را از بین می‌برد.",
+      "source_documents": ["esc-pe-2019"],
+      "implemented_in_platform": true,
+      "calculator_key": "wells-pe",
+      "platform_review_status": "seeded — awaiting clinical sign-off"
+    },
+    {
+      "id": "heart-failure-risk",
+      "name_en": "MAGGIC / HFA-ICOS style risk stratification",
+      "name_fa": "طبقه‌بندی خطر سبک MAGGIC / HFA-ICOS",
+      "purpose_en": "Prognostic stratification in established heart failure, and baseline cardiovascular toxicity risk before cardiotoxic therapy.",
+      "purpose_fa": "طبقه‌بندی پیش‌آگهی در نارسایی قلب شناخته‌شده و خطر پایه سمیت قلبی پیش از درمان کاردیوتوکسیک.",
+      "outcome_en": "Mortality; cardiotoxicity during therapy",
+      "outcome_fa": "مرگ‌ومیر؛ سمیت قلبی در طول درمان",
+      "population": {
+        "en": "Adults with heart failure; adults beginning cardiotoxic anticancer therapy",
+        "fa": "بزرگسالان با نارسایی قلب؛ بزرگسالان آغازکننده درمان ضدسرطان کاردیوتوکسیک"
+      },
+      "version": "not implemented",
+      "inputs": [],
+      "discrimination": {
+        "c_statistic": null,
+        "cohort_en": "Not recorded: this platform does not implement these models and the figures are outside its scope.",
+        "cohort_fa": "ثبت نشده: این پلتفرم این مدل‌ها را پیاده‌سازی نمی‌کند و اعداد خارج از دامنه آن است."
+      },
+      "calibration": {
+        "reported": false,
+        "note_en": "Not applicable here.",
+        "note_fa": "اینجا مصداق ندارد."
+      },
+      "validation_status": "multiple_external",
+      "validation_note_en": "Listed so that a reader can see what exists. The registry records models the platform does not offer, which is itself useful information.",
+      "validation_note_fa": "ذکر شده تا خواننده ببیند چه چیزی وجود دارد. ثبت مدل‌هایی را که پلتفرم ارائه نمی‌کند نیز ثبت می‌کند که خودش اطلاعات مفیدی است.",
+      "source_documents": ["esc-hf-2021"],
+      "implemented_in_platform": false,
+      "platform_review_status": "reference only"
+    }
+  ],
+
+  "methods": {
+    "en": "Each record is transcribed from the primary publication and guideline that cites it. A c-statistic is recorded with the cohort it came from; where a figure could not be confirmed from the primary source it is left null with an explanation, never filled with a plausible-looking number. 'implemented_in_platform' distinguishes a model this platform offers from one it merely documents.",
+    "fa": "هر رکورد از انتشار اصلی و راهنمایی که به آن استناد می‌کند برگردانده شده است. c-statistic با کوهورت مربوط ثبت می‌شود؛ هرگاه عددی از منبع اصلی تأیید نشده باشد، خالی با توضیح می‌ماند و هرگز با عددی محتمل پر نمی‌شود. «implemented_in_platform» مدلی را که پلتفرم ارائه می‌دهد از مدلی که فقط مستند می‌کند جدا می‌کند."
+  }
+}

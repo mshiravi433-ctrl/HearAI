@@ -1,0 +1,394 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   THEME TOKENS
+   Two complete palettes. The semantic variables below are what the Tailwind
+   colours resolve to, so a component written once renders correctly in both
+   themes. Clinical accents (mint/sky/coral/violet) stay constant because they
+   encode meaning, not decoration.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --font-ui: ui-sans-serif;
+  --font-display: ui-sans-serif;
+  color-scheme: dark;
+
+  /* surfaces */
+  --ink-950: #060b14;
+  --ink-900: #0b1220;
+  --ink-800: #111a2c;
+  --ink-700: #182238;
+  --ink-600: #24314c;
+
+  --bg-base: #060b14;
+  --bg-elevated: #0b1220;
+
+  /* foreground ramp */
+  --fg-strong: #f1f5f9;
+  --fg: #cbd5e1;
+  --fg-muted: #94a3b8;
+  --fg-subtle: #7c8ba3;
+  --fg-faint: #5b6b83;
+
+  /* glass */
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-strong: rgba(255, 255, 255, 0.16);
+  --glass-fill: rgba(255, 255, 255, 0.035);
+  --glass-fill-strong: rgba(255, 255, 255, 0.07);
+
+  /* accents */
+  --accent-cyan: #22d3ee;
+  --accent-blue: #3b82f6;
+  --accent-violet: #a78bfa;
+  --accent-teal: #2dd4bf;
+  --accent-glow: rgba(34, 211, 238, 0.35);
+  --accent-glow-ring: rgba(34, 211, 238, 0.28);
+
+  /* shadows */
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --shadow-glass: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 24px 64px -24px rgba(0, 0, 0, 0.85);
+  --shadow-float: 0 32px 80px -32px rgba(0, 0, 0, 0.9);
+
+  --bg-atmosphere: radial-gradient(70rem 38rem at 108% -12%, rgba(34, 211, 238, 0.14), transparent 62%),
+    radial-gradient(52rem 30rem at -8% 2%, rgba(139, 92, 246, 0.12), transparent 58%),
+    radial-gradient(46rem 34rem at 46% 118%, rgba(45, 212, 191, 0.10), transparent 62%),
+    linear-gradient(180deg, #070d18 0%, #060b14 48%, #05090f 100%);
+
+  --grid-line: rgba(148, 163, 184, 0.055);
+
+  /* ---- conversation surfaces (Grok-shaped) ----
+     The chat canvas, the raised composer, and the hairline that separates them.
+     These are roles, not colours: light mode redefines them below, so a plugin
+     written once renders in both themes. */
+  --chat-canvas: #0a0a0a;
+  --chat-surface: #161616;
+  --chat-bubble: rgba(255, 255, 255, 0.08);
+  --hairline: rgba(255, 255, 255, 0.10);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
+  --hover-wash: rgba(255, 255, 255, 0.06);
+  --accent-grok: #1d9bf0;
+  --accent-grok-ink: #ffffff;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* surfaces — clinical white with a faint blue cast */
+  --ink-950: #f6f8fc;
+  --ink-900: #ffffff;
+  --ink-800: #f1f5fb;
+  --ink-700: #e5ebf5;
+  --ink-600: #d3dded;
+
+  --bg-base: #f6f8fc;
+  --bg-elevated: #ffffff;
+
+  /* foreground ramp — dark enough for AA on white */
+  --fg-strong: #0b1526;
+  --fg: #1e2c42;
+  --fg-muted: #44586f;
+  --fg-subtle: #5d7089;
+  --fg-faint: #7b8ca3;
+
+  /* glass — light frosted surfaces */
+  --glass-border: rgba(15, 35, 66, 0.11);
+  --glass-border-strong: rgba(15, 35, 66, 0.2);
+  --glass-fill: rgba(255, 255, 255, 0.72);
+  --glass-fill-strong: rgba(255, 255, 255, 0.92);
+
+  --accent-cyan: #0891b2;
+  --accent-blue: #2563eb;
+  --accent-violet: #7c3aed;
+  --accent-teal: #0d9488;
+  --accent-glow: rgba(37, 99, 235, 0.22);
+  --accent-glow-ring: rgba(37, 99, 235, 0.22);
+
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.9) inset,
+    0 1px 2px 0 rgba(15, 35, 66, 0.06), 0 12px 28px -18px rgba(15, 35, 66, 0.28);
+  --shadow-glass: 0 1px 0 0 rgba(255, 255, 255, 0.95) inset,
+    0 2px 4px 0 rgba(15, 35, 66, 0.05), 0 20px 48px -24px rgba(15, 35, 66, 0.24);
+  --shadow-float: 0 28px 64px -28px rgba(15, 35, 66, 0.34);
+
+  --bg-atmosphere: radial-gradient(64rem 34rem at 106% -14%, rgba(37, 99, 235, 0.10), transparent 60%),
+    radial-gradient(48rem 28rem at -10% 0%, rgba(124, 58, 237, 0.07), transparent 58%),
+    radial-gradient(44rem 30rem at 50% 120%, rgba(13, 148, 136, 0.07), transparent 62%),
+    linear-gradient(180deg, #fbfcfe 0%, #f5f8fd 50%, #eef3fa 100%);
+
+  --grid-line: rgba(15, 35, 66, 0.045);
+
+  /* conversation surfaces — same roles, inverted for daylight */
+  --chat-canvas: #ffffff;
+  --chat-surface: #ffffff;
+  --chat-bubble: #eef1f5;
+  --hairline: rgba(15, 35, 66, 0.12);
+  --hairline-strong: rgba(15, 35, 66, 0.22);
+  --hover-wash: rgba(15, 35, 66, 0.045);
+  --accent-grok: #0f7ad2;
+  --accent-grok-ink: #ffffff;
+}
+
+/* In light mode the accent ramp must darken to keep AA contrast on white. */
+[data-theme="light"] {
+  --tw-accent-mint: #0b7a58;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[dir="rtl"] body {
+  font-feature-settings: "ss01";
+  /* Persian needs a touch more line-height for the same readability. */
+  line-height: 1.75;
+}
+
+body {
+  background: var(--bg-atmosphere);
+  background-attachment: fixed;
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+/* A very faint grid gives the "instrument panel" feel without noise. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 78%);
+}
+
+@layer components {
+  /* ---------------------------------------------------------------- surfaces */
+  .card {
+    @apply relative rounded-2xl border shadow-card;
+    border-color: var(--glass-border);
+    background: var(--glass-fill);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  /* Premium glass: a hairline top highlight sells the "pane of glass" read. */
+  .glass {
+    @apply card overflow-hidden;
+    background: linear-gradient(
+        180deg,
+        var(--glass-fill-strong) 0%,
+        var(--glass-fill) 42%,
+        transparent 100%
+      ),
+      var(--glass-fill);
+  }
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--glass-border-strong) 22%,
+      var(--glass-border-strong) 78%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-smooth;
+  }
+  .card-hover:hover {
+    border-color: var(--glass-border-strong);
+    background: var(--glass-fill-strong);
+    box-shadow: var(--shadow-glass);
+    transform: translateY(-2px);
+  }
+
+  /* Solid surface for dense clinical data — glass would hurt legibility. */
+  .solid {
+    @apply rounded-2xl border bg-ink-900;
+    border-color: var(--glass-border);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium tracking-wide;
+    border-color: var(--glass-border);
+    background: var(--glass-fill);
+    color: var(--fg-muted);
+  }
+  button.chip:hover,
+  a.chip:hover {
+    border-color: var(--glass-border-strong);
+    color: var(--fg);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-all duration-200 ease-smooth
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan
+      disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+  }
+  .btn:active {
+    transform: scale(0.985);
+  }
+  .btn-primary {
+    @apply btn text-ink-950;
+    background: linear-gradient(135deg, #22d3ee 0%, #12b886 100%);
+    box-shadow: 0 10px 28px -12px rgba(34, 211, 238, 0.6);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 14px 34px -12px rgba(34, 211, 238, 0.75);
+  }
+  .btn-ghost {
+    @apply btn border;
+    border-color: var(--glass-border);
+    background: var(--glass-fill);
+    color: var(--fg);
+  }
+  .btn-ghost:hover {
+    border-color: var(--glass-border-strong);
+    background: var(--glass-fill-strong);
+  }
+  .btn-danger {
+    @apply btn bg-coral-500 text-white hover:bg-coral-400;
+  }
+
+  .field {
+    @apply w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors
+      placeholder:text-slate-600 focus:outline-none;
+    border-color: var(--glass-border);
+    background: var(--glass-fill);
+    color: var(--fg);
+  }
+  .field:focus {
+    border-color: var(--accent-glow-ring);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .input {
+    @apply field;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em];
+    color: var(--fg-subtle);
+  }
+
+  .section-title {
+    @apply font-display text-xl font-semibold tracking-tight;
+    color: var(--fg-strong);
+  }
+
+  .muted {
+    @apply text-sm leading-relaxed;
+    color: var(--fg-muted);
+  }
+
+  .link {
+    color: var(--accent-teal);
+    @apply underline-offset-4 hover:underline;
+  }
+
+  /* headings should not inherit the muted body colour */
+  h1, h2, h3, h4 {
+    color: var(--fg-strong);
+  }
+}
+
+/* ------------------------------------------------------------- utilities */
+.text-glow {
+  text-shadow: 0 0 24px var(--accent-glow);
+}
+
+/* Gradient text for hero numerals / brands */
+.gradient-text {
+  background: linear-gradient(120deg, var(--accent-cyan), var(--accent-violet) 65%, var(--accent-teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skeleton {
+  @apply relative overflow-hidden rounded-lg;
+  background: var(--glass-fill-strong);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.26);
+  color: var(--fg-strong);
+}
+
+/* Focus ring: always visible, never removed for aesthetics. */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--glass-border-strong);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: var(--fg-faint); }
+
+/* Flip arrows / icons that imply direction in RTL */
+html[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+
+/* Emergency styling must never be dimmed or animated away. */
+.emergency-surface {
+  border-color: rgba(242, 89, 75, 0.55) !important;
+  background: linear-gradient(180deg, rgba(217, 59, 43, 0.16), rgba(217, 59, 43, 0.08)) !important;
+}
+
+/* Deployment status page */
+main table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--glass-border); }
+main table .ok { color: #12b886; font-weight: 600; }
+main table .bad { color: #d93b2b; font-weight: 600; }
+
+/* ============================================================ reduced motion
+   Accessibility: honour the OS setting. Nothing decorative moves; nothing
+   clinical is hidden. Transitions collapse to instant. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+}
+
+/* Print: clinicians still print records. Strip glass, keep ink. */
+@media print {
+  body::before { display: none; }
+  .card, .glass { backdrop-filter: none; background: #fff; box-shadow: none; }
+  body { background: #fff; color: #000; }
+}

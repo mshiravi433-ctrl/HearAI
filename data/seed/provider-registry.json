@@ -1,0 +1,718 @@
+{
+ "version": "2026-12-11",
+ "status_legend": {
+  "CONNECTED": {
+   "en": "An adapter exists in this codebase and a live request has succeeded against it.",
+   "fa": "آداپتر در این کد وجود دارد و یک درخواست زنده با موفقیت به آن انجام شده است."
+  },
+  "AVAILABLE": {
+   "en": "An adapter exists and the provider is believed to work, but the last verification is older than the freshness window. Probe before relying on it.",
+   "fa": "آداپتر وجود دارد و انتظار می‌رود کار کند، اما آخرین تأیید قدیمی‌تر از پنجرهٔ تازگی است. پیش از اتکا، آزمون کنید."
+  },
+  "REQUIRES_API_KEY": {
+   "en": "Access is gated by an API key that is not configured in this deployment.",
+   "fa": "دسترسی به کلید API نیاز دارد که در این استقرار تنظیم نشده است."
+  },
+  "REQUIRES_SUBSCRIPTION": {
+   "en": "Access requires an institutional or personal subscription.",
+   "fa": "دسترسی به اشتراک سازمانی یا شخصی نیاز دارد."
+  },
+  "WEB_ONLY": {
+   "en": "A human can read it in a browser; there is no machine interface. It can be cited as a page, never queried.",
+   "fa": "انسان می‌تواند در مرورگر بخواند؛ رابط ماشینی ندارد. فقط به‌عنوان صفحه قابل ارجاع است، نه پرس‌وجو."
+  },
+  "LICENSE_RESTRICTED": {
+   "en": "Technically reachable, but the licence forbids the use this system would make of it. Not called.",
+   "fa": "از نظر فنی قابل دسترسی است، اما مجوز، استفاده‌ای که این سیستم می‌کند را ممنوع می‌داند. فراخوانی نمی‌شود."
+  },
+  "UNAVAILABLE": {
+   "en": "No adapter exists and none is planned, or the host refuses this runtime. The reason is stated per provider.",
+   "fa": "آداپتری وجود ندارد و برنامه‌ای هم نیست، یا میزبان این محیط اجرا را رد می‌کند. دلیل برای هر منبع ذکر شده است."
+  },
+  "ERROR": {
+   "en": "An adapter exists but the most recent request failed. The last error is recorded.",
+   "fa": "آداپتر وجود دارد اما آخرین درخواست شکست خورد. آخرین خطا ثبت شده است."
+  }
+ },
+ "verified_on": "2026-12-11",
+ "honesty_note_en": "A provider is marked CONNECTED only where an adapter exists in this repository and a real request has returned data from the production runtime. Everything else says what is missing. No entry here is aspirational.",
+ "honesty_note_fa": "یک منبع فقط زمانی CONNECTED علامت می‌خورد که آداپتر در این مخزن وجود داشته باشد و یک درخواست واقعی از محیط تولید داده برگردانده باشد. بقیه می‌گویند چه چیزی کم است. هیچ مدخلی اینجا آرزومندانه نیست.",
+ "providers": [
+  {
+   "id": "ncbi_eutils",
+   "name": "NCBI E-utilities (Entrez)",
+   "layer": "1",
+   "status": "CONNECTED",
+   "sections": [
+    "summary",
+    "epidemiology",
+    "treatment",
+    "histopathology",
+    "laboratory",
+    "special_populations"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+   "auth": "none (api_key raises the 3 req/s limit to 10)",
+   "licence": "public domain (US Government work)",
+   "commercial_use": "permitted",
+   "rate_limit": "3 requests/second without a key",
+   "freshness": "daily indexing",
+   "last_sync": "2026-12-11",
+   "error_monitoring": "recorded per request in dossier errors",
+   "adapter": true,
+   "note_en": "The spine of the system: PubMed search for literature, and the Books database to locate a StatPearls chapter by title. Verified live from the production runtime.",
+   "note_fa": "ستون فقرات سیستم: جست‌وجوی PubMed برای متون، و پایگاه Books برای یافتن فصل StatPearls با عنوان. از محیط تولید زنده تأیید شده است.",
+   "meta": {
+    "dbs": [
+     "pubmed",
+     "books"
+    ],
+    "statpearls_pattern": "{disease}[Title] AND statpearls[Book]"
+   }
+  },
+  {
+   "id": "ncbi_statpearls",
+   "name": "StatPearls (NCBI Bookshelf)",
+   "layer": "3",
+   "status": "CONNECTED",
+   "sections": [
+    "summary",
+    "laboratory",
+    "histopathology",
+    "images"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://www.ncbi.nlm.nih.gov/books",
+   "auth": "none",
+   "licence": "CC BY 4.0",
+   "commercial_use": "permitted with attribution",
+   "rate_limit": "courtesy; reuse the same request",
+   "freshness": "chapters updated on publication cycle",
+   "last_sync": "2026-12-11",
+   "error_monitoring": "chapter fetch failure recorded per section",
+   "adapter": true,
+   "note_en": "The one source that supplies real clinical reference text for *any* disease, not just the authored eight. Its chapter is fetched once per request and shared by the sections that need it.",
+   "note_fa": "تنها منبعی که متن مرجع بالینی واقعی برای *هر* بیماری فراهم می‌کند، نه فقط هشت بیماری نوشته‌شده. فصل آن یک‌بار در هر درخواست دریافت و میان بخش‌های نیازمند به اشتراک گذاشته می‌شود.",
+   "meta": {
+    "attribution": "StatPearls Publishing; CC BY 4.0",
+    "url_template": "https://www.ncbi.nlm.nih.gov/books/{accession}/"
+   }
+  },
+  {
+   "id": "europepmc",
+   "name": "Europe PMC",
+   "layer": "4",
+   "status": "CONNECTED",
+   "sections": [
+    "epidemiology",
+    "treatment",
+    "histopathology",
+    "laboratory",
+    "special_populations"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest",
+   "auth": "none",
+   "licence": "metadata open; full text varies by article licence",
+   "commercial_use": "metadata permitted; per-article licence governs full text",
+   "rate_limit": "not stated; kept to small fan-out",
+   "freshness": "daily indexing",
+   "last_sync": "2026-12-11",
+   "error_monitoring": "per-query failure kept in its slot in the fan-out",
+   "adapter": true,
+   "note_en": "Carries the five literature-driven sections for any disease, including the Iran-restricted epidemiology query. Measured at 8.2 s under load from the production runtime — the slowest source, hence concurrent section builds.",
+   "note_fa": "پنج بخش مبتنی بر متون را برای هر بیماری حمل می‌کند، از جمله پرس‌وجوی اپیدمیولوژی محدود به ایران. در بار تولید ۸٫۲ ثانیه اندازه‌گیری شد — کندترین منبع، از این‌رو ساخت هم‌زمان بخش‌ها.",
+   "meta": {
+    "sort": "P_PDATE_D desc",
+    "query_shapes": [
+     "TITLE:\"{name}\"",
+     "TITLE:\"{name}\" AND TITLE:pregnancy",
+     "TITLE:\"{name}\" AND (TITLE:Iran OR ABSTRACT:\"in Iran\")"
+    ]
+   }
+  },
+  {
+   "id": "openfda_label",
+   "name": "openFDA drug labelling",
+   "layer": "1",
+   "status": "CONNECTED",
+   "sections": [
+    "treatment"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://api.fda.gov/drug",
+   "auth": "none",
+   "licence": "public domain (US Government work)",
+   "commercial_use": "permitted",
+   "rate_limit": "240 requests/minute, 1000/day without a key",
+   "freshness": "weekly",
+   "last_sync": "2026-12-11",
+   "error_monitoring": "recorded per call",
+   "adapter": true,
+   "note_en": "Answers 'is this drug actually approved for this indication' from the US label. The only source here that speaks to regulatory approval rather than evidence.",
+   "note_fa": "به پرسش «آیا این دارو واقعاً برای این اندیکاسیون تأیید شده است» از برچسب آمریکایی پاسخ می‌دهد. تنها منبعی اینجا که از تأییدیهٔ نظارتی سخن می‌گوید، نه از شواهد."
+  },
+  {
+   "id": "rxnorm",
+   "name": "RxNorm / RxNav",
+   "layer": "1",
+   "status": "CONNECTED",
+   "sections": [
+    "treatment"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://rxnav.nlm.nih.gov/REST",
+   "auth": "none",
+   "licence": "UMLS licence required for redistribution of codes; API use permitted",
+   "commercial_use": "permitted for lookup; redistribution restricted",
+   "rate_limit": "20 requests/second",
+   "freshness": "monthly",
+   "last_sync": "2026-12-11",
+   "error_monitoring": "recorded per call",
+   "adapter": true,
+   "note_en": "Normalises a drug name to a code, which is what makes an interaction check possible at all. Reachability verified from production; not a clinical authority on its own.",
+   "note_fa": "نام دارو را به کد نرمال می‌کند، که همان چیزی است که بررسی تداخل را ممکن می‌کند. دسترسی از محیط تولید تأیید شد؛ به‌تنهایی مرجع بالینی نیست."
+  },
+  {
+   "id": "pubchem",
+   "name": "PubChem",
+   "layer": "1",
+   "status": "CONNECTED",
+   "sections": [
+    "treatment"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+   "auth": "none",
+   "licence": "public domain",
+   "commercial_use": "permitted",
+   "rate_limit": "5 requests/second, 400/minute",
+   "freshness": "continuous",
+   "last_sync": "2026-12-11",
+   "error_monitoring": "recorded per call",
+   "adapter": true,
+   "note_en": "Compound identity and properties. Reached for topical and compounded preparations, where the substance matters more than the brand.",
+   "note_fa": "هویت و خواص ترکیب. برای فرآورده‌های موضعی و ترکیبی به کار می‌رود، جایی که ماده مهم‌تر از برند است."
+  },
+  {
+   "id": "clinicaltrials",
+   "name": "ClinicalTrials.gov API v2",
+   "layer": "4",
+   "status": "CONNECTED",
+   "sections": [
+    "treatment",
+    "special_populations"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://clinicaltrials.gov/api/v2",
+   "auth": "none",
+   "licence": "public domain",
+   "commercial_use": "permitted",
+   "rate_limit": "not stated; courteous use",
+   "freshness": "daily",
+   "last_sync": "2026-12-11",
+   "error_monitoring": "recorded per call",
+   "adapter": true,
+   "note_en": "Open studies, including Iranian sites, when a treatment question outruns registered evidence. A trial is not a recommendation and is labelled as such.",
+   "note_fa": "مطالعات باز، از جمله مراکز ایرانی، هنگامی که پرسش درمانی از شواهد ثبت‌شده فراتر می‌رود. کارآزمایی توصیه نیست و به‌عنوان چنین برچسب می‌خورد."
+  },
+  {
+   "id": "dailymed",
+   "name": "DailyMed (NLM)",
+   "layer": "1",
+   "status": "CONNECTED",
+   "sections": [
+    "treatment"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://dailymed.nlm.nih.gov/dailymed/services/v2",
+   "auth": "none",
+   "licence": "public domain (US Government work)",
+   "commercial_use": "permitted",
+   "rate_limit": "not stated; courteous use",
+   "freshness": "daily",
+   "last_sync": "2026-12-11",
+   "error_monitoring": "recorded per call",
+   "adapter": true,
+   "note_en": "The structured label behind a drug, including sections openFDA does not expose directly.",
+   "note_fa": "برچسب ساخت‌یافتهٔ پشت یک دارو، شامل بخش‌هایی که openFDA مستقیماً ارائه نمی‌دهد."
+  },
+  {
+   "id": "medlineplus_connect",
+   "name": "MedlinePlus Connect (NLM)",
+   "layer": "1",
+   "status": "CONNECTED",
+   "sections": [
+    "summary"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://connect.medlineplus.gov/service",
+   "auth": "none",
+   "licence": "public domain (US Government work)",
+   "commercial_use": "permitted",
+   "rate_limit": "not stated",
+   "freshness": "continuous",
+   "last_sync": "2026-12-11",
+   "error_monitoring": "recorded per call",
+   "adapter": true,
+   "note_en": "Patient-facing summary by ICD-10 code. English only — the `fa` language code is rejected by the service, so Persian readers are told the content is English rather than shown a silent fallback.",
+   "note_fa": "خلاصهٔ بیمارمحور بر اساس کد ICD-10. فقط انگلیسی — کد زبان «fa» را سرویس رد می‌کند، بنابراین به خوانندهٔ فارسی گفته می‌شود محتوا انگلیسی است، نه اینکه بی‌صدا جایگزین شود.",
+   "meta": {
+    "language_support": [
+     "en"
+    ],
+    "code_system": "2.16.840.1.113883.6.90"
+   }
+  },
+  {
+   "id": "who_gho",
+   "name": "WHO Global Health Observatory",
+   "layer": "5",
+   "status": "AVAILABLE",
+   "sections": [
+    "epidemiology"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://ghoapi.azureedge.net/api",
+   "auth": "none",
+   "licence": "CC BY-NC-SA 3.0 IGO",
+   "commercial_use": "non-commercial only",
+   "rate_limit": "not stated",
+   "freshness": "varies by indicator; annual for most",
+   "last_sync": null,
+   "error_monitoring": "recorded per call",
+   "adapter": false,
+   "note_en": "Its OData API answers, but no adapter for it exists in this codebase and its indicator list contains no condition-specific data — verified, not assumed. Labelled AVAILABLE because a probe reached it, not CONNECTED because nothing here can query it, and not UNAVAILABLE because it works.",
+   "note_fa": "API از نوع OData آن پاسخ می‌دهد، اما هیچ آداپتری برای آن در این کد نیست و فهرست شاخص‌هایش دادهٔ مخصوص بیماری ندارد — تأییدشده، نه فرضی. AVAILABLE علامت خورده چون یک آزمون به آن رسید، نه CONNECTED چون چیزی اینجا نمی‌تواند پرس‌وجو کند، و نه UNAVAILABLE چون کار می‌کند.",
+   "meta": {
+    "dermatology_indicators": 0
+   }
+  },
+  {
+   "id": "cochrane",
+   "name": "Cochrane Library",
+   "layer": "4",
+   "status": "REQUIRES_SUBSCRIPTION",
+   "sections": [
+    "treatment"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://www.cochranelibrary.com",
+   "auth": "institutional subscription",
+   "licence": "subscription for full reviews; abstracts free",
+   "commercial_use": "restricted",
+   "rate_limit": "n/a",
+   "freshness": "monthly",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "The highest grade of evidence for a treatment question, and the one this deployment cannot read. Abstracts are citable; full reviews are not fetched.",
+   "note_fa": "بالاترین درجهٔ شواهد برای پرسش درمانی، و همان که این استقرار نمی‌تواند بخواند. چکیده‌ها قابل ارجاع‌اند؛ مرور کامل دریافت نمی‌شود."
+  },
+  {
+   "id": "uptodate",
+   "name": "UpToDate",
+   "layer": "2",
+   "status": "REQUIRES_SUBSCRIPTION",
+   "sections": [
+    "summary",
+    "treatment",
+    "laboratory"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": null,
+   "auth": "institutional subscription",
+   "licence": "© Wolters Kluwer; no API for third-party retrieval",
+   "commercial_use": "forbidden without agreement",
+   "rate_limit": "n/a",
+   "freshness": "continuous",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "No public retrieval API. Naming it here so the gap is visible: the point-of-care layer is the thinnest part of this system, and every section that would have cited it says `not_available` instead of substituting something weaker.",
+   "note_fa": "API بازیابی عمومی ندارد. نامش اینجا آمده تا شکاف دیده شود: لایهٔ مرجع بالینی نازک‌ترین بخش این سیستم است، و هر بخشی که باید به آن ارجاع می‌داد در عوض `not_available` می‌گوید، نه جایگزین ضعیف‌تر."
+  },
+  {
+   "id": "dynamed",
+   "name": "DynaMed",
+   "layer": "2",
+   "status": "REQUIRES_SUBSCRIPTION",
+   "sections": [
+    "summary",
+    "treatment"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": null,
+   "auth": "institutional subscription",
+   "licence": "© EBSCO; no third-party API",
+   "commercial_use": "forbidden without agreement",
+   "rate_limit": "n/a",
+   "freshness": "continuous",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "Same gap as UpToDate, recorded separately because the two are not interchangeable and a reader deserves to know which was missing.",
+   "note_fa": "همان شکاف UpToDate، جداگانه ثبت شده زیرا این دو جایگزین یکدیگر نیستند و خواننده سزاوار است بداند کدام غایب بوده است."
+  },
+  {
+   "id": "bmj_best_practice",
+   "name": "BMJ Best Practice",
+   "layer": "2",
+   "status": "REQUIRES_SUBSCRIPTION",
+   "sections": [
+    "summary",
+    "treatment",
+    "laboratory"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": null,
+   "auth": "institutional subscription",
+   "licence": "© BMJ Publishing Group",
+   "commercial_use": "forbidden without agreement",
+   "rate_limit": "n/a",
+   "freshness": "continuous",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "Licensed point-of-care reference with no retrieval API.",
+   "note_fa": "مرجع دارای مجوز با دسترسی نقطه‌ای، بدون API بازیابی."
+  },
+  {
+   "id": "nice",
+   "name": "NICE",
+   "layer": "2",
+   "status": "WEB_ONLY",
+   "sections": [
+    "treatment"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://www.nice.org.uk/guidance",
+   "auth": "none",
+   "licence": "© NICE; guidance downloadable, reuse terms apply",
+   "commercial_use": "permitted with attribution",
+   "rate_limit": "n/a — no API",
+   "freshness": "per guideline update",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "UK guidance pages are publicly readable and citable, but there is no machine interface, so the system can link to a guideline a human found and cannot search for one itself.",
+   "note_fa": "صفحات راهنمای بریتانیا عمومی و قابل ارجاع‌اند، اما رابط ماشینی ندارند؛ سیستم می‌تواند به راهنمایی که انسان یافته پیوند دهد و خودش نمی‌تواند جست‌وجو کند."
+  },
+  {
+   "id": "merck_manual",
+   "name": "Merck Manual Professional",
+   "layer": "3",
+   "status": "WEB_ONLY",
+   "sections": [
+    "summary",
+    "treatment",
+    "laboratory"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://www.merckmanuals.com/professional",
+   "auth": "none",
+   "licence": "© Merck & Co — cited and linked, not reproduced",
+   "commercial_use": "forbidden without agreement",
+   "rate_limit": "n/a — no API",
+   "freshness": "continuous, with named peer reviewers and a stated update date",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "Peer-reviewed and covers every specialty, which is why it is in the disease-core layer. No API, so it is a citation target rather than a query target.",
+   "note_fa": "داوری‌شده و همهٔ تخصص‌ها را پوشش می‌دهد، از این‌رو در لایهٔ هستهٔ بیماری است. API ندارد، پس هدف ارجاع است نه پرس‌وجو."
+  },
+  {
+   "id": "dermnet",
+   "name": "DermNet NZ",
+   "layer": "3",
+   "status": "WEB_ONLY",
+   "sections": [
+    "summary",
+    "images",
+    "histopathology"
+   ],
+   "specialties": [
+    "dermatology"
+   ],
+   "endpoint": "https://dermnetnz.org/topics",
+   "auth": "none",
+   "licence": "© DermNet NZ — cited and linked, images not reproduced",
+   "commercial_use": "forbidden without agreement",
+   "rate_limit": "n/a — no API",
+   "freshness": "per-topic update with named author",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "Carries ICD-10, ICD-11 and SNOMED codes plus a named author and update date per topic, so it is a good verification target for a code mapping. It is not scraped: its images are copyrighted.",
+   "note_fa": "کدهای ICD-10، ICD-11 و SNOMED به‌همراه نویسنده و تاریخ به‌روزرسانی در هر مبحث دارد، بنابراین هدف خوبی برای تأیید نقشهٔ کد است. اسکرپ نمی‌شود: تصاویرش دارای حق نشرند."
+  },
+  {
+   "id": "pathologyoutlines",
+   "name": "Pathology Outlines",
+   "layer": "3",
+   "status": "UNAVAILABLE",
+   "sections": [
+    "histopathology"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://www.pathologyoutlines.com",
+   "auth": "none",
+   "licence": "© PathologyOutlines.com",
+   "commercial_use": "not stated",
+   "rate_limit": "n/a",
+   "freshness": "per topic",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "A fetch from this runtime failed and the site is a JavaScript shell, so there is nothing to parse. Marked unavailable rather than pretended.",
+   "note_fa": "دریافت از این محیط شکست خورد و سایت یک پوستهٔ جاوااسکریپت است، پس چیزی برای تجزیه نیست. به‌جای تظاهر، ناموجود علامت خورده است."
+  },
+  {
+   "id": "arupconsult",
+   "name": "ARUP Consult",
+   "layer": "3",
+   "status": "UNAVAILABLE",
+   "sections": [
+    "laboratory"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://arupconsult.com",
+   "auth": "none",
+   "licence": "© ARUP Laboratories",
+   "commercial_use": "not stated",
+   "rate_limit": "n/a",
+   "freshness": "per topic",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "The best free laboratory-investigation source for most specialties, and not integrable from here: the content is behind a JavaScript application with no API.",
+   "note_fa": "بهترین منبع رایگان بررسی‌های آزمایشگاهی برای بیشتر تخصص‌ها، و از اینجا قابل یکپارچه‌سازی نیست: محتوا پشت یک برنامهٔ جاوااسکریپت بدون API است."
+  },
+  {
+   "id": "ihme_gbd",
+   "name": "IHME Global Burden of Disease",
+   "layer": "5",
+   "status": "REQUIRES_API_KEY",
+   "sections": [
+    "epidemiology"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://ghdx.healthdata.org/gbd-results",
+   "auth": "API key / GHDx account",
+   "licence": "IHME data use agreement",
+   "commercial_use": "permitted under agreement",
+   "rate_limit": "per agreement",
+   "freshness": "annual GBD release",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "Would supply prevalence and burden for every specialty, including Iran-specific estimates. Needs credentials this deployment does not hold, and is therefore not called.",
+   "note_fa": "شیوع و بار بیماری را برای همهٔ تخصص‌ها، از جمله برآوردهای مخصوص ایران، فراهم می‌کرد. به اعتبارنامه‌ای نیاز دارد که این استقرار ندارد و بنابراین فراخوانی نمی‌شود."
+  },
+  {
+   "id": "crossref",
+   "name": "Crossref",
+   "layer": "4",
+   "status": "AVAILABLE",
+   "sections": [
+    "treatment",
+    "special_populations"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://api.crossref.org",
+   "auth": "none (polite pool with a contact mailto)",
+   "licence": "metadata openly available",
+   "commercial_use": "permitted",
+   "rate_limit": "polite pool; otherwise throttled",
+   "freshness": "continuous",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "Adapter not yet written. Recorded as AVAILABLE rather than CONNECTED, because believing a source works is not the same as having tested it, and this registry exists to keep those apart.",
+   "note_fa": "آداپتر هنوز نوشته نشده است. AVAILABLE ثبت شده نه CONNECTED، زیرا باور به کارکرد یک منبع همان آزمودن آن نیست، و این ثبت برای جدا نگه‌داشتن این دو است."
+  },
+  {
+   "id": "openalex",
+   "name": "OpenAlex",
+   "layer": "4",
+   "status": "AVAILABLE",
+   "sections": [
+    "treatment",
+    "epidemiology"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://api.openalex.org",
+   "auth": "none",
+   "licence": "CC0 metadata",
+   "commercial_use": "permitted",
+   "rate_limit": "10 requests/second",
+   "freshness": "daily",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "A wider index than PubMed and CC0, which would suit citation counting. Adapter not written.",
+   "note_fa": "نمایه‌ای گسترده‌تر از PubMed و با مجوز CC0، که برای شمارش استناد مناسب است. آداپتر نوشته نشده."
+  },
+  {
+   "id": "who_icd",
+   "name": "WHO ICD-11",
+   "layer": "1",
+   "status": "LICENSE_RESTRICTED",
+   "sections": [
+    "summary"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://icd.who.int/icdapi",
+   "auth": "OAuth client credentials",
+   "licence": "ICD-11 licence; commercial use requires a separate agreement",
+   "commercial_use": "restricted",
+   "rate_limit": "per licence",
+   "freshness": "rolling updates",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "The right vocabulary for a modern crosswalk, and the licence is the blocker rather than the technology. ICD-10 is used instead because its codes are what the catalogue carries.",
+   "note_fa": "واژگان درست برای یک نقشهٔ مدرن، و مانع مجوز است نه فناوری. در عوض ICD-10 استفاده می‌شود زیرا کدهای آن همان چیزی است که کاتالوگ حمل می‌کند."
+  },
+  {
+   "id": "isic_archive",
+   "name": "ISIC Archive",
+   "layer": "3",
+   "status": "LICENSE_RESTRICTED",
+   "sections": [
+    "images"
+   ],
+   "specialties": [
+    "dermatology"
+   ],
+   "endpoint": "https://api.isic-archive.com/api/v2",
+   "auth": "none for search; per-image licence governs download",
+   "licence": "varies per image; many CC-0, some restricted",
+   "commercial_use": "per image",
+   "rate_limit": "not stated",
+   "freshness": "continuous",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "581,002 dermoscopic images and the largest licensed image source found, but its API ignores the server-side filters needed to select by diagnosis, so a disease-specific image cannot be guaranteed to match the disease. A mismatched clinical image is worse than none.",
+   "note_fa": "۵۸۱٬۰۰۲ تصویر درموسکوپیک و بزرگ‌ترین منبع تصویر دارای مجوز، اما API آن فیلترهای سمت سرور لازم برای انتخاب بر اساس تشخیص را نادیده می‌گیرد، بنابراین نمی‌توان تضمین کرد تصویرِ یک بیماری به همان بیماری مربوط باشد. تصویر بالینی نادرست بدتر از نبودن آن است."
+  },
+  {
+   "id": "iran_fda",
+   "name": "Iranian Food and Drug Administration",
+   "layer": "5",
+   "status": "UNAVAILABLE",
+   "sections": [
+    "treatment"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": null,
+   "auth": "n/a",
+   "licence": "not stated",
+   "commercial_use": "not stated",
+   "rate_limit": "n/a",
+   "freshness": "not stated",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "Local drug availability is a separate axis from clinical evidence, and it is the one this system knows least about. The host has not been reachable from this runtime, so no Iranian availability claim is ever made from it.",
+   "note_fa": "دسترسی محلی دارو محوری جدا از شواهد بالینی است و همان چیزی است که این سیستم کمترین آگاهی را از آن دارد. میزبان از این محیط در دسترس نبوده، بنابراین هیچ ادعای دسترسی ایرانی از آن ساخته نمی‌شود."
+  },
+  {
+   "id": "lactmed",
+   "name": "LactMed (NCBI Bookshelf)",
+   "layer": "3",
+   "status": "AVAILABLE",
+   "sections": [
+    "special_populations"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://www.ncbi.nlm.nih.gov/books",
+   "auth": "none",
+   "licence": "public domain (US Government work)",
+   "commercial_use": "permitted",
+   "rate_limit": "same as E-utilities",
+   "freshness": "monthly",
+   "last_sync": null,
+   "error_monitoring": "none",
+   "adapter": false,
+   "note_en": "The authoritative source for lactation questions, and the one that would most improve the special-populations section. Reachable in principle through the same E-utilities adapter; not yet wired to that section.",
+   "note_fa": "منبع معتبر برای پرسش‌های شیردهی، و همان که بخش جمعیت خاص را بیش از همه بهبود می‌داد. در اصل از طریق همان آداپتر E-utilities قابل دسترسی است؛ هنوز به آن بخش وصل نشده."
+  },
+  {
+   "id": "pubmed",
+   "name": "PubMed",
+   "layer": "4",
+   "status": "CONNECTED",
+   "sections": [
+    "treatment",
+    "epidemiology",
+    "histopathology",
+    "special_populations"
+   ],
+   "specialties": [
+    "*"
+   ],
+   "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed",
+   "auth": "none",
+   "licence": "public domain abstracts; full text per publisher",
+   "commercial_use": "permitted for abstracts",
+   "rate_limit": "3 requests/second without a key",
+   "freshness": "daily",
+   "last_sync": "2026-12-11",
+   "error_monitoring": "per-query failures recorded",
+   "adapter": true,
+   "note_en": "Shares the E-utilities adapter with the Books database. Listed separately because a reader cares which index answered: an abstract and a book chapter are different grades of evidence.",
+   "note_fa": "آداپتر E-utilities را با پایگاه Books شریک است. جداگانه فهرست شده زیرا خواننده می‌خواهد بداند کدام نمایه پاسخ داده: چکیده و فصل کتاب دو درجهٔ متفاوت شواهدند."
+  }
+ ]
+}

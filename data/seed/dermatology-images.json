@@ -1,0 +1,75 @@
+[
+  {
+    "slug": "atopic-dermatitis",
+    "file": "Atopic dermatitis aa.jpeg",
+    "caption_en": "Atopic dermatitis on the dorsum of the hand: lichenified, erythematous plaque in a flexural/extensor pattern typical of chronic disease.",
+    "caption_fa": "درماتیت آتوپیک در پشت دست: پلاک اریتماتوز و لیکنیفیه‌شده، الگویی که در بیماری مزمن دیده می‌شود.",
+    "artist": "Assianir",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Atopic_dermatitis_aa.jpeg",
+    "width": 3264,
+    "height": 2448
+  },
+  {
+    "slug": "atopic-dermatitis",
+    "file": "Atopic dermatitis child 1.jpg",
+    "caption_en": "Infantile atopic dermatitis on the scalp and face at two months — the age-dependent distribution that separates atopic from other eczema phenotypes.",
+    "caption_fa": "درماتیت آتوپیک شیرخواری روی سر و صورت در دو ماهگی — همان توزیع وابسته به سن که آتوپیک را از سایر فنوتیپ‌های اگزما جدا می‌کند.",
+    "artist": "Gzzz",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Atopic_dermatitis_child_1.jpg",
+    "width": 1000,
+    "height": 1041
+  },
+  {
+    "slug": "allergic-contact-dermatitis",
+    "file": "Hands rash and lesions post contact of air allergen.jpg",
+    "caption_en": "Contact dermatitis of the hands, sharply localised to the exposed skin — the demarcation from unaffected skin is the diagnostic feature.",
+    "caption_fa": "درماتیت تماسی دست‌ها، با مرز مشخص از پوست سالم — همین مرزِ واضح یافتهٔ تشخیصی است.",
+    "artist": "Bobjgalindo",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Hands_rash_and_lesions_post_contact_of_air_allergen.jpg",
+    "width": 1200,
+    "height": 1600
+  },
+  {
+    "slug": "seborrheic-dermatitis",
+    "file": "Common symptoms of seborrhoea or dandruff.jpg",
+    "caption_en": "Seborrhoeic scaling of the scalp and hairline. The scale is greasy and yellow, not the dry white scale of atopic eczema.",
+    "caption_fa": "پوسته‌ریزی سبورئیک سر و خط رویش مو. پوسته چرب و زرد است، نه پوستهٔ خشک و سفید اگزمای آتوپیک.",
+    "artist": "Click2pharmacy.co.uk Images",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_symptoms_of_seborrhoea_or_dandruff.jpg",
+    "width": 1000,
+    "height": 1001
+  },
+  {
+    "slug": "seborrheic-dermatitis",
+    "file": "Dermatitis of eyelids.jpg",
+    "caption_en": "Eyelid-margin dermatitis. Seborrhoeic dermatitis is a common cause of this pattern, alongside contact dermatitis of the eyelid — the two are distinguished by patch testing, not by appearance.",
+    "caption_fa": "درماتیت حاشیهٔ پلک. سبورئیک از علل شایع این الگو است، در کنار درماتیت تماسی پلک — تفکیک با patch test انجام می‌شود، نه با ظاهر.",
+    "artist": "ViriatoLusitano",
+    "licence": "CC0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Dermatitis_of_eyelids.jpg",
+    "width": 1000,
+    "height": 1000
+  },
+  {
+    "slug": "plaque-psoriasis",
+    "file": "202501 Psoriasis.svg",
+    "caption_en": "Plaque psoriasis, illustration. The well-demarcated border with silvery scale is the feature that separates it from eczema at the bedside.",
+    "caption_fa": "پسوریازیس پلاکی، تصویرسازی. مرز مشخص با پوستهٔ نقره‌ای همان ویژگی‌ای است که آن را از اگزما جدا می‌کند.",
+    "artist": "DataBase Center for Life Science (DBCLS)",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:202501_Psoriasis.svg",
+    "width": 512,
+    "height": 512,
+    "format": "png"
+  }
+]
