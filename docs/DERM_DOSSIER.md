@@ -274,3 +274,60 @@ Stated here because they are properties of the sources, not bugs:
   indicator exists.
 - **Registry `version` and `verified_on` are separate fields.** Correcting one
   does not correct the other — a mistake made and fixed during this build.
+
+---
+
+## The seven sections in the chat (2026-12-11)
+
+The dossier used to live only at `/dermatology/dossier`. It now arrives with the
+chat turn as well, as a structured `dossier` field beside `answer_markdown` —
+never as prose, because a section's status, its sources and its retrieval time
+must reach the reader unchanged.
+
+### Detecting the disease
+
+`app/orchestrator/disease_detect.py` answers one question: which single disease
+is this turn about. It is deliberately conservative, because a false positive
+bolts seven clinical sections onto a drug-dose question.
+
+| Rule | Why it exists |
+|---|---|
+| Longest match wins | "chronic kidney disease" must not be shadowed by "disease" |
+| Word boundaries, after punctuation is normalised | the first version compared space-delimited terms to raw text and missed every question ending in "?" |
+| One generic word is never a disease | "pregnancy", "follow up", "screening" all head ICD titles; `pregnancy` hijacked "asthma in pregnancy" into `Z32.0` |
+| Authored profile beats catalogue alias | "psoriasis" must reach the curated profile, not bare `L40` |
+| No morphology rules over ICD titles | stripping "type 2" turned "Encounter for pregnancy test" into the term `pregnancy` |
+
+### `data/seed/disease-aliases.json`
+
+112 hand-checked entries across 22 specialties. ICD-10 is a coding system, not a
+clinical vocabulary: it has no bare entry for "diabetes" (only Type 1 and Type 2)
+and none for "COPD" as words, so a clinician typing either matched nothing. Two
+tests keep the file honest:
+
+* every alias names a code that exists — this caught dengue written as `A90`
+  when the catalogue has `A97`;
+* every alias term actually resolves — this caught dead two-letter acronyms
+  (`hf`, `mi`, `af`, `pe`, `ms`, `ra`, `tb`) that were below the minimum term
+  length and silently never matched.
+
+### What the chat shows
+
+`DossierSections.tsx` renders the seven sections inline; `DossierRoutePanel.tsx`
+shows the pipeline that produced them, collapsed but never hidden — including
+steps that *did not run*, because a skipped step is the most informative row when
+a section is empty.
+
+An emergency turn never carries a dossier: the escalation is the answer then.
+
+---
+
+## Beyond dermatology
+
+The seven sections are a contract about diseases, not about a specialty. Nine
+tests pin this: eight non-dermatology diseases (E11, I50, J45, N18, G40, F32,
+C50, M05) each return the same seven keys in the same order, with live sources
+stubbed so the assertion is about routing rather than about the network.
+
+`summary` stays `not_available` for a catalogue-only disease by design: it is
+authored prose, and a paper title is not a summary.
